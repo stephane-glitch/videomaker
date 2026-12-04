@@ -203,3 +203,10 @@ Avis de l'utilisateur : « pas mal », mais **le tremblement de l'écran rend le
 - les secousses de caméra sur les « hic » (`shake`) : à garder courtes et plus douces.
 
 Production de l'épisode complet : jeudi 3/12/2026, avec le modèle Fable 5.2 (choisi par l'utilisateur).
+
+## Production automatique (programmée le 04/12/2026)
+
+Tâche planifiée « Kidi-science du jeudi » : chaque jeudi vers 19 h 41 (heure de Paris), une nouvelle session (modèle Fable 5.2)
+produit 3 ou 4 épisodes au maximum en papier découpé, en privilégiant la qualité, puis s'arrête. Elle choisit les sujets
+(scientifiques et intéressants), commence par le hoquet, corrige d'abord le tremblement, envoie chaque vidéo et ne publie rien
+sur YouTube.
