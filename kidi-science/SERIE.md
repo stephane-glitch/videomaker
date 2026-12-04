@@ -207,6 +207,7 @@ Production de l'épisode complet : jeudi 3/12/2026, avec le modèle Fable 5.2 (c
 ## Production automatique (programmée le 04/12/2026)
 
 Tâche planifiée « Kidi-science du jeudi » : chaque jeudi vers 19 h 41 (heure de Paris), une nouvelle session (modèle Fable 5.2)
-produit 3 ou 4 épisodes au maximum en papier découpé, en privilégiant la qualité, puis s'arrête. Elle choisit les sujets
+produit en papier découpé autant d'épisodes que les limites d'usage le permettent, mais seulement à un niveau de
+qualité nettement supérieur (jusqu'à 5 minutes par épisode si le sujet le mérite), puis s'arrête (mis à jour le 04/12/2026). Elle choisit les sujets
 (scientifiques et intéressants), commence par le hoquet, corrige d'abord le tremblement, envoie chaque vidéo et ne publie rien
 sur YouTube.
