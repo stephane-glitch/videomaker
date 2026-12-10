@@ -1,0 +1,116 @@
+[
+  {
+    "id": "a-1",
+    "scene": "a",
+    "who": "zoe",
+    "text": "Aaah, qu'on est bien dans le bain… Oh ! Mes doigts ! On dirait des pruneaux ! Dis, Max, pourquoi mes doigts fripent dans le bain ?",
+    "tag": "[petite fille de dix ans, détendue puis très surprise, voix claire] "
+  },
+  {
+    "id": "b-1",
+    "scene": "b",
+    "who": "max",
+    "text": "Longtemps, on a cru que la peau buvait l'eau, comme une éponge, et qu'elle gonflait."
+  },
+  {
+    "id": "b-2",
+    "scene": "b",
+    "who": "zoe",
+    "text": "Ben oui, c'est logique !"
+  },
+  {
+    "id": "b-3",
+    "scene": "b",
+    "who": "max",
+    "text": "Sauf que… si ta peau gonflait, tes doigts seraient plus gros. Mesure : ils sont plus fins !"
+  },
+  {
+    "id": "b-4",
+    "scene": "b",
+    "who": "max",
+    "text": "Et il y a mieux. Quand le nerf d'un doigt est abîmé, ce doigt-là reste tout lisse, même dans l'eau."
+  },
+  {
+    "id": "b-5",
+    "scene": "b",
+    "who": "zoe",
+    "text": "Alors c'est mon corps qui le fait exprès ?",
+    "tag": "[petite fille de dix ans, elle vient de comprendre, étonnée] "
+  },
+  {
+    "id": "c-1",
+    "scene": "c",
+    "who": "max",
+    "text": "Exactement ! Au bout de cinq minutes dans l'eau, tes nerfs envoient un ordre au bout des doigts : serrez les tuyaux !"
+  },
+  {
+    "id": "c-2",
+    "scene": "c",
+    "who": "max",
+    "text": "Les tout petits tuyaux du sang se resserrent. Le bout du doigt dégonfle… et la peau, devenue trop grande, fait des plis."
+  },
+  {
+    "id": "c-3",
+    "scene": "c",
+    "who": "zoe",
+    "text": "Comme un ballon qui se dégonfle !"
+  },
+  {
+    "id": "d-1",
+    "scene": "d",
+    "who": "zoe",
+    "text": "Mais ça sert à quoi, d'avoir des doigts de mamie ?",
+    "tag": "[petite fille de dix ans, taquine, drôle] "
+  },
+  {
+    "id": "d-2",
+    "scene": "d",
+    "who": "max",
+    "text": "Regarde un pneu de voiture : ses rainures chassent l'eau de la pluie, pour ne pas glisser. Tes plis feraient pareil : l'eau s'en va, et tu tiens mieux les objets mouillés."
+  },
+  {
+    "id": "d-3",
+    "scene": "d",
+    "who": "max",
+    "text": "Des chercheurs ont fait le test : avec des doigts fripés, on déplace des billes mouillées plus vite."
+  },
+  {
+    "id": "d-4",
+    "scene": "d",
+    "who": "zoe",
+    "text": "Des doigts tout-terrain ! Et mes orteils, ils fripent aussi ?",
+    "tag": "[petite fille de dix ans, enthousiaste, vive] "
+  },
+  {
+    "id": "d-5",
+    "scene": "d",
+    "who": "max",
+    "text": "Aussi ! Sans doute bien pratique, pour nos lointains ancêtres, quand il fallait marcher sous la pluie."
+  },
+  {
+    "id": "e-1",
+    "scene": "e",
+    "who": "zoe",
+    "text": "Mais alors, pourquoi on n'a pas les doigts fripés tout le temps ?"
+  },
+  {
+    "id": "e-2",
+    "scene": "e",
+    "who": "max",
+    "text": "Ça, personne ne le sait encore ! Peut-être qu'on sentirait moins bien les objets. Les chercheurs cherchent toujours."
+  },
+  {
+    "id": "z-1",
+    "scene": "z",
+    "who": "zoe",
+    "text": "Bon, je sors du bain : dans vingt minutes, mes doigts seront tout lisses. Aïe ! Je me suis coupée avec la page de mon livre ! Dis, ça se répare comment, une coupure ?",
+    "tag": "[petite fille de dix ans, tranquille, puis une petite douleur, puis curieuse] "
+  },
+  {
+    "id": "z-2",
+    "scene": "z",
+    "who": "max",
+    "text": "Ça, c'est pour la prochaine fois.",
+    "tag": "[adulte complice, souriant] "
+  }
+]

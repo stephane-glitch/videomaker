@@ -1625,3 +1625,104 @@ function sapin(x, y, o = {}) {
     });
   });
 }
+
+// main ouverte, doigts vers le haut, paume vers nous ; (x, y) = milieu du bas de la paume.
+// o : s, skin, sleeve (couleur de la manche, ou false : bras nu), arm (longueur du bras), anim (toute la main),
+//     fripe(t) → 0 lisse … 1 tout fripé (formes de rechange : lisse, un peu, beaucoup), lisse: [doigts qui restent lisses, 0 = index… 3 = petit doigt],
+//     wig(t) → amplitude du remuement des doigts (0…1), more(base, s, tips) → accessoires (tips = bouts des doigts), show, layer, into, res
+function mainOuverte(x, y, o = {}) {
+  const s = o.s ?? 1,
+    skin = o.skin || "#f2c9a0",
+    line = o.line || "#c98f6a";
+  const base = { layer: o.layer, into: o.into, jmp: o.jmp ?? 0, res: o.res };
+  const lvl = (t, f) => {
+    if (o.lisse && o.lisse.includes(f)) return 0;
+    const v = o.fripe ? o.fripe(t) : 0;
+    return v < 0.25 ? 0 : v < 0.7 ? 1 : 2;
+  };
+  const LEN = [200, 235, 220, 170];
+  const tips = LEN.map((len, f) => [x + (-114 + f * 59 + 26) * s, y - (270 + len - 30) * s]);
+  return group({ pivot: [x, y], anim: o.anim, show: o.show, flow: true }, () => {
+    const arm = o.arm ?? 900;
+    if (o.sleeve !== false)
+      P({
+        ...base,
+        pts: rrect(x - 100 * s, y - 20 * s, 200 * s, arm * s, 70 * s),
+        fill: o.sleeve || "#d9482f",
+        stock: "sugar",
+        lift: 8,
+        res: o.res ?? 1,
+      });
+    else
+      P({
+        ...base,
+        pts: rrect(x - 78 * s, y - 30 * s, 156 * s, arm * s, 60 * s),
+        fill: skin,
+        stock: "sugar",
+        lift: 5,
+        res: o.res ?? 1,
+      });
+    P({
+      ...base,
+      pts: rrect(x - 120 * s, y - 270 * s, 240 * s, 270 * s, 70 * s),
+      fill: skin,
+      stock: "sugar",
+      lift: 6,
+    });
+    // le pouce
+    for (let k = 0; k < 3; k++)
+      P({
+        ...base,
+        pts: rrect(x - 200 * s, y - 230 * s, 110 * s, (k === 2 ? 50 : 56) * s, 26 * s),
+        fill: skin,
+        stock: "sugar",
+        lift: 6,
+        pivot: [x - 110 * s, y - 190 * s],
+        rot: 28,
+        show: (t) => lvl(t, -1) === k,
+        anim: (t) => ({ r: 6 * Math.sin(t * 3 + 1) * (o.wig ? o.wig(t) : 0) }),
+        over:
+          k === 0
+            ? undefined
+            : (w, h) =>
+                [0, 1, 2]
+                  .slice(0, k + 1)
+                  .map(
+                    (j) =>
+                      `<path d="M${14 * s} ${(12 + j * 13) * s}q${12 * s} ${-6 * s} ${24 * s} 0t${24 * s} 0" stroke="${line}" stroke-width="${4.5 * s}" fill="none" stroke-linecap="round" opacity="${k === 1 ? 0.6 : 1}"/>`,
+                  )
+                  .join(""),
+      });
+    LEN.forEach((len, f) => {
+      const fx = x + (-114 + f * 59) * s;
+      for (let k = 0; k < 3; k++) {
+        const wd = (k === 2 ? 47 : 52) * s; // fripé : le doigt est un peu plus fin
+        P({
+          ...base,
+          pts: rrect(fx + (52 * s - wd) / 2, y - (270 + len - 30) * s, wd, len * s, 25 * s),
+          fill: skin,
+          stock: "sugar",
+          lift: 7,
+          pivot: [fx + 26 * s, y - 250 * s],
+          show: (t) => lvl(t, f) === k,
+          anim: (t) => ({
+            r: (f - 1.5) * 5 + 7 * Math.sin(t * 6 + f * 1.3) * (o.wig ? o.wig(t) : 0),
+          }),
+          over:
+            k === 0
+              ? (w, h) =>
+                  `<path d="M${10 * s} ${h * 0.44}q${w / 2 - 10 * s} ${8 * s} ${w - 20 * s} 0" stroke="${line}" stroke-width="${3.5 * s}" fill="none" stroke-linecap="round" opacity=".7"/>`
+              : (w, h) =>
+                  [0, 1, 2]
+                    .slice(0, k + 1)
+                    .map(
+                      (j) =>
+                        `<path d="M${(k === 1 ? 16 : 11) * s + j * 13 * s} ${16 * s}q${-7 * s} ${12 * s} 0 ${24 * s}t0 ${24 * s}t0 ${22 * s}" stroke="${line}" stroke-width="${5 * s}" fill="none" stroke-linecap="round" opacity="${k === 1 ? 0.6 : 1}"/>`,
+                    )
+                    .join(""),
+        });
+      }
+    });
+    if (o.more) o.more(base, s, tips);
+  });
+}
