@@ -1,0 +1,120 @@
+[
+  {
+    "id": "a-1",
+    "scene": "a",
+    "who": "zoe",
+    "text": "Brrr ! Regarde mon bras : tous mes poils se dressent ! Dis, Max, pourquoi j'ai la chair de poule ?",
+    "tag": "[petite fille de dix ans, elle frissonne, étonnée, voix claire] "
+  },
+  {
+    "id": "b-1",
+    "scene": "b",
+    "who": "max",
+    "text": "Plongeons sous ta peau. Chaque poil pousse dans un petit puits. Et au pied de chaque poil est accroché un muscle minuscule."
+  },
+  {
+    "id": "b-2",
+    "scene": "b",
+    "who": "max",
+    "text": "Quand tu as froid, ton cerveau envoie un signal. Le muscle se contracte, il tire sur le poil… et le poil se redresse !"
+  },
+  {
+    "id": "b-3",
+    "scene": "b",
+    "who": "zoe",
+    "text": "Et la petite bosse ?"
+  },
+  {
+    "id": "b-4",
+    "scene": "b",
+    "who": "max",
+    "text": "C'est le muscle qui fait gonfler la peau autour du poil. Des milliers de poils, des milliers de bosses : la chair de poule."
+  },
+  {
+    "id": "c-1",
+    "scene": "c",
+    "who": "zoe",
+    "text": "Mais à quoi ça sert, de dresser ses poils ?"
+  },
+  {
+    "id": "c-2",
+    "scene": "c",
+    "who": "max",
+    "text": "Regarde ce chat, en hiver. Quand ses poils se dressent, sa fourrure gonfle et emprisonne de l'air. Comme une doudoune !"
+  },
+  {
+    "id": "c-3",
+    "scene": "c",
+    "who": "zoe",
+    "text": "Mais moi, je n'ai pas de fourrure !"
+  },
+  {
+    "id": "c-4",
+    "scene": "c",
+    "who": "max",
+    "text": "Plus maintenant ! Nos très lointains ancêtres étaient couverts de poils. Le réflexe est resté… mais il ne nous réchauffe presque plus."
+  },
+  {
+    "id": "d-1",
+    "scene": "d",
+    "who": "zoe",
+    "text": "Et quand j'ai peur ? J'ai la chair de poule aussi !"
+  },
+  {
+    "id": "d-2",
+    "scene": "d",
+    "who": "max",
+    "text": "Même réflexe. Un chat qui a peur hérisse ses poils pour paraître plus gros, et impressionner son ennemi."
+  },
+  {
+    "id": "d-3",
+    "scene": "d",
+    "who": "zoe",
+    "text": "Moi, avec mes trois poils, je n'impressionne personne.",
+    "tag": "[petite fille de dix ans, dépitée, drôle] "
+  },
+  {
+    "id": "e-1",
+    "scene": "e",
+    "who": "max",
+    "text": "Et tu sais d'où vient le nom ? Ta peau ressemble à celle d'une poule sans ses plumes."
+  },
+  {
+    "id": "e-2",
+    "scene": "e",
+    "who": "max",
+    "text": "En anglais, on dit la peau d'oie. Partout dans le monde, c'est une histoire de volaille !"
+  },
+  {
+    "id": "f-1",
+    "scene": "f",
+    "who": "zoe",
+    "text": "Alors comment mon corps se réchauffe, pour de vrai ?"
+  },
+  {
+    "id": "f-2",
+    "scene": "f",
+    "who": "max",
+    "text": "En frissonnant ! Tes muscles tremblent très vite, et ce travail fabrique de la chaleur."
+  },
+  {
+    "id": "f-3",
+    "scene": "f",
+    "who": "max",
+    "text": "Mais le plus efficace, ça reste un bon pull.",
+    "tag": "[adulte complice, amusé, pince-sans-rire] "
+  },
+  {
+    "id": "z-1",
+    "scene": "z",
+    "who": "zoe",
+    "text": "Aaah, ça va mieux. Dis, Max… et le froid du frigo, il vient d'où ?"
+  },
+  {
+    "id": "z-2",
+    "scene": "z",
+    "who": "max",
+    "text": "Ça, c'est pour la prochaine fois.",
+    "tag": "[adulte complice, souriant] "
+  }
+]

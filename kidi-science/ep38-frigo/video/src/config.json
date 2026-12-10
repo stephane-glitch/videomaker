@@ -1,0 +1,49 @@
+{
+  "title": "Comment marche un frigo ?",
+  "scenes": [
+    {
+      "id": "a",
+      "lead": 1.4,
+      "tail": 0.5
+    },
+    {
+      "id": "g",
+      "lead": 2.6,
+      "tail": 0
+    },
+    {
+      "id": "b",
+      "lead": 0.35,
+      "tail": 0.6
+    },
+    {
+      "id": "c",
+      "lead": 0.5,
+      "tail": 0.7
+    },
+    {
+      "id": "d",
+      "lead": 0.5,
+      "tail": 0.8
+    },
+    {
+      "id": "e",
+      "lead": 0.5,
+      "tail": 0.8
+    },
+    {
+      "id": "z",
+      "lead": 0.6,
+      "tail": 3.4
+    }
+  ],
+  "pre": {
+    "b-3": 0.3,
+    "d-3": 0.3,
+    "e-2": 0.3,
+    "e-3": 0.5,
+    "z-2": 0.4
+  },
+  "gap": 0.22,
+  "js": ["@paper", "@pieces", "profil", "circuit", "film", "@run"]
+}

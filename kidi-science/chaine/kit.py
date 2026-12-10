@@ -108,6 +108,9 @@ EPS = [
     ("ep35-bailler", "Pourquoi on bâille ?", "Pourquoi on bâille ?",
      "Aaaah… Un élève bâille, et toute la classe y passe ! Zoé et Max regardent un bâillement au ralenti, démontent une vieille idée (non, on ne bâille pas pour faire le plein d'oxygène), suivent la piste du cerveau à rafraîchir, et découvrent pourquoi le bâillement est contagieux… même pour les chiens. Attention : tu vas sûrement bâiller en regardant.",
      ["bâiller", "bâillement", "cerveau", "contagieux", "sommeil", "corps humain", "animaux"], ("a", 0.22)),
+    ("ep36-bateau", "Comment un bateau flotte ?", "Comment un bateau flotte ?",
+     "Plouf ! Un petit caillou coule, et un paquebot géant en acier flotte… Zoé et Max enfoncent un ballon dans le bain, retrouvent Archimède il y a plus de 2 000 ans, font flotter de la pâte à modeler, regardent un paquebot en coupe (poids contre poussée de l'eau : égalité !), puis découvrent pourquoi un bateau peut couler… et comment le sous-marin coule exprès.",
+     ["bateau", "flotter", "Archimède", "poussée d'Archimède", "paquebot", "sous-marin", "physique"], ("a", 0.5)),
 ]
 COMMON_TAGS = ["Kidi-science", "sciences pour enfants", "comment ça marche", "vulgarisation scientifique", "dessin animé éducatif", "école primaire"]
 ts = lambda s: f"{int(s // 60)}:{int(s % 60):02d}"

@@ -1,0 +1,101 @@
+[
+  {
+    "id": "a-1",
+    "scene": "a",
+    "who": "zoe",
+    "text": "Brrr, c'est froid, là-dedans… Aïe ! Mais derrière, c'est tout chaud ! Dis, Max, comment marche un frigo ?",
+    "tag": "[petite fille de dix ans, surprise, intriguée, voix claire] "
+  },
+  {
+    "id": "b-1",
+    "scene": "b",
+    "who": "max",
+    "text": "Un frigo ne fabrique pas de froid. Il fait autre chose : il attrape la chaleur des aliments… et il la jette dehors, dans la cuisine."
+  },
+  {
+    "id": "b-2",
+    "scene": "b",
+    "who": "zoe",
+    "text": "Il déménage la chaleur ?"
+  },
+  {
+    "id": "b-3",
+    "scene": "b",
+    "who": "max",
+    "text": "Exactement ! Et son déménageur, c'est un liquide spécial, enfermé dans un long tuyau qui fait une boucle."
+  },
+  {
+    "id": "c-1",
+    "scene": "c",
+    "who": "max",
+    "text": "Mouille ton doigt et souffle dessus. C'est froid, non ? En s'évaporant, l'eau emporte la chaleur de ta peau."
+  },
+  {
+    "id": "c-2",
+    "scene": "c",
+    "who": "max",
+    "text": "Dans le frigo, c'est pareil : le liquide s'évapore dans le tuyau, et il aspire la chaleur du lait, du beurre, des yaourts."
+  },
+  {
+    "id": "d-1",
+    "scene": "d",
+    "who": "max",
+    "text": "Le voilà devenu gaz, tout chargé de chaleur. Un moteur, le compresseur, l'écrase très fort. C'est lui que tu entends ronronner !"
+  },
+  {
+    "id": "d-2",
+    "scene": "d",
+    "who": "max",
+    "text": "Écrasé, le gaz devient brûlant. Il passe dans la grille, derrière le frigo, et il donne sa chaleur à l'air de la cuisine."
+  },
+  {
+    "id": "d-3",
+    "scene": "d",
+    "who": "zoe",
+    "text": "Voilà pourquoi c'est chaud derrière !"
+  },
+  {
+    "id": "d-4",
+    "scene": "d",
+    "who": "max",
+    "text": "Refroidi, il redevient liquide, il retourne à l'intérieur… et la boucle recommence, jour et nuit."
+  },
+  {
+    "id": "e-1",
+    "scene": "e",
+    "who": "zoe",
+    "text": "Alors si je laisse la porte ouverte, ça va rafraîchir toute la cuisine !"
+  },
+  {
+    "id": "e-2",
+    "scene": "e",
+    "who": "max",
+    "text": "Raté ! La chaleur prise devant est rejetée derrière, dans la même pièce. Et comme le moteur chauffe aussi… la cuisine se réchauffe !"
+  },
+  {
+    "id": "e-3",
+    "scene": "e",
+    "who": "zoe",
+    "text": "Bon. Je ferme la porte, alors.",
+    "tag": "[petite fille de dix ans, déçue, résignée, drôle] "
+  },
+  {
+    "id": "e-4",
+    "scene": "e",
+    "who": "max",
+    "text": "Et vite : ton frigo aime rester à quatre degrés."
+  },
+  {
+    "id": "z-1",
+    "scene": "z",
+    "who": "zoe",
+    "text": "Oh, des glaçons ! Dis, Max… pourquoi ils flottent, les glaçons ?"
+  },
+  {
+    "id": "z-2",
+    "scene": "z",
+    "who": "max",
+    "text": "Ça, c'est pour la prochaine fois.",
+    "tag": "[adulte complice, souriant] "
+  }
+]

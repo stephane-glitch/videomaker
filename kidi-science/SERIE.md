@@ -168,7 +168,7 @@ Chaque sujet vient avec son **accroche** (la première image, selon les règles 
 | L'espace     | ✅ Comment vivent les astronautes ? (épisode 34) | Une goutte d'eau qui flotte en boule devant un nez           |
 | L'espace     | C'est quoi, un trou noir ?                       | Une étoile aspirée comme des spaghettis                      |
 | Les machines | Comment marche un frigo ?                        | La porte s'ouvre : il fait froid, mais d'où vient le froid ? |
-| Les machines | Comment un bateau flotte ?                       | Un énorme paquebot en acier… et un caillou qui coule         |
+| Les machines | ✅ Comment un bateau flotte ? (épisode 36)       | Un énorme paquebot en acier… et un caillou qui coule         |
 | Les machines | Comment marche un écran tactile ?                | Un doigt qui touche l'écran, plongée dans la vitre           |
 | La vie       | Comment respirent les poissons ?                 | Un poisson qui « boit » l'eau en continu                     |
 | La vie       | Pourquoi les chats ronronnent ?                  | Un ronron qui fait trembler l'image                          |
@@ -224,6 +224,7 @@ sur YouTube.
 | 33      | Pourquoi le pop-corn éclate ?    | 2 min 28 s |
 | 34      | Comment vivent les astronautes ? | 3 min 08 s |
 | 35      | Pourquoi on bâille ?             | 2 min 42 s |
+| 36      | Comment un bateau flotte ?       | 2 min 20 s |
 
 Ce qui a été amélioré :
 
@@ -239,7 +240,7 @@ Ce qui a été amélioré :
   réellement prononcé, niveau sonore (−14 LUFS), aucune image figée plus d'une demi-seconde, bandes d'images autour des
   moments forts.
 - Fiches de publication prêtes (titre, description, chapitres, sous-titres, miniature) dans `chaine/publication/ep31` à
-  `ep35`. Rien n'a été publié sur YouTube.
+  `ep36`. Rien n'a été publié sur YouTube.
 
 Ce qui reste perfectible :
 
@@ -247,12 +248,15 @@ Ce qui reste perfectible :
 - Les « hic » de l'épisode 31 sont en partie des bruitages (la voix de synthèse les prononce mal).
 - Pic sonore un peu au-dessus de −1,5 dB sur les épisodes 31 et 32 (corrigé à partir du 33).
 - Les personnages sont vus de face seulement ; un profil et des mains plus expressives enrichiraient le jeu.
-- Les épisodes 32 et 33 sont plus courts que les autres : le sujet était traité, rien n'a été rallongé artificiellement.
+- Les épisodes 32, 33 et 36 sont plus courts que les autres : le sujet était traité, rien n'a été rallongé
+  artificiellement.
 
-Épisode en cours : **épisode 36, « Comment un bateau flotte ? »** (`ep36-bateau/`). Le dialogue est écrit, les voix sont
-enregistrées et vérifiées (2 min 20), le premier décor (le port) est écrit mais pas encore regardé. Il reste six décors à
-faire (le bain et Archimède, l'expérience de la pâte à modeler, le paquebot en coupe, l'iceberg, le sous-marin), puis les
-contrôles et le rendu. Sa fin annonce « pourquoi j'ai la chair de poule ».
+Épisodes en cours au moment de cet enregistrement :
 
-Sujets prévus pour le jeudi suivant, dans l'ordre : finir l'épisode 36 (le bateau), puis pourquoi j'ai la chair de poule,
-comment marche un frigo, et les autres sujets validés du tableau ci-dessus.
+- **épisode 37, « Pourquoi j'ai la chair de poule ? »** (`ep37-chair-de-poule/`) : dialogue, voix, six décors, contrôle
+  `hyperframes check` passé ; le rendu final est en cours, il reste les contrôles du rendu, l'envoi et la fiche ;
+- **épisode 38, « Comment marche un frigo ? »** (`ep38-frigo/`) : dialogue, voix, trois décors, contrôle passé ; il reste
+  le rendu, les contrôles, l'envoi et la fiche. Sa fin annonce « pourquoi la glace flotte ».
+
+Sujets prévus pour le jeudi suivant, dans l'ordre : finir les épisodes 37 et 38 s'ils ne le sont pas, puis pourquoi la
+glace flotte, et les autres sujets validés du tableau ci-dessus.

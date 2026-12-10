@@ -56,7 +56,7 @@
   const PX = 760;
   const px = (t) =>
     t < tSplash
-      ? lerp(330, PX, lin(t, tSplash - 0.75, tSplash))
+      ? lerp(390, PX, lin(t, tSplash - 0.75, tSplash))
       : PX + 26 * Math.sin((t - tSplash) * 3.2) * (1 - lin(t, tFondT - 0.4, tFondT));
   const py = (t) => {
     if (t < tSplash) {
@@ -266,111 +266,6 @@
       P({ pts: oval(-36, -8, 7, 8, 8), smooth: true, fill: INK, lift: 0, jmp: 0 });
     },
   );
-  // --- le quai, la bitte d'amarrage, la mouette ---
-  P({
-    pts: rect(-700, 610, 1060, 1200, 3, 4),
-    fill: "#aab3c2",
-    stock: "sugar",
-    lift: 6,
-    jmp: 0,
-    res: 1,
-    extra: (w, h) => {
-      let d = "";
-      for (let j = 0; j < 12; j++) d += `M0 ${j * 100 + 60}H${w}`;
-      for (let i = 0; i < 9; i++) d += `M${i * 130 + 40} 0V${h}`;
-      return `<path d="${d}" stroke="#8b95a6" stroke-width="5" fill="none"/>`;
-    },
-  });
-  P({
-    pts: rect(-700, 596, 1080, 34, 2, 2),
-    fill: "#c5ccd8",
-    stock: "sugar",
-    lift: 7,
-    jmp: 0,
-    res: 1,
-  });
-  P({ pts: rrect(210, 500, 70, 104, 20), fill: "#3a4252", stock: "sugar", lift: 5, jmp: 0 });
-  P({ pts: rrect(194, 486, 102, 36, 16), fill: "#2a2f3b", stock: "sugar", lift: 6, jmp: 0 });
-  const shiver = (t) => E(t, tBrrr, tBrrr + 0.3) * (1 - E(t, Z4 + 0.6, Z4 + 1.2));
-  group(
-    {
-      pivot: [245, 486],
-      flow: true,
-      anim: (t) => ({
-        x: 3 * Math.sin(t * 60) * shiver(t),
-        sy: 1 + 0.03 * Math.sin(t * 2) - 0.06 * shiver(t),
-        sx: 1 + 0.18 * shiver(t),
-        r: 3 * Math.sin(t * 0.9),
-      }),
-    },
-    () => {
-      for (const d of [-1, 1])
-        P({ pts: rect(245 + d * 12 - 3, 456, 6, 34), fill: "#f2812e", lift: 1, jmp: 0 });
-      P({
-        pts: oval(245, 420, 54, 44, 16),
-        smooth: true,
-        fill: "#fbfcfe",
-        stock: "sugar",
-        lift: 5,
-        jmp: 0,
-      });
-      P({
-        pts: [
-          [262, 400],
-          [330, 414],
-          [270, 446],
-        ],
-        smooth: true,
-        fill: "#aab3c2",
-        stock: "sugar",
-        lift: 6,
-        jmp: 0,
-      });
-      P({
-        pts: oval(210, 380, 30, 28, 14),
-        smooth: true,
-        fill: "#fbfcfe",
-        stock: "sugar",
-        lift: 6,
-        jmp: 0,
-      });
-      P({
-        pts: [
-          [186, 376],
-          [140, 388],
-          [186, 396],
-        ],
-        fill: "#f2b134",
-        lift: 3,
-        jmp: 0,
-        flow: true,
-        pivot: [186, 386],
-        anim: (t) => ({ r: (t * 0.5) % 1 < 0.08 ? -14 : 0 }),
-      });
-      P({
-        pts: oval(204, 374, 5, 6, 8),
-        smooth: true,
-        fill: INK,
-        lift: 0,
-        jmp: 0,
-        flow: true,
-        anim: (t) => ({ sy: shiver(t) > 0.5 ? 0.2 : 1 }),
-      });
-      // les plumes hérissées (la « chair de poule »)
-      for (let i = 0; i < 6; i++)
-        P({
-          pts: [
-            [212 + i * 14, 386],
-            [218 + i * 14, 356 - (i % 2) * 8],
-            [226 + i * 14, 388],
-          ],
-          fill: "#dfe4ec",
-          lift: 2,
-          jmp: 0,
-          show: (t) => shiver(t) > 0.3,
-        });
-    },
-  );
   // --- le caillou (avec ses deux yeux), le « plouf » ---
   group(
     {
@@ -382,10 +277,10 @@
           if (t < Z2 + 0.2) return { x: PX, y: FOND - 34, r: 4 * Math.sin(t * 2) };
           const u = lin(t, tPoc - 0.6, tPoc);
           return {
-            x: lerp(700, bx(t), u),
+            x: lerp(900, bx(t) + 112, u),
             y:
-              lerp(-200, SEA - 84, EASES.in(u)) +
-              (u >= 1 ? by(t) - 6 * Math.max(0, wob(t, tPoc, 3, 6)) * -1 : 0),
+              lerp(-200, SEA - 88, EASES.in(u)) +
+              (u >= 1 ? by(t) + 20 * Math.max(0, wob(t, tPoc, 2.5, 5)) : 0),
             r: 300 * (1 - u) + (u >= 1 ? br(t) : 0),
           };
         }
@@ -577,6 +472,111 @@
   );
   // l'eau du tout premier plan, par-dessus la coque du bateau en papier
   mer(SEA + 26, { fill: "#3a8fd0", amp: 10, speed: 60, alpha: 0.8, bas: SEA + 150, lift: 2 });
+  // --- le quai, la bitte d'amarrage, la mouette ---
+  P({
+    pts: rect(-700, 610, 1060, 1200, 3, 4),
+    fill: "#aab3c2",
+    stock: "sugar",
+    lift: 6,
+    jmp: 0,
+    res: 1,
+    extra: (w, h) => {
+      let d = "";
+      for (let j = 0; j < 12; j++) d += `M0 ${j * 100 + 60}H${w}`;
+      for (let i = 0; i < 9; i++) d += `M${i * 130 + 40} 0V${h}`;
+      return `<path d="${d}" stroke="#8b95a6" stroke-width="5" fill="none"/>`;
+    },
+  });
+  P({
+    pts: rect(-700, 596, 1080, 34, 2, 2),
+    fill: "#c5ccd8",
+    stock: "sugar",
+    lift: 7,
+    jmp: 0,
+    res: 1,
+  });
+  P({ pts: rrect(210, 500, 70, 104, 20), fill: "#3a4252", stock: "sugar", lift: 5, jmp: 0 });
+  P({ pts: rrect(194, 486, 102, 36, 16), fill: "#2a2f3b", stock: "sugar", lift: 6, jmp: 0 });
+  const shiver = (t) => E(t, tBrrr, tBrrr + 0.3) * (1 - E(t, Z4 + 0.6, Z4 + 1.2));
+  group(
+    {
+      pivot: [245, 486],
+      flow: true,
+      anim: (t) => ({
+        x: 3 * Math.sin(t * 60) * shiver(t),
+        sy: 1 + 0.03 * Math.sin(t * 2) - 0.06 * shiver(t),
+        sx: 1 + 0.18 * shiver(t),
+        r: 3 * Math.sin(t * 0.9),
+      }),
+    },
+    () => {
+      for (const d of [-1, 1])
+        P({ pts: rect(245 + d * 12 - 3, 456, 6, 34), fill: "#f2812e", lift: 1, jmp: 0 });
+      P({
+        pts: oval(245, 420, 54, 44, 16),
+        smooth: true,
+        fill: "#fbfcfe",
+        stock: "sugar",
+        lift: 5,
+        jmp: 0,
+      });
+      P({
+        pts: [
+          [262, 400],
+          [330, 414],
+          [270, 446],
+        ],
+        smooth: true,
+        fill: "#aab3c2",
+        stock: "sugar",
+        lift: 6,
+        jmp: 0,
+      });
+      P({
+        pts: oval(210, 380, 30, 28, 14),
+        smooth: true,
+        fill: "#fbfcfe",
+        stock: "sugar",
+        lift: 6,
+        jmp: 0,
+      });
+      P({
+        pts: [
+          [186, 376],
+          [140, 388],
+          [186, 396],
+        ],
+        fill: "#f2b134",
+        lift: 3,
+        jmp: 0,
+        flow: true,
+        pivot: [186, 386],
+        anim: (t) => ({ r: (t * 0.5) % 1 < 0.08 ? -14 : 0 }),
+      });
+      P({
+        pts: oval(204, 374, 5, 6, 8),
+        smooth: true,
+        fill: INK,
+        lift: 0,
+        jmp: 0,
+        flow: true,
+        anim: (t) => ({ sy: shiver(t) > 0.5 ? 0.2 : 1 }),
+      });
+      // les plumes hérissées (la « chair de poule »)
+      for (let i = 0; i < 6; i++)
+        P({
+          pts: [
+            [212 + i * 14, 386],
+            [218 + i * 14, 356 - (i % 2) * 8],
+            [226 + i * 14, 388],
+          ],
+          fill: "#dfe4ec",
+          lift: 2,
+          jmp: 0,
+          show: (t) => shiver(t) > 0.3,
+        });
+    },
+  );
   // le vent frais
   for (let i = 0; i < 5; i++)
     P({
@@ -597,9 +597,9 @@
         };
       },
     });
-  label(330, 930, "La prochaine fois : pourquoi j'ai la chair de poule ?", {
+  label(110, 930, "La prochaine fois : pourquoi j'ai la chair de poule ?", {
     tin: tProch + 0.2,
-    fs: 50,
+    fs: 48,
     rot: -1.5,
     from: [0, 90, -4],
   });

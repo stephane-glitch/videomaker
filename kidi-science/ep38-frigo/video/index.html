@@ -1,0 +1,3101 @@
+<!doctype html>
+<html lang="fr" data-resolution="landscape">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Kidi-science — Comment marche un frigo ?</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: "Fredoka";
+        font-weight: 600;
+        src: url("assets/commun/fonts/fredoka-600.woff2") format("woff2");
+      }
+      @font-face {
+        font-family: "Fredoka";
+        font-weight: 700;
+        src: url("assets/commun/fonts/fredoka-700.woff2") format("woff2");
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #b9a283;
+      }
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        font-family: "Fredoka", sans-serif;
+        background: #b9a283;
+      }
+      .layer,
+      .pc,
+      .fx {
+        position: absolute;
+        left: 0;
+        top: 0;
+      }
+      .scene {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1920px;
+        height: 1080px;
+      }
+      .clipb {
+        position: absolute;
+        overflow: hidden;
+      }
+      .layer {
+        width: 1920px;
+        height: 1080px;
+        will-change: transform;
+      }
+      .pc img {
+        position: absolute;
+        left: 0;
+        top: 0;
+        display: block;
+      }
+      #grain img {
+        display: block;
+      }
+      #sets {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1920px;
+        height: 1080px;
+      }
+      .fx {
+        width: 1920px;
+        height: 1080px;
+        pointer-events: none;
+      }
+      #lamp {
+        background: radial-gradient(ellipse 75% 80% at 46% 42%, rgba(255, 244, 214, 0.1) 0%, rgba(40, 22, 6, 0) 45%, rgba(40, 22, 6, 0.5) 100%);
+      }
+      #grain {
+        left: -60px;
+        top: -60px;
+        width: 2040px;
+        height: 1200px;
+        opacity: 0.2;
+        mix-blend-mode: multiply;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="106.9" data-width="1920" data-height="1080">
+      <svg width="0" height="0" style="position: absolute">
+        <defs>
+          <!-- Grains de papier : chaque « stock » éclaire un bruit comme un relief -->
+          <filter id="st-sugar" x="0" y="0" width="100%" height="100%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.035 0.7" numOctaves="3" seed="4" result="n" />
+            <feDiffuseLighting in="n" surfaceScale="1.5" lighting-color="#ffffff" result="l"><feDistantLight azimuth="225" elevation="60" /></feDiffuseLighting>
+            <feBlend in="SourceGraphic" in2="l" mode="multiply" result="b" />
+            <feComposite in="b" in2="SourceGraphic" operator="in" />
+          </filter>
+          <filter id="st-fine" x="0" y="0" width="100%" height="100%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="9" result="n" />
+            <feDiffuseLighting in="n" surfaceScale="1.1" lighting-color="#ffffff" result="l"><feDistantLight azimuth="225" elevation="63" /></feDiffuseLighting>
+            <feBlend in="SourceGraphic" in2="l" mode="multiply" result="b" />
+            <feComposite in="b" in2="SourceGraphic" operator="in" />
+          </filter>
+          <filter id="st-kraft" x="0" y="0" width="100%" height="100%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.012 0.9" numOctaves="4" seed="2" result="n" />
+            <feDiffuseLighting in="n" surfaceScale="2.4" lighting-color="#ffffff" result="l"><feDistantLight azimuth="250" elevation="56" /></feDiffuseLighting>
+            <feBlend in="SourceGraphic" in2="l" mode="multiply" result="b" />
+            <feComposite in="b" in2="SourceGraphic" operator="in" />
+          </filter>
+          <filter id="st-board" x="0" y="0" width="100%" height="100%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.5 0.02" numOctaves="4" seed="11" result="n" />
+            <feDiffuseLighting in="n" surfaceScale="2.2" lighting-color="#ffffff" result="l"><feDistantLight azimuth="200" elevation="58" /></feDiffuseLighting>
+            <feBlend in="SourceGraphic" in2="l" mode="multiply" />
+          </filter>
+          <filter id="st-marble" x="0" y="0" width="100%" height="100%">
+            <feTurbulence type="turbulence" baseFrequency="0.0035 0.009" numOctaves="4" seed="8" result="t" />
+            <feColorMatrix in="t" type="matrix" values="0 0 0 0 0.62  0 0 0 0 0.1  0 0 0 0 0.04  7 0 0 0 -1.15" result="v1" />
+            <feColorMatrix in="t" type="matrix" values="0 0 0 0 1  0 0 0 0 0.78  0 0 0 0 0.25  0 -9 0 0 1.25" result="v2" />
+            <feMerge result="m"><feMergeNode in="SourceGraphic" /><feMergeNode in="v1" /><feMergeNode in="v2" /></feMerge>
+            <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" seed="5" result="n" />
+            <feDiffuseLighting in="n" surfaceScale="1.1" lighting-color="#ffffff" result="l"><feDistantLight azimuth="225" elevation="62" /></feDiffuseLighting>
+            <feBlend in="m" in2="l" mode="multiply" result="b" />
+            <feComposite in="b" in2="SourceGraphic" operator="in" />
+          </filter>
+          <!-- Bords déchirés : on déplace le contour avec un bruit -->
+          <filter id="tear1" x="-5%" y="-5%" width="110%" height="110%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="3" result="n" />
+            <feDisplacementMap in="SourceGraphic" in2="n" scale="16" xChannelSelector="R" yChannelSelector="G" />
+          </filter>
+          <filter id="tear2" x="-5%" y="-5%" width="110%" height="110%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="3" seed="17" result="n" />
+            <feDisplacementMap in="SourceGraphic" in2="n" scale="13" xChannelSelector="G" yChannelSelector="R" />
+          </filter>
+          <filter id="tearW" x="-5%" y="-5%" width="110%" height="110%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.07" numOctaves="4" seed="29" result="n" />
+            <feDisplacementMap in="SourceGraphic" in2="n" scale="22" xChannelSelector="R" yChannelSelector="G" result="d" />
+            <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="6" result="f" />
+            <feDiffuseLighting in="f" surfaceScale="2.2" lighting-color="#ffffff" result="l"><feDistantLight azimuth="225" elevation="60" /></feDiffuseLighting>
+            <feBlend in="d" in2="l" mode="multiply" result="b" />
+            <feComposite in="b" in2="d" operator="in" />
+          </filter>
+          <filter id="grainF" x="0" y="0" width="100%" height="100%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.95" numOctaves="2" seed="21" />
+            <feColorMatrix type="matrix" values="0 0 0 0 0.3  0 0 0 0 0.24  0 0 0 0 0.18  0 0 0 0.75 -0.08" />
+          </filter>
+          <pattern id="p-half" width="20" height="20" patternUnits="userSpaceOnUse" patternTransform="rotate(28)">
+            <circle cx="10" cy="10" r="6" fill="#e2571c" />
+          </pattern>
+          <pattern id="p-half2" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(-20)">
+            <circle cx="7" cy="7" r="3.4" fill="#f39a1d" />
+          </pattern>
+          <pattern id="p-grid" width="26" height="26" patternUnits="userSpaceOnUse">
+            <path d="M0 0H26M0 0V26" stroke="#8fb6d9" stroke-width="1.6" fill="none" />
+          </pattern>
+          <pattern id="p-ori" width="44" height="44" patternUnits="userSpaceOnUse" patternTransform="rotate(12)">
+            <circle cx="11" cy="11" r="6" fill="#f6d9a0" />
+            <circle cx="33" cy="33" r="6" fill="#f6d9a0" />
+            <path d="M28 6l10 10M38 6l-10 10M6 28l10 10M16 28l-10 10" stroke="#9c2f1f" stroke-width="3" />
+          </pattern>
+          <pattern id="p-stripe" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(40)">
+            <rect width="9" height="22" fill="#2f6f8f" />
+          </pattern>
+          <!-- Ombre portée d'un papier : sa silhouette, assombrie et adoucie -->
+          <filter id="toSh" x="-20%" y="-20%" width="140%" height="140%">
+            <feColorMatrix type="matrix" values="0 0 0 0 0.16  0 0 0 0 0.09  0 0 0 0 0.03  0 0 0 1 0" />
+            <feGaussianBlur stdDeviation="3.5" />
+          </filter>
+          <pattern id="p-ging" width="60" height="60" patternUnits="userSpaceOnUse">
+            <rect width="30" height="60" fill="#d9482f" opacity=".45" />
+            <rect width="60" height="30" fill="#d9482f" opacity=".45" />
+          </pattern>
+          <pattern id="p-wall" width="64" height="64" patternUnits="userSpaceOnUse">
+            <rect width="18" height="64" fill="#e3c77e" opacity=".55" />
+            <circle cx="42" cy="18" r="5" fill="#d9486e" opacity=".55" />
+            <circle cx="42" cy="50" r="3" fill="#3a9d6e" opacity=".55" />
+          </pattern>
+          <pattern id="p-rings" width="40" height="18" patternUnits="userSpaceOnUse">
+            <rect width="40" height="6" fill="#c4546a" opacity=".55" />
+          </pattern>
+          <pattern id="p-alv" width="34" height="34" patternUnits="userSpaceOnUse" patternTransform="rotate(18)">
+            <circle cx="9" cy="9" r="6" fill="#ffd3de" opacity=".8" />
+            <circle cx="26" cy="25" r="4" fill="#e0607e" opacity=".5" />
+          </pattern>
+          <pattern id="p-muscle" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(-70)">
+            <rect width="5" height="16" fill="#8e2f22" opacity=".45" />
+          </pattern>
+
+        </defs>
+      </svg>
+
+      <div id="sets"></div>
+      <div class="layer" id="L-fixed"></div>
+      <div class="fx" id="grain"><img src="assets/pieces/grain.png" width="2040" height="1200" alt="" /></div>
+      <div class="fx" id="lamp"></div>
+      <audio id="vo-a-1" src="assets/vo/a-1.mp3" data-start="1.4" data-duration="8.81" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-b-1" src="assets/vo/b-1.mp3" data-start="13.68" data-duration="8.37" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-b-2" src="assets/vo/b-2.mp3" data-start="22.29" data-duration="1.39" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-b-3" src="assets/vo/b-3.mp3" data-start="24" data-duration="6.8" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-c-1" src="assets/vo/c-1.mp3" data-start="31.93" data-duration="6.72" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-c-2" src="assets/vo/c-2.mp3" data-start="38.89" data-duration="6.88" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-d-1" src="assets/vo/d-1.mp3" data-start="47" data-duration="10.09" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-d-2" src="assets/vo/d-2.mp3" data-start="57.33" data-duration="7.66" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-d-3" src="assets/vo/d-3.mp3" data-start="65.31" data-duration="1.86" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-d-4" src="assets/vo/d-4.mp3" data-start="67.41" data-duration="7.5" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-e-1" src="assets/vo/e-1.mp3" data-start="76.23" data-duration="3.61" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-e-2" src="assets/vo/e-2.mp3" data-start="80.16" data-duration="8.27" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-e-3" src="assets/vo/e-3.mp3" data-start="88.95" data-duration="3.14" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-e-4" src="assets/vo/e-4.mp3" data-start="92.33" data-duration="3.03" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-z-1" src="assets/vo/z-1.mp3" data-start="96.77" data-duration="4.81" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-z-2" src="assets/vo/z-2.mp3" data-start="102" data-duration="1.49" data-track-index="3" data-volume="1"></audio>
+      <audio id="fx-0-fond" src="assets/commun/sfx/fond.mp3" data-start="0" data-duration="44.75" data-track-index="10" data-volume="0.13"></audio>
+      <audio id="fx-1-fond" src="assets/commun/sfx/fond.mp3" data-start="41.74" data-duration="44.75" data-track-index="11" data-volume="0.13"></audio>
+      <audio id="fx-2-fond" src="assets/commun/sfx/fond.mp3" data-start="83.48" data-duration="23.4" data-track-index="10" data-volume="0.13"></audio>
+      <audio id="fx-3-whoosh" src="assets/commun/sfx/whoosh.mp3" data-start="10.48" data-duration="1.39" data-track-index="11" data-volume="0.35"></audio>
+      <audio id="fx-4-jingle" src="assets/commun/sfx/jingle.mp3" data-start="10.78" data-duration="2.58" data-track-index="12" data-volume="0.42"></audio>
+      <audio id="fx-5-whoosh" src="assets/commun/sfx/whoosh.mp3" data-start="13.08" data-duration="1.39" data-track-index="11" data-volume="0.3"></audio>
+      <audio id="fx-6-whoosh" src="assets/commun/sfx/whoosh.mp3" data-start="31.18" data-duration="1.39" data-track-index="11" data-volume="0.3"></audio>
+      <audio id="fx-7-whoosh" src="assets/commun/sfx/whoosh.mp3" data-start="46.25" data-duration="1.39" data-track-index="10" data-volume="0.3"></audio>
+      <audio id="fx-8-whoosh" src="assets/commun/sfx/whoosh.mp3" data-start="75.48" data-duration="1.39" data-track-index="10" data-volume="0.3"></audio>
+      <audio id="fx-9-porte" src="assets/commun/sfx/porte.mp3" data-start="0.2" data-duration="0.71" data-track-index="11" data-volume="0.5"></audio>
+      <audio id="fx-10-gresille" src="assets/commun/sfx/gresille.mp3" data-start="4.46" data-duration="4.03" data-track-index="11" data-volume="0.5"></audio>
+      <audio id="fx-11-pop" src="assets/commun/sfx/pop.mp3" data-start="4.46" data-duration="0.61" data-track-index="12" data-volume="0.6"></audio>
+      <audio id="fx-12-pop" src="assets/commun/sfx/pop.mp3" data-start="10.89" data-duration="0.61" data-track-index="13" data-volume="0.26"></audio>
+      <audio id="fx-13-pop" src="assets/commun/sfx/pop.mp3" data-start="11.34" data-duration="0.61" data-track-index="14" data-volume="0.26"></audio>
+      <audio id="fx-14-pop" src="assets/commun/sfx/pop.mp3" data-start="14.48" data-duration="0.61" data-track-index="11" data-volume="0.26"></audio>
+      <audio id="fx-15-pop" src="assets/commun/sfx/pop.mp3" data-start="15.38" data-duration="0.61" data-track-index="11" data-volume="0.26"></audio>
+      <audio id="fx-16-pop" src="assets/commun/sfx/pop.mp3" data-start="17.74" data-duration="0.61" data-track-index="11" data-volume="0.26"></audio>
+      <audio id="fx-17-pop" src="assets/commun/sfx/pop.mp3" data-start="20.45" data-duration="0.61" data-track-index="11" data-volume="0.26"></audio>
+      <audio id="fx-18-ronron" src="assets/sfx/ronron.mp3" data-start="24.3" data-duration="2.02" data-track-index="11" data-volume="0.35"></audio>
+      <audio id="fx-19-pop" src="assets/commun/sfx/pop.mp3" data-start="29.29" data-duration="0.61" data-track-index="11" data-volume="0.26"></audio>
+      <audio id="fx-20-goutte" src="assets/commun/sfx/goutte.mp3" data-start="32.24" data-duration="0.61" data-track-index="12" data-volume="0.6"></audio>
+      <audio id="fx-21-souffle" src="assets/commun/sfx/souffle.mp3" data-start="32.88" data-duration="1.21" data-track-index="11" data-volume="0.6"></audio>
+      <audio id="fx-22-pop" src="assets/commun/sfx/pop.mp3" data-start="34.24" data-duration="0.61" data-track-index="11" data-volume="0.26"></audio>
+      <audio id="fx-23-souffle" src="assets/commun/sfx/souffle.mp3" data-start="35.84" data-duration="1.21" data-track-index="11" data-volume="0.4"></audio>
+      <audio id="fx-24-pop" src="assets/commun/sfx/pop.mp3" data-start="37.05" data-duration="0.61" data-track-index="12" data-volume="0.26"></audio>
+      <audio id="fx-25-pop" src="assets/commun/sfx/pop.mp3" data-start="39.77" data-duration="0.61" data-track-index="11" data-volume="0.26"></audio>
+      <audio id="fx-26-pop" src="assets/commun/sfx/pop.mp3" data-start="40.17" data-duration="0.61" data-track-index="12" data-volume="0.26"></audio>
+      <audio id="fx-27-pop" src="assets/commun/sfx/pop.mp3" data-start="41.04" data-duration="0.61" data-track-index="11" data-volume="0.26"></audio>
+      <audio id="fx-28-gonfle" src="assets/commun/sfx/gonfle.mp3" data-start="42.75" data-duration="1.63" data-track-index="12" data-volume="0.4"></audio>
+      <audio id="fx-29-pop" src="assets/commun/sfx/pop.mp3" data-start="43.75" data-duration="0.61" data-track-index="13" data-volume="0.26"></audio>
+      <audio id="fx-30-pop" src="assets/commun/sfx/pop.mp3" data-start="49.08" data-duration="0.61" data-track-index="10" data-volume="0.26"></audio>
+      <audio id="fx-31-ronron" src="assets/sfx/ronron.mp3" data-start="51.87" data-duration="2.02" data-track-index="10" data-volume="0.5"></audio>
+      <audio id="fx-32-pop" src="assets/commun/sfx/pop.mp3" data-start="52.07" data-duration="0.61" data-track-index="12" data-volume="0.26"></audio>
+      <audio id="fx-33-ronron" src="assets/sfx/ronron.mp3" data-start="56.17" data-duration="2.02" data-track-index="10" data-volume="0.6"></audio>
+      <audio id="fx-34-pop" src="assets/commun/sfx/pop.mp3" data-start="58.99" data-duration="0.61" data-track-index="10" data-volume="0.26"></audio>
+      <audio id="fx-35-gresille" src="assets/commun/sfx/gresille.mp3" data-start="59.29" data-duration="4.03" data-track-index="12" data-volume="0.4"></audio>
+      <audio id="fx-36-pop" src="assets/commun/sfx/pop.mp3" data-start="62.84" data-duration="0.61" data-track-index="10" data-volume="0.26"></audio>
+      <audio id="fx-37-pop" src="assets/commun/sfx/pop.mp3" data-start="66.2" data-duration="0.61" data-track-index="10" data-volume="0.5"></audio>
+      <audio id="fx-38-pop" src="assets/commun/sfx/pop.mp3" data-start="68.7" data-duration="0.61" data-track-index="10" data-volume="0.26"></audio>
+      <audio id="fx-39-goutte" src="assets/commun/sfx/goutte.mp3" data-start="69" data-duration="0.61" data-track-index="12" data-volume="0.5"></audio>
+      <audio id="fx-40-pop" src="assets/commun/sfx/pop.mp3" data-start="72.42" data-duration="0.61" data-track-index="10" data-volume="0.26"></audio>
+      <audio id="fx-41-porte" src="assets/commun/sfx/porte.mp3" data-start="77" data-duration="0.71" data-track-index="10" data-volume="0.5"></audio>
+      <audio id="fx-42-pop" src="assets/commun/sfx/pop.mp3" data-start="87.71" data-duration="0.61" data-track-index="11" data-volume="0.26"></audio>
+      <audio id="fx-43-porte" src="assets/commun/sfx/porte.mp3" data-start="91.5" data-duration="0.71" data-track-index="11" data-volume="0.6"></audio>
+      <audio id="fx-44-chime" src="assets/commun/sfx/chime.mp3" data-start="94.49" data-duration="1.21" data-track-index="11" data-volume="0.3"></audio>
+      <audio id="fx-45-glacons" src="assets/sfx/glacons.mp3" data-start="97.86" data-duration="1.02" data-track-index="11" data-volume="0.6"></audio>
+      <audio id="fx-46-pop" src="assets/commun/sfx/pop.mp3" data-start="103.03" data-duration="0.61" data-track-index="11" data-volume="0.26"></audio>
+    </div>
+    <script>
+      const SCHED = {"total":106.9,"scenes":{"a":{"start":0,"end":10.73},"g":{"start":10.73,"end":13.33},"b":{"start":13.33,"end":31.43},"c":{"start":31.43,"end":46.5},"d":{"start":46.5,"end":75.73},"e":{"start":75.73,"end":96.17},"z":{"start":96.17,"end":106.9}},"parts":{"a":{"start":0,"end":10.23},"g":{"start":10.73,"end":13.33},"b":{"start":13.33,"end":30.82},"c":{"start":31.43,"end":45.79},"d":{"start":46.5,"end":74.93},"e":{"start":75.73,"end":95.38},"z":{"start":96.17,"end":103.51}},"lines":{"a-1":{"start":1.4,"end":10.23,"who":"zoe","words":[["Brrr,",1.59,2],["c'est",2.08,2.24],["froid,",2.4,2.8],["là-dedans…",2.83,4.48],["Aïe",4.56,4.8],["!",4.84,4.88],["Mais",5.07,5.84],["derrière,",5.88,6.24],["c'est",6.28,6.4],["tout",6.45,6.64],["chaud",6.68,6.88],["!",6.92,6.96],["Dis,",7.26,8.36],["Max,",8.41,8.64],["comment",8.73,9.36],["marche",9.4,9.64],["un",9.65,9.68],["frigo",9.73,10.08],["?",10.16,10.24]]},"b-1":{"start":13.68,"end":22.07,"who":"max","words":[["Un",14.02,14.05],["frigo",14.06,14.34],["ne",14.4,14.51],["fabrique",14.58,14.95],["pas",15.01,15.21],["de",15.24,15.3],["froid.",15.38,15.73],["Il",15.88,16.17],["fait",16.2,16.34],["autre",16.38,16.6],["chose",16.66,16.95],[":",17.17,17.38],["il",17.41,17.47],["attrape",17.54,18.08],["la",18.11,18.17],["chaleur",18.22,18.6],["des",18.65,18.78],["aliments…",18.83,19.82],["et",19.85,19.91],["il",19.94,19.99],["la",20.05,20.17],["jette",20.25,20.51],["dehors,",20.57,21.3],["dans",21.33,21.47],["la",21.5,21.56],["cuisine.",21.61,22.08]]},"b-2":{"start":22.29,"end":23.7,"who":"zoe","words":[["Il",22.41,22.41],["déménage",22.47,22.89],["la",22.94,23.05],["chaleur",23.1,23.53],["?",23.61,23.69]]},"b-3":{"start":24,"end":30.82,"who":"max","words":[["Exactement",24.55,24.85],["!",25.03,25.2],["Et",25.23,25.29],["son",25.35,25.55],["déménageur,",25.62,26.33],["c'est",26.38,26.51],["un",26.56,26.68],["liquide",26.73,27.03],["spécial,",27.1,27.9],["enfermé",27.96,28.33],["dans",28.38,28.59],["un",28.65,28.77],["long",28.85,29.2],["tuyau",29.29,29.72],["qui",29.81,30.07],["fait",30.11,30.25],["une",30.29,30.42],["boucle.",30.46,30.85]]},"c-1":{"start":31.93,"end":38.67,"who":"max","words":[["Mouille",32.14,32.23],["ton",32.28,32.41],["doigt",32.46,32.67],["et",32.72,32.84],["souffle",32.88,33.19],["dessus.",33.24,33.62],["C'est",33.97,34.49],["froid,",34.54,34.84],["non",34.86,34.93],["?",35.32,35.71],["En",35.74,35.8],["s'évaporant,",35.84,36.84],["l'eau",36.93,37.19],["emporte",37.25,37.62],["la",37.68,37.8],["chaleur",37.83,38.06],["de",38.09,38.15],["ta",38.2,38.32],["peau.",38.38,38.67]]},"c-2":{"start":38.89,"end":45.79,"who":"max","words":[["Dans",39.1,39.11],["le",39.13,39.19],["frigo,",39.22,39.58],["c'est",39.61,39.71],["pareil",39.77,40.06],[":",40.28,40.5],["le",40.53,40.58],["liquide",40.64,41.02],["s'évapore",41.06,41.54],["dans",41.56,41.63],["le",41.66,41.71],["tuyau,",41.78,42.5],["et",42.53,42.58],["il",42.61,42.67],["aspire",42.75,43.19],["la",43.25,43.37],["chaleur",43.4,43.8],["du",43.83,43.89],["lait,",43.95,44.41],["du",44.44,44.5],["beurre,",44.58,45.11],["des",45.13,45.19],["yaourts.",45.25,45.8]]},"d-1":{"start":47,"end":57.11,"who":"max","words":[["Le",47.21,47.21],["voilà",47.24,47.56],["devenu",47.59,47.99],["gaz,",48.1,48.86],["tout",48.9,49.04],["chargé",49.08,49.38],["de",49.44,49.56],["chaleur.",49.59,50.69],["Un",50.72,50.78],["moteur,",50.86,51.47],["le",51.59,51.82],["compresseur,",51.87,53.04],["l'écrase",53.08,53.73],["très",53.82,54.17],["fort.",54.25,54.69],["C'est",55.04,55.56],["lui",55.6,55.73],["que",55.78,55.91],["tu",55.96,56.08],["entends",56.12,56.43],["ronronner",56.47,56.95],["!",57.04,57.12]]},"d-2":{"start":57.33,"end":65.01,"who":"max","words":[["Écrasé,",57.54,58.28],["le",58.33,58.45],["gaz",58.54,58.8],["devient",58.86,59.23],["brûlant.",59.29,60.02],["Il",60.07,60.19],["passe",60.25,60.54],["dans",60.56,60.62],["la",60.68,60.8],["grille,",60.85,61.32],["derrière",61.36,61.67],["le",61.7,61.76],["frigo,",61.81,62.54],["et",62.57,62.62],["il",62.68,62.8],["donne",62.84,63.06],["sa",63.12,63.23],["chaleur",63.29,63.58],["à",63.62,63.67],["l'air",63.71,63.93],["de",63.96,64.02],["la",64.05,64.1],["cuisine.",64.16,64.62]]},"d-3":{"start":65.31,"end":67.19,"who":"zoe","words":[["Voilà",65.49,65.59],["pourquoi",65.63,65.99],["c'est",66.03,66.15],["chaud",66.2,66.47],["derrière",66.51,67.03],["!",67.11,67.19]]},"d-4":{"start":67.41,"end":74.93,"who":"max","words":[["Refroidi,",67.65,68.32],["il",68.38,68.5],["redevient",68.56,68.93],["liquide,",69,69.89],["il",69.95,70.06],["retourne",70.14,70.67],["à",70.69,70.72],["l'intérieur…",70.74,71.98],["et",72.01,72.06],["la",72.09,72.15],["boucle",72.22,72.59],["recommence,",72.65,73.72],["jour",73.82,74.24],["et",74.35,74.59],["nuit.",74.64,74.93]]},"e-1":{"start":76.23,"end":79.86,"who":"zoe","words":[["Alors",76.5,76.51],["si",76.59,76.75],["je",76.8,76.91],["laisse",76.93,77.07],["la",77.1,77.15],["porte",77.2,77.47],["ouverte,",77.5,78.03],["ça",78.06,78.11],["va",78.16,78.27],["rafraîchir",78.31,78.75],["toute",78.8,79.07],["la",79.1,79.15],["cuisine",79.22,79.71],["!",79.79,79.87]]},"e-2":{"start":80.16,"end":88.45,"who":"max","words":[["Raté",80.43,80.55],["!",80.85,81.15],["La",81.21,81.33],["chaleur",81.36,81.59],["prise",81.65,81.94],["devant",81.99,82.29],["est",82.37,82.63],["rejetée",82.69,83.07],["derrière,",83.09,83.59],["dans",83.61,83.68],["la",83.71,83.76],["même",83.8,83.94],["pièce.",84,84.46],["Et",84.63,84.98],["comme",85.02,85.24],["le",85.27,85.33],["moteur",85.4,85.76],["chauffe",85.8,86.11],["aussi…",86.17,86.55],["la",86.81,87.33],["cuisine",87.37,87.68],["se",87.73,87.85],["réchauffe",87.91,88.37],["!",88.42,88.46]]},"e-3":{"start":88.95,"end":92.11,"who":"zoe","words":[["Bon.",89.35,89.47],["Je",89.95,90.91],["ferme",90.95,91.15],["la",91.17,91.23],["porte,",91.28,91.75],["alors.",91.78,92.11]]},"e-4":{"start":92.33,"end":95.38,"who":"max","words":[["Et",92.55,92.58],["vite",92.65,92.93],[":",93.14,93.36],["ton",93.41,93.54],["frigo",93.59,93.97],["aime",94,94.14],["rester",94.2,94.49],["à",94.58,94.67],["quatre",94.69,94.84],["degrés.",94.9,95.45]]},"z-1":{"start":96.77,"end":101.6,"who":"zoe","words":[["Oh,",97.62,97.73],["des",97.75,97.81],["glaçons",97.86,98.53],["!",98.89,99.25],["Dis,",99.29,99.49],["Max…",99.59,99.97],["pourquoi",100.02,100.45],["ils",100.47,100.53],["flottent,",100.61,100.97],["les",100.98,101.01],["glaçons",101.06,101.41],["?",101.49,101.57]]},"z-2":{"start":102,"end":103.51,"who":"max","words":[["Ça,",102.17,102.35],["c'est",102.39,102.52],["pour",102.56,102.7],["la",102.73,102.78],["prochaine",102.83,103.13],["fois.",103.17,103.48]]}}};
+      // ===== @paper.js =====
+/* eslint-disable no-unused-vars -- fragment assemblé par papier/scripts/build.mjs : ces fonctions servent aux décors des épisodes */
+// Moteur « papier découpé » de Kidi-science (outil commun à tous les épisodes).
+// Chaque morceau de papier est fabriqué une fois en image (grain, déchirure) avec, à part, son ombre portée.
+// À chaque pose, le morceau bouge et son ombre s'écarte et s'adoucit quand il se soulève du carton.
+// Règle anti-tremblement : rien ne frémit tout seul. La caméra glisse en continu (30 images/s),
+// les papiers changent de pose « sur deux » (15 poses/s) et « sur un » pendant les actions rapides.
+const TAU = Math.PI * 2;
+const rnd = (i) => {
+  const x = Math.sin(i * 127.1 + 311.7) * 43758.5453;
+  return x - Math.floor(x);
+};
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const lin = (t, a, b) => clamp((t - a) / (b - a));
+const ease = (u) => u * u * (3 - 2 * u);
+const E = (t, a, b) => ease(lin(t, a, b));
+const lerp = (a, b, u) => a + (b - a) * u;
+const f1 = (v) => v.toFixed(1);
+// Courbes d'animation : départ lent (« in »), arrivée lente (« out »), les deux (« io »), dépassement (« back »)
+const EASES = {
+  lin: (u) => u,
+  io: ease,
+  in: (u) => u * u * u,
+  out: (u) => 1 - (1 - u) ** 3,
+  back: (u) => 1 + 2.4 * (u - 1) ** 3 + 1.4 * (u - 1) ** 2,
+  hold: (u) => (u >= 1 ? 1 : 0),
+};
+// Valeur animée par poses clés : kf(t, [[t0, v0], [t1, v1, "out"], …]) — la courbe est celle de la pose d'arrivée
+function kf(t, keys) {
+  if (t <= keys[0][0]) return keys[0][1];
+  for (let i = 1; i < keys.length; i++)
+    if (t <= keys[i][0]) {
+      const u = EASES[keys[i][2] || "io"](lin(t, keys[i - 1][0], keys[i][0]));
+      return lerp(keys[i - 1][1], keys[i][1], u);
+    }
+  return keys[keys.length - 1][1];
+}
+// Petit rebond amorti après l'instant t0 (pour une arrivée, un choc) : vaut 0 avant, oscille puis s'éteint
+const wob = (t, t0, freq = 5, damp = 6) =>
+  t < t0 ? 0 : Math.sin((t - t0) * freq * TAU) * Math.exp(-(t - t0) * damp);
+const hashStr = (s) => {
+  let a = 5381,
+    b = 52711;
+  for (let i = 0; i < s.length; i++) {
+    const c = s.charCodeAt(i);
+    a = (a * 33) ^ c;
+    b = (b * 33) ^ c;
+  }
+  return (a >>> 0).toString(36) + (b >>> 0).toString(36);
+};
+const INK = "#2a2320";
+const LIGHT = [0.55, 0.9]; // la lampe est en haut à gauche : les ombres tombent en bas à droite
+
+// --- Repères de voix ---
+const normW = (w) =>
+  w
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[̀-ͯ]/g, "")
+    .replace(/[^a-z0-9]/g, "");
+const cue = (id, frag, nth = 0) => {
+  const l = SCHED.lines[id];
+  if (!frag) return l.start;
+  const hits = l.words.filter(([w]) => normW(w).includes(normW(frag)));
+  return hits[nth] ? hits[nth][1] : l.start;
+};
+const lineEnd = (id) => SCHED.lines[id].end;
+const scn = (id) => SCHED.scenes[id];
+const T = (id) => scn(id).start;
+const SFX_LOG = (window.__SFX = []);
+const sfx = (t, kind = "pop", vol) => SFX_LOG.push([t, kind, vol]);
+
+// --- Décors (« sets ») et calques ---
+// set(id, [[nom, parallaxe, flou], …], { res }) : `res` = finesse des images (1,5 pour un décor vu en gros plan)
+const SETS = {};
+let CUR = null;
+let uid = 0;
+function set(id, layers, o = {}) {
+  const root = document.createElement("div");
+  root.className = "scene";
+  root.style.visibility = "hidden";
+  document.getElementById("sets").appendChild(root);
+  CUR = SETS[id] = {
+    id,
+    root,
+    res: o.res ?? 1.5,
+    layers: {},
+    pieces: [],
+    cam: () => ({ x: 960, y: 540, z: 1 }),
+    jump: null,
+    ones: null,
+  };
+  for (const [name, k, blur] of layers) {
+    const el = document.createElement("div");
+    el.className = "layer";
+    el.setAttribute("data-layout-allow-overflow", "");
+    el.style.transformOrigin = "0 0";
+    if (blur) el.style.filter = `blur(${blur}px)`;
+    root.appendChild(el);
+    CUR.layers[name] = { el, k };
+  }
+  return CUR;
+}
+const FIXED = {
+  id: "fixed",
+  root: null,
+  res: 1,
+  layers: { fixed: { el: document.getElementById("L-fixed"), k: 0 } },
+  pieces: [],
+};
+
+// Boîte qui masque ce qui dépasse (fenêtre, écran, hublot ; `round` : masque rond) : P({ into: boite, … }) pose le papier dedans.
+function clipbox(x, y, w, h, layer, round) {
+  const el = document.createElement("div");
+  el.className = "clipb";
+  el.setAttribute("data-layout-allow-overflow", "");
+  el.style.left = f1(x) + "px";
+  el.style.top = f1(y) + "px";
+  el.style.width = f1(w) + "px";
+  el.style.height = f1(h) + "px";
+  if (round) el.style.borderRadius = "50%"; // masque rond (hublot, planète)
+  CUR.layers[layer || "world"].el.appendChild(el);
+  return { el, x, y };
+}
+
+// --- Groupes : plusieurs papiers qui bougent ensemble (un personnage, un objet articulé) ---
+// group({ pivot: [x, y], anim: (t, st) => ({ x, y, r, s, sx, sy, o, lift }), flow }, () => { P(…); P(…); })
+const GSTACK = [];
+function group(o, fn) {
+  const g = { pivot: o.pivot || [0, 0], anim: o.anim, show: o.show, flow: o.flow, _t: null };
+  GSTACK.push(g);
+  fn(g);
+  GSTACK.pop();
+  return g;
+}
+
+// --- Formes ---
+const poly = (pts) => "M" + pts.map((p) => f1(p[0]) + " " + f1(p[1])).join("L") + "Z";
+// contour arrondi passant au milieu des points (formes organiques : poumon, nuages…)
+function smoothD(pts) {
+  const n = pts.length,
+    m = (i) => [
+      (pts[i % n][0] + pts[(i + 1) % n][0]) / 2,
+      (pts[i % n][1] + pts[(i + 1) % n][1]) / 2,
+    ];
+  let d = `M${f1(m(n - 1)[0])} ${f1(m(n - 1)[1])}`;
+  for (let i = 0; i < n; i++)
+    d += `Q${f1(pts[i][0])} ${f1(pts[i][1])} ${f1(m(i)[0])} ${f1(m(i)[1])}`;
+  return d + "Z";
+}
+function blob(cx, cy, rx, ry, n, seed, jag = 0.1) {
+  const pts = [];
+  for (let i = 0; i < n; i++) {
+    const a = (i / n) * TAU,
+      r = 1 + (rnd(seed + i) - 0.5) * 2 * jag;
+    pts.push([cx + Math.cos(a) * rx * r, cy + Math.sin(a) * ry * r]);
+  }
+  return pts;
+}
+// disque ou ovale net
+const oval = (cx, cy, rx, ry = rx, n = 28) => blob(cx, cy, rx, ry, n, 0, 0);
+function band(x0, x1, y0, y1, seed, amp = 18, stepx = 95) {
+  const pts = [],
+    n = Math.round((x1 - x0) / stepx);
+  const side = (i, s) => (i === 0 || i === n ? (rnd(seed + s + i) - 0.5) * 26 : 0);
+  for (let i = 0; i <= n; i++)
+    pts.push([x0 + ((x1 - x0) * i) / n + side(i, 60), y0 + (rnd(seed + i) - 0.5) * 2 * amp]);
+  for (let i = n; i >= 0; i--)
+    pts.push([x0 + ((x1 - x0) * i) / n + side(i, 80), y1 + (rnd(seed + 100 + i) - 0.5) * 2 * amp]);
+  return pts;
+}
+function rect(x, y, w, h, seed = 0, j = 0) {
+  const q = (k) => (rnd(seed + k) - 0.5) * 2 * j;
+  return [
+    [x + q(1), y + q(2)],
+    [x + w + q(3), y + q(4)],
+    [x + w + q(5), y + h + q(6)],
+    [x + q(7), y + h + q(8)],
+  ];
+}
+// rectangle aux coins arrondis (r = rayon)
+function rrect(x, y, w, h, r = 20, n = 5) {
+  const pts = [];
+  const corner = (cx, cy, a0) => {
+    for (let i = 0; i <= n; i++) {
+      const a = a0 + (i / n) * (Math.PI / 2);
+      pts.push([cx + Math.cos(a) * r, cy + Math.sin(a) * r]);
+    }
+  };
+  corner(x + w - r, y + r, -Math.PI / 2);
+  corner(x + w - r, y + h - r, 0);
+  corner(x + r, y + h - r, Math.PI / 2);
+  corner(x + r, y + r, Math.PI);
+  return pts;
+}
+function starPts(cx, cy, r1, r2, n, rot = 0) {
+  const pts = [];
+  for (let i = 0; i < n * 2; i++) {
+    const a = rot + (i / (n * 2)) * TAU,
+      r = i % 2 ? r2 : r1;
+    pts.push([cx + Math.cos(a) * r, cy + Math.sin(a) * r]);
+  }
+  return pts;
+}
+function arrowPts(x, y, len, deg, wd = 26) {
+  const a = (deg * Math.PI) / 180,
+    c = Math.cos(a),
+    s = Math.sin(a);
+  const q = (u, v) => [x + u * c - v * s, y + u * s + v * c];
+  const h = wd * 1.9;
+  return [
+    q(0, -wd / 2),
+    q(len - h, -wd / 2),
+    q(len - h, -wd * 1.25),
+    q(len, 0),
+    q(len - h, wd * 1.25),
+    q(len - h, wd / 2),
+    q(0, wd / 2),
+  ];
+}
+// bande de largeur w (de w0 à w1) autour d'une ligne médiane
+function strip(cl, w0, w1 = w0) {
+  const L = [],
+    R = [],
+    n = cl.length;
+  for (let i = 0; i < n; i++) {
+    const a = cl[Math.max(0, i - 1)],
+      b = cl[Math.min(n - 1, i + 1)],
+      dx = b[0] - a[0],
+      dy = b[1] - a[1],
+      l = Math.hypot(dx, dy) || 1,
+      w = lerp(w0, w1, i / (n - 1)) / 2;
+    L.push([cl[i][0] - (dy / l) * w, cl[i][1] + (dx / l) * w]);
+    R.unshift([cl[i][0] + (dy / l) * w, cl[i][1] - (dx / l) * w]);
+  }
+  return L.concat(R);
+}
+// point à la fraction u d'une ligne brisée
+function along(cl, u) {
+  const seg = [];
+  let tot = 0;
+  for (let i = 1; i < cl.length; i++) {
+    const l = Math.hypot(cl[i][0] - cl[i - 1][0], cl[i][1] - cl[i - 1][1]);
+    seg.push(l);
+    tot += l;
+  }
+  let d = clamp(u) * tot;
+  for (let i = 0; i < seg.length; i++) {
+    if (d <= seg[i] || i === seg.length - 1) {
+      const k = seg[i] ? d / seg[i] : 0;
+      return [
+        lerp(cl[i][0], cl[i + 1][0], k),
+        lerp(cl[i][1], cl[i + 1][1], k),
+        (Math.atan2(cl[i + 1][1] - cl[i][1], cl[i + 1][0] - cl[i][0]) * 180) / Math.PI,
+      ];
+    }
+    d -= seg[i];
+  }
+  return [cl[0][0], cl[0][1], 0];
+}
+// courbe douce passant par quelques points de passage (pour les lignes médianes : tuyaux, bras, éclairs…)
+function curve(pts, n = 8) {
+  const out = [];
+  const g = (i) => pts[clamp(i, 0, pts.length - 1)];
+  for (let i = 0; i < pts.length - 1; i++)
+    for (let k = 0; k < n; k++) {
+      const u = k / n,
+        p0 = g(i - 1),
+        p1 = g(i),
+        p2 = g(i + 1),
+        p3 = g(i + 2);
+      const c = (a, b, cc, d) =>
+        0.5 *
+        (2 * b +
+          (-a + cc) * u +
+          (2 * a - 5 * b + 4 * cc - d) * u * u +
+          (-a + 3 * b - 3 * cc + d) * u * u * u);
+      out.push([c(p0[0], p1[0], p2[0], p3[0]), c(p0[1], p1[1], p2[1], p3[1])]);
+    }
+  out.push(pts[pts.length - 1]);
+  return out;
+}
+const dots = (id, op) => (w, h) =>
+  `<rect width="${w}" height="${h}" fill="url(#${id})" opacity="${op}"/>`;
+
+// --- Un morceau de papier ---
+// o : pts (contour), smooth, fill, stock, torn, deckle, extra(w,h), over(w,h), art (SVG en coordonnées du décor),
+//     alpha, pivot, rot, layer, lift (hauteur au-dessus du carton), jmp (sensibilité aux sauts du décor),
+//     tin/tout/from/to (entrée et sortie), anim(t, pose) → {x, y, r, s, sx, sy, o, a (transparence), lift}, show(t, pose) → vrai/faux,
+//     flow (vrai : bouge à chaque image, pour les mouvements lents et continus), res (finesse de l'image)
+function P(o) {
+  const pts = o.pts;
+  let x0 = 1e9,
+    y0 = 1e9,
+    x1 = -1e9,
+    y1 = -1e9;
+  for (const [x, y] of pts) {
+    x0 = Math.min(x0, x);
+    y0 = Math.min(y0, y);
+    x1 = Math.max(x1, x);
+    y1 = Math.max(y1, y);
+  }
+  const pad = o.pad ?? 36,
+    w = x1 - x0,
+    h = y1 - y0,
+    W = Math.ceil(w + 2 * pad),
+    H = Math.ceil(h + 2 * pad);
+  const loc = pts.map(([x, y]) => [x - x0, y - y0]);
+  const d = o.smooth ? smoothD(loc) : poly(loc);
+  uid++;
+  const S = o.layer === "fixed" ? FIXED : CUR;
+  const size = Math.max(w, h);
+  const res = o.res ?? (size > 2300 ? 1 : S.res);
+  const tear = o.torn ? ` filter="url(#tear${o.torn})"` : "";
+  const stock = ` filter="url(#st-${o.stock || "fine"})"`;
+  const extra = o.extra ? `<g clip-path="url(#cP)">${o.extra(w, h)}</g>` : "";
+  const art = o.art
+    ? `<g clip-path="url(#cP)"><g transform="translate(${f1(-x0)} ${f1(-y0)})">${o.art}</g></g>`
+    : "";
+  const free = o.free ? `<g transform="translate(${f1(-x0)} ${f1(-y0)})">${o.free}</g>` : "";
+  const dk = o.dk || [-2, -6];
+  const white =
+    o.torn && o.deckle !== false
+      ? `<path d="${d}" transform="translate(${dk[0]} ${dk[1]})" fill="#f6f0e2" stroke="#f6f0e2" stroke-width="${o.dw ?? 8}" stroke-linejoin="round" filter="url(#tearW)"/>`
+      : "";
+  const body = `<defs><clipPath id="cP"><path d="${d}"/></clipPath></defs>${white}<g${tear}><g${stock}><path d="${d}" fill="${o.fill}"/>${extra}${o.over ? o.over(w, h) : ""}${art}</g></g>${free}`;
+  const head = `<svg xmlns="http://www.w3.org/2000/svg" width="${Math.round(W * res)}" height="${Math.round(H * res)}" viewBox="${-pad} ${-pad} ${W} ${H}">`;
+  const html = head + (o.alpha ? `<g opacity="${o.alpha}">${body}</g>` : body) + "</svg>";
+  const key = hashStr(html);
+  const lift = o.lift ?? 6;
+  const hasSh = lift > 0 || o.shadow;
+  if (window.__BAKE) {
+    window.__BAKE[key] = { html, w: Math.round(W * res), h: Math.round(H * res) };
+    if (hasSh)
+      window.__BAKE[key + "s"] = {
+        html:
+          head +
+          `<g filter="url(#toSh)" opacity="${o.alpha ? Math.min(1, o.alpha + 0.2) : 1}">${body}</g></svg>`,
+        w: Math.round(W * res),
+        h: Math.round(H * res),
+      };
+  }
+  const el = document.createElement("div");
+  el.className = "pc";
+  el.setAttribute("data-layout-allow-overflow", "");
+  el.style.left = f1(x0 - pad - (o.into ? o.into.x : 0)) + "px";
+  el.style.top = f1(y0 - pad - (o.into ? o.into.y : 0)) + "px";
+  el.style.width = W + "px";
+  el.style.height = H + "px";
+  const pw = o.pivot ? o.pivot : [x0 + w / 2, y0 + h / 2]; // pivot, en coordonnées du décor
+  el.style.transformOrigin = `${f1(pw[0] - x0 + pad)}px ${f1(pw[1] - y0 + pad)}px`;
+  el.innerHTML =
+    (hasSh
+      ? `<img class="sh" decoding="sync" src="assets/pieces/${key}s.png" width="${W}" height="${H}" alt="">`
+      : "") +
+    `<img decoding="sync" src="assets/pieces/${key}.png" width="${W}" height="${H}" alt="">`;
+  (o.into
+    ? o.into.el
+    : S.layers[o.layer === "fixed" ? "fixed" : o.layer || "world"].el
+  ).appendChild(el);
+  const groups = GSTACK.slice().reverse(); // du plus proche au plus englobant
+  const p = {
+    el,
+    sh: hasSh ? el.firstChild : null,
+    seed: o.seed ?? uid * 7.3,
+    rot: o.rot || 0,
+    lift,
+    pw,
+    groups,
+    flow: o.flow ?? groups.some((g) => g.flow),
+    jmp: o.jmp ?? (size > 1200 ? 0.12 : 1),
+    tin: o.tin,
+    tout: o.tout,
+    from: o.from || [0, -50, 10],
+    to: o.to,
+    anim: o.anim,
+    show: o.show,
+    boil: o.boil ?? 0,
+    last: "",
+  };
+  if (o.tin != null && o.snd !== false) sfx(o.tin, o.snd || "tic");
+  S.pieces.push(p);
+  return p;
+}
+
+// Étiquette en papier quadrillé tenue par un ruban, à taille fixe à l'écran.
+// Règle de la série : une seule étiquette à la fois (vérifié : deux étiquettes qui se chevauchent dans le temps = erreur).
+const LABELS = [];
+function label(x, y, text, o = {}) {
+  const fs = o.fs ?? 56,
+    w = o.w ?? text.length * fs * 0.54 + 90,
+    h = fs * 1.75;
+  if (o.tin != null && o.solo !== false) {
+    const a = o.tin,
+      b = o.tout ?? 1e9;
+    for (const [c, d, other] of LABELS)
+      if (a < d + 0.2 && c < b + 0.2)
+        throw new Error(`deux étiquettes en même temps : « ${text} » et « ${other} »`);
+    LABELS.push([a, b, text]);
+  }
+  const base = {
+    layer: o.layer ?? "fixed",
+    tin: o.tin,
+    tout: o.tout,
+    from: o.from || [80, -40, 10],
+    to: o.to || [70, -50, 9],
+    rot: o.rot ?? -2,
+    seed: x * 1.7 + y,
+    pivot: [x + w / 2, y + h / 2],
+    jmp: 0,
+    res: o.res ?? (o.layer ? undefined : 1),
+  };
+  P({
+    ...base,
+    snd: o.snd ?? "pop",
+    pts: rect(x, y, w, h, x + y, 4),
+    fill: o.fill || "#f7f0dc",
+    lift: 9,
+    extra: (W, H) => `<rect width="${W}" height="${H}" fill="url(#p-grid)" opacity=".5"/>`,
+    over: (W, H) =>
+      `<text x="${W / 2}" y="${H / 2 + fs * 0.35}" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="${fs}" fill="${o.ink || INK}">${text}</text>`,
+  });
+  const tx = x + w * 0.5 - 60,
+    ty = y - 22;
+  P({
+    ...base,
+    snd: false,
+    pts: [
+      [tx, ty + 4],
+      [tx + 8, ty - 2],
+      [tx + 112, ty],
+      [tx + 120, ty + 6],
+      [tx + 114, ty + 40],
+      [tx + 122, ty + 46],
+      [tx + 6, ty + 44],
+      [tx - 2, ty + 38],
+    ],
+    fill: "#ead9a6",
+    alpha: 0.82,
+    lift: 3,
+  });
+}
+
+// Lettres découpées façon « lettre anonyme »
+const LCOL = [
+  ["#e4572e", "#fff6e0"],
+  ["#f2b134", INK],
+  ["#2f6f8f", "#fff6e0"],
+  ["#f7f0dc", INK],
+  ["#3a9d6e", "#fff6e0"],
+  ["#d9486e", "#fff6e0"],
+  ["#2b2b2b", "#ffd84a"],
+];
+function letters(text, x, y, o = {}) {
+  const k = (o.size ?? 78) / 78;
+  let n = o.n0 ?? 0;
+  const out = [];
+  for (const ch of text) {
+    if (ch === " ") {
+      x += 44 * k;
+      continue;
+    }
+    const narrow = "'-il!.:,1".includes(ch);
+    const tw = (narrow ? 50 : "mwMW".includes(ch) ? 92 : 76) * k,
+      th = (102 + (rnd(n) - 0.5) * 10) * k;
+    const [bg, fg] = (o.col || LCOL)[(n * 3 + (o.shift ?? 0)) % (o.col || LCOL).length];
+    const yy = y + (rnd(n + 9) - 0.5) * 14 * k,
+      i = n - (o.n0 ?? 0);
+    out.push(
+      P({
+        layer: o.layer,
+        res: o.res ?? (o.layer === "fixed" ? 1 : undefined),
+        pts: rect(x, yy, tw, th, n * 5 + (o.seed || 0), 4 * k),
+        fill: bg,
+        stock: n % 3 ? "fine" : "sugar",
+        lift: 7,
+        jmp: o.jmp ?? 0.6,
+        rot: (rnd(n + 3 + (o.seed || 0)) - 0.5) * 12,
+        tin: o.tin != null ? o.tin + i * (o.dt ?? 0.067) : undefined,
+        tout: o.tout != null ? o.tout + i * (o.dto ?? 0) : undefined,
+        to: o.to,
+        snd: o.snd === false ? false : i % 3 === 0 ? o.snd || "tic" : false,
+        from: o.from || [0, -60, 18 * (n % 2 ? 1 : -1)],
+        anim: o.anim ? (t, s) => o.anim(t, s, i) : undefined,
+        show: o.show,
+        over: (w, h) =>
+          `<text x="${w / 2}" y="${h / 2 + 27 * k}" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="${78 * k}" fill="${fg}">${ch}</text>`,
+      }),
+    );
+    x += tw + 8 * k;
+    n++;
+  }
+  return out;
+}
+// largeur d'un mot en lettres découpées (pour le centrer)
+const lettersW = (text, size = 78) => {
+  let w = 0;
+  for (const ch of text)
+    w += ch === " " ? 44 : ("'-il!.:,1".includes(ch) ? 50 : "mwMW".includes(ch) ? 92 : 76) + 8;
+  return (w * size) / 78;
+};
+
+// Caméra : liste de [temps, {x, y, z}, courbe] (x, y = point visé au centre de l'image), reliés en douceur.
+// La caméra est calculée à chaque image (30/s) : ses mouvements sont toujours fluides.
+function camKeys(keys) {
+  return (t) => {
+    if (t <= keys[0][0]) return keys[0][1];
+    for (let i = 1; i < keys.length; i++)
+      if (t <= keys[i][0]) {
+        const u = EASES[keys[i][2] || "io"](lin(t, keys[i - 1][0], keys[i][0]));
+        const a = keys[i - 1][1],
+          b = keys[i][1];
+        // le zoom s'interpole en proportion (plus naturel qu'en ligne droite)
+        return {
+          x: lerp(a.x, b.x, u),
+          y: lerp(a.y, b.y, u),
+          z: a.z * Math.pow(b.z / a.z, u),
+        };
+      }
+    return keys[keys.length - 1][1];
+  };
+}
+// Saut de tout le décor (le « hic », un choc) : forme du saut image par image autour de l'instant t0,
+// avec une petite anticipation (le décor se tasse) puis un rebond.
+const JUMP = [-0.14, -0.22, 0.5, 0.92, 1, 0.92, 0.72, 0.42, 0.12, -0.12, -0.07, 0.03];
+const JUMP_PRE = 2;
+// times : liste d'instants, ou de paires [instant, force]
+const jumpAt = (times) => (t) => {
+  let j = 0;
+  for (const e of times) {
+    const [t0, a] = Array.isArray(e) ? e : [e, 1],
+      k = Math.round((t - t0) * 30) + JUMP_PRE;
+    if (k >= 0 && k < JUMP.length) {
+      const v = a * JUMP[k];
+      if (Math.abs(v) > Math.abs(j)) j = v;
+    }
+  }
+  return j;
+};
+
+      // ===== @pieces.js =====
+/* eslint-disable no-unused-vars -- fragment assemblé par papier/scripts/build.mjs : bibliothèque de pièces commune aux épisodes */
+// Bibliothèque de pièces en papier découpé. Elle s'enrichit à chaque épisode : toute pièce réutilisable
+// (fenêtre, nuage, horloge, éclat, bulles…) est écrite ici plutôt que dans le décor d'un épisode.
+
+// --- Fonds et accessoires de bricolage ---
+const newsprint = (w, h) => {
+  let s = `<g fill="#33302c" opacity=".38">`,
+    k = 0;
+  for (let y = 8; y < h; y += 12) {
+    let x = 6;
+    while (x < w - 10) {
+      const ww = 8 + rnd(k++) * 30;
+      s += `<rect x="${f1(x)}" y="${y}" width="${f1(Math.min(ww, w - 6 - x))}" height="5"/>`;
+      x += ww + 6;
+    }
+  }
+  return s + "</g>";
+};
+// le carton de fond (dépasse largement l'image pour les mouvements de caméra)
+const board = (layer, fill = "#c4ab88", stock = "board") =>
+  P({
+    layer,
+    pts: rect(-700, -500, 3320, 2080),
+    fill,
+    stock,
+    lift: 0,
+    pad: 0,
+    jmp: 0,
+  });
+const tape = (x, y, rot, layer) =>
+  P({
+    layer,
+    pts: rect(x, y, 130, 42, x, 3),
+    fill: "#ead9a6",
+    alpha: 0.82,
+    lift: 2,
+    rot,
+    jmp: 0.3,
+  });
+// ruban adhésif qui suit un objet animé : g = { tin, from, … } de l'objet
+const tapeG = (x, y, rot, g, layer) =>
+  P({
+    ...g,
+    snd: false,
+    layer,
+    pts: rect(x, y, 130, 42, x, 3),
+    fill: "#ead9a6",
+    alpha: 0.82,
+    lift: 26,
+    rot,
+  });
+const brass = (x, y, layer, r = 15) =>
+  P({
+    layer,
+    pts: blob(x, y, r, r, 12, x + y, 0.02),
+    smooth: true,
+    fill: "#d4a640",
+    lift: 3,
+    jmp: 0.2,
+    over: (w, h) =>
+      `<circle cx="${w / 2 - 4}" cy="${h / 2 - 4}" r="${r / 3}" fill="#fff0b8" opacity=".8"/><path d="M${w / 2 - r / 2} ${h / 2}h${r}" stroke="#8a6a1c" stroke-width="3"/>`,
+  });
+// punaise ronde de couleur
+const pin = (x, y, layer, fill = "#d9482f", r = 13) =>
+  P({
+    layer,
+    pts: oval(x, y, r, r, 14),
+    smooth: true,
+    fill,
+    lift: 5,
+    jmp: 0.2,
+    over: (w, h) =>
+      `<circle cx="${w / 2 - 4}" cy="${h / 2 - 4}" r="${r / 3}" fill="#fff" opacity=".6"/>`,
+  });
+
+// --- Ciel ---
+// nuage déchiré ; drift = vitesse de dérive (px/s), wrap = largeur de la boucle
+function cloud(x, y, w, o = {}) {
+  return P({
+    layer: o.layer,
+    into: o.into,
+    pts: blob(x, y, w, w * (o.flat ?? 0.36), o.n ?? 11, o.seed ?? x, 0.22),
+    fill: o.fill || "#ffffff",
+    torn: o.torn ?? 2,
+    deckle: false,
+    alpha: o.alpha ?? 0.95,
+    lift: o.lift ?? 4,
+    jmp: o.jmp ?? 0.6,
+    flow: true,
+    show: o.show,
+    anim:
+      o.anim ||
+      (o.drift ? (t) => ({ x: (((t * o.drift) % o.wrap) + o.wrap) % o.wrap }) : undefined),
+  });
+}
+// éclat en étoile derrière une onomatopée (« BOUM », « HIC »…) : entre en tournant, palpite deux poses
+function burst(x, y, r, o = {}) {
+  return P({
+    layer: o.layer,
+    res: o.res,
+    pts: starPts(x, y, r, r * (o.inner ?? 0.62), o.n ?? 12, o.rot0 ?? 0.2),
+    fill: o.fill || "#ffd84a",
+    stock: "sugar",
+    lift: 8,
+    jmp: o.jmp ?? 0,
+    tin: o.tin,
+    tout: o.tout,
+    from: [0, 0, -40],
+    to: o.to || [0, 0, 30],
+    snd: o.snd ?? false,
+    anim: (t, st) => ({ s: o.tin != null && t < o.tin + 0.5 ? [1.12, 1][st % 2] : 1 }),
+  });
+}
+// petites bulles rondes qui montent en boucle dans une zone (limonade, verre d'eau, aquarium)
+function bubbles(x, y, w, h, n, o = {}) {
+  for (let i = 0; i < n; i++) {
+    const r = (o.r ?? 6) * (0.7 + rnd(i + (o.seed ?? 0)) * 0.8);
+    P({
+      layer: o.layer,
+      into: o.into,
+      pts: oval(0, 0, r, r, 10),
+      smooth: true,
+      fill: o.fill || "#f2fbe8",
+      alpha: o.alpha,
+      lift: 1,
+      jmp: o.jmp ?? 1,
+      flow: true,
+      show: o.show,
+      anim: (t) => {
+        const sp = (o.speed ?? 70) * (0.7 + rnd(i * 3 + 1) * 0.6);
+        const u = (((t * sp + rnd(i * 7 + 2) * h) % h) + h) % h;
+        return {
+          x: x + rnd(i * 5 + 3) * w + Math.sin(t * 2.2 + i) * 5,
+          y: y + h - u,
+          s: 0.6 + 0.4 * Math.min(1, u / 40),
+        };
+      },
+    });
+  }
+}
+
+// --- Maison ---
+// fenêtre à croisillons avec son ciel ; inside(box, x, y, w, h) y pose nuages, éclairs… (P({ into: box }))
+function fenetre(x, y, w, h, o = {}) {
+  const L = o.layer;
+  P({ layer: L, pts: rect(x, y, w, h, 5, 3), fill: "#fbf8f0", lift: 6, jmp: 0.4 });
+  const m = 24;
+  P({
+    layer: L,
+    pts: rect(x + m, y + m, w - 2 * m, h - 2 * m, 6, 2),
+    fill: o.sky || "#a8d5ee",
+    stock: "sugar",
+    lift: 2,
+    jmp: 0.4,
+  });
+  // ce qui est posé dans `box` (nuages, éclairs…) est masqué par le cadre de la fenêtre
+  const box = clipbox(x + m, y + m, w - 2 * m, h - 2 * m, L);
+  if (o.inside) o.inside(box, x + m, y + m, w - 2 * m, h - 2 * m);
+  P({
+    layer: L,
+    pts: rect(x + w / 2 - 8, y + m, 16, h - 2 * m, 7, 1),
+    fill: "#fbf8f0",
+    lift: 4,
+    jmp: 0.5,
+  });
+  P({
+    layer: L,
+    pts: rect(x + m, y + h / 2 - 8, w - 2 * m, 16, 8, 1),
+    fill: "#fbf8f0",
+    lift: 4,
+    jmp: 0.5,
+  });
+  // rebord
+  P({
+    layer: L,
+    pts: rect(x - 18, y + h - 6, w + 36, 26, 9, 2),
+    fill: "#efe6d2",
+    lift: 7,
+    jmp: 0.4,
+  });
+  return box;
+}
+// horloge murale : la trotteuse avance d'un cran par seconde
+function horloge(x, y, r, o = {}) {
+  const L = o.layer,
+    j = o.jmp ?? 0.8;
+  P({
+    layer: L,
+    pts: oval(x, y, r, r, 30),
+    smooth: true,
+    fill: o.fill || "#e4572e",
+    lift: 7,
+    jmp: j,
+  });
+  P({
+    layer: L,
+    pts: oval(x, y, r * 0.81, r * 0.81, 30),
+    smooth: true,
+    fill: "#fbf8f0",
+    lift: 2,
+    jmp: j,
+    over: (w, h) =>
+      Array.from(
+        { length: 12 },
+        (_, i) =>
+          `<rect x="${w / 2 - 3}" y="8" width="6" height="${i % 3 ? 10 : 18}" fill="${INK}" transform="rotate(${i * 30} ${w / 2} ${h / 2})"/>`,
+      ).join(""),
+  });
+  P({
+    layer: L,
+    pts: rect(x - 5.5, y - r * 0.42, 11, r * 0.48),
+    fill: INK,
+    lift: 4,
+    pivot: [x, y],
+    rot: o.hour ?? 60,
+    jmp: j,
+  });
+  P({
+    layer: L,
+    pts: rect(x - 4, y - r * 0.7, 8, r * 0.77),
+    fill: "#d9482f",
+    lift: 5,
+    pivot: [x, y],
+    jmp: j,
+    anim: (t) => ({ r: Math.floor(t) * 6 + 12 * wob(t, Math.floor(t), 7, 14) }),
+  });
+  brass(x, y, L, r * 0.085);
+}
+// verre d'eau avec paille ; `slosh(t, pose)` renvoie 0…4 (forme de rechange de la surface : 2 = à plat)
+function verre(x, y, w, h, slosh, o = {}) {
+  P({ layer: o.layer, pts: rect(x, y, w, h, 3, 2), fill: "#d6ecf7", alpha: 0.5, lift: 7 });
+  const top0 = y + h * 0.35;
+  for (let k = 0; k < 5; k++) {
+    const tilt = (k - 2) * 12,
+      top = [];
+    for (let i = 0; i <= 8; i++)
+      top.push([x + 6 + (i * (w - 12)) / 8, top0 + tilt * (1 - i / 4) + Math.sin(i * 1.3 + k) * 5]);
+    P({
+      layer: o.layer,
+      pts: top.concat([
+        [x + w - 6, y + h - 8],
+        [x + 6, y + h - 8],
+      ]),
+      fill: o.water || "#5fb0e0",
+      alpha: 0.82,
+      lift: 2,
+      show: (t, st) => slosh(t, st) === k,
+    });
+  }
+  bubbles(x + 20, top0 + 20, w - 40, h * 0.6, 4, {
+    layer: o.layer,
+    r: 6,
+    speed: 55,
+    fill: "#e8f6ff",
+  });
+  P({
+    layer: o.layer,
+    pts: rect(x + 20, y + 20, 22, h - 60, 5, 1),
+    fill: "#ffffff",
+    alpha: 0.55,
+    lift: 1,
+  });
+}
+
+// onomatopée en lettres découpées sur un éclat (« HIC ! », « BOUM ! »), posée par-dessus l'image à taille fixe
+function onomato(text, t0, x, y, o = {}) {
+  const size = o.size ?? 150,
+    dur = o.dur ?? 1.0,
+    k = o.k ?? 0;
+  burst(x + lettersW(text, size) / 2, y + size * 0.6, size * (o.halo ?? 1.9), {
+    layer: "fixed",
+    res: 1,
+    tin: t0 + 0.02,
+    tout: t0 + dur,
+    fill: o.fill || (k % 2 ? "#f2b134" : "#ffd84a"),
+    n: o.n ?? 14,
+    inner: o.inner,
+  });
+  return letters(text, x, y, {
+    layer: "fixed",
+    size,
+    tin: t0 + 0.05,
+    tout: t0 + dur,
+    to: o.to || [0, -90, 14],
+    dt: 0.034,
+    shift: k * 2,
+    seed: k * 40,
+    jmp: 0,
+    snd: false,
+    from: o.from || [0, -120, 30],
+  });
+}
+const hicWord = (t0, x, y, k = 0, size = 150) => onomato("HIC !", t0, x, y, { size, k });
+
+// compteur à chiffres découpés : value(t) → entier. Chaque chiffre est une forme de rechange sur sa petite carte.
+// o : w, h (taille d'une carte), gap, sep (espace en plus tous les 3 chiffres), pad (faux : pas de zéros devant),
+//     fill, ink, layer, g (tin, from… communs), lift
+function compteur(x, y, n, value, o = {}) {
+  const w = o.w ?? 72,
+    h = o.h ?? 110,
+    gap = o.gap ?? 8;
+  let cx = x;
+  for (let i = 0; i < n; i++) {
+    const pos = n - 1 - i; // rang du chiffre (0 = unités)
+    if (o.sep && i > 0 && pos % 3 === 2) cx += o.sep;
+    const x0 = cx;
+    for (let d = 0; d < 10; d++)
+      P({
+        ...(o.g || {}),
+        snd: false,
+        layer: o.layer,
+        pts: rect(x0, y, w, h, i * 3 + 1, 2),
+        fill: o.fill || "#fbf8f0",
+        lift: o.lift ?? 3,
+        jmp: o.jmp ?? 0.5,
+        flow: true,
+        show: (t) => {
+          const v = Math.max(0, Math.round(value(t)));
+          if (o.pad === false && pos > 0 && v < 10 ** pos) return false;
+          return Math.floor(v / 10 ** pos) % 10 === d;
+        },
+        over: (W, H) =>
+          `<text x="${W / 2}" y="${H / 2 + h * 0.28}" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="${h * 0.8}" fill="${o.ink || INK}">${d}</text>`,
+      });
+    cx += w + gap;
+  }
+  return cx - gap - x; // largeur totale
+}
+
+// Le générique court (2 à 3 s) : rayons qui tournent, logo « Kidi-science » en lettres découpées.
+// generique("G", début, fin) crée le décor ; le jingle est posé par l'épisode (src/sfx.json).
+function generique(id, t0, t1) {
+  const S = set(id, [
+    ["board", 1],
+    ["world", 1],
+  ]);
+  S.cam = camKeys([
+    [t0, { x: 960, y: 540, z: 1 }],
+    [t1, { x: 960, y: 540, z: 1.07 }, "lin"],
+  ]);
+  P({
+    layer: "board",
+    pts: rect(-200, -200, 2320, 1480),
+    fill: "#2f5bd3",
+    stock: "sugar",
+    lift: 0,
+    pad: 0,
+    jmp: 0,
+  });
+  for (let i = 0; i < 18; i++) {
+    const a0 = (i / 18) * TAU,
+      a1 = ((i + 0.5) / 18) * TAU;
+    P({
+      pts: [
+        [960, 540],
+        [960 + Math.cos(a0) * 1400, 540 + Math.sin(a0) * 1400],
+        [960 + Math.cos(a1) * 1400, 540 + Math.sin(a1) * 1400],
+      ],
+      fill: i % 2 ? "#f2b134" : "#e4572e",
+      lift: 4,
+      pivot: [960, 540],
+      pad: 10,
+      res: 1,
+      jmp: 0,
+      flow: true,
+      anim: (t) => ({ r: (t - t0) * 14 }),
+    });
+  }
+  P({
+    pts: blob(960, 540, 470, 250, 40, 3, 0.04),
+    torn: 1,
+    fill: "#f7f0dc",
+    lift: 9,
+    tin: t0 + 0.05,
+    from: [0, 0, -20],
+    snd: false,
+    jmp: 0,
+    extra: dots("p-grid", 0.5),
+    anim: (t) => ({ s: 1 + 0.03 * wob(t, t0 + 0.3, 3, 5) }),
+  });
+  letters("Kidi-science", 960 - lettersW("Kidi-science", 94) / 2, 480, {
+    size: 94,
+    tin: t0 + 0.16,
+    dt: 0.05,
+    from: [0, -140, 30],
+    shift: 1,
+    snd: "pop",
+    jmp: 0,
+    anim: (t, st, i) => ({ y: -10 * Math.max(0, wob(t, t0 + 1.1 + i * 0.06, 2.5, 6)) }),
+  });
+  return S;
+}
+// la pastille « Kidi-science » en bas à droite, pendant tout l'épisode (à partir de t0)
+const pastille = (t0) =>
+  label(1560, 975, "Kidi-science", {
+    tin: t0,
+    snd: false,
+    fs: 34,
+    rot: -2,
+    fill: "#2f5bd3",
+    ink: "#fff6e0",
+    solo: false,
+    to: null,
+  });
+
+// --- Dehors ---
+// maison vue de face ; (x, y) = milieu du bas du mur, o.s = échelle, o.night = couleurs de nuit (fenêtre allumée)
+function maison(x, y, o = {}) {
+  const s = o.s ?? 1,
+    L = o.layer,
+    n = o.night,
+    j = o.jmp ?? 0.5;
+  const q = (pts) => pts.map(([px, py]) => [x + px * s, y + py * s]);
+  const base = { layer: L, jmp: j };
+  P({
+    ...base,
+    pts: q(rect(70, -356, 46, 110, 3, 2)),
+    fill: n ? "#5d3440" : "#b3572c",
+    stock: "kraft",
+    lift: 4,
+  });
+  P({
+    ...base,
+    pts: q(rect(-150, -222, 300, 222, 5, 3)),
+    fill: n ? "#8a8ca6" : "#f7efd8",
+    stock: "sugar",
+    lift: 6,
+  });
+  P({
+    ...base,
+    pts: q([
+      [-190, -212],
+      [0, -384],
+      [190, -212],
+    ]),
+    fill: n ? "#7a3b3b" : "#e4572e",
+    stock: "sugar",
+    lift: 8,
+    extra: (w, h) =>
+      Array.from(
+        { length: 6 },
+        (_, i) =>
+          `<rect x="0" y="${i * 34 * s + 20}" width="${w}" height="${5 * s}" fill="#000" opacity=".12"/>`,
+      ).join(""),
+  });
+  P({ ...base, pts: q(rect(-112, -124, 74, 124, 2, 2)), fill: n ? "#3a2d33" : "#2f6f8f", lift: 3 });
+  P({ ...base, pts: q(oval(-52, -62, 7, 7, 8)), smooth: true, fill: "#d4a640", lift: 1 });
+  // la fenêtre : un halo la nuit, puis la vitre et ses croisillons
+  if (n)
+    P({
+      ...base,
+      pts: q(oval(66, -128, 92, 86, 20)),
+      smooth: true,
+      fill: "#ffe9a0",
+      alpha: 0.18,
+      lift: 0,
+      flow: true,
+      anim: (t) => ({ s: 1 + 0.04 * Math.sin(t * 2.3) }),
+    });
+  P({ ...base, pts: q(rect(14, -180, 104, 104, 4, 2)), fill: "#fbf8f0", lift: 3 });
+  P({
+    ...base,
+    pts: q(rect(24, -170, 84, 84, 5, 1)),
+    fill: n ? "#ffd84a" : "#a8d5ee",
+    stock: "sugar",
+    lift: 1,
+  });
+  P({ ...base, pts: q(rect(62, -170, 8, 84)), fill: "#fbf8f0", lift: 1 });
+  P({ ...base, pts: q(rect(24, -132, 84, 8)), fill: "#fbf8f0", lift: 1 });
+  return {
+    win: [x + 66 * s, y - 128 * s],
+    top: [x, y - 384 * s],
+    chimney: [x + 93 * s, y - 356 * s],
+  };
+}
+// arbre rond ; (x, y) = pied du tronc ; il se balance un peu dans le vent (o.wind)
+function arbre(x, y, o = {}) {
+  const s = o.s ?? 1,
+    n = o.night;
+  let g;
+  group(
+    {
+      pivot: [x, y],
+      flow: true,
+      anim: o.anim || ((t) => ({ r: (o.wind ?? 1) * 1.6 * Math.sin(t * 1.7 + x * 0.01) })),
+    },
+    (gg) => {
+      g = gg;
+      P({
+        layer: o.layer,
+        pts: rect(x - 20 * s, y - 170 * s, 40 * s, 170 * s, x, 3),
+        fill: n ? "#3a2d33" : "#8a5a3a",
+        stock: "kraft",
+        lift: 4,
+        jmp: o.jmp ?? 0.5,
+      });
+      P({
+        layer: o.layer,
+        pts: blob(x, y - 270 * s, 130 * s, 150 * s, 14, x, 0.08),
+        smooth: true,
+        fill: n ? "#1f4a45" : "#3a9d6e",
+        stock: "sugar",
+        torn: 2,
+        deckle: false,
+        lift: 7,
+        jmp: o.jmp ?? 0.5,
+      });
+      P({
+        layer: o.layer,
+        pts: blob(x - 30 * s, y - 300 * s, 70 * s, 80 * s, 10, x + 3, 0.1),
+        smooth: true,
+        fill: n ? "#2a5c55" : "#5db57f",
+        stock: "sugar",
+        lift: 3,
+        jmp: o.jmp ?? 0.5,
+      });
+    },
+  );
+  return g;
+}
+// éclair en zigzag de (x0, y0) à (x1, y1) : renvoie le contour d'un papier pointu vers le bas
+function eclairPts(x0, y0, x1, y1, o = {}) {
+  const n = o.n ?? 7,
+    w = o.w ?? 46,
+    seed = o.seed ?? 1,
+    zig = o.zig ?? 0.16;
+  const len = Math.hypot(x1 - x0, y1 - y0),
+    nx = -(y1 - y0) / len,
+    ny = (x1 - x0) / len;
+  const cl = [];
+  for (let i = 0; i <= n; i++) {
+    const u = i / n,
+      off =
+        i === 0 || i === n ? 0 : (i % 2 ? 1 : -1) * len * zig * (0.5 + rnd(seed + i) * 0.6) * 0.5;
+    cl.push([lerp(x0, x1, u) + nx * off, lerp(y0, y1, u) + ny * off]);
+  }
+  const L = [],
+    R = [];
+  for (let i = 0; i <= n; i++) {
+    const ww = (w * (1 - (i / n) * 0.8)) / 2;
+    L.push([cl[i][0] - ww, cl[i][1] - (i % 2 ? ww * 0.5 : -ww * 0.5)]);
+    R.unshift([cl[i][0] + ww, cl[i][1] + (i % 2 ? ww * 0.5 : -ww * 0.5)]);
+  }
+  return { pts: L.concat(R), cl };
+}
+// éclat de lumière sur toute l'image (deux battements) à chaque instant de la liste
+const flash = (times, o = {}) =>
+  P({
+    layer: "fixed",
+    pts: rect(-20, -20, 1960, 1120),
+    fill: o.fill || "#fffbe0",
+    alpha: o.alpha ?? 0.7,
+    lift: 0,
+    pad: 0,
+    jmp: 0,
+    res: 0.25,
+    flow: true,
+    show: (t) =>
+      times.some((a) => (t >= a - 0.001 && t < a + 0.066) || (t >= a + 0.133 && t < a + 0.2)),
+  });
+// pastille de charge électrique : « + » (jaune) ou « − » (bleue) ; o : r, layer, tin, tout, anim, show…
+function charge(x, y, sign, o = {}) {
+  const r = o.r ?? 26,
+    plus = sign === "+";
+  return P({
+    from: [0, 0, plus ? 40 : -40],
+    snd: false,
+    ...o,
+    pts: oval(x, y, r, r, 18),
+    smooth: true,
+    fill: plus ? "#ffe14d" : "#2f5bd3",
+    stock: "sugar",
+    lift: o.lift ?? 5,
+    over: (w, h) =>
+      `<rect x="${w / 2 - r * 0.55}" y="${h / 2 - r * 0.12}" width="${r * 1.1}" height="${r * 0.24}" rx="3" fill="${plus ? INK : "#fff6e0"}"/>` +
+      (plus
+        ? `<rect x="${w / 2 - r * 0.12}" y="${h / 2 - r * 0.55}" width="${r * 0.24}" height="${r * 1.1}" rx="3" fill="${INK}"/>`
+        : ""),
+  });
+}
+// pastille « oui » (verte, coche) ou « non » (rouge, croix) ; o : r, tin, tout, layer…
+function verdict(x, y, ok, o = {}) {
+  const r = o.r ?? 70;
+  return P({
+    from: [0, -80, ok ? -30 : 30],
+    snd: "pop",
+    jmp: 0.4,
+    ...o,
+    pts: oval(x, y, r, r, 24),
+    smooth: true,
+    fill: ok ? "#3a9d6e" : "#d9482f",
+    stock: "sugar",
+    lift: o.lift ?? 12,
+    over: (w, h) =>
+      ok
+        ? `<path d="M${w / 2 - r * 0.45} ${h / 2 + r * 0.02}l${r * 0.3} ${r * 0.32} ${r * 0.58} -${r * 0.62}" fill="none" stroke="#fff6e0" stroke-width="${r * 0.22}" stroke-linecap="round" stroke-linejoin="round"/>`
+        : `<path d="M${w / 2 - r * 0.38} ${h / 2 - r * 0.38}l${r * 0.76} ${r * 0.76}M${w / 2 + r * 0.38} ${h / 2 - r * 0.38}l-${r * 0.76} ${r * 0.76}" fill="none" stroke="#fff6e0" stroke-width="${r * 0.22}" stroke-linecap="round"/>`,
+  });
+}
+// petite voiture vue de côté ; (x, y) = milieu du bas des roues ; o : s, fill, night (phares allumés), layer
+function voiture(x, y, o = {}) {
+  const s = o.s ?? 1,
+    L = o.layer,
+    j = o.jmp ?? 0.5;
+  const q = (pts) => pts.map(([px, py]) => [x + px * s, y + py * s]);
+  const base = { layer: L, jmp: j };
+  if (o.night)
+    P({
+      ...base,
+      pts: q([
+        [200, -96],
+        [520, -150],
+        [520, -10],
+        [200, -66],
+      ]),
+      fill: "#ffe9a0",
+      alpha: 0.4,
+      lift: 0,
+    });
+  P({
+    ...base,
+    pts: q([
+      [-130, -110],
+      [-90, -196],
+      [70, -196],
+      [130, -110],
+    ]),
+    smooth: false,
+    fill: o.fill || "#e4572e",
+    stock: "sugar",
+    lift: 5,
+  });
+  P({
+    ...base,
+    pts: q(rrect(-210, -122, 420, 96, 30)),
+    fill: o.fill || "#e4572e",
+    stock: "sugar",
+    lift: 7,
+  });
+  for (const wx of [-78, 12])
+    P({
+      ...base,
+      pts: q(rect(wx, -182, 78, 62, 2, 2)),
+      fill: o.night ? "#ffe9a0" : "#a8d5ee",
+      lift: 1,
+    });
+  P({ ...base, pts: q(oval(196, -84, 14, 18, 10)), smooth: true, fill: "#ffd84a", lift: 1 });
+  P({ ...base, pts: q(rect(-214, -52, 428, 14, 1, 1)), fill: "#2b2b2b", lift: 1 });
+  for (const wx of [-120, 120]) {
+    P({ ...base, pts: q(oval(wx, -30, 46, 46, 20)), smooth: true, fill: "#2b2b2b", lift: 4 });
+    P({ ...base, pts: q(oval(wx, -30, 18, 18, 12)), smooth: true, fill: "#c9cfe0", lift: 1 });
+  }
+}
+
+// --- Cuisine ---
+// contour d'un grain de maïs à pop-corn (pointe en bas), centré sur (x, y), à l'échelle s
+const maisPts = (x, y, s = 1) =>
+  [
+    [-40, -46],
+    [0, -58],
+    [40, -46],
+    [56, -10],
+    [42, 34],
+    [16, 60],
+    [0, 64],
+    [-16, 60],
+    [-42, 34],
+    [-56, -10],
+  ].map(([px, py]) => [x + px * s, y + py * s]);
+// un grain de maïs à pop-corn ; o : s, fill, layer, anim, show… (pivot au centre)
+function mais(x, y, o = {}) {
+  const s = o.s ?? 1;
+  return P({
+    pivot: [x, y],
+    ...o,
+    pts: maisPts(x, y, s),
+    smooth: true,
+    fill: o.fill || "#f2b134",
+    stock: "sugar",
+    lift: o.lift ?? 5,
+    over: (w, h) =>
+      `<ellipse cx="${w * 0.36}" cy="${h * 0.3}" rx="${w * 0.14}" ry="${h * 0.1}" fill="#ffe9a0" opacity=".9" transform="rotate(-24 ${w * 0.36} ${h * 0.3})"/><path d="M${w * 0.36} ${h * 0.84}Q${w / 2} ${h * 1.02} ${w * 0.64} ${h * 0.84}Q${w / 2} ${h * 0.74} ${w * 0.36} ${h * 0.84}Z" fill="#fdf3d0"/>`,
+  });
+}
+// un pop-corn éclaté : une mousse blanche à plusieurs bosses, avec un reste de coque ; o : s, seed, layer, anim…
+function popcorn(x, y, o = {}) {
+  const s = o.s ?? 1,
+    seed = o.seed ?? 1;
+  const base = { pivot: [x, y], lift: o.lift ?? 5, ...o };
+  const out = [];
+  [
+    [0, 0, 44, 40, "#fdf8e8"],
+    [-34, -18, 30, 28, "#fffdf4"],
+    [30, -24, 32, 28, "#f6eccb"],
+    [26, 24, 30, 26, "#fffdf4"],
+    [-28, 26, 28, 24, "#f6eccb"],
+  ].forEach(([dx, dy, rx, ry, fill], i) =>
+    out.push(
+      P({
+        ...base,
+        snd: i ? false : base.snd,
+        pts: blob(x + dx * s, y + dy * s, rx * s, ry * s, 9, seed * 7 + i, 0.16),
+        smooth: true,
+        fill,
+        stock: "sugar",
+        lift: (base.lift ?? 5) - (i ? 2 : 0),
+      }),
+    ),
+  );
+  out.push(
+    P({
+      ...base,
+      snd: false,
+      pts: [
+        [x - 12 * s, y + 4 * s],
+        [x + 14 * s, y - 2 * s],
+        [x + 6 * s, y + 16 * s],
+      ],
+      fill: "#c98a1c",
+      lift: 1,
+    }),
+  );
+  return out;
+}
+// flammes : trois formes de rechange qui dansent ; (x, y) = milieu du pied, w = largeur, h = hauteur
+function flammes(x, y, w, h, o = {}) {
+  const n = o.n ?? 3;
+  for (let k = 0; k < 3; k++)
+    for (let i = 0; i < n; i++) {
+      const fx = x - w / 2 + ((i + 0.5) * w) / n,
+        fw = (w / n) * 0.62,
+        fh = h * (0.7 + 0.3 * rnd(i * 3 + k * 7)),
+        lean = (rnd(i + k * 5) - 0.5) * fw * 0.9;
+      for (const [c, sc] of [
+        [o.outer || "#ff8a1f", 1],
+        [o.inner || "#ffd23f", 0.55],
+      ])
+        P({
+          layer: o.layer,
+          into: o.into,
+          pts: [
+            [fx - fw * sc, y],
+            [fx - fw * 0.7 * sc, y - fh * 0.5 * sc],
+            [fx + lean * sc, y - fh * sc],
+            [fx + fw * 0.6 * sc, y - fh * 0.45 * sc],
+            [fx + fw * sc, y],
+          ],
+          smooth: true,
+          fill: c,
+          stock: "sugar",
+          lift: o.lift ?? 2,
+          jmp: o.jmp ?? 0.4,
+          show: (t, st) => (o.show ? o.show(t) : true) && Math.floor(st / 2 + i) % 3 === k,
+        });
+    }
+}
+
+// --- Pièces de l'épisode 34 (les astronautes) ---
+// personnage en papier, vu de face, articulé : astronaute(x, y, { s, suit, pants, skin, hair, plain (sans écusson),
+//   coiffe: "queue" | "court" | "boucles" | "couettes" | "long",
+//   anim (tout le corps), pose: (t) => ({ aL, aR (bras : 0 = le long du corps, 90 = à l'horizontale), lL, lR (jambes), head (tête penchée),
+//   kL, kR (jambe raccourcie : genou levé), mouth: 0 sourire | 1 « o » | 2 grand ouvert, eyes: 0 ouverts | 1 fermés | 2 écarquillés, look: [dx, dy] }), res, layer, into })
+function astronaute(x, y, o = {}) {
+  const s = o.s ?? 1,
+    pose = o.pose || (() => null),
+    memo = { t: null, p: {} };
+  const ps = (t) => {
+    if (memo.t !== t) {
+      memo.t = t;
+      memo.p = pose(t) || {};
+    }
+    return memo.p;
+  };
+  const base = { layer: o.layer, into: o.into, res: o.res, jmp: o.jmp ?? 0 };
+  const skin = o.skin || "#f2c9a0",
+    skin2 = o.skin2 || "#e0a878",
+    suit = o.suit || "#e4572e",
+    pants = o.pants || "#2f4a7a",
+    hair = o.hair || "#5a3a26";
+  const q = (dx, dy) => [x + dx * s, y + dy * s];
+  const R = (dx, dy, w, h, r) => rrect(x + dx * s, y + dy * s, w * s, h * s, r * s);
+  const O = (dx, dy, rx, ry, n = 14) => oval(x + dx * s, y + dy * s, rx * s, ry * s, n);
+  return group({ pivot: [x, y], anim: o.anim, show: o.show, flow: o.flow ?? true }, () => {
+    for (const d of [-1, 1])
+      group(
+        {
+          pivot: q(d * 30, 78),
+          anim: (t) => ({
+            r: (d < 0 ? ps(t).lL : ps(t).lR) ?? -d * 5,
+            sy: (d < 0 ? ps(t).kL : ps(t).kR) ?? 1, // genou levé vers nous : la jambe raccourcit
+          }),
+        },
+        () => {
+          P({
+            ...base,
+            pts: R(d * 30 - 25, 66, 50, 150, 22),
+            fill: pants,
+            stock: "sugar",
+            lift: 3,
+          });
+          P({
+            ...base,
+            pts: R(d * 30 - 27 + (d > 0 ? 0 : -14), 200, 68, 36, 17),
+            fill: "#fbf8f0",
+            stock: "sugar",
+            lift: 2,
+          });
+        },
+      );
+    for (const d of [-1, 1])
+      group(
+        { pivot: q(d * 60, -60), anim: (t) => ({ r: -d * ((d < 0 ? ps(t).aL : ps(t).aR) ?? 14) }) },
+        () => {
+          P({
+            ...base,
+            pts: R(d * 60 - 17, -60, 34, 138, 17),
+            fill: skin,
+            stock: "sugar",
+            lift: 3,
+          });
+          P({
+            ...base,
+            pts: O(d * 60, 82, 23, 23, 12),
+            smooth: true,
+            fill: skin,
+            stock: "sugar",
+            lift: 3,
+          });
+          P({ ...base, pts: R(d * 60 - 23, -78, 46, 76, 22), fill: suit, stock: "sugar", lift: 4 });
+        },
+      );
+    P({
+      ...base,
+      pts: R(-66, -92, 132, 184, 44),
+      fill: suit,
+      stock: "sugar",
+      lift: 5,
+      extra: (w, h) =>
+        (o.plain
+          ? ""
+          : `<rect x="${w * 0.6}" y="${h * 0.2}" width="${w * 0.22}" height="${h * 0.14}" rx="4" fill="#fbf8f0"/><rect x="${w * 0.6}" y="${h * 0.2}" width="${w * 0.073}" height="${h * 0.14}" fill="#2f5bd3"/><rect x="${w * 0.747}" y="${h * 0.2}" width="${w * 0.073}" height="${h * 0.14}" fill="#d9486e"/>`) +
+        `<path d="M${w * 0.34} 0L${w * 0.5} ${h * 0.14}L${w * 0.66} 0" stroke="#fbf8f0" stroke-width="${7 * s}" fill="none"/>`,
+    });
+    group({ pivot: q(0, -100), anim: (t) => ({ r: ps(t).head ?? 0 }) }, () => {
+      P({ ...base, pts: R(-17, -116, 34, 40, 10), fill: skin2, lift: 0 });
+      if (o.coiffe === "long")
+        P({ ...base, pts: R(-72, -216, 144, 122, 52), fill: hair, stock: "sugar", lift: 2 }); // un carré, jusqu'au menton
+      if (o.coiffe === "couettes")
+        for (const d of [-1, 1])
+          P({
+            ...base,
+            pts: O(d * 76, -176, 26, 34, 12),
+            smooth: true,
+            fill: hair,
+            stock: "sugar",
+            lift: 2,
+            pivot: q(d * 56, -196),
+            flow: true,
+            anim: (t) => ({ r: d * (6 * Math.sin(t * 1.9 + x) + (ps(t).hairR || 0)) }),
+          });
+      if (o.coiffe === "queue")
+        P({
+          ...base,
+          pts: [q(-20, -200), q(-34, -262), q(-6, -318), q(30, -300), q(22, -250), q(26, -200)],
+          smooth: true,
+          fill: hair,
+          stock: "sugar",
+          lift: 2,
+          pivot: q(0, -200),
+          flow: true,
+          anim: (t) => ({
+            r: 9 * Math.sin(t * 1.7 + x) + (ps(t).hairR || 0),
+            sy: 1 + 0.05 * Math.sin(t * 2.3),
+          }),
+        });
+      for (const d of [-1, 1])
+        P({ ...base, pts: O(d * 58, -152, 13, 17, 10), smooth: true, fill: skin2, lift: 1 });
+      P({
+        ...base,
+        pts: O(0, -156, 60, 64, 20),
+        smooth: true,
+        fill: skin,
+        stock: "sugar",
+        lift: 5,
+      });
+      P({
+        ...base,
+        pts:
+          o.coiffe === "boucles"
+            ? blob(x, y - 206 * s, 70 * s, 40 * s, 12, 5, 0.22)
+            : [
+                q(-62, -164),
+                q(-56, -212),
+                q(-16, -232),
+                q(30, -228),
+                q(60, -200),
+                q(62, -164),
+                q(40, -190),
+                q(0, -196),
+                q(-40, -188),
+              ],
+        smooth: true,
+        fill: hair,
+        stock: "sugar",
+        lift: 3,
+      });
+      // les yeux : ouverts (ils clignent), écarquillés, ou fermés
+      for (const d of [-1, 1]) {
+        P({
+          ...base,
+          pts: O(d * 23, -160, 8, 10, 10),
+          smooth: true,
+          fill: INK,
+          lift: 0,
+          pivot: q(d * 23, -160),
+          show: (t) => (ps(t).eyes || 0) !== 1,
+          anim: (t) => {
+            const p = ps(t),
+              big = p.eyes === 2 ? 1.45 : 1,
+              lk = p.look || [0, 0];
+            return {
+              x: lk[0] * s * (p.cross ? -d : 1),
+              y: lk[1] * s,
+              sx: big,
+              sy: (t * 0.37 + x * 0.01) % 1 < 0.035 && !p.eyes ? 0.15 : big,
+            };
+          },
+        });
+        P({
+          ...base,
+          pts: curveStrip([q(d * 23 - 11, -160), q(d * 23, -155), q(d * 23 + 11, -160)], 5 * s),
+          fill: INK,
+          lift: 0,
+          show: (t) => ps(t).eyes === 1,
+        });
+      }
+      P({ ...base, pts: O(0, -140, 9, 7, 10), smooth: true, fill: skin2, lift: 0 });
+      for (const d of [-1, 1])
+        P({
+          ...base,
+          pts: O(d * 38, -134, 12, 8, 10),
+          smooth: true,
+          fill: "#f08a7a",
+          alpha: 0.5,
+          lift: 0,
+        });
+      P({
+        ...base,
+        pts: curveStrip([q(-17, -122), q(0, -114), q(17, -122)], 5.5 * s),
+        fill: INK,
+        lift: 0,
+        show: (t) => !ps(t).mouth,
+      });
+      P({
+        ...base,
+        pts: O(0, -117, 10, 12, 12),
+        smooth: true,
+        fill: "#7a2a2a",
+        lift: 0,
+        show: (t) => ps(t).mouth === 1,
+      });
+      P({
+        ...base,
+        pts: O(0, -112, 21, 27, 14),
+        smooth: true,
+        fill: "#7a2a2a",
+        lift: 0,
+        show: (t) => ps(t).mouth === 2,
+        extra: (w, h) =>
+          `<ellipse cx="${w / 2}" cy="${h * 0.86}" rx="${w * 0.3}" ry="${h * 0.24}" fill="#e8748a"/>`,
+      });
+    });
+  });
+}
+// trait épais le long d'une courbe douce (sourire, paupière, câble)
+function curveStrip(pts, w, n = 6) {
+  return strip(curve(pts, n), w);
+}
+// boule d'eau en apesanteur : elle tremblote comme de la gelée. o : anim (trajet), fill, layer, res
+function bouleEau(x, y, r, o = {}) {
+  return group({ pivot: [x, y], anim: o.anim, show: o.show, flow: true }, () => {
+    P({
+      layer: o.layer,
+      into: o.into,
+      res: o.res,
+      pts: oval(x, y, r, r, 18),
+      smooth: true,
+      fill: o.fill || "#7cc8f5",
+      alpha: o.alpha ?? 0.88,
+      lift: o.lift ?? 5,
+      jmp: 0,
+      flow: true,
+      anim: (t) => {
+        const w = (o.wob ?? 0.07) * Math.sin(t * 5.2 + x);
+        return { sx: 1 + w, sy: 1 - w, r: 20 * Math.sin(t * 0.9) };
+      },
+      extra: (w, h) =>
+        `<ellipse cx="${w * 0.5}" cy="${h * 0.56}" rx="${w * 0.4}" ry="${h * 0.36}" fill="${o.deep || "#4aa8e8"}" opacity=".45"/><ellipse cx="${w * 0.34}" cy="${h * 0.3}" rx="${w * 0.13}" ry="${h * 0.09}" fill="#fff" opacity=".9" transform="rotate(-30 ${w * 0.34} ${h * 0.3})"/><circle cx="${w * 0.68}" cy="${h * 0.7}" r="${w * 0.05}" fill="#fff" opacity=".7"/>`,
+    });
+  });
+}
+// la station spatiale vue de dehors : poutre, huit panneaux solaires, modules. o : s, anim, layer, jmp
+function station(x, y, o = {}) {
+  const s = o.s ?? 1,
+    base = { layer: o.layer, into: o.into, res: o.res, jmp: o.jmp ?? 0 };
+  const R = (dx, dy, w, h, r = 0) =>
+    r
+      ? rrect(x + dx * s, y + dy * s, w * s, h * s, r * s)
+      : rect(x + dx * s, y + dy * s, w * s, h * s);
+  return group({ pivot: [x, y], anim: o.anim, show: o.show, flow: true }, () => {
+    for (const d of [-1, 1])
+      for (const k of [0, 1])
+        for (const u of [-1, 1])
+          P({
+            ...base,
+            pts: R(d * (150 + k * 96) - 40, u > 0 ? 16 : -176, 80, 160),
+            fill: "#2f5bd3",
+            stock: "sugar",
+            lift: 4,
+            extra: (w, h) =>
+              `<path d="M${w / 2} 0V${h}M0 ${h / 4}H${w}M0 ${h / 2}H${w}M0 ${(3 * h) / 4}H${w}" stroke="#8fb8ff" stroke-width="${3 * s}"/>`,
+          });
+    P({ ...base, pts: R(-300, -9, 600, 18), fill: "#a7afba", stock: "sugar", lift: 3 });
+    for (const d of [-1, 1])
+      P({
+        ...base,
+        pts: R(d * 62 - 24, 20, 48, 110),
+        fill: "#e9edf3",
+        lift: 3,
+        extra: (w, h) =>
+          `<path d="M0 ${h / 3}H${w}M0 ${(2 * h) / 3}H${w}" stroke="#b9c2cf" stroke-width="${3 * s}"/>`,
+      });
+    P({ ...base, pts: R(-34, -150, 68, 300, 26), fill: "#f4f6fa", stock: "sugar", lift: 6 });
+    P({
+      ...base,
+      pts: R(-120, -36, 240, 72, 30),
+      fill: "#fbfcfe",
+      stock: "sugar",
+      lift: 7,
+      extra: (w, h) =>
+        `<path d="M${w * 0.3} 0V${h}M${w * 0.7} 0V${h}" stroke="#c5ccd8" stroke-width="${4 * s}"/>`,
+    });
+    P({
+      ...base,
+      pts: oval(x, y, 20 * s, 20 * s, 14),
+      smooth: true,
+      fill: "#8fd3ff",
+      lift: 1,
+      extra: (w, h) =>
+        `<circle cx="${w / 2}" cy="${h / 2}" r="${w / 2 - 2 * s}" fill="none" stroke="#5d6b80" stroke-width="${4 * s}"/>`,
+    });
+    P({ ...base, pts: R(-22, 150, 44, 50, 12), fill: "#d3dae6", stock: "sugar", lift: 4 });
+    P({ ...base, pts: R(-16, -196, 32, 50, 10), fill: "#f2b134", stock: "sugar", lift: 4 });
+  });
+}
+// la Terre en papier : mer bleue, continents verts déchirés, nuages. terre(x, y, r, { anim, spin (tours par seconde), layer })
+function terre(x, y, r, o = {}) {
+  const base = { layer: o.layer, into: o.into, res: o.res, jmp: o.jmp ?? 0 };
+  P({
+    ...base,
+    pts: oval(x, y, r * 1.06, r * 1.06, 40),
+    smooth: true,
+    fill: "#8fd3ff",
+    alpha: 0.28,
+    lift: 0,
+  });
+  const land = [];
+  const sd = o.seed ?? 0;
+  [
+    [-0.4, -0.18, 0.27, 0.36, "#5fb36a"],
+    [0.36, -0.3, 0.34, 0.24, "#5fb36a"],
+    [0.3, 0.34, 0.17, 0.24, "#8cc56a"],
+    [-0.2, 0.62, 0.22, 0.1, "#8cc56a"],
+    [0, -0.98, 0.42, 0.13, "#f4f6fa"],
+    [0.05, 1.0, 0.36, 0.11, "#f4f6fa"],
+  ].forEach(([dx, dy, rx, ry, c], i) =>
+    land.push(
+      `<path d="${smoothD(blob(x + dx * r, y + dy * r, rx * r, ry * r, 11, i + 2 + sd, 0.34))}" fill="${c}"/>`,
+    ),
+  );
+  [
+    [-0.1, -0.5, 0.3],
+    [0.45, 0.05, 0.24],
+    [-0.5, 0.3, 0.26],
+  ].forEach(([dx, dy, w], i) =>
+    land.push(
+      `<path d="${smoothD(blob(x + dx * r, y + dy * r, w * r, 0.05 * r, 8, i + 20 + sd, 0.3))}" fill="#fff" opacity=".85"/>`,
+    ),
+  );
+  return P({
+    ...base,
+    pts: oval(x, y, r, r, 48),
+    smooth: true,
+    fill: "#2f7fc4",
+    stock: "sugar",
+    lift: o.lift ?? 8,
+    art: land.join(""),
+    flow: true,
+    anim: o.anim || (o.spin ? (t) => ({ r: t * o.spin * 360 }) : undefined),
+  });
+}
+// ciel étoilé fixe (à poser dans un calque de parallaxe 0) : fond bleu nuit et étoiles qui scintillent
+function cielEtoile(layer, o = {}) {
+  P({
+    layer,
+    pts: rect(-60, -60, 2040, 1200),
+    fill: o.fill || "#10142e",
+    stock: "sugar",
+    lift: 0,
+    pad: 0,
+    jmp: 0,
+    res: 1,
+    extra: (w, h) =>
+      `<defs><radialGradient id="spg" cx="0.5" cy="0.45" r="0.75"><stop offset="0" stop-color="${o.glow || "#27316a"}"/><stop offset="1" stop-color="${o.fill || "#10142e"}"/></radialGradient></defs><rect width="${w}" height="${h}" fill="url(#spg)"/>`,
+  });
+  for (let i = 0; i < (o.n ?? 70); i++) {
+    const r = 4 + rnd(i * 2 + 1) * 9;
+    P({
+      layer,
+      pts: starPts(rnd(i * 3 + 1) * 1920, rnd(i * 5 + 2) * 1080, r, r * 0.42, 4, i),
+      fill: i % 5 ? "#ffffff" : "#ffe9a0",
+      lift: 0,
+      res: 1,
+      jmp: 0,
+      flow: true,
+      anim: (t) => ({ s: 1 + 0.3 * Math.sin(t * (1 + (i % 5) * 0.3) + i) }),
+    });
+  }
+}
+// l'intérieur d'un module de la station (calques « board » et « world ») : parois à panneaux, rampes lumineuses,
+// mains courantes bleues, casiers, câbles. o : accent (couleur des casiers), hublot: [x, y, r] → renvoie la boîte ronde du hublot
+function moduleISS(o = {}) {
+  const acc = o.accent || "#2f6f8f",
+    sd = o.seed ?? 0;
+  P({
+    layer: "board",
+    pts: rect(-500, -400, 2920, 1880),
+    fill: o.wall || "#e6eaf0",
+    stock: "sugar",
+    lift: 0,
+    pad: 0,
+    jmp: 0,
+    res: 1,
+    extra: (w, h) => {
+      let d = "";
+      for (let i = 0; i < 12; i++) d += `M${i * 262 + 90} 0V${h}`;
+      for (let j = 0; j < 9; j++) d += `M0 ${j * 236 + 60}H${w}`;
+      let c = "";
+      for (let i = 0; i < 12; i++)
+        for (let j = 0; j < 9; j++)
+          c += `<circle cx="${i * 262 + 108}" cy="${j * 236 + 78}" r="5" fill="#b4bcc9"/>`;
+      return `<path d="${d}" stroke="#cbd2dd" stroke-width="5" fill="none"/>${c}`;
+    },
+  });
+  // plafond et plancher, plus sombres, avec les rampes lumineuses
+  for (const top of [true, false])
+    P({
+      layer: "board",
+      pts: rect(-500, top ? -400 : 985, 2920, top ? 496 : 500, top ? 3 : 4, 2),
+      fill: "#c3cbd8",
+      stock: "sugar",
+      lift: 5,
+      jmp: 0,
+      res: 1,
+    });
+  for (let i = 0; i < 4; i++) {
+    const lx = -180 + i * 620;
+    P({
+      layer: "board",
+      pts: rrect(lx - 24, 20, 368, 62, 30),
+      fill: "#fffbe0",
+      alpha: 0.4,
+      lift: 0,
+      jmp: 0,
+    });
+    P({ layer: "board", pts: rrect(lx, 34, 320, 34, 17), fill: "#fffdf0", lift: 2, jmp: 0 });
+  }
+  // casiers et carrés de velcro
+  for (let i = 0; i < 6; i++) {
+    const cx = -240 + i * 450 + rnd(i + sd) * 60,
+      cy = i % 2 ? 150 : 740,
+      cw = 190 + rnd(i * 3 + sd) * 70,
+      ch = 170;
+    if (o.keep && !o.keep(cx, cy, cw, ch)) continue;
+    P({
+      layer: "board",
+      pts: rect(cx, cy, cw, ch, i + sd, 2),
+      fill: i % 3 ? "#f4f6fa" : acc,
+      stock: "sugar",
+      lift: 4,
+      jmp: 0,
+      extra: (w, h) =>
+        `<rect x="${w * 0.36}" y="${h * 0.42}" width="${w * 0.28}" height="14" rx="7" fill="#8b95a6"/><rect x="14" y="14" width="46" height="24" fill="${i % 3 ? acc : "#f2b134"}"/>`,
+    });
+  }
+  // un câble jaune qui court sous le plafond
+  P({
+    layer: "board",
+    pts: curveStrip(
+      [
+        [-400, 120],
+        [100, 150],
+        [520, 112],
+        [980, 148],
+        [1460, 116],
+        [1900, 150],
+        [2380, 120],
+      ],
+      9,
+    ),
+    fill: "#f2b134",
+    lift: 3,
+    jmp: 0,
+    res: 1,
+  });
+  // les mains courantes bleues
+  for (const [hx, hy] of o.rails || [
+    [330, 940],
+    [1240, 940],
+  ]) {
+    for (const dx of [14, 196])
+      P({ pts: rect(hx + dx, hy, 14, 40), fill: "#8b95a6", lift: 2, jmp: 0 });
+    P({ pts: rrect(hx, hy - 12, 224, 24, 12), fill: "#2f5bd3", stock: "sugar", lift: 6, jmp: 0 });
+  }
+  if (!o.hublot) return null;
+  const [wx, wy, wr] = o.hublot;
+  P({
+    layer: "board",
+    pts: oval(wx, wy, wr + 34, wr + 34, 28),
+    smooth: true,
+    fill: "#8b95a6",
+    stock: "sugar",
+    lift: 5,
+    jmp: 0,
+  });
+  P({
+    layer: "board",
+    pts: oval(wx, wy, wr + 8, wr + 8, 28),
+    smooth: true,
+    fill: "#5d6b80",
+    lift: 0,
+    jmp: 0,
+  });
+  const box = clipbox(wx - wr, wy - wr, 2 * wr, 2 * wr, "board", true);
+  P({
+    layer: "board",
+    into: box,
+    pts: rect(wx - wr, wy - wr, 2 * wr, 2 * wr),
+    fill: "#10142e",
+    lift: 0,
+    pad: 0,
+    jmp: 0,
+  });
+  for (let i = 0; i < 9; i++)
+    P({
+      layer: "board",
+      into: box,
+      pts: starPts(
+        wx - wr + rnd(i + 40) * 2 * wr,
+        wy - wr + rnd(i * 3 + 41) * wr * 1.1,
+        7,
+        3,
+        4,
+        i,
+      ),
+      fill: "#fff",
+      lift: 0,
+      jmp: 0,
+      flow: true,
+      anim: (t) => ({ s: 1 + 0.3 * Math.sin(t * 2 + i) }),
+    });
+  terre(wx - wr * 0.2, wy + wr * 1.75, wr * 1.5, {
+    layer: "board",
+    into: box,
+    lift: 0,
+    seed: sd,
+    anim: (t) => ({ r: -t * 4 }),
+  });
+  for (let i = 0; i < 8; i++) {
+    const a = (i / 8) * TAU;
+    P({
+      layer: "board",
+      pts: oval(wx + Math.cos(a) * (wr + 21), wy + Math.sin(a) * (wr + 21), 7, 7, 8),
+      smooth: true,
+      fill: "#5d6b80",
+      lift: 0,
+      jmp: 0,
+    });
+  }
+  return box;
+}
+// contour d'un croissant (les deux pointes vers le bas)
+function croissantPts(x, y, r) {
+  const p = [];
+  for (let i = 0; i <= 10; i++) {
+    const a = Math.PI + (i / 10) * Math.PI;
+    p.push([x + Math.cos(a) * r, y + Math.sin(a) * r * 0.9 + r * 0.45]);
+  }
+  for (let i = 10; i >= 0; i--) {
+    const a = Math.PI + (i / 10) * Math.PI;
+    p.push([x + Math.cos(a) * r * 0.5, y + Math.sin(a) * r * 0.28 + r * 0.6]);
+  }
+  return p;
+}
+// le même personnage sert pour tout le monde (élèves, maîtresse, volontaires…) : sans écusson par défaut
+const personnage = (x, y, o = {}) => astronaute(x, y, { plain: true, ...o });
+
+// --- Pièces de l'épisode 36 (le bateau) ---
+// paquebot vu de côté ; (x, y) = milieu de la ligne de flottaison ; o : s, anim, layer, fumee (faux : sans fumée)
+function paquebot(x, y, o = {}) {
+  const s = o.s ?? 1,
+    base = { layer: o.layer, into: o.into, res: o.res, jmp: o.jmp ?? 0 };
+  const q = (dx, dy) => [x + dx * s, y + dy * s];
+  const R = (dx, dy, w, h, r = 0) =>
+    r
+      ? rrect(x + dx * s, y + dy * s, w * s, h * s, r * s)
+      : rect(x + dx * s, y + dy * s, w * s, h * s);
+  return group({ pivot: [x, y], anim: o.anim, show: o.show, flow: true }, () => {
+    // la fumée des cheminées
+    if (o.fumee !== false)
+      for (let i = 0; i < 4; i++)
+        P({
+          ...base,
+          pts: blob(x + 60 * s, y - 330 * s, 46 * s, 34 * s, 8, i + 2, 0.2),
+          smooth: true,
+          fill: "#f4f1ea",
+          alpha: 0.9,
+          lift: 2,
+          flow: true,
+          anim: (t) => {
+            const u = (((t * 0.35 + i / 4) % 1) + 1) % 1;
+            return { x: (120 * u + (i % 2) * 150 - 40) * s, y: -150 * u * s, s: 0.5 + u, a: 1 - u };
+          },
+        });
+    for (const dx of [-40, 110])
+      P({
+        ...base,
+        pts: [q(dx, -230), q(dx + 14, -320), q(dx + 84, -320), q(dx + 98, -230)],
+        fill: "#d9482f",
+        stock: "sugar",
+        lift: 3,
+        extra: (w, h) => `<rect width="${w}" height="${h * 0.3}" fill="#2a2320"/>`,
+      });
+    // les ponts
+    P({
+      ...base,
+      pts: R(-250, -240, 520, 70, 16),
+      fill: "#fbfcfe",
+      stock: "sugar",
+      lift: 4,
+      extra: (w, h) => {
+        let c = "";
+        for (let i = 0; i < 9; i++)
+          c += `<rect x="${(26 + i * 54) * s}" y="${h * 0.28}" width="${30 * s}" height="${h * 0.4}" rx="${5 * s}" fill="#8fd3ff"/>`;
+        return c;
+      },
+    });
+    P({
+      ...base,
+      pts: R(-360, -180, 760, 80, 16),
+      fill: "#f4f6fa",
+      stock: "sugar",
+      lift: 5,
+      extra: (w, h) => {
+        let c = "";
+        for (let i = 0; i < 13; i++)
+          c += `<rect x="${(30 + i * 55) * s}" y="${h * 0.26}" width="${30 * s}" height="${h * 0.42}" rx="${5 * s}" fill="#8fd3ff"/>`;
+        return c;
+      },
+    });
+    // la coque : blanche, bande rouge, fond bleu marine ; elle descend sous la ligne de flottaison
+    P({
+      ...base,
+      pts: [q(-560, -110), q(600, -110), q(520, 110), q(-480, 110)],
+      smooth: false,
+      fill: "#fbfcfe",
+      stock: "sugar",
+      lift: 7,
+      extra: (w, h) => {
+        let c = `<rect x="0" y="${h * 0.5}" width="${w}" height="${h}" fill="#24345a"/><rect x="0" y="${h * 0.42}" width="${w}" height="${h * 0.09}" fill="#d9482f"/>`;
+        for (let i = 0; i < 16; i++)
+          c += `<circle cx="${(90 + i * 62) * s}" cy="${h * 0.22}" r="${11 * s}" fill="#8fd3ff" stroke="#8b95a6" stroke-width="${3 * s}"/>`;
+        return c;
+      },
+    });
+    P({
+      ...base,
+      pts: [q(430, -110), q(600, -110), q(566, -160)],
+      fill: "#f4f6fa",
+      stock: "sugar",
+      lift: 3,
+    });
+    P({ ...base, pts: R(300, -260, 8, 90), fill: "#8b95a6", lift: 2 });
+    P({
+      ...base,
+      pts: [q(308, -260), q(370, -244), q(308, -228)],
+      fill: "#f2b134",
+      lift: 2,
+      flow: true,
+      pivot: q(308, -244),
+      anim: (t) => ({ sx: 1 + 0.12 * Math.sin(t * 7) }),
+    });
+  });
+}
+// une bande de mer dont le bord ondule (deux poses qui glissent) : mer(layer, y, { fill, alpha, amp, speed, x0, x1, bas })
+function mer(y, o = {}) {
+  const x0 = o.x0 ?? -700,
+    x1 = o.x1 ?? 2620,
+    bas = o.bas ?? 1700;
+  const pts = [];
+  for (let x = x0 - 240; x <= x1 + 240; x += 60)
+    pts.push([x, y + (o.amp ?? 10) * Math.sin((x / 120) * Math.PI)]);
+  pts.push([x1 + 240, bas], [x0 - 240, bas]);
+  return P({
+    layer: o.layer,
+    pts,
+    smooth: false,
+    fill: o.fill || "#2f7fc4",
+    stock: "sugar",
+    alpha: o.alpha,
+    lift: o.lift ?? 3,
+    jmp: 0,
+    res: o.res ?? 1,
+    flow: true,
+    anim: (t) => ({
+      x: ((((t * (o.speed ?? 40)) % 240) + 240) % 240) - 120,
+      y: (o.houle ?? 4) * Math.sin(t * 1.3 + y),
+    }),
+  });
+}
+// flèche de force avec un rebond vivant : force(x, y, longueur, angle, couleur, { w, tin, tout, show, anim })
+function force(x, y, len, deg, fill, o = {}) {
+  return P({
+    layer: o.layer,
+    into: o.into,
+    pts: arrowPts(x, y, len, deg, o.w ?? 40),
+    fill,
+    stock: "sugar",
+    lift: o.lift ?? 8,
+    jmp: o.jmp ?? 0,
+    tin: o.tin,
+    tout: o.tout,
+    to: o.to || [0, 0, 0],
+    from: o.from || [0, deg > 0 ? -60 : 60, 0],
+    snd: o.snd ?? "pop",
+    show: o.show,
+    flow: true,
+    pivot: [x, y],
+    anim: o.anim || ((t) => ({ s: 1 + 0.04 * Math.sin(t * 5 + x) })),
+  });
+}
+
+      // ===== profil.js =====
+/* eslint-disable no-unused-vars -- fragment assemblé par papier/scripts/build.mjs */
+// Décor A : le frigo vu de profil, en coupe, dans la cuisine. L'accroche (froid dedans, chaud derrière), le déménagement
+// de la chaleur (orange) des aliments vers la cuisine, la porte ouverte qui réchauffe la pièce, et les glaçons de la fin.
+const FROID = "#4aa3e6",
+  CHAUD = "#ff8a1f";
+// le circuit du frigo : évaporateur (dedans) → compresseur (en bas) → grille (derrière) → détendeur (en haut) → évaporateur
+const CIRCUIT = curve(
+  [
+    [1090, 210],
+    [1090, 520],
+    [1090, 760],
+    [1100, 880],
+    [1220, 880],
+    [1250, 700],
+    [1250, 220],
+    [1180, 150],
+    [1090, 210],
+  ],
+  10,
+);
+{
+  const S = set("A", [
+    ["board", 0.9],
+    ["world", 1],
+    ["front", 1.14, 2.6],
+  ]);
+  const tBrrr = cue("a-1"),
+    tFroid = cue("a-1", "froid"),
+    tAie = cue("a-1", "Aïe"),
+    tDerriere = cue("a-1", "derrière"),
+    tChaud = cue("a-1", "chaud"),
+    tDis = cue("a-1", "Dis"),
+    G0 = T("g"),
+    B0 = T("b"),
+    tFabrique = cue("b-1", "fabrique"),
+    tPasFroid = cue("b-1", "froid"),
+    tAttrape = cue("b-1", "attrape"),
+    tJette = cue("b-1", "jette"),
+    tCuisine = cue("b-1", "cuisine"),
+    B2 = cue("b-2"),
+    B3 = cue("b-3"),
+    tLiquide = cue("b-3", "liquide"),
+    tTuyau = cue("b-3", "tuyau"),
+    tBoucle = cue("b-3", "boucle"),
+    C0 = T("c"),
+    E0 = T("e"),
+    tOuverte = cue("e-1", "ouverte"),
+    tRafr = cue("e-1", "rafraîchir"),
+    E2 = cue("e-2"),
+    tDevant = cue("e-2", "devant"),
+    tRejetee = cue("e-2", "rejetée"),
+    tMoteur = cue("e-2", "moteur"),
+    tRechauffe = cue("e-2", "réchauffe"),
+    E3 = cue("e-3"),
+    tFerme = cue("e-3", "ferme"),
+    tQuatre = cue("e-4", "quatre"),
+    Z0 = T("z"),
+    tGlacons = cue("z-1", "glaçons"),
+    tFlottent = cue("z-1", "flottent"),
+    Z2 = cue("z-2"),
+    tProch = cue("z-2", "prochaine"),
+    END = SCHED.total;
+  const FX0 = 640,
+    FX1 = 1170,
+    FY0 = 110,
+    FY1 = 960; // la carrosserie
+  // la porte (à gauche) : 0 = fermée, 1 = ouverte
+  const tClose = tFerme + 0.2;
+  const door = (t) => (t < G0 ? EASES.out(lin(t, 0.2, 0.6)) : t < E0 ? 0 : EASES.out(lin(t, tOuverte - 0.5, tOuverte - 0.1)) * (1 - EASES.io(lin(t, tClose, tClose + 0.4))));
+  const tTouch = tAie - 0.1; // la main touche la grille brûlante
+  const room = (t) => E(t, tRejetee, tRechauffe + 0.6) * (1 - E(t, tClose + 0.6, tQuatre + 1)); // la cuisine qui se réchauffe
+  S.ones = (t) => (t > tTouch - 0.4 && t < tTouch + 0.6) || (t > tClose - 0.1 && t < tClose + 0.6) || t < 0.8;
+  S.jump = jumpAt([
+    [tTouch, 0.6],
+    [tClose + 0.38, 0.4],
+  ]);
+  sfx(0.2, "porte", 0.5);
+  sfx(tTouch, "gresille", 0.5);
+  sfx(tTouch, "pop", 0.6);
+  sfx(B3 + 0.3, "ronron", 0.35);
+  sfx(tOuverte - 0.5, "porte", 0.5);
+  sfx(tClose + 0.35, "porte", 0.6);
+  sfx(tGlacons, "glacons", 0.6);
+  S.cam = camKeys([
+    [0, { x: 700, y: 480, z: 1.3 }],
+    [tFroid + 0.6, { x: 760, y: 470, z: 1.4 }, "lin"],
+    [tTouch - 0.1, { x: 1240, y: 480, z: 1.5 }],
+    [tChaud + 0.3, { x: 1250, y: 470, z: 1.58 }, "lin"],
+    [tDis + 0.7, { x: 960, y: 540, z: 1.0 }],
+    [G0, { x: 950, y: 540, z: 1.06 }, "lin"],
+    // b : la chaleur déménage
+    [B0, { x: 900, y: 500, z: 1.2 }, "hold"],
+    [tAttrape, { x: 890, y: 480, z: 1.3 }, "lin"],
+    [tJette + 0.6, { x: 1200, y: 480, z: 1.3 }],
+    [B2, { x: 1210, y: 480, z: 1.34 }, "lin"],
+    [B3 + 0.6, { x: 1060, y: 540, z: 1.2 }],
+    [tBoucle, { x: 1140, y: 540, z: 1.5 }],
+    [C0, { x: 1150, y: 540, z: 1.56 }, "lin"],
+    // e : la porte ouverte
+    [E0, { x: 960, y: 540, z: 1.0 }, "hold"],
+    [E2, { x: 950, y: 540, z: 1.04 }, "lin"],
+    [tDevant, { x: 620, y: 500, z: 1.3 }],
+    [tRejetee + 0.5, { x: 1300, y: 500, z: 1.3 }],
+    [tMoteur + 0.4, { x: 1240, y: 760, z: 1.5 }],
+    [tRechauffe + 0.3, { x: 1500, y: 420, z: 1.3 }],
+    [E3, { x: 1490, y: 420, z: 1.34 }, "lin"],
+    [tClose, { x: 900, y: 520, z: 1.1 }],
+    [Z0, { x: 890, y: 520, z: 1.14 }, "lin"],
+    [Z0 + 0.7, { x: 380, y: 620, z: 1.7 }],
+    [Z2, { x: 390, y: 610, z: 1.8 }, "lin"],
+    [Z2 + 0.8, { x: 960, y: 540, z: 1.0 }],
+    [END, { x: 950, y: 545, z: 1.05 }, "lin"],
+  ]);
+  // --- la cuisine ---
+  P({ layer: "board", pts: rect(-500, -400, 2920, 1880), fill: "#f8e9bf", stock: "sugar", lift: 0, pad: 0, jmp: 0, res: 1, extra: dots("p-dots", 0.25) });
+  P({ layer: "board", pts: band(-500, 2420, 960, 1500, 4, 6, 200), fill: "#c98a4a", stock: "kraft", lift: 3, jmp: 0, res: 1 });
+  fenetre(1420, 110, 330, 380, { layer: "board" });
+  horloge(330, 190, 80, { layer: "board", jmp: 0 });
+  // le plan de travail, à gauche, avec le verre de glaçons de la fin
+  P({ pts: rect(-500, 700, 980, 800, 5, 2), fill: "#3a9d6e", stock: "sugar", lift: 5, jmp: 0, res: 1 });
+  P({ pts: rect(-500, 680, 1000, 34, 2, 2), fill: "#d9a866", stock: "kraft", lift: 7, jmp: 0, res: 1 });
+  const GXX = 380,
+    GYY = 680;
+  P({ pts: rect(GXX - 70, GYY - 150, 140, 110), fill: "#bfe6ff", alpha: 0.85, stock: "sugar", lift: 2, pad: 0, jmp: 0, flow: true, anim: (t) => ({ y: 2 * Math.sin(t * 2.2) }) });
+  for (let i = 0; i < 3; i++)
+    P({
+      pts: rrect(GXX - 58 + i * 40, GYY - 170 + (i % 2) * 6, 40, 40, 8),
+      fill: "#eef8ff",
+      stock: "sugar",
+      lift: 4,
+      jmp: 0,
+      flow: true,
+      anim: (t) => ({ y: 5 * Math.sin(t * 2.4 + i * 2) - 46 * Math.max(0, wob(t, tGlacons + i * 0.06, 2.5, 4)), r: 8 * Math.sin(t * 1.8 + i) + (i - 1) * 6 }),
+      extra: (w, h) => `<path d="M6 8L${w - 10} 6" stroke="#fff" stroke-width="5"/>`,
+    });
+  P({ pts: rect(GXX - 84, GYY - 220, 168, 222), fill: "none", lift: 6, jmp: 0, pad: 20, free: `<path d="M${GXX - 76} ${GYY - 214}L${GXX - 64} ${GYY - 6}H${GXX + 64}L${GXX + 76} ${GYY - 214}" fill="#ffffff" fill-opacity=".18" stroke="#e9f6ff" stroke-width="10" stroke-linejoin="round"/>` });
+  // --- le thermomètre de la cuisine (au mur, à droite) ---
+  const TX = 1840,
+    TY = 180;
+  P({ layer: "board", pts: rrect(TX - 44, TY, 88, 400, 40), fill: "#fbf3dc", stock: "fine", lift: 5, jmp: 0 });
+  const tb = clipbox(TX - 13, TY + 34, 26, 280, "board");
+  P({ layer: "board", into: tb, pts: rect(TX - 13, TY + 34, 26, 280), fill: "#e9eef4", lift: 0, pad: 0, jmp: 0 });
+  P({ layer: "board", into: tb, pts: rect(TX - 13, TY + 34, 26, 300), fill: "#d9482f", lift: 0, pad: 0, jmp: 0, flow: true, anim: (t) => ({ y: 170 - 110 * room(t) + 2 * Math.sin(t * 3) }) });
+  P({ layer: "board", pts: oval(TX, TY + 344, 30, 30, 14), smooth: true, fill: "#d9482f", stock: "sugar", lift: 2, jmp: 0 });
+  // --- le frigo en coupe : la carrosserie, la cuve froide, les clayettes, les aliments ---
+  P({ pts: rrect(FX0, FY0, FX1 - FX0, FY1 - FY0, 30), fill: "#eef2f6", stock: "sugar", lift: 8, jmp: 0, res: 1 });
+  P({ pts: rrect(FX0 + 10, FY0 + 40, FX1 - FX0 - 60, 660, 18), fill: "#dff3ff", stock: "fine", lift: 0, jmp: 0, flow: true, anim: (t) => ({ a: 1 }) });
+  for (const k of [0.3, 0.54, 0.78]) P({ pts: rect(FX0 + 10, FY0 + 40 + 660 * k, FX1 - FX0 - 110, 12), fill: "#aacfe3", lift: 2, jmp: 0 });
+  const FOOD = [
+    [FX0 + 60, 0.3, 76, 150, "#fbfcfe", (w, h) => `<rect x="0" y="${h * 0.4}" width="${w}" height="${h * 0.3}" fill="#4aa3e6"/><rect x="${w * 0.3}" y="0" width="${w * 0.4}" height="16" fill="#2f6f8f"/>`],
+    [FX0 + 190, 0.3, 120, 70, "#ffd84a", null],
+    [FX0 + 70, 0.54, 60, 80, "#fbf8f0", (w, h) => `<rect x="0" y="0" width="${w}" height="16" fill="#d9486e"/>`],
+    [FX0 + 150, 0.54, 60, 80, "#fbf8f0", (w, h) => `<rect x="0" y="0" width="${w}" height="16" fill="#3a9d6e"/>`],
+    [FX0 + 240, 0.54, 110, 90, "#f2812e", null],
+    [FX0 + 80, 0.78, 150, 100, "#e8a24a", (w, h) => `<rect x="0" y="0" width="${w}" height="26" fill="#fbf3dc"/>`],
+    [FX0 + 270, 0.78, 80, 130, "#8cc56a", null],
+  ];
+  FOOD.forEach(([x, k, w, h, fill, extra]) => P({ pts: rrect(x, FY0 + 40 + 660 * k - h, w, h, 12), fill, stock: "sugar", lift: 4, jmp: 0, extra: extra || undefined }));
+  // la plaque froide (l'évaporateur), au fond de la cuve
+  P({ pts: rrect(1066, 190, 50, 560, 20), fill: "#bfe6ff", stock: "sugar", lift: 2, jmp: 0, flow: true, anim: (t) => ({ a: 0.75 + 0.25 * Math.sin(t * 3) }) });
+  // le compartiment du moteur, le compresseur (il ronronne)
+  P({ pts: rect(FX0 + 300, 800, FX1 - FX0 - 300, 160), fill: "#c5ccd8", stock: "sugar", lift: 0, pad: 0, jmp: 0 });
+  P({ pts: [[1030, 940], [1036, 860], [1090, 826], [1150, 860], [1156, 940]], smooth: true, fill: "#2a2f3b", stock: "sugar", lift: 6, jmp: 0, flow: true, pivot: [1093, 940], anim: (t) => ({ x: 2 * Math.sin(t * 46), sy: 1 + 0.02 * Math.sin(t * 23) }) });
+  // la grille noire, derrière : elle est chaude
+  for (let i = 0; i < 9; i++) P({ pts: rect(1196, 230 + i * 56, 110, 12), fill: "#2a2f3b", lift: 3, jmp: 0 });
+  P({ pts: oval(1250, 470, 90, 290, 20), smooth: true, fill: CHAUD, alpha: 0.16, lift: 0, jmp: 0, flow: true, anim: (t) => ({ s: 1 + 0.06 * Math.sin(t * 4) }) });
+  // --- le tuyau du circuit et ce qui circule dedans ---
+  P({ pts: strip(CIRCUIT, 22), fill: "#3a4252", stock: "sugar", lift: 5, jmp: 0, res: 1 });
+  for (let i = 0; i < 16; i++)
+    P({
+      pts: oval(0, 0, 8, 8, 8),
+      smooth: true,
+      fill: "#fbf8f0",
+      lift: 1,
+      jmp: 0,
+      flow: true,
+      anim: (t) => {
+        const u = ((t * 0.13 + i / 16) % 1 + 1) % 1,
+          p = along(CIRCUIT, u);
+        return { x: p[0], y: p[1], s: u > 0.42 && u < 0.86 ? 1.3 : 0.9 };
+      },
+    });
+  // un calque de couleur : bleu là où c'est froid (dedans), orange là où c'est chaud (derrière)
+  for (let i = 0; i < 16; i++)
+    P({
+      pts: oval(0, 0, 5, 5, 8),
+      smooth: true,
+      fill: FROID,
+      lift: 1,
+      jmp: 0,
+      flow: true,
+      anim: (t) => {
+        const u = ((t * 0.13 + i / 16) % 1 + 1) % 1,
+          p = along(CIRCUIT, u);
+        return u > 0.44 && u < 0.86 ? { o: 0 } : { x: p[0], y: p[1] };
+      },
+    });
+  for (let i = 0; i < 16; i++)
+    P({
+      pts: oval(0, 0, 7, 7, 8),
+      smooth: true,
+      fill: CHAUD,
+      lift: 1,
+      jmp: 0,
+      flow: true,
+      anim: (t) => {
+        const u = ((t * 0.13 + i / 16) % 1 + 1) % 1,
+          p = along(CIRCUIT, u);
+        return u > 0.44 && u < 0.86 ? { x: p[0], y: p[1] } : { o: 0 };
+      },
+    });
+  // --- la chaleur (orange) : elle quitte les aliments, file vers la plaque froide, et ressort derrière ---
+  const heatOn = (t) => (t > tAttrape - 0.2 && t < C0) || (t > tDevant - 0.3 && t < tClose + 0.5);
+  FOOD.forEach(([x, k, w, h], i) =>
+    P({
+      pts: curveStrip([[0, 0], [12, -22], [-12, -44], [0, -66]], 11),
+      fill: CHAUD,
+      lift: 6,
+      jmp: 0,
+      flow: true,
+      anim: (t) => {
+        if (!heatOn(t)) return { o: 0 };
+        const u = ((t * 0.55 + i * 0.14) % 1 + 1) % 1,
+          x0 = x + w / 2,
+          y0 = FY0 + 40 + 660 * k - h - 6;
+        return { x: lerp(x0, 1080, EASES.in(u)), y: lerp(y0, y0 - 40, u) + 14 * Math.sin(u * 7 + i), r: 90 * u, a: Math.sin(u * Math.PI), s: 0.9 - 0.3 * u };
+      },
+    }),
+  );
+  for (let i = 0; i < 7; i++)
+    P({
+      pts: curveStrip([[0, 0], [14, -26], [-14, -52], [0, -78]], 13),
+      fill: CHAUD,
+      lift: 6,
+      jmp: 0,
+      flow: true,
+      anim: (t) => {
+        const on = (t > tTouch - 1.2 && t < G0) || (t > tJette - 0.2 && t < C0) || (t > tRejetee - 0.3 && t < tClose + 1);
+        if (!on) return { o: 0 };
+        const u = ((t * 0.5 + i * 0.143) % 1 + 1) % 1;
+        return { x: 1320 + 240 * u + 20 * Math.sin(u * 6 + i), y: 280 + i * 62 - 150 * u, a: Math.sin(u * Math.PI), s: 0.9 + 0.5 * u, r: 20 * Math.sin(u * 5) };
+      },
+    });
+  // le froid qui s'échappe par la porte ouverte (bleu clair)
+  for (let i = 0; i < 5; i++)
+    cloud(0, 0, 90 + (i % 3) * 30, {
+      seed: i + 21,
+      fill: "#e9f6ff",
+      alpha: 0.5,
+      torn: 1,
+      lift: 2,
+      jmp: 0,
+      anim: (t) => {
+        if (door(t) < 0.5) return { o: 0 };
+        const u = ((t * 0.3 + i / 5) % 1 + 1) % 1;
+        return { x: FX0 - 40 - 420 * u, y: 420 + i * 70 + 140 * u * u, a: Math.sin(u * Math.PI) * 0.7, s: 0.6 + 0.6 * u };
+      },
+    });
+  // --- la porte, à gauche : fermée (une tranche épaisse), ouverte (elle bascule vers nous) ---
+  P({ pts: rrect(FX0 - 56, FY0 + 4, 70, 690, 20), fill: "#f4f6fa", stock: "sugar", lift: 9, jmp: 0, show: (t) => door(t) < 0.12, extra: (w, h) => `<rect x="8" y="${h * 0.4}" width="14" height="${h * 0.24}" rx="7" fill="#8b95a6"/>` });
+  // ouverte, elle se présente de face, avec ses balconnets
+  P({
+    pts: rrect(FX0 - 330, FY0 + 4, 290, 690, 22),
+    fill: "#eef2f6",
+    stock: "sugar",
+    lift: 9,
+    jmp: 0,
+    res: 1,
+    flow: true,
+    pivot: [FX0 - 40, FY0 + 350],
+    show: (t) => door(t) >= 0.12,
+    anim: (t) => ({ sx: 0.15 + 0.85 * door(t) }),
+    extra: (w, h) =>
+      `<rect x="18" y="18" width="${w - 36}" height="${h - 36}" rx="14" fill="#dff3ff"/><rect x="18" y="${h * 0.34}" width="${w - 36}" height="70" fill="#f4f6fa"/><rect x="18" y="${h * 0.7}" width="${w - 36}" height="70" fill="#f4f6fa"/><rect x="50" y="${h * 0.34 - 90}" width="50" height="120" rx="10" fill="#3a9d6e"/><rect x="130" y="${h * 0.34 - 60}" width="60" height="90" rx="10" fill="#f2b134"/><rect x="60" y="${h * 0.7 - 80}" width="70" height="110" rx="10" fill="#d9486e"/><rect x="170" y="${h * 0.7 - 110}" width="46" height="140" rx="10" fill="#fbfcfe"/>`,
+  });
+  // --- la main : d'abord dans le froid, puis derrière… aïe ! ---
+  const hand = (flip) => {
+    const k = flip ? -1 : 1;
+    P({ pts: rrect(k > 0 ? -900 : 60, -46, 840, 92, 44), fill: "#f2c9a0", stock: "sugar", lift: 6, jmp: 0, res: 2 });
+    P({ pts: oval(0, 0, 66, 56, 14), smooth: true, fill: "#f2c9a0", stock: "sugar", lift: 7, jmp: 0, res: 2 });
+    for (let f = 0; f < 4; f++) P({ pts: rrect(k > 0 ? 30 : -110, -50 + f * 26, 80, 22, 11), fill: "#f2c9a0", stock: "sugar", lift: 5, jmp: 0, res: 2 });
+    P({ pts: rrect(k > 0 ? -900 : 380, -56, 520, 112, 50), fill: "#d9482f", stock: "sugar", lift: 8, jmp: 0, res: 1.5 });
+  };
+  group({ pivot: [0, 0], flow: true, show: (t) => t < G0, anim: (t) => ({ x: lerp(-200, FX0 + 250, EASES.out(lin(t, 0.5, 1.3))) - 500 * E(t, tAie - 0.9, tAie - 0.4), y: 380 + 4 * Math.sin(t * 2) + 3 * Math.sin(t * 50) * E(t, tBrrr, tBrrr + 0.2) * (1 - E(t, tFroid + 0.6, tFroid + 1)), r: -4 }) }, () => hand(false));
+  group({ pivot: [0, 0], flow: true, show: (t) => t > tAie - 0.8 && t < G0, anim: (t) => ({ x: lerp(2300, 1340, EASES.out(lin(t, tAie - 0.7, tTouch))) + 260 * EASES.out(lin(t, tTouch, tTouch + 0.2)) - 40 * Math.max(0, wob(t, tTouch + 0.2, 4, 5)), y: 430 - 60 * Math.max(0, wob(t, tTouch, 3, 5)), r: 5 + 12 * Math.max(0, wob(t, tTouch, 4, 5)) }) }, () => hand(true));
+  P({ pts: starPts(1330, 430, 110, 50, 10, 0.2), fill: CHAUD, stock: "sugar", lift: 10, jmp: 0, tin: tTouch, tout: tTouch + 0.5, to: [0, 0, 30], snd: false });
+  onomato("BRRR !", tBrrr + 0.02, 130, 150, { size: 130, dur: 1.0, k: 2, fill: "#8fd3ff" });
+  onomato("AÏE !", tTouch + 0.03, 1360, 150, { size: 130, dur: 1.0, k: 1 });
+  // --- « il ne fabrique pas de froid » : le flocon barré ---
+  P({ layer: "fixed", res: 1, pts: oval(330, 300, 130, 130, 28), smooth: true, fill: "#fbf8f0", stock: "fine", lift: 10, jmp: 0, tin: tFabrique - 0.1, tout: tAttrape - 0.1, to: [-200, 0, -10], from: [-200, 0, -10], snd: "pop", over: (w, h) => `<g transform="translate(${w / 2} ${h / 2})" stroke="${FROID}" stroke-width="14" stroke-linecap="round"><path d="M0 -84V84M-73 -42L73 42M73 -42L-73 42"/></g>` });
+  verdict(430, 210, false, { layer: "fixed", res: 1, r: 54, tin: tPasFroid, tout: tAttrape - 0.1, to: [-200, 0, -10], jmp: 0 });
+  // --- « il déménage la chaleur ? » : un petit camion orange fait le tour du circuit ---
+  group(
+    {
+      pivot: [0, 0],
+      flow: true,
+      show: (t) => t > B2 - 0.1 && t < tLiquide + 0.4,
+      anim: (t) => {
+        const u = lin(t, B2, tLiquide + 0.3) * 0.95,
+          p = along(CIRCUIT, u);
+        return { x: p[0], y: p[1], r: p[2], s: Math.min(1, (t - B2 + 0.1) * 5) };
+      },
+    },
+    () => {
+      P({ pts: rrect(-46, -34, 64, 50, 8), fill: CHAUD, stock: "sugar", lift: 8, jmp: 0 });
+      P({ pts: rrect(18, -20, 34, 36, 8), fill: "#fbf8f0", stock: "sugar", lift: 8, jmp: 0 });
+      for (const dx of [-28, 28]) P({ pts: oval(dx, 20, 12, 12, 10), smooth: true, fill: INK, lift: 9, jmp: 0 });
+    },
+  );
+  // --- la fin de la scène e : l'afficheur « 4° » sur la porte refermée ---
+  P({ pts: rrect(FX0 - 150, 250, 170, 110, 18), fill: "#2a2f3b", stock: "sugar", lift: 11, jmp: 0, tin: tQuatre - 0.2, from: [-120, 0, -8], snd: "chime", rot: -3, over: (w, h) => `<text x="${w / 2}" y="${h / 2 + 24}" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="68" fill="#8cf0a0">4 °C</text>` });
+  label(110, 930, "il attrape la chaleur des aliments…", { tin: tAttrape + 0.2, tout: tJette - 0.1, fs: 54 });
+  label(700, 930, "…et la rejette dans la cuisine", { tin: tJette + 0.2, tout: B2 + 0.2, fs: 54 });
+  label(110, 60, "un liquide dans un tuyau en boucle", { tin: tTuyau, tout: C0 - 0.15, fs: 54, rot: -1.5 });
+  label(110, 930, "porte ouverte : la cuisine se réchauffe !", { tin: tRechauffe - 0.2, tout: E3 + 0.6, fs: 52 });
+  label(250, 60, "La prochaine fois : pourquoi la glace flotte ?", { tin: tProch + 0.2, fs: 52, rot: -1.5, from: [0, -90, -4] });
+}
+
+      // ===== circuit.js =====
+/* eslint-disable no-unused-vars -- fragment assemblé par papier/scripts/build.mjs */
+// Décor C : le doigt mouillé sur lequel on souffle (l'eau s'évapore et emporte la chaleur de la peau), puis le tuyau du
+// frigo en gros plan : le liquide s'y évapore et aspire la chaleur du lait, du beurre, des yaourts.
+// Décor D : le grand schéma de la boucle : évaporateur (dedans) → compresseur → grille (derrière) → détendeur.
+{
+  const S = set("C", [
+    ["board", 0.9],
+    ["world", 1],
+    ["front", 1.14, 2.6],
+  ]);
+  const C0 = T("c"),
+    tMouille = cue("c-1", "Mouille"),
+    tSouffle = cue("c-1", "souffle"),
+    tFroid = cue("c-1", "froid"),
+    tEvap = cue("c-1", "s'évaporant"),
+    tEmporte = cue("c-1", "emporte"),
+    tPeau = cue("c-1", "peau"),
+    C2 = cue("c-2"),
+    tPareil = cue("c-2", "pareil"),
+    tLiquide = cue("c-2", "liquide"),
+    tAspire = cue("c-2", "aspire"),
+    tLait = cue("c-2", "lait"),
+    tBeurre = cue("c-2", "beurre"),
+    tYaourts = cue("c-2", "yaourts"),
+    D0 = T("d");
+  const SKIN = "#f2c9a0";
+  const FXX = 560,
+    TIP = 300; // le doigt : son axe, et le haut du bout du doigt
+  const wet = (t) => E(t, tMouille + 0.1, tMouille + 0.5);
+  const blow = (t) => E(t, tSouffle - 0.1, tSouffle + 0.2) * (1 - E(t, C2 - 0.2, C2 + 0.3));
+  const cold = (t) => E(t, tSouffle + 0.3, tFroid + 0.4);
+  S.ones = (t) => t > tMouille - 0.2 && t < tMouille + 0.7;
+  sfx(tMouille + 0.1, "goutte", 0.6);
+  sfx(tSouffle, "souffle", 0.6);
+  sfx(tEvap, "souffle", 0.4);
+  sfx(tAspire, "gonfle", 0.4);
+  S.cam = camKeys([
+    [C0, { x: 640, y: 560, z: 1.1 }],
+    [tMouille + 0.5, { x: 600, y: 520, z: 1.2 }],
+    [tSouffle, { x: 600, y: 440, z: 1.5 }],
+    [tEvap, { x: 620, y: 420, z: 1.6 }, "lin"],
+    [tPeau + 0.4, { x: 700, y: 400, z: 1.7 }, "lin"],
+    [C2 + 0.8, { x: 1380, y: 520, z: 1.1 }],
+    [tAspire, { x: 1390, y: 510, z: 1.16 }, "lin"],
+    [tLait, { x: 1400, y: 600, z: 1.3 }],
+    [D0, { x: 1410, y: 590, z: 1.38 }, "lin"],
+  ]);
+  P({ layer: "board", pts: rect(-500, -400, 2920, 1880), fill: "#2f6f8f", stock: "sugar", lift: 0, pad: 0, jmp: 0, res: 1, extra: dots("p-dots", 0.18) });
+  P({ layer: "board", pts: oval(600, 520, 560, 520, 40), smooth: true, fill: "#3f86a8", alpha: 0.7, lift: 0, jmp: 0, res: 0.6 });
+  // --- le verre d'eau où l'on trempe le doigt ---
+  P({ pts: rect(130, 700, 220, 200), fill: "#8fd3ff", stock: "sugar", lift: 2, pad: 0, jmp: 0, flow: true, anim: (t) => ({ y: 3 * Math.sin(t * 2.3) + 10 * Math.max(0, wob(t, tMouille + 0.1, 3, 4)) }) });
+  P({ pts: rect(110, 610, 260, 310), fill: "none", lift: 6, jmp: 0, pad: 20, free: `<path d="M120 616L138 908H342L360 616" fill="#ffffff" fill-opacity=".16" stroke="#e9f6ff" stroke-width="12" stroke-linejoin="round"/>` });
+  // --- la main : un index dressé ; elle plonge dans le verre, puis se présente au souffle ---
+  const dip = (t) => E(t, tMouille - 0.3, tMouille + 0.1) * (1 - E(t, tMouille + 0.3, tMouille + 0.8));
+  group({ pivot: [FXX, 700], flow: true, anim: (t) => ({ x: -320 * dip(t), y: 330 * dip(t) + 5 * Math.sin(t * 1.5), r: -150 * dip(t) + 2 * Math.sin(t * 0.9) }) }, () => {
+    P({ pts: rrect(FXX - 210, 760, 420, 700, 110), fill: SKIN, stock: "sugar", lift: 5, jmp: 0, res: 1.6 });
+    for (let k = 0; k < 3; k++) P({ pts: rrect(FXX + 30 + k * 62, 690, 60, 170, 30), fill: "#e0a878", stock: "sugar", lift: 6, jmp: 0 });
+    P({ pts: rrect(FXX - 190, 720, 76, 190, 36), fill: SKIN, stock: "sugar", lift: 4, jmp: 0, rot: -28, pivot: [FXX - 150, 880] });
+    P({ pts: rrect(FXX - 62, TIP, 124, 600, 60), fill: SKIN, stock: "sugar", lift: 8, jmp: 0, res: 2.4 });
+    // la peau qui refroidit (un voile bleu), l'ongle
+    P({ pts: rrect(FXX - 62, TIP, 124, 260, 60), fill: "#8fd3ff", lift: 0, jmp: 0, res: 2.4, flow: true, anim: (t) => { const a = 0.55 * cold(t); return a < 0.02 ? { o: 0 } : { a }; } });
+    P({ pts: rrect(FXX - 36, TIP + 14, 72, 84, 30), fill: "#fbe3d0", stock: "fine", lift: 0, jmp: 0, res: 2.4 });
+    // la pellicule d'eau et ses gouttes
+    P({ pts: rrect(FXX - 70, TIP - 8, 140, 250, 66), fill: "#4aa3e6", alpha: 0.5, lift: 2, jmp: 0, res: 2.4, flow: true, pivot: [FXX, TIP + 240], anim: (t) => { const w = wet(t) * (1 - 0.8 * E(t, tEvap, C2)); return w < 0.03 ? { o: 0 } : { a: w, sy: 0.4 + 0.6 * w }; } });
+    for (let i = 0; i < 5; i++) bouleEau(FXX - 44 + i * 22, TIP + 60 + (i % 2) * 70, 10 - (i % 2) * 3, { res: 2.4, show: (t) => wet(t) > 0.5 && t < tEvap + 0.4 + i * 0.5 });
+  });
+  // le souffle : des traits blancs qui arrivent de la gauche
+  for (let i = 0; i < 6; i++)
+    P({
+      pts: rrect(0, 0, 190, 9, 4),
+      fill: "#ffffff",
+      alpha: 0.8,
+      lift: 0,
+      jmp: 0,
+      flow: true,
+      anim: (t) => {
+        const b = blow(t);
+        if (b < 0.1) return { o: 0 };
+        const u = ((t * 1.6 + i * 0.17) % 1 + 1) % 1;
+        return { x: -60 + 760 * u, y: TIP + 10 + i * 44 + 10 * Math.sin(u * 7 + i), a: b * Math.sin(u * Math.PI) * 0.8 };
+      },
+    });
+  // l'eau s'évapore : de petits nuages partent vers la droite, chacun emporte un peu de chaleur (orange)
+  for (let i = 0; i < 7; i++)
+    group(
+      {
+        pivot: [0, 0],
+        flow: true,
+        anim: (t) => {
+          if (t < tEvap - 0.3 || t > C2 + 0.6) return { o: 0 };
+          const u = ((t * 0.42 + i / 7) % 1 + 1) % 1;
+          return { x: FXX + 40 + 520 * u, y: TIP + 40 + (i % 4) * 50 - 150 * u + 16 * Math.sin(u * 6 + i), s: 0.5 + 0.7 * u, a: Math.sin(u * Math.PI) };
+        },
+      },
+      () => {
+        P({ pts: blob(0, 0, 40, 28, 8, i + 3, 0.2), smooth: true, fill: "#e9f6ff", lift: 4, jmp: 0 });
+        P({ pts: curveStrip([[-6, 12], [4, 0], [-4, -12], [6, -24]], 8), fill: CHAUD, lift: 5, jmp: 0 });
+      },
+    );
+  // le petit thermomètre de la peau, qui descend
+  const TX = 250,
+    TY = 180;
+  const tg = { tin: tFroid - 0.3, tout: C2 + 0.2, to: [-200, 0, -10], from: [-200, 0, -10], jmp: 0 };
+  P({ ...tg, pts: rrect(TX - 40, TY, 80, 340, 36), fill: "#fbf3dc", stock: "fine", lift: 8, snd: "pop", rot: -3 });
+  const tb = clipbox(TX - 12, TY + 30, 24, 230, "world");
+  const inT = (t) => t > tFroid - 0.2 && t < C2 + 0.2;
+  P({ into: tb, pts: rect(TX - 12, TY + 30, 24, 230), fill: "#e9eef4", lift: 0, pad: 0, jmp: 0, show: inT });
+  P({ into: tb, pts: rect(TX - 12, TY + 30, 24, 250), fill: "#d9482f", lift: 0, pad: 0, jmp: 0, flow: true, show: inT, anim: (t) => ({ y: 40 + 130 * E(t, tFroid - 0.1, tPeau) }) });
+  P({ ...tg, snd: false, pts: oval(TX, TY + 290, 28, 28, 14), smooth: true, fill: "#d9482f", stock: "sugar", lift: 2 });
+  // --- à droite : le tuyau du frigo en gros plan, et les aliments dont il aspire la chaleur ---
+  const PX0 = 1020,
+    PX1 = 1820,
+    PYY = 330;
+  P({ pts: rect(PX0 - 60, 110, PX1 - PX0 + 120, 800, 4, 3), fill: "#dff3ff", stock: "fine", lift: 5, jmp: 0, rot: 1 });
+  P({ pts: rrect(PX0, PYY - 70, PX1 - PX0, 140, 60), fill: "#3a4252", stock: "sugar", lift: 6, jmp: 0 });
+  P({ pts: rrect(PX0 + 24, PYY - 46, PX1 - PX0 - 48, 92, 44), fill: "#cfe9f7", stock: "fine", lift: 0, jmp: 0 });
+  // dans le tuyau : des gouttes de liquide (bleu) à gauche, qui deviennent des bulles de gaz chargées de chaleur à droite
+  for (let i = 0; i < 9; i++) {
+    const pos = (t) => ((t * 0.16 + i / 9) % 1 + 1) % 1;
+    P({ pts: oval(0, 0, 17, 17, 12), smooth: true, fill: FROID, stock: "sugar", lift: 2, jmp: 0, flow: true, anim: (t) => { const u = pos(t); return u > 0.5 ? { o: 0 } : { x: PX0 + 50 + (PX1 - PX0 - 100) * u, y: PYY + 14 * Math.sin(u * 20 + i), s: 1 - 0.4 * lin(u, 0.35, 0.5) }; } });
+    P({ pts: oval(0, 0, 26, 26, 14), smooth: true, fill: "#fbf8f0", lift: 2, jmp: 0, flow: true, anim: (t) => { const u = pos(t); return u < 0.45 ? { o: 0 } : { x: PX0 + 50 + (PX1 - PX0 - 100) * u, y: PYY + 14 * Math.sin(u * 20 + i), s: 0.5 + 0.7 * lin(u, 0.45, 0.7) }; }, extra: (w, h) => `<circle cx="${w / 2}" cy="${h / 2}" r="${w * 0.24}" fill="${CHAUD}"/>` });
+  }
+  // le lait, le beurre, les yaourts : leur chaleur monte vers le tuyau
+  const items = [
+    [PX0 + 150, tLait, (x, y) => P({ pts: rrect(x - 50, y - 200, 100, 200, 14), fill: "#fbfcfe", stock: "sugar", lift: 6, jmp: 0, tin: tPareil, from: [0, 100, 0], snd: "pop", extra: (w, h) => `<rect x="0" y="${h * 0.4}" width="${w}" height="${h * 0.3}" fill="#4aa3e6"/><rect x="${w * 0.3}" y="0" width="${w * 0.4}" height="20" fill="#2f6f8f"/>` })],
+    [PX0 + 400, tBeurre, (x, y) => P({ pts: rrect(x - 90, y - 90, 180, 90, 12), fill: "#ffd84a", stock: "sugar", lift: 6, jmp: 0, tin: tPareil + 0.2, from: [0, 100, 0], snd: "pop", extra: (w, h) => `<rect x="0" y="0" width="${w * 0.4}" height="${h}" fill="#fbf3dc"/>` })],
+    [PX0 + 650, tYaourts, (x, y) => [0, 1].forEach((k) => P({ pts: [[x - 80 + k * 90, y - 110], [x - 6 + k * 90, y - 110], [x - 18 + k * 90, y], [x - 68 + k * 90, y]], fill: "#fbf8f0", stock: "sugar", lift: 6, jmp: 0, tin: tPareil + 0.4 + k * 0.1, from: [0, 100, 0], snd: k ? false : "pop", extra: (w, h) => `<rect x="0" y="0" width="${w}" height="20" fill="${k ? "#3a9d6e" : "#d9486e"}"/>` }))],
+  ];
+  items.forEach(([x, t0, draw], n) => {
+    draw(x, 840);
+    for (let i = 0; i < 3; i++)
+      P({
+        pts: curveStrip([[0, 0], [12, -22], [-12, -44], [0, -66]], 11),
+        fill: CHAUD,
+        lift: 7,
+        jmp: 0,
+        flow: true,
+        anim: (t) => {
+          if (t < tAspire - 0.2) return { o: 0 };
+          const u = ((t * 0.6 + i / 3 + n * 0.2) % 1 + 1) % 1;
+          return { x: x + (i - 1) * 40 + 12 * Math.sin(u * 7 + i), y: 600 - (600 - PYY - 60) * u, a: Math.sin(u * Math.PI), s: 1 - 0.3 * u };
+        },
+      });
+  });
+  label(110, 930, "l'eau s'évapore… et emporte la chaleur", { tin: tEmporte - 0.2, tout: C2 + 0.3, fs: 54 });
+  label(960, 20, "le liquide s'évapore dans le tuyau", { tin: tLiquide + 0.4, tout: tAspire + 0.3, fs: 50, rot: 1.5 });
+  label(560, 930, "il aspire la chaleur des aliments", { tin: tLait - 0.2, tout: D0 - 0.15, fs: 54 });
+}
+{
+  const S = set("D", [
+    ["board", 0.9],
+    ["world", 1],
+    ["front", 1.14, 2.6],
+  ]);
+  const D0 = T("d"),
+    tGaz = cue("d-1", "gaz"),
+    tCharge = cue("d-1", "chargé"),
+    tMoteur = cue("d-1", "moteur"),
+    tCompr = cue("d-1", "compresseur"),
+    tEcrase = cue("d-1", "l'écrase"),
+    tRonron = cue("d-1", "ronronner"),
+    D2 = cue("d-2"),
+    tBrulant = cue("d-2", "brûlant"),
+    tGrille = cue("d-2", "grille"),
+    tDonne = cue("d-2", "donne"),
+    tCuisine = cue("d-2", "cuisine"),
+    D3 = cue("d-3"),
+    tChaud = cue("d-3", "chaud"),
+    D4 = cue("d-4"),
+    tLiquide = cue("d-4", "liquide"),
+    tRetourne = cue("d-4", "retourne"),
+    tBoucle = cue("d-4", "boucle"),
+    tJour = cue("d-4", "jour"),
+    E0 = T("e");
+  // la boucle : un grand rectangle aux coins ronds, parcouru dans le sens des aiguilles d'une montre en partant du haut à gauche
+  const X0 = 420,
+    X1 = 1500,
+    Y0 = 250,
+    Y1 = 830;
+  const LOOP = curve(
+    [
+      [X0, Y0 + 60],
+      [X0, (Y0 + Y1) / 2],
+      [X0, Y1 - 60],
+      [X0 + 60, Y1],
+      [(X0 + X1) / 2, Y1],
+      [X1 - 60, Y1],
+      [X1, Y1 - 60],
+      [X1, (Y0 + Y1) / 2],
+      [X1, Y0 + 60],
+      [X1 - 60, Y0],
+      [(X0 + X1) / 2, Y0],
+      [X0 + 60, Y0],
+      [X0, Y0 + 60],
+    ],
+    8,
+  );
+  // repères le long de la boucle : 0–0.22 dedans (évaporateur), 0.36 compresseur, 0.5–0.72 grille, 0.86 détendeur
+  const pump = (t) => (t > tCompr - 0.3 ? Math.abs(Math.sin(t * 7)) : 0);
+  S.ones = (t) => t > tEcrase - 0.2 && t < tEcrase + 0.8;
+  S.jump = jumpAt([[tEcrase + 0.1, 0.4]]);
+  sfx(tCompr, "ronron", 0.5);
+  sfx(tRonron - 0.3, "ronron", 0.6);
+  sfx(tBrulant, "gresille", 0.4);
+  sfx(tChaud, "pop", 0.5);
+  sfx(tLiquide, "goutte", 0.5);
+  S.cam = camKeys([
+    [D0, { x: 760, y: 600, z: 1.3 }],
+    [tMoteur, { x: 740, y: 640, z: 1.4 }, "lin"],
+    [tCompr + 0.3, { x: 960, y: 760, z: 1.6 }],
+    [D2, { x: 970, y: 750, z: 1.66 }, "lin"],
+    [tBrulant + 0.3, { x: 1260, y: 720, z: 1.5 }],
+    [tGrille + 0.5, { x: 1440, y: 540, z: 1.4 }],
+    [D3, { x: 1450, y: 530, z: 1.46 }, "lin"],
+    [D4, { x: 1440, y: 440, z: 1.4 }, "lin"],
+    [tLiquide + 0.6, { x: 1000, y: 330, z: 1.5 }],
+    [tRetourne + 0.3, { x: 700, y: 400, z: 1.4 }],
+    [tBoucle + 0.3, { x: 960, y: 540, z: 0.98 }],
+    [E0, { x: 960, y: 540, z: 1.04 }, "lin"],
+  ]);
+  // --- le plan : papier bleu quadrillé, la zone froide (dedans) à gauche, la zone chaude (derrière) à droite ---
+  P({ layer: "board", pts: rect(-500, -400, 2920, 1880), fill: "#24345a", stock: "sugar", lift: 0, pad: 0, jmp: 0, res: 1, extra: (w, h) => `<rect width="${w}" height="${h}" fill="url(#p-grid)" opacity=".25"/>` });
+  P({ pts: rrect(170, 150, 520, 790, 40), fill: "#dff3ff", stock: "fine", lift: 4, jmp: 0, rot: -1 });
+  P({ pts: rrect(1240, 150, 540, 790, 40), fill: "#fbe3c4", stock: "fine", lift: 4, jmp: 0, rot: 1 });
+  // de petits pictos pour situer : des aliments dedans, la fenêtre de la cuisine dehors
+  P({ pts: rrect(210, 700, 70, 150, 12), fill: "#fbfcfe", stock: "sugar", lift: 3, jmp: 0, extra: (w, h) => `<rect x="0" y="${h * 0.4}" width="${w}" height="${h * 0.3}" fill="#4aa3e6"/>` });
+  P({ pts: rrect(300, 780, 120, 70, 10), fill: "#ffd84a", stock: "sugar", lift: 3, jmp: 0 });
+  P({ pts: rect(1600, 200, 150, 170, 4, 2), fill: "#fbf8f0", lift: 3, jmp: 0, extra: (w, h) => `<rect x="12" y="12" width="${w - 24}" height="${h - 24}" fill="#bfe6ff"/><path d="M${w / 2} 12V${h - 12}M12 ${h / 2}H${w - 12}" stroke="#fbf8f0" stroke-width="8"/>` });
+  // --- le tuyau ---
+  P({ pts: strip(LOOP, 44), fill: "#3a4252", stock: "sugar", lift: 6, jmp: 0, res: 1 });
+  P({ pts: strip(LOOP, 26), fill: "#16203c", lift: 0, jmp: 0, res: 1 });
+  // l'évaporateur : des ailettes bleues le long du côté gauche
+  for (let i = 0; i < 7; i++) P({ pts: rrect(X0 - 70, Y0 + 90 + i * 58, 140, 16, 8), fill: "#8fd3ff", stock: "sugar", lift: 3, jmp: 0, flow: true, anim: (t) => ({ a: 0.7 + 0.3 * Math.sin(t * 3 + i) }) });
+  // la grille : des ailettes noires le long du côté droit, et la chaleur qui s'en va
+  for (let i = 0; i < 7; i++) P({ pts: rrect(X1 - 80, Y0 + 90 + i * 58, 160, 16, 8), fill: "#2a2f3b", stock: "sugar", lift: 3, jmp: 0 });
+  for (let i = 0; i < 6; i++)
+    P({
+      pts: curveStrip([[0, 0], [14, -26], [-14, -52], [0, -78]], 13),
+      fill: CHAUD,
+      lift: 7,
+      jmp: 0,
+      flow: true,
+      anim: (t) => {
+        if (t < tBrulant) return { o: 0 };
+        const u = ((t * 0.5 + i / 6) % 1 + 1) % 1;
+        return { x: X1 + 90 + 190 * u + 16 * Math.sin(u * 6 + i), y: Y0 + 160 + i * 68 - 110 * u, a: Math.sin(u * Math.PI), s: 0.9 + 0.5 * u, r: 70 };
+      },
+    });
+  // le compresseur : un gros moteur en bas, avec son piston qui écrase le gaz
+  const KX = (X0 + X1) / 2,
+    KY = Y1;
+  P({ pts: rrect(KX - 170, KY - 80, 340, 160, 50), fill: "#2a2f3b", stock: "sugar", lift: 9, jmp: 0, flow: true, pivot: [KX, KY], anim: (t) => ({ x: 2.5 * Math.sin(t * 44) * (t > tCompr - 0.3 ? 1 : 0), sy: 1 + 0.03 * pump(t) }) });
+  P({ pts: rrect(KX - 130, KY - 44, 260, 88, 30), fill: "#5d6b80", stock: "sugar", lift: 0, jmp: 0 });
+  P({ pts: rrect(KX - 120, KY - 34, 90, 68, 14), fill: "#f2b134", stock: "sugar", lift: 2, jmp: 0, flow: true, anim: (t) => ({ x: 130 * pump(t) }) });
+  P({ pts: rect(KX - 220, KY - 8, 110, 16), fill: "#8b95a6", lift: 1, jmp: 0, flow: true, anim: (t) => ({ x: 130 * pump(t) }) });
+  // le détendeur : un rétrécissement, en haut
+  const VX = (X0 + X1) / 2,
+    VY = Y0;
+  P({ pts: [[VX - 110, VY - 44], [VX - 30, VY - 14], [VX + 30, VY - 14], [VX + 110, VY - 44], [VX + 110, VY + 44], [VX + 30, VY + 14], [VX - 30, VY + 14], [VX - 110, VY + 44]], fill: "#8b95a6", stock: "sugar", lift: 9, jmp: 0 });
+  // --- ce qui circule : 30 grains, dont l'allure change selon l'endroit ---
+  for (let i = 0; i < 30; i++) {
+    const pos = (t) => ((t * 0.075 + i / 30) % 1 + 1) % 1;
+    const at = (t) => along(LOOP, pos(t));
+    // liquide froid (bleu) : du détendeur au milieu de l'évaporateur
+    P({ pts: oval(0, 0, 9, 9, 8), smooth: true, fill: FROID, lift: 1, jmp: 0, flow: true, anim: (t) => { const u = pos(t); if (u > 0.12 && u < 0.66) return { o: 0 }; const p = at(t); return { x: p[0], y: p[1], s: u > 0.86 || u < 0.12 ? 0.9 : 1.1 }; } });
+    // gaz chargé de chaleur (bulle claire au cœur orange) : de l'évaporateur au compresseur
+    P({ pts: oval(0, 0, 12, 12, 10), smooth: true, fill: "#fbf8f0", lift: 1, jmp: 0, flow: true, anim: (t) => { const u = pos(t); if (u < 0.08 || u > 0.37) return { o: 0 }; const p = at(t); return { x: p[0], y: p[1], s: 0.5 + 0.6 * lin(u, 0.08, 0.2) }; }, extra: (w, h) => `<circle cx="${w / 2}" cy="${h / 2}" r="${w * 0.22}" fill="${CHAUD}"/>` });
+    // gaz écrasé, brûlant (rouge) : du compresseur à la grille, où il refroidit
+    P({ pts: oval(0, 0, 10, 10, 10), smooth: true, fill: "#e4572e", lift: 1, jmp: 0, flow: true, anim: (t) => { const u = pos(t); if (u < 0.36 || u > 0.7) return { o: 0 }; const p = at(t); return { x: p[0] + 2 * Math.sin(t * 40 + i), y: p[1] + 2 * Math.cos(t * 37 + i), s: 1.1 - 0.4 * lin(u, 0.55, 0.7), a: 1 - 0.6 * lin(u, 0.6, 0.7) }; } });
+  }
+  // --- « c'est lui que tu entends ronronner » ---
+  letters("RRRR", 720, 930, { layer: "fixed", size: 90, tin: tRonron - 0.3, tout: D2 + 0.1, to: [0, 80, 12], dt: 0.07, jmp: 0, snd: false });
+  // « voilà pourquoi c'est chaud derrière » : la main revient toucher la grille
+  P({ pts: starPts(X1 + 130, (Y0 + Y1) / 2, 90, 42, 10, 0.2), fill: CHAUD, stock: "sugar", lift: 10, jmp: 0, tin: tChaud, tout: tChaud + 0.6, to: [0, 0, 30], snd: false });
+  group({ pivot: [0, 0], flow: true, show: (t) => t > D3 - 0.2 && t < D4, anim: (t) => ({ x: lerp(2400, X1 + 150, EASES.out(lin(t, D3 - 0.2, tChaud))) + 200 * EASES.out(lin(t, tChaud, tChaud + 0.2)), y: (Y0 + Y1) / 2 - 40 * Math.max(0, wob(t, tChaud, 3, 5)), r: 4 }) }, () => {
+    P({ pts: rrect(60, -44, 800, 88, 42), fill: "#f2c9a0", stock: "sugar", lift: 6, jmp: 0 });
+    P({ pts: oval(0, 0, 62, 54, 14), smooth: true, fill: "#f2c9a0", stock: "sugar", lift: 7, jmp: 0 });
+    for (let f = 0; f < 4; f++) P({ pts: rrect(-106, -48 + f * 25, 78, 21, 10), fill: "#f2c9a0", stock: "sugar", lift: 5, jmp: 0 });
+  });
+  // « jour et nuit » : le soleil et la lune tournent au milieu de la boucle
+  group({ pivot: [960, 540], flow: true, show: (t) => t > tBoucle, anim: (t) => ({ r: (t - tBoucle) * 150, s: EASES.back(lin(t, tBoucle, tBoucle + 0.4)) }) }, () => {
+    P({ pts: starPts(960, 440, 70, 48, 10, 0), fill: "#ffd84a", stock: "sugar", lift: 6, jmp: 0 });
+    P({ pts: oval(960, 640, 50, 50, 20), smooth: true, fill: "#fdf1c4", stock: "sugar", lift: 6, jmp: 0, extra: (w, h) => `<circle cx="${w * 0.7}" cy="${h * 0.36}" r="${w * 0.4}" fill="#24345a"/>` });
+  });
+  label(110, 60, "un gaz chargé de chaleur", { tin: tCharge, tout: tMoteur - 0.1, fs: 54 });
+  label(110, 930, "le compresseur l'écrase", { tin: tCompr + 0.2, tout: tRonron - 0.5, fs: 56 });
+  label(110, 60, "écrasé, le gaz devient brûlant", { tin: tBrulant - 0.3, tout: tGrille - 0.1, fs: 52 });
+  label(110, 930, "la grille donne la chaleur à la cuisine", { tin: tDonne, tout: D3 + 0.9, fs: 52 });
+  label(110, 930, "refroidi, il redevient liquide", { tin: tLiquide - 0.3, tout: tRetourne + 0.3, fs: 54 });
+  label(640, 30, "et la boucle recommence", { tin: tBoucle + 0.2, tout: E0 - 0.15, fs: 56, rot: -1.5 });
+}
+
+      // ===== film.js =====
+/* eslint-disable no-unused-vars -- fragment assemblé par papier/scripts/build.mjs */
+// Le générique, puis le montage : quel décor à quel moment, et comment on y arrive.
+generique("G", T("g"), T("b"));
+pastille(T("b") + 0.5);
+const SHOTS = [
+  { set: "A", at: 0 },
+  { set: "G", at: T("g"), tr: "whip" },
+  { set: "A", at: T("b"), tr: "whip" },
+  { set: "C", at: T("c"), tr: "whip" },
+  { set: "D", at: T("d"), tr: "whip" },
+  { set: "A", at: T("e"), tr: "whipL" },
+];
+
+      // ===== @run.js =====
+// Dessin image par image : on place chaque papier et son ombre selon le temps du film.
+// L'épisode fournit SHOTS = [{ set: "A", at: début, tr: "cut" | "whip" | "whipL" | "up" | "down" }, …] (dans l'ordre du temps).
+{
+  const WHIP = 0.17; // demi-durée d'un passage filé
+  const sets = document.getElementById("sets");
+  const POP = [1, 0.42, -0.08, 0];
+  const OUT = [0.1, 0.45, 1];
+  const DIRS = { whip: [1, 0], whipL: [-1, 0], up: [0, -1], down: [0, 1] };
+  let frameJump = 0;
+  const gval = (g, t, st) => {
+    if (g._t !== t) {
+      g._t = t;
+      g._v = (g.anim && g.anim(t, st)) || null;
+      g._s = g.show ? g.show(t, st) : true;
+    }
+    return g._v;
+  };
+  const placePiece = (p, S, tf, t2, ones) => {
+    const t = ones || p.flow ? tf : t2,
+      st = Math.floor(t * 15 + 1e-4);
+    let x = 0,
+      y = 0,
+      r = p.rot,
+      sx = 1,
+      sy = 1,
+      o = true,
+      l = p.lift,
+      op = 1;
+    if (p.tin != null) {
+      const k = Math.floor((t - p.tin) * 15 + 1e-4);
+      if (k < 0) o = false;
+      else {
+        const f = POP[k] ?? 0;
+        x += p.from[0] * f;
+        y += p.from[1] * f;
+        r += p.from[2] * f;
+        l += 36 * Math.max(0, f);
+      }
+    }
+    if (o && p.tout != null && t >= p.tout) {
+      const k = Math.floor((t - p.tout) * 15 + 1e-4);
+      if (!p.to || k >= OUT.length) o = false;
+      else {
+        const f = OUT[k];
+        x += p.to[0] * f;
+        y += p.to[1] * f;
+        r += p.to[2] * f;
+        l += 40 * f;
+      }
+    }
+    if (o && p.show && !p.show(t, st)) o = false;
+    if (o && p.anim) {
+      const a = p.anim(t, st);
+      if (a) {
+        x += a.x || 0;
+        y += a.y || 0;
+        r += a.r || 0;
+        sx *= (a.s ?? 1) * (a.sx ?? 1);
+        sy *= (a.s ?? 1) * (a.sy ?? 1);
+        l += a.lift || 0;
+        if (a.a != null) op *= a.a;
+        if (a.o === 0) o = false;
+      }
+    }
+    // les groupes : le papier suit le mouvement de l'objet auquel il appartient
+    let chain = "";
+    if (o && p.groups.length) {
+      let px = p.pw[0] + x,
+        py = p.pw[1] + y;
+      for (const g of p.groups) {
+        const a = gval(g, t, st);
+        if (!g._s || (a && a.o === 0)) {
+          o = false;
+          break;
+        }
+        if (!a) continue;
+        const gsx = (a.s ?? 1) * (a.sx ?? 1),
+          gsy = (a.s ?? 1) * (a.sy ?? 1),
+          rad = ((a.r || 0) * Math.PI) / 180,
+          c = Math.cos(rad),
+          s = Math.sin(rad),
+          dx = (px - g.pivot[0]) * gsx,
+          dy = (py - g.pivot[1]) * gsy;
+        px = g.pivot[0] + dx * c - dy * s + (a.x || 0);
+        py = g.pivot[1] + dx * s + dy * c + (a.y || 0);
+        l += a.lift || 0;
+        if (a.a != null) op *= a.a;
+        if (a.r || gsx !== 1 || gsy !== 1)
+          chain =
+            `rotate(${(a.r || 0).toFixed(2)}deg) scale(${gsx.toFixed(3)},${gsy.toFixed(3)}) ` +
+            chain;
+      }
+      x = px - p.pw[0];
+      y = py - p.pw[1];
+    }
+    if (!o) {
+      if (p.last !== "h") p.el.style.visibility = "hidden";
+      p.last = "h";
+      return;
+    }
+    if (frameJump && p.jmp) {
+      const j = frameJump * p.jmp;
+      y -= j * 24 * (0.6 + 0.8 * rnd(p.seed));
+      l += Math.max(0, j) * 26;
+      r += j * 5 * (rnd(p.seed + 3) - 0.5) * 2;
+    }
+    if (p.boil) {
+      // frémissement, seulement sur les rares petits papiers qui le demandent (jamais par défaut)
+      const b = Math.floor(st / 3);
+      x += (rnd(p.seed + b * 3.1) - 0.5) * 2 * p.boil;
+      y += (rnd(p.seed + b * 5.3 + 1) - 0.5) * 2 * p.boil;
+    }
+    const up = 1 + (l - p.lift) * 0.0016;
+    const tr = `translate(${f1(x)}px,${f1(y)}px) ${chain}rotate(${r.toFixed(2)}deg) scale(${(sx * up).toFixed(3)},${(sy * up).toFixed(3)})`;
+    if (p.last === "h" || p.last === "") p.el.style.visibility = "inherit";
+    // transparence animée (anim → { a: 0…1 }) : pour un fondu entre deux papiers
+    const ops = op >= 0.995 ? "" : op.toFixed(2);
+    if (p.opS !== ops) p.el.style.opacity = p.opS = ops;
+    if (p.last !== tr) p.el.style.transform = tr;
+    p.last = tr;
+    if (p.sh) {
+      const ll = Math.max(0, l);
+      const st2 = `translate(${f1(LIGHT[0] * ll * 0.8)}px,${f1(LIGHT[1] * ll * 0.8)}px)`,
+        op = clamp(0.6 - (ll - 6) * 0.011, 0.2, 0.6).toFixed(2),
+        bl = ll > 14 ? `blur(${((ll - 14) * 0.09).toFixed(1)}px)` : "none";
+      if (p.shT !== st2) p.sh.style.transform = p.shT = st2;
+      if (p.shO !== op) p.sh.style.opacity = p.shO = op;
+      if (p.shB !== bl) p.sh.style.filter = p.shB = bl;
+    }
+  };
+  const placeSet = (S, tf, t2, ones, dx, dy) => {
+    S.root.style.visibility = "visible";
+    S.root.style.transform = dx || dy ? `translate(${f1(dx)}px,${f1(dy)}px)` : "none";
+    const c = S.cam(tf);
+    frameJump = S.jump ? S.jump(tf) : 0;
+    // la secousse de caméra reste courte et douce : quelques pixels vers le haut, sans à-coups de côté
+    const ky = -7 * frameJump;
+    for (const n in S.layers) {
+      const { el, k } = S.layers[n],
+        z = 1 + (c.z - 1) * k,
+        fx = 960 + (c.x - 960) * k,
+        fy = 540 + (c.y - 540) * k;
+      el.style.transform = `translate(${(960 - z * fx).toFixed(2)}px,${(540 - z * fy + ky * k).toFixed(2)}px) scale(${z.toFixed(4)})`;
+    }
+    const on = ones || frameJump !== 0 || (S.ones ? !!S.ones(tf) : false);
+    for (const p of S.pieces) placePiece(p, S, tf, t2, on);
+    frameJump = 0;
+    return on;
+  };
+  let lastVisible = [];
+  const draw = (time) => {
+    const fr = Math.floor(time * 30 + 1e-4),
+      tf = fr / 30,
+      t2 = Math.floor(fr / 2) / 15;
+    let i = 0;
+    while (i + 1 < SHOTS.length && tf >= SHOTS[i + 1].at) i++;
+    const S = SETS[SHOTS[i].set];
+    const visible = [S];
+    let blur = 0,
+      on = false;
+    const nxt = SHOTS[i + 1],
+      dn = nxt && DIRS[nxt.tr],
+      dc = DIRS[SHOTS[i].tr];
+    if (dn && tf > nxt.at - WHIP) {
+      // passage filé vers le décor suivant
+      const u = E(tf, nxt.at - WHIP, nxt.at + WHIP),
+        S2 = SETS[nxt.set];
+      for (const q of lastVisible) if (q !== S && q !== S2) q.root.style.visibility = "hidden";
+      placeSet(S, tf, t2, true, -1920 * u * dn[0], -1080 * u * dn[1]);
+      if (S2 !== S) {
+        placeSet(S2, tf, t2, true, 1920 * (1 - u) * dn[0], 1080 * (1 - u) * dn[1]);
+        visible.push(S2);
+      }
+      blur = 9 * Math.sin(Math.PI * u);
+      on = true;
+    } else if (dc && i > 0 && tf < SHOTS[i].at + WHIP) {
+      const u = E(tf, SHOTS[i].at - WHIP, SHOTS[i].at + WHIP),
+        S0 = SETS[SHOTS[i - 1].set];
+      for (const q of lastVisible) if (q !== S && q !== S0) q.root.style.visibility = "hidden";
+      if (S0 !== S) {
+        placeSet(S0, tf, t2, true, -1920 * u * dc[0], -1080 * u * dc[1]);
+        visible.push(S0);
+      }
+      placeSet(S, tf, t2, true, 1920 * (1 - u) * dc[0], 1080 * (1 - u) * dc[1]);
+      blur = 9 * Math.sin(Math.PI * u);
+      on = true;
+    } else {
+      for (const q of lastVisible) if (q !== S) q.root.style.visibility = "hidden";
+      on = placeSet(S, tf, t2, false, 0, 0);
+    }
+    lastVisible = visible;
+    sets.style.filter = blur > 0.5 ? `blur(${blur.toFixed(1)}px)` : "none";
+    for (const p of FIXED.pieces) placePiece(p, FIXED, tf, t2, on);
+  };
+  for (const n in SETS) SETS[n].root.style.visibility = "hidden";
+  const tl = gsap.timeline({ paused: true });
+  const tick = { v: 0 };
+  tl.fromTo(
+    tick,
+    { v: 0 },
+    { v: 1, duration: SCHED.total, ease: "none", onUpdate: () => draw(tl.time()) },
+    0,
+  );
+  window.__timelines = window.__timelines || {};
+  window.__timelines["main"] = tl;
+  window.__draw = draw;
+  tl.seek(0);
+  draw(0);
+}
+    </script>
+  </body>
+</html>

@@ -1,0 +1,54 @@
+{
+  "title": "Pourquoi j'ai la chair de poule ?",
+  "scenes": [
+    {
+      "id": "a",
+      "lead": 1.6,
+      "tail": 0.5
+    },
+    {
+      "id": "g",
+      "lead": 2.6,
+      "tail": 0
+    },
+    {
+      "id": "b",
+      "lead": 0.35,
+      "tail": 0.6
+    },
+    {
+      "id": "c",
+      "lead": 0.5,
+      "tail": 0.7
+    },
+    {
+      "id": "d",
+      "lead": 0.5,
+      "tail": 0.8
+    },
+    {
+      "id": "e",
+      "lead": 0.5,
+      "tail": 0.7
+    },
+    {
+      "id": "f",
+      "lead": 0.5,
+      "tail": 0.8
+    },
+    {
+      "id": "z",
+      "lead": 0.6,
+      "tail": 3.4
+    }
+  ],
+  "pre": {
+    "b-4": 0.3,
+    "c-4": 0.3,
+    "d-3": 0.4,
+    "f-3": 0.5,
+    "z-2": 0.4
+  },
+  "gap": 0.22,
+  "js": ["@paper", "@pieces", "cuisine", "peau", "animaux", "volaille", "film", "@run"]
+}
