@@ -1,0 +1,110 @@
+[
+  {
+    "id": "a-1",
+    "scene": "a",
+    "who": "zoe",
+    "text": "Aïe, ça saigne ! … Oh ! Ça s'arrête déjà ? Tout seul ? Dis, Max, comment ça guérit, une coupure ?",
+    "tag": "[petite fille de dix ans, une petite douleur, puis très étonnée, voix claire] "
+  },
+  {
+    "id": "b-1",
+    "scene": "b",
+    "who": "max",
+    "text": "Sous ta peau, il y a des tuyaux pleins de sang. La page a coupé un tout petit tuyau : c'est une fuite !"
+  },
+  {
+    "id": "b-2",
+    "scene": "b",
+    "who": "max",
+    "text": "Alerte ! Le tuyau se resserre, et des milliers de petites ouvrières arrivent : les plaquettes. Elles se collent les unes aux autres, et elles bouchent le trou."
+  },
+  {
+    "id": "b-3",
+    "scene": "b",
+    "who": "zoe",
+    "text": "Des plombiers dans mon sang !",
+    "tag": "[petite fille de dix ans, amusée, ravie] "
+  },
+  {
+    "id": "c-1",
+    "scene": "c",
+    "who": "max",
+    "text": "Ensuite, de longs fils se tissent par-dessus, comme un filet. Les globules rouges restent coincés dedans : c'est le caillot."
+  },
+  {
+    "id": "c-2",
+    "scene": "c",
+    "who": "max",
+    "text": "En séchant, il durcit. Voilà la croûte : un pansement que ton corps fabrique tout seul."
+  },
+  {
+    "id": "d-1",
+    "scene": "d",
+    "who": "zoe",
+    "text": "Et les microbes qui sont entrés par le trou ?",
+    "tag": "[petite fille de dix ans, un peu inquiète] "
+  },
+  {
+    "id": "d-2",
+    "scene": "d",
+    "who": "max",
+    "text": "Les globules blancs s'en occupent : ils les avalent tout rond ! C'est pour ça que la peau devient rouge et un peu chaude, autour."
+  },
+  {
+    "id": "d-3",
+    "scene": "d",
+    "who": "zoe",
+    "text": "Miam… Enfin, beurk.",
+    "tag": "[petite fille de dix ans, gourmande puis dégoûtée, drôle] "
+  },
+  {
+    "id": "e-1",
+    "scene": "e",
+    "who": "max",
+    "text": "Pendant ce temps, sous la croûte, les cellules de la peau se multiplient. Elles avancent des deux bords, et se rejoignent au milieu."
+  },
+  {
+    "id": "e-2",
+    "scene": "e",
+    "who": "zoe",
+    "text": "Et la petite marque blanche, sur mon genou ?"
+  },
+  {
+    "id": "e-3",
+    "scene": "e",
+    "who": "max",
+    "text": "C'est une cicatrice. Quand la blessure est profonde, le corps répare vite, avec une peau un peu différente."
+  },
+  {
+    "id": "e-4",
+    "scene": "e",
+    "who": "max",
+    "text": "Au bout d'une semaine environ, la peau neuve est prête. La croûte tombe toute seule."
+  },
+  {
+    "id": "e-5",
+    "scene": "e",
+    "who": "zoe",
+    "text": "Alors il ne faut pas la gratter !"
+  },
+  {
+    "id": "e-6",
+    "scene": "e",
+    "who": "max",
+    "text": "Surtout pas : tu enlèverais le toit du chantier ! Lave la coupure à l'eau et au savon, mets un pansement, et laisse ton corps travailler."
+  },
+  {
+    "id": "z-1",
+    "scene": "z",
+    "who": "zoe",
+    "text": "Trop fort, mon corps. Et le savon, justement… comment il fait, pour enlever la saleté ?",
+    "tag": "[petite fille de dix ans, admirative, puis curieuse, voix claire] "
+  },
+  {
+    "id": "z-2",
+    "scene": "z",
+    "who": "max",
+    "text": "Ça, c'est pour la prochaine fois.",
+    "tag": "[adulte complice, souriant] "
+  }
+]
