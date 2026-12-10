@@ -37,6 +37,18 @@ const tape = (x, y, rot, layer) =>
     rot,
     jmp: 0.3,
   });
+// ruban adhésif qui suit un objet animé : g = { tin, from, … } de l'objet
+const tapeG = (x, y, rot, g, layer) =>
+  P({
+    ...g,
+    snd: false,
+    layer,
+    pts: rect(x, y, 130, 42, x, 3),
+    fill: "#ead9a6",
+    alpha: 0.82,
+    lift: 26,
+    rot,
+  });
 const brass = (x, y, layer, r = 15) =>
   P({
     layer,
@@ -249,3 +261,144 @@ function verre(x, y, w, h, slosh, o = {}) {
     lift: 1,
   });
 }
+
+// onomatopée en lettres découpées sur un éclat (« HIC ! », « BOUM ! »), posée par-dessus l'image à taille fixe
+function onomato(text, t0, x, y, o = {}) {
+  const size = o.size ?? 150,
+    dur = o.dur ?? 1.0,
+    k = o.k ?? 0;
+  burst(x + lettersW(text, size) / 2, y + size * 0.6, size * (o.halo ?? 1.9), {
+    layer: "fixed",
+    res: 1,
+    tin: t0 + 0.02,
+    tout: t0 + dur,
+    fill: o.fill || (k % 2 ? "#f2b134" : "#ffd84a"),
+    n: o.n ?? 14,
+    inner: o.inner,
+  });
+  return letters(text, x, y, {
+    layer: "fixed",
+    size,
+    tin: t0 + 0.05,
+    tout: t0 + dur,
+    to: o.to || [0, -90, 14],
+    dt: 0.034,
+    shift: k * 2,
+    seed: k * 40,
+    jmp: 0,
+    snd: false,
+    from: o.from || [0, -120, 30],
+  });
+}
+const hicWord = (t0, x, y, k = 0, size = 150) => onomato("HIC !", t0, x, y, { size, k });
+
+// compteur à chiffres découpés : value(t) → entier. Chaque chiffre est une forme de rechange sur sa petite carte.
+// o : w, h (taille d'une carte), gap, sep (espace en plus tous les 3 chiffres), pad (faux : pas de zéros devant),
+//     fill, ink, layer, g (tin, from… communs), lift
+function compteur(x, y, n, value, o = {}) {
+  const w = o.w ?? 72,
+    h = o.h ?? 110,
+    gap = o.gap ?? 8;
+  let cx = x;
+  for (let i = 0; i < n; i++) {
+    const pos = n - 1 - i; // rang du chiffre (0 = unités)
+    if (o.sep && i > 0 && pos % 3 === 2) cx += o.sep;
+    const x0 = cx;
+    for (let d = 0; d < 10; d++)
+      P({
+        ...(o.g || {}),
+        snd: false,
+        layer: o.layer,
+        pts: rect(x0, y, w, h, i * 3 + 1, 2),
+        fill: o.fill || "#fbf8f0",
+        lift: o.lift ?? 3,
+        jmp: o.jmp ?? 0.5,
+        flow: true,
+        show: (t) => {
+          const v = Math.max(0, Math.round(value(t)));
+          if (o.pad === false && pos > 0 && v < 10 ** pos) return false;
+          return Math.floor(v / 10 ** pos) % 10 === d;
+        },
+        over: (W, H) =>
+          `<text x="${W / 2}" y="${H / 2 + h * 0.28}" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="${h * 0.8}" fill="${o.ink || INK}">${d}</text>`,
+      });
+    cx += w + gap;
+  }
+  return cx - gap - x; // largeur totale
+}
+
+// Le générique court (2 à 3 s) : rayons qui tournent, logo « Kidi-science » en lettres découpées.
+// generique("G", début, fin) crée le décor ; le jingle est posé par l'épisode (src/sfx.json).
+function generique(id, t0, t1) {
+  const S = set(id, [
+    ["board", 1],
+    ["world", 1],
+  ]);
+  S.cam = camKeys([
+    [t0, { x: 960, y: 540, z: 1 }],
+    [t1, { x: 960, y: 540, z: 1.07 }, "lin"],
+  ]);
+  P({
+    layer: "board",
+    pts: rect(-200, -200, 2320, 1480),
+    fill: "#2f5bd3",
+    stock: "sugar",
+    lift: 0,
+    pad: 0,
+    jmp: 0,
+  });
+  for (let i = 0; i < 18; i++) {
+    const a0 = (i / 18) * TAU,
+      a1 = ((i + 0.5) / 18) * TAU;
+    P({
+      pts: [
+        [960, 540],
+        [960 + Math.cos(a0) * 1400, 540 + Math.sin(a0) * 1400],
+        [960 + Math.cos(a1) * 1400, 540 + Math.sin(a1) * 1400],
+      ],
+      fill: i % 2 ? "#f2b134" : "#e4572e",
+      lift: 4,
+      pivot: [960, 540],
+      pad: 10,
+      res: 1,
+      jmp: 0,
+      flow: true,
+      anim: (t) => ({ r: (t - t0) * 14 }),
+    });
+  }
+  P({
+    pts: blob(960, 540, 470, 250, 40, 3, 0.04),
+    torn: 1,
+    fill: "#f7f0dc",
+    lift: 9,
+    tin: t0 + 0.05,
+    from: [0, 0, -20],
+    snd: false,
+    jmp: 0,
+    extra: dots("p-grid", 0.5),
+    anim: (t) => ({ s: 1 + 0.03 * wob(t, t0 + 0.3, 3, 5) }),
+  });
+  letters("Kidi-science", 960 - lettersW("Kidi-science", 104) / 2, 474, {
+    size: 104,
+    tin: t0 + 0.16,
+    dt: 0.05,
+    from: [0, -140, 30],
+    shift: 1,
+    snd: "pop",
+    jmp: 0,
+    anim: (t, st, i) => ({ y: -10 * Math.max(0, wob(t, t0 + 1.1 + i * 0.06, 2.5, 6)) }),
+  });
+  return S;
+}
+// la pastille « Kidi-science » en bas à droite, pendant tout l'épisode (à partir de t0)
+const pastille = (t0) =>
+  label(1560, 975, "Kidi-science", {
+    tin: t0,
+    snd: false,
+    fs: 34,
+    rot: -2,
+    fill: "#2f5bd3",
+    ink: "#fff6e0",
+    solo: false,
+    to: null,
+  });

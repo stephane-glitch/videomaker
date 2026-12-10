@@ -24,7 +24,7 @@
     {
       "id": "p",
       "lead": 0.5,
-      "tail": 0.5
+      "tail": 1.5
     },
     {
       "id": "d",
@@ -68,5 +68,16 @@
     "f-3": 0.35
   },
   "gap": 0.22,
-  "js": ["@paper", "@pieces", "cuisine", "film", "@run"]
+  "js": [
+    "@paper",
+    "@pieces",
+    "cuisine",
+    "corps",
+    "porte",
+    "estomac",
+    "bebe",
+    "record",
+    "film",
+    "@run"
+  ]
 }

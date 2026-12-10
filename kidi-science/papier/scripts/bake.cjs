@@ -22,7 +22,7 @@ const WORKERS = 4;
   const defs = html.match(/<defs>[\s\S]*?<\/defs>/)[0];
   const font = pathToFileURL("assets/commun/fonts/fredoka-700.woff2").href;
   const font6 = pathToFileURL("assets/commun/fonts/fredoka-600.woff2").href;
-  const shell = `<html><head><style>@font-face{font-family:"Fredoka";font-weight:700;src:url("${font}") format("woff2")}@font-face{font-family:"Fredoka";font-weight:600;src:url("${font6}") format("woff2")}html,body{margin:0;background:transparent}#st{position:absolute;left:0;top:0}svg{display:block;overflow:visible}</style></head><body><svg width="0" height="0" style="position:absolute">${defs}</svg><div id="st"></div><span style="font-family:Fredoka;font-weight:700">.</span><span style="font-family:Fredoka;font-weight:600">.</span></body></html>`;
+  const shell = `<html><head><style>@font-face{font-family:"Fredoka";font-weight:700;src:url("${font}") format("woff2")}@font-face{font-family:"Fredoka";font-weight:600;src:url("${font6}") format("woff2")}html,body{margin:0;background:transparent}#st{position:absolute;left:0;top:0}svg{display:block;overflow:visible}</style></head><body><svg width="0" height="0" style="position:absolute">${defs}</svg><div id="st"></div><span style="position:absolute;left:-200px;top:-200px;font-family:Fredoka;font-weight:700">.</span><span style="position:absolute;left:-200px;top:-200px;font-family:Fredoka;font-weight:600">.</span></body></html>`;
   const keys = Object.keys(all);
   const want = new Set(["grain.png", ...keys.map((k) => k + ".png")]);
   const todo = keys.filter((k) => !existsSync(`assets/pieces/${k}.png`));

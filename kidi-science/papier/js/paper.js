@@ -92,6 +92,7 @@ function set(id, layers, o = {}) {
   for (const [name, k, blur] of layers) {
     const el = document.createElement("div");
     el.className = "layer";
+    el.setAttribute("data-layout-allow-overflow", "");
     el.style.transformOrigin = "0 0";
     if (blur) el.style.filter = `blur(${blur}px)`;
     root.appendChild(el);
@@ -111,6 +112,7 @@ const FIXED = {
 function clipbox(x, y, w, h, layer) {
   const el = document.createElement("div");
   el.className = "clipb";
+  el.setAttribute("data-layout-allow-overflow", "");
   el.style.left = f1(x) + "px";
   el.style.top = f1(y) + "px";
   el.style.width = f1(w) + "px";
@@ -338,6 +340,7 @@ function P(o) {
   }
   const el = document.createElement("div");
   el.className = "pc";
+  el.setAttribute("data-layout-allow-overflow", "");
   el.style.left = f1(x0 - pad - (o.into ? o.into.x : 0)) + "px";
   el.style.top = f1(y0 - pad - (o.into ? o.into.y : 0)) + "px";
   el.style.width = W + "px";
@@ -346,8 +349,9 @@ function P(o) {
   el.style.transformOrigin = `${f1(pw[0] - x0 + pad)}px ${f1(pw[1] - y0 + pad)}px`;
   el.innerHTML =
     (hasSh
-      ? `<img class="sh" src="assets/pieces/${key}s.png" width="${W}" height="${H}" alt="">`
-      : "") + `<img src="assets/pieces/${key}.png" width="${W}" height="${H}" alt="">`;
+      ? `<img class="sh" decoding="sync" src="assets/pieces/${key}s.png" width="${W}" height="${H}" alt="">`
+      : "") +
+    `<img decoding="sync" src="assets/pieces/${key}.png" width="${W}" height="${H}" alt="">`;
   (o.into
     ? o.into.el
     : S.layers[o.layer === "fixed" ? "fixed" : o.layer || "world"].el

@@ -77,6 +77,8 @@
   fenetre(150, 70, 500, 390, {
     layer: "wall",
     inside: (box, x, y, w, h) => {
+      cloud(x + 110, y + 90, 84, { into: box, seed: 4, drift: 7, wrap: 520, jmp: 0.4 });
+      cloud(x + 330, y + 200, 62, { into: box, seed: 14, drift: 5, wrap: 520, torn: 1, jmp: 0.4 });
       // ciel d'orage : un papier gris-bleu qui descend sur le ciel bleu
       P({
         into: box,
@@ -88,8 +90,6 @@
         flow: true,
         anim: (t) => ({ y: -(h + 30) * (1 - storm(t)) }),
       });
-      cloud(x + 110, y + 90, 84, { into: box, seed: 4, drift: 7, wrap: 520, jmp: 0.4 });
-      cloud(x + 330, y + 200, 62, { into: box, seed: 14, drift: 5, wrap: 520, torn: 1, jmp: 0.4 });
       // les gros nuages sombres arrivent par la droite
       [
         [520, 60, 150, 0, "#3d4a66"],
@@ -538,52 +538,20 @@
     }),
   );
   // --- les onomatopées, posées par-dessus (à taille fixe) ---
-  const hic = (t0, x, y, k, size = 150) => {
-    burst(x + lettersW("HIC !", size) / 2, y + size * 0.6, size * 2.3, {
-      layer: "fixed",
-      tin: t0 + 0.02,
-      tout: t0 + 1.0,
-      fill: k % 2 ? "#f2b134" : "#ffd84a",
-      n: 14,
-    });
-    letters("HIC !", x, y, {
-      layer: "fixed",
-      size,
-      tin: t0 + 0.05,
-      tout: t0 + 1.0,
-      to: [0, -90, 14],
-      dt: 0.034,
-      shift: k * 2,
-      seed: k * 40,
-      jmp: 0,
-      snd: false,
-      from: [0, -120, 30],
-    });
-  };
-  hic(tH1, 500, 150, 0);
-  hic(tH2, 250, 330, 1);
-  hic(tHm, 1080, 200, 2, 130);
-  hic(tHz, 1150, 560, 3, 130);
+  hicWord(tH1, 500, 150, 0);
+  hicWord(tH2, 250, 330, 1);
+  hicWord(tHm, 1080, 200, 2, 130);
+  hicWord(tHz, 1150, 560, 3, 130);
   // « BOUH ! »
-  burst(960, 500, 620, {
-    layer: "fixed",
-    tin: tBouh,
-    tout: tBouh + 0.95,
+  onomato("BOUH !", tBouh - 0.03, 960 - lettersW("BOUH !", 250) / 2, 370, {
+    size: 250,
+    dur: 0.98,
+    k: 1,
+    halo: 2.4,
     fill: "#2b2b2b",
     n: 18,
     inner: 0.7,
-  });
-  letters("BOUH !", 960 - lettersW("BOUH !", 250) / 2, 370, {
-    layer: "fixed",
-    size: 250,
-    tin: tBouh + 0.02,
-    tout: tBouh + 0.95,
     to: [0, 120, -12],
-    dt: 0.03,
-    shift: 1,
-    seed: 7,
-    jmp: 0,
-    snd: false,
     from: [0, 160, 24],
   });
   // l'éclair illumine toute la pièce (deux images)

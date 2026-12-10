@@ -79,7 +79,9 @@ const { pathToFileURL } = require("node:url");
       "-y",
       ...inputs,
       "-filter_complex",
-      `${lab};${part.map((_, i) => `[v${i}]`).join("")}xstack=inputs=${part.length}:layout=${lay}:fill=black[o]`,
+      part.length === 1
+        ? lab.replace("[v0]", "[o]")
+        : `${lab};${part.map((_, i) => `[v${i}]`).join("")}xstack=inputs=${part.length}:layout=${lay}:fill=black[o]`,
       "-map",
       "[o]",
       "-frames:v",
