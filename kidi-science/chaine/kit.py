@@ -99,6 +99,9 @@ EPS = [
     ("ep32-orage", "Comment se forme un orage ?", "Comment se forme un orage ?",
      "Un éclair, un BOUM… mais d'où vient l'orage ? Zoé et Max suivent l'air chaud qui monte, le nuage géant qui dépasse l'Everest, les glaçons qui se frottent et transforment le nuage en pile géante, l'éclair à 30 000 degrés, le tonnerre… et l'astuce pour savoir à quelle distance est l'orage.",
      ["orage", "éclair", "tonnerre", "foudre", "cumulonimbus", "météo", "électricité"], ("a", 0.13)),
+    ("ep33-popcorn", "Pourquoi le pop-corn éclate ?", "Pourquoi le pop-corn éclate ?",
+     "POP ! Chaque grain de maïs cache une minuscule goutte d'eau. Zoé et Max la suivent en papier découpé : l'eau qui devient vapeur, la coque qui tient bon comme une mini cocotte-minute, le « pop » au ralenti, le salto du grain, les grains qui n'éclatent jamais… et le pop-corn d'il y a 6 000 ans.",
+     ["pop-corn", "popcorn", "maïs", "vapeur", "pression", "cuisine", "physique"], ("a", 0.2)),
 ]
 COMMON_TAGS = ["Kidi-science", "sciences pour enfants", "comment ça marche", "vulgarisation scientifique", "dessin animé éducatif", "école primaire"]
 ts = lambda s: f"{int(s // 60)}:{int(s % 60):02d}"

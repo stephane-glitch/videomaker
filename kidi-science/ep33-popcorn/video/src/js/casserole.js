@@ -33,16 +33,16 @@
   const tJump = tPousse + 0.15; // le grain de la scène e décolle
   const BOT = 812; // le fond de la casserole
   // les grains : [x, instant où il éclate (ou rien), hauteur du saut, où il retombe]
+  // (les pop-corn sautent hors de la casserole ; seul celui du salto retombe dedans)
   const K = [
-    [560, 3.4, 330, 600],
-    [650, tSolide + 0.35, 380, 700],
-    [760, tJump, 560, 900],
-    [850, 5.2, 300, 800],
-    [960, tPop0, 430, 1010],
-    [1070, F0 + 0.15, 300, 1110],
+    [560, null],
+    [650, tSolide + 0.35, 380, 400],
+    [760, tJump, 560, 905],
+    [850, 5.2, 300, 700],
+    [960, tPop0, 430, 1200],
+    [1070, F0 + 0.15, 300, 1300],
     [1160, null],
-    [1250, 4.3, 360, 1230],
-    [1340, null],
+    [1250, 4.3, 360, 1500],
   ];
   const pops = K.filter((k) => k[1] != null).map((k) => k[1]);
   S.jump = jumpAt([[tPop0, 0.5], ...pops.filter((p) => p !== tPop0).map((p) => [p, 0.2])]);
@@ -203,8 +203,8 @@
       },
     });
     if (tp == null) return;
-    // son pop-corn : il jaillit, saute, retombe sur le tas
-    const dur = hero ? 0.95 : i === 2 ? 1.1 : 0.7;
+    // son pop-corn : il jaillit et saute hors de la casserole (celui du salto retombe au fond)
+    const dur = hero ? 0.95 : i === 2 ? 1.1 : 0.9;
     group(
       {
         pivot: [x, y0],
@@ -215,11 +215,14 @@
           const wait = hero ? 0.6 : 0,
             u = lin(t, tp + wait, tp + wait + dur),
             grow = hero ? EASES.out(lin(t, tp, tp + 0.8)) : EASES.out(lin(t, tp, tp + 0.2));
-          const yy = -4 * hgt * u * (1 - u),
-            landY = (BOT - 40 - (i % 3) * 26 - y0) * u;
+          if (i !== 2 && u >= 1) return { o: 0 };
+          const yy =
+            i === 2
+              ? -4 * hgt * u * (1 - u) + (BOT - 46 - y0) * u
+              : -1500 * EASES.out(u) + 300 * u * u;
           return {
-            x: (land - x) * ease(u),
-            y: yy + landY + 6 * wob(t, tp + wait + dur, 4, 6) - (hero ? 40 * grow : 0) * (1 - u),
+            x: (land - x) * (i === 2 ? ease(u) : u),
+            y: yy + (i === 2 ? 6 * wob(t, tp + dur, 4, 6) : 0) - (hero ? 40 * grow : 0) * (1 - u),
             r:
               (i === 2 ? 720 : 300 + i * 40) * (i % 2 ? 1 : -1) * EASES.out(u) +
               (hero ? 30 * grow : 0),
@@ -267,7 +270,11 @@
       anim: (t) => {
         const u = (t - tp) / (hero ? 0.7 : 0.4);
         if (u < 0 || u > 1) return { o: 0 };
-        return { s: 0.3 + 0.9 * u, y: -90 - 120 * u, a: 0.9 * (1 - u) };
+        return {
+          s: 0.3 + 0.7 * u,
+          y: -90 - 140 * u,
+          a: u < 0.7 ? 0.95 : 0.95 * (1 - (u - 0.7) / 0.3),
+        };
       },
     });
   });
