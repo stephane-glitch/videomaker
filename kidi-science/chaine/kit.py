@@ -102,6 +102,9 @@ EPS = [
     ("ep33-popcorn", "Pourquoi le pop-corn éclate ?", "Pourquoi le pop-corn éclate ?",
      "POP ! Chaque grain de maïs cache une minuscule goutte d'eau. Zoé et Max la suivent en papier découpé : l'eau qui devient vapeur, la coque qui tient bon comme une mini cocotte-minute, le « pop » au ralenti, le salto du grain, les grains qui n'éclatent jamais… et le pop-corn d'il y a 6 000 ans.",
      ["pop-corn", "popcorn", "maïs", "vapeur", "pression", "cuisine", "physique"], ("a", 0.2)),
+    ("ep34-astronautes", "Comment vivent les astronautes ?", "Comment vivent les astronautes ?",
+     "Une goutte d'eau qui flotte… Dans la station spatiale, à 400 km au-dessus de nos têtes, tout flotte : pourtant la gravité y est presque aussi forte qu'ici ! Zoé et Max expliquent pourquoi (la station tombe sans jamais atterrir), puis la vie à bord en papier découpé : dormir attaché, manger sans miettes, les toilettes-aspirateur, l'eau recyclée et deux heures de sport par jour.",
+     ["astronautes", "station spatiale", "ISS", "espace", "apesanteur", "gravité", "orbite"], ("a", 0.62)),
 ]
 COMMON_TAGS = ["Kidi-science", "sciences pour enfants", "comment ça marche", "vulgarisation scientifique", "dessin animé éducatif", "école primaire"]
 ts = lambda s: f"{int(s // 60)}:{int(s % 60):02d}"

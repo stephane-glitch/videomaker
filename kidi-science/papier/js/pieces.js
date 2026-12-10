@@ -756,7 +756,8 @@ function flammes(x, y, w, h, o = {}) {
 }
 
 // --- Pièces de l'épisode 34 (les astronautes) ---
-// personnage en papier, vu de face, articulé : astronaute(x, y, { s, suit, pants, skin, hair, coiffe: "queue" | "court" | "boucles",
+// personnage en papier, vu de face, articulé : astronaute(x, y, { s, suit, pants, skin, hair, plain (sans écusson),
+//   coiffe: "queue" | "court" | "boucles" | "couettes" | "long",
 //   anim (tout le corps), pose: (t) => ({ aL, aR (bras : 0 = le long du corps, 90 = à l'horizontale), lL, lR (jambes), head (tête penchée),
 //   kL, kR (jambe raccourcie : genou levé), mouth: 0 sourire | 1 « o » | 2 grand ouvert, eyes: 0 ouverts | 1 fermés | 2 écarquillés, look: [dx, dy] }), res, layer, into })
 function astronaute(x, y, o = {}) {
@@ -835,10 +836,28 @@ function astronaute(x, y, o = {}) {
       stock: "sugar",
       lift: 5,
       extra: (w, h) =>
-        `<rect x="${w * 0.6}" y="${h * 0.2}" width="${w * 0.22}" height="${h * 0.14}" rx="4" fill="#fbf8f0"/><rect x="${w * 0.6}" y="${h * 0.2}" width="${w * 0.073}" height="${h * 0.14}" fill="#2f5bd3"/><rect x="${w * 0.747}" y="${h * 0.2}" width="${w * 0.073}" height="${h * 0.14}" fill="#d9486e"/><path d="M${w * 0.34} 0L${w * 0.5} ${h * 0.14}L${w * 0.66} 0" stroke="#fbf8f0" stroke-width="${7 * s}" fill="none"/>`,
+        (o.plain
+          ? ""
+          : `<rect x="${w * 0.6}" y="${h * 0.2}" width="${w * 0.22}" height="${h * 0.14}" rx="4" fill="#fbf8f0"/><rect x="${w * 0.6}" y="${h * 0.2}" width="${w * 0.073}" height="${h * 0.14}" fill="#2f5bd3"/><rect x="${w * 0.747}" y="${h * 0.2}" width="${w * 0.073}" height="${h * 0.14}" fill="#d9486e"/>`) +
+        `<path d="M${w * 0.34} 0L${w * 0.5} ${h * 0.14}L${w * 0.66} 0" stroke="#fbf8f0" stroke-width="${7 * s}" fill="none"/>`,
     });
     group({ pivot: q(0, -100), anim: (t) => ({ r: ps(t).head ?? 0 }) }, () => {
       P({ ...base, pts: R(-17, -116, 34, 40, 10), fill: skin2, lift: 0 });
+      if (o.coiffe === "long")
+        P({ ...base, pts: R(-72, -216, 144, 122, 52), fill: hair, stock: "sugar", lift: 2 }); // un carré, jusqu'au menton
+      if (o.coiffe === "couettes")
+        for (const d of [-1, 1])
+          P({
+            ...base,
+            pts: O(d * 76, -176, 26, 34, 12),
+            smooth: true,
+            fill: hair,
+            stock: "sugar",
+            lift: 2,
+            pivot: q(d * 56, -196),
+            flow: true,
+            anim: (t) => ({ r: d * (6 * Math.sin(t * 1.9 + x) + (ps(t).hairR || 0)) }),
+          });
       if (o.coiffe === "queue")
         P({
           ...base,
@@ -1283,3 +1302,5 @@ function croissantPts(x, y, r) {
   }
   return p;
 }
+// le même personnage sert pour tout le monde (élèves, maîtresse, volontaires…) : sans écusson par défaut
+const personnage = (x, y, o = {}) => astronaute(x, y, { plain: true, ...o });

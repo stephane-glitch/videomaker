@@ -1,0 +1,170 @@
+[
+  {
+    "id": "a-1",
+    "scene": "a",
+    "who": "zoe",
+    "text": "Aaaaah… Oh non, moi aussi ! Dis, Max, pourquoi on bâille ?",
+    "tag": "[petite fille de dix ans, elle bâille longuement puis s'étonne, amusée] [yawns] "
+  },
+  {
+    "id": "b-1",
+    "scene": "b",
+    "who": "max",
+    "text": "Regardons un bâillement au ralenti. La bouche s'ouvre en grand, on avale une énorme bouffée d'air… on s'étire… et on souffle."
+  },
+  {
+    "id": "b-2",
+    "scene": "b",
+    "who": "max",
+    "text": "Ça dure six secondes, et impossible de l'arrêter en route !"
+  },
+  {
+    "id": "b-3",
+    "scene": "b",
+    "who": "zoe",
+    "text": "Six secondes ? Le mien a duré au moins une heure."
+  },
+  {
+    "id": "c-1",
+    "scene": "c",
+    "who": "max",
+    "text": "Pendant longtemps, on a cru qu'on bâillait pour faire le plein d'oxygène."
+  },
+  {
+    "id": "c-2",
+    "scene": "c",
+    "who": "max",
+    "text": "Alors des chercheurs ont fait respirer de l'air très riche en oxygène à des volontaires. Résultat : ils bâillaient exactement autant !"
+  },
+  {
+    "id": "c-3",
+    "scene": "c",
+    "who": "zoe",
+    "text": "Donc c'était faux ?"
+  },
+  {
+    "id": "c-4",
+    "scene": "c",
+    "who": "max",
+    "text": "Tout faux. Et aujourd'hui encore, personne n'est sûr à cent pour cent de la vraie raison."
+  },
+  {
+    "id": "d-1",
+    "scene": "d",
+    "who": "max",
+    "text": "Mais il y a une piste sérieuse : bâiller rafraîchirait le cerveau."
+  },
+  {
+    "id": "d-2",
+    "scene": "d",
+    "who": "zoe",
+    "text": "Mon cerveau a trop chaud, moi ?"
+  },
+  {
+    "id": "d-3",
+    "scene": "d",
+    "who": "max",
+    "text": "Comme un ordinateur qui travaille : il chauffe ! L'air frais qui entre et le sang qui circule plus vite font baisser sa température. Un vrai petit ventilateur."
+  },
+  {
+    "id": "d-4",
+    "scene": "d",
+    "who": "max",
+    "text": "D'ailleurs, avec une poche de froid sur le front, on bâille beaucoup moins."
+  },
+  {
+    "id": "e-1",
+    "scene": "e",
+    "who": "zoe",
+    "text": "Mais alors, pourquoi je bâille le matin ? Et quand je m'ennuie ?"
+  },
+  {
+    "id": "e-2",
+    "scene": "e",
+    "who": "max",
+    "text": "Parce que bâiller réveille le cerveau, quand il doit changer de vitesse. Même les parachutistes bâillent, juste avant de sauter !"
+  },
+  {
+    "id": "e-3",
+    "scene": "e",
+    "who": "zoe",
+    "text": "Ils s'ennuient, dans l'avion ?",
+    "tag": "[petite fille de dix ans, étonnée, espiègle] "
+  },
+  {
+    "id": "e-4",
+    "scene": "e",
+    "who": "max",
+    "text": "Non : leur cerveau se prépare."
+  },
+  {
+    "id": "f-1",
+    "scene": "f",
+    "who": "zoe",
+    "text": "Et pourquoi ça s'attrape ? Quelqu'un bâille, et hop, toute la classe s'y met !"
+  },
+  {
+    "id": "f-2",
+    "scene": "f",
+    "who": "max",
+    "text": "Voir un bâillement, l'entendre, et même juste y penser… ça suffit. Une personne sur deux l'attrape."
+  },
+  {
+    "id": "f-3",
+    "scene": "f",
+    "who": "max",
+    "text": "Et plus on aime quelqu'un, plus son bâillement est contagieux : la famille d'abord, les amis ensuite, les inconnus en dernier."
+  },
+  {
+    "id": "f-4",
+    "scene": "f",
+    "who": "zoe",
+    "text": "Alors mon chien m'adore : il bâille toujours après moi !"
+  },
+  {
+    "id": "f-5",
+    "scene": "f",
+    "who": "max",
+    "text": "Des chercheurs l'ont observé : les chiens attrapent vraiment les bâillements de leur maître."
+  },
+  {
+    "id": "h-1",
+    "scene": "h",
+    "who": "max",
+    "text": "D'ailleurs, presque tous les animaux bâillent : les lions, les serpents, les oiseaux, les poissons…"
+  },
+  {
+    "id": "h-2",
+    "scene": "h",
+    "who": "max",
+    "text": "Et même toi, dans le ventre de ta maman, bien avant de naître."
+  },
+  {
+    "id": "h-3",
+    "scene": "h",
+    "who": "zoe",
+    "text": "Comme pour le hoquet ! J'étais déjà très occupée.",
+    "tag": "[petite fille de dix ans, fière, amusée] "
+  },
+  {
+    "id": "z-1",
+    "scene": "z",
+    "who": "max",
+    "text": "Et toi qui regardes : tu as bâillé combien de fois, pendant cette vidéo ?",
+    "tag": "[adulte complice, il s'adresse au spectateur, malicieux] "
+  },
+  {
+    "id": "z-2",
+    "scene": "z",
+    "who": "zoe",
+    "text": "Moi, j'ai arrêté de compter. Aaaaah…",
+    "tag": "[petite fille de dix ans, amusée, puis elle bâille longuement] "
+  },
+  {
+    "id": "z-3",
+    "scene": "z",
+    "who": "max",
+    "text": "Aaaaah… Ah non, pas moi !",
+    "tag": "[adulte, il bâille longuement malgré lui, puis proteste en riant] [yawns] "
+  }
+]

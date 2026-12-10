@@ -1,0 +1,60 @@
+{
+  "title": "Pourquoi on bâille ?",
+  "scenes": [
+    {
+      "id": "a",
+      "lead": 3.2,
+      "tail": 0.8
+    },
+    {
+      "id": "g",
+      "lead": 2.6,
+      "tail": 0
+    },
+    {
+      "id": "b",
+      "lead": 0.35,
+      "tail": 0.6
+    },
+    {
+      "id": "c",
+      "lead": 0.5,
+      "tail": 0.6
+    },
+    {
+      "id": "d",
+      "lead": 0.5,
+      "tail": 0.7
+    },
+    {
+      "id": "e",
+      "lead": 0.5,
+      "tail": 0.7
+    },
+    {
+      "id": "f",
+      "lead": 0.5,
+      "tail": 0.8
+    },
+    {
+      "id": "h",
+      "lead": 0.5,
+      "tail": 0.8
+    },
+    {
+      "id": "z",
+      "lead": 0.6,
+      "tail": 3.6
+    }
+  ],
+  "pre": {
+    "b-2": 0.5,
+    "c-4": 0.3,
+    "e-4": 0.4,
+    "f-5": 0.3,
+    "z-2": 0.4,
+    "z-3": 0.3
+  },
+  "gap": 0.22,
+  "js": ["@paper", "@pieces", "classe", "ralenti", "labo", "cerveau", "film", "@run"]
+}
