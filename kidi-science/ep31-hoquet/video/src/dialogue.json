@@ -1,0 +1,227 @@
+[
+  {
+    "id": "a-1",
+    "scene": "a",
+    "who": "zoe",
+    "text": "Hic ! … Dis, Max… hic ! D'où vient le hoquet ?"
+  },
+  {
+    "id": "b-1",
+    "scene": "b",
+    "who": "max",
+    "text": "D'un muscle caché sous tes poumons : le diaphragme. Quand tu respires, il descend tout doucement… et l'air entre."
+  },
+  {
+    "id": "b-2",
+    "scene": "b",
+    "who": "zoe",
+    "text": "Et quand il remonte, l'air ressort. Facile !"
+  },
+  {
+    "id": "b-3",
+    "scene": "b",
+    "who": "max",
+    "text": "Bravo ! Il fait ça plus de vingt mille fois par jour, sans que tu y penses."
+  },
+  {
+    "id": "c-1",
+    "scene": "c",
+    "who": "zoe",
+    "text": "Et quand j'ai le hoquet ?"
+  },
+  {
+    "id": "c-2",
+    "scene": "c",
+    "who": "max",
+    "text": "Il se contracte d'un coup, sans prévenir ! L'air s'engouffre… et une petite porte se ferme au fond de ta gorge."
+  },
+  {
+    "id": "c-3",
+    "scene": "c",
+    "who": "zoe",
+    "text": "Hic !"
+  },
+  {
+    "id": "p-1",
+    "scene": "p",
+    "who": "max",
+    "text": "Cette porte, c'est la glotte. L'air fonce, la porte claque… et ça fait « hic » !"
+  },
+  {
+    "id": "p-2",
+    "scene": "p",
+    "who": "zoe",
+    "text": "Mon hoquet, c'est une porte qui claque ?"
+  },
+  {
+    "id": "p-3",
+    "scene": "p",
+    "who": "max",
+    "text": "Oui, et vite ! Elle se ferme en trente-cinq millièmes de seconde. Bien plus vite qu'un clin d'œil."
+  },
+  {
+    "id": "d-1",
+    "scene": "d",
+    "who": "zoe",
+    "text": "Mais pourquoi il sursaute, mon diaphragme ?"
+  },
+  {
+    "id": "d-2",
+    "scene": "d",
+    "who": "max",
+    "text": "Regarde juste en dessous : ton estomac. Tu as mangé trop vite, tu as bu de la limonade… alors il gonfle comme un ballon."
+  },
+  {
+    "id": "d-3",
+    "scene": "d",
+    "who": "zoe",
+    "text": "Et il chatouille le diaphragme !"
+  },
+  {
+    "id": "d-4",
+    "scene": "d",
+    "who": "max",
+    "text": "Il agace surtout un nerf, qui prévient le cerveau. Et le cerveau renvoie un ordre, sans réfléchir : « Contracte-toi ! »"
+  },
+  {
+    "id": "d-5",
+    "scene": "d",
+    "who": "zoe",
+    "text": "Mais j'ai rien demandé, moi !"
+  },
+  {
+    "id": "d-6",
+    "scene": "d",
+    "who": "max",
+    "text": "Justement : c'est un réflexe. Ton corps le fait tout seul, comme quand tu éternues."
+  },
+  {
+    "id": "e-1",
+    "scene": "e",
+    "who": "max",
+    "text": "Et tu sais quoi ? Tu avais déjà le hoquet avant de naître."
+  },
+  {
+    "id": "e-2",
+    "scene": "e",
+    "who": "zoe",
+    "text": "Dans le ventre de maman ?!"
+  },
+  {
+    "id": "e-3",
+    "scene": "e",
+    "who": "max",
+    "text": "Oui ! Les bébés ont le hoquet plusieurs mois avant leur naissance. Les scientifiques pensent que ça entraîne leur diaphragme… pour le jour de leur première respiration."
+  },
+  {
+    "id": "e-4",
+    "scene": "e",
+    "who": "zoe",
+    "text": "Alors mon hoquet, c'est un vieil entraînement de bébé ?"
+  },
+  {
+    "id": "e-5",
+    "scene": "e",
+    "who": "max",
+    "text": "Peut-être bien ! Un entraînement que ton corps a oublié d'arrêter."
+  },
+  {
+    "id": "f-1",
+    "scene": "f",
+    "who": "zoe",
+    "text": "Et ça peut durer longtemps, un hoquet ?"
+  },
+  {
+    "id": "f-2",
+    "scene": "f",
+    "who": "max",
+    "text": "D'habitude, quelques minutes. Mais un Américain, Charles Osborne, a eu le hoquet pendant… soixante-huit ans."
+  },
+  {
+    "id": "f-3",
+    "scene": "f",
+    "who": "zoe",
+    "text": "Soixante-huit ans ?! Le pauvre !"
+  },
+  {
+    "id": "f-4",
+    "scene": "f",
+    "who": "max",
+    "text": "De mille neuf cent vingt-deux à mille neuf cent quatre-vingt-dix : environ quatre cent trente millions de « hic ». C'est le record du monde."
+  },
+  {
+    "id": "f-5",
+    "scene": "f",
+    "who": "zoe",
+    "text": "Moi, au bout de dix, j'en ai déjà marre. Hic ! … Onze."
+  },
+  {
+    "id": "h-1",
+    "scene": "h",
+    "who": "zoe",
+    "text": "Bon. L'estomac gonfle, le nerf prévient, le diaphragme sursaute, la porte claque… Et moi, comment je l'arrête ?"
+  },
+  {
+    "id": "h-2",
+    "scene": "h",
+    "who": "max",
+    "text": "Retiens ta respiration, et compte jusqu'à dix dans ta tête. Tu gardes ton air usé, le gaz carbonique… et lui, il calme le diaphragme."
+  },
+  {
+    "id": "h-3",
+    "scene": "h",
+    "who": "zoe",
+    "text": "Et faire peur, ça marche ?"
+  },
+  {
+    "id": "h-4",
+    "scene": "h",
+    "who": "max",
+    "text": "Parfois : la surprise occupe ton cerveau. Mais il n'y a pas de truc magique. Le plus souvent, le hoquet part tout seul."
+  },
+  {
+    "id": "k-1",
+    "scene": "k",
+    "who": "zoe",
+    "text": "D'accord. Je retiens ma respiration…"
+  },
+  {
+    "id": "k-2",
+    "scene": "k",
+    "who": "max",
+    "text": "Bouh !",
+    "tag": "[adulte farceur, crie d'un coup pour faire peur] "
+  },
+  {
+    "id": "k-3",
+    "scene": "k",
+    "who": "zoe",
+    "text": "Aaah ! … Oh ! Il est parti !",
+    "tag": "[petite fille de dix ans, sursaute de peur puis ravie, voix claire] "
+  },
+  {
+    "id": "k-4",
+    "scene": "k",
+    "who": "max",
+    "text": "Tu vois ? Avec moi, ça marche à tous les coups… Hic !"
+  },
+  {
+    "id": "k-5",
+    "scene": "k",
+    "who": "zoe",
+    "text": "Ha ha ! Maintenant, c'est toi qui l'as !",
+    "tag": "[petite fille de dix ans, éclate de rire, moqueuse et joyeuse, voix claire] "
+  },
+  {
+    "id": "z-1",
+    "scene": "z",
+    "who": "zoe",
+    "text": "Dis, Max… pendant que tu retiens ta respiration : un orage, ça se forme comment ?"
+  },
+  {
+    "id": "z-2",
+    "scene": "z",
+    "who": "max",
+    "text": "Hic ! … La prochaine fois !"
+  }
+]
