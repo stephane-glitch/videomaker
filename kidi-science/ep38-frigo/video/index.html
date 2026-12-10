@@ -2329,10 +2329,17 @@ const CIRCUIT = curve(
     FY1 = 960; // la carrosserie
   // la porte (à gauche) : 0 = fermée, 1 = ouverte
   const tClose = tFerme + 0.2;
-  const door = (t) => (t < G0 ? EASES.out(lin(t, 0.2, 0.6)) : t < E0 ? 0 : EASES.out(lin(t, tOuverte - 0.5, tOuverte - 0.1)) * (1 - EASES.io(lin(t, tClose, tClose + 0.4))));
+  const door = (t) =>
+    t < G0
+      ? EASES.out(lin(t, 0.2, 0.6))
+      : t < E0
+        ? 0
+        : EASES.out(lin(t, tOuverte - 0.5, tOuverte - 0.1)) *
+          (1 - EASES.io(lin(t, tClose, tClose + 0.4)));
   const tTouch = tAie - 0.1; // la main touche la grille brûlante
   const room = (t) => E(t, tRejetee, tRechauffe + 0.6) * (1 - E(t, tClose + 0.6, tQuatre + 1)); // la cuisine qui se réchauffe
-  S.ones = (t) => (t > tTouch - 0.4 && t < tTouch + 0.6) || (t > tClose - 0.1 && t < tClose + 0.6) || t < 0.8;
+  S.ones = (t) =>
+    (t > tTouch - 0.4 && t < tTouch + 0.6) || (t > tClose - 0.1 && t < tClose + 0.6) || t < 0.8;
   S.jump = jumpAt([
     [tTouch, 0.6],
     [tClose + 0.38, 0.4],
@@ -2375,16 +2382,58 @@ const CIRCUIT = curve(
     [END, { x: 950, y: 545, z: 1.05 }, "lin"],
   ]);
   // --- la cuisine ---
-  P({ layer: "board", pts: rect(-500, -400, 2920, 1880), fill: "#f8e9bf", stock: "sugar", lift: 0, pad: 0, jmp: 0, res: 1, extra: dots("p-dots", 0.25) });
-  P({ layer: "board", pts: band(-500, 2420, 960, 1500, 4, 6, 200), fill: "#c98a4a", stock: "kraft", lift: 3, jmp: 0, res: 1 });
+  P({
+    layer: "board",
+    pts: rect(-500, -400, 2920, 1880),
+    fill: "#f8e9bf",
+    stock: "sugar",
+    lift: 0,
+    pad: 0,
+    jmp: 0,
+    res: 1,
+    extra: dots("p-dots", 0.25),
+  });
+  P({
+    layer: "board",
+    pts: band(-500, 2420, 960, 1500, 4, 6, 200),
+    fill: "#c98a4a",
+    stock: "kraft",
+    lift: 3,
+    jmp: 0,
+    res: 1,
+  });
   fenetre(1420, 110, 330, 380, { layer: "board" });
   horloge(330, 190, 80, { layer: "board", jmp: 0 });
   // le plan de travail, à gauche, avec le verre de glaçons de la fin
-  P({ pts: rect(-500, 700, 980, 800, 5, 2), fill: "#3a9d6e", stock: "sugar", lift: 5, jmp: 0, res: 1 });
-  P({ pts: rect(-500, 680, 1000, 34, 2, 2), fill: "#d9a866", stock: "kraft", lift: 7, jmp: 0, res: 1 });
+  P({
+    pts: rect(-500, 700, 980, 800, 5, 2),
+    fill: "#3a9d6e",
+    stock: "sugar",
+    lift: 5,
+    jmp: 0,
+    res: 1,
+  });
+  P({
+    pts: rect(-500, 680, 1000, 34, 2, 2),
+    fill: "#d9a866",
+    stock: "kraft",
+    lift: 7,
+    jmp: 0,
+    res: 1,
+  });
   const GXX = 380,
     GYY = 680;
-  P({ pts: rect(GXX - 70, GYY - 150, 140, 110), fill: "#bfe6ff", alpha: 0.85, stock: "sugar", lift: 2, pad: 0, jmp: 0, flow: true, anim: (t) => ({ y: 2 * Math.sin(t * 2.2) }) });
+  P({
+    pts: rect(GXX - 70, GYY - 150, 140, 110),
+    fill: "#bfe6ff",
+    alpha: 0.85,
+    stock: "sugar",
+    lift: 2,
+    pad: 0,
+    jmp: 0,
+    flow: true,
+    anim: (t) => ({ y: 2 * Math.sin(t * 2.2) }),
+  });
   for (let i = 0; i < 3; i++)
     P({
       pts: rrect(GXX - 58 + i * 40, GYY - 170 + (i % 2) * 6, 40, 40, 8),
@@ -2393,40 +2442,183 @@ const CIRCUIT = curve(
       lift: 4,
       jmp: 0,
       flow: true,
-      anim: (t) => ({ y: 5 * Math.sin(t * 2.4 + i * 2) - 46 * Math.max(0, wob(t, tGlacons + i * 0.06, 2.5, 4)), r: 8 * Math.sin(t * 1.8 + i) + (i - 1) * 6 }),
+      anim: (t) => ({
+        y: 5 * Math.sin(t * 2.4 + i * 2) - 46 * Math.max(0, wob(t, tGlacons + i * 0.06, 2.5, 4)),
+        r: 8 * Math.sin(t * 1.8 + i) + (i - 1) * 6,
+      }),
       extra: (w, h) => `<path d="M6 8L${w - 10} 6" stroke="#fff" stroke-width="5"/>`,
     });
-  P({ pts: rect(GXX - 84, GYY - 220, 168, 222), fill: "none", lift: 6, jmp: 0, pad: 20, free: `<path d="M${GXX - 76} ${GYY - 214}L${GXX - 64} ${GYY - 6}H${GXX + 64}L${GXX + 76} ${GYY - 214}" fill="#ffffff" fill-opacity=".18" stroke="#e9f6ff" stroke-width="10" stroke-linejoin="round"/>` });
+  P({
+    pts: rect(GXX - 84, GYY - 220, 168, 222),
+    fill: "none",
+    lift: 6,
+    jmp: 0,
+    pad: 20,
+    free: `<path d="M${GXX - 76} ${GYY - 214}L${GXX - 64} ${GYY - 6}H${GXX + 64}L${GXX + 76} ${GYY - 214}" fill="#ffffff" fill-opacity=".18" stroke="#e9f6ff" stroke-width="10" stroke-linejoin="round"/>`,
+  });
   // --- le thermomètre de la cuisine (au mur, à droite) ---
   const TX = 1840,
     TY = 180;
-  P({ layer: "board", pts: rrect(TX - 44, TY, 88, 400, 40), fill: "#fbf3dc", stock: "fine", lift: 5, jmp: 0 });
+  P({
+    layer: "board",
+    pts: rrect(TX - 44, TY, 88, 400, 40),
+    fill: "#fbf3dc",
+    stock: "fine",
+    lift: 5,
+    jmp: 0,
+  });
   const tb = clipbox(TX - 13, TY + 34, 26, 280, "board");
-  P({ layer: "board", into: tb, pts: rect(TX - 13, TY + 34, 26, 280), fill: "#e9eef4", lift: 0, pad: 0, jmp: 0 });
-  P({ layer: "board", into: tb, pts: rect(TX - 13, TY + 34, 26, 300), fill: "#d9482f", lift: 0, pad: 0, jmp: 0, flow: true, anim: (t) => ({ y: 170 - 110 * room(t) + 2 * Math.sin(t * 3) }) });
-  P({ layer: "board", pts: oval(TX, TY + 344, 30, 30, 14), smooth: true, fill: "#d9482f", stock: "sugar", lift: 2, jmp: 0 });
+  P({
+    layer: "board",
+    into: tb,
+    pts: rect(TX - 13, TY + 34, 26, 280),
+    fill: "#e9eef4",
+    lift: 0,
+    pad: 0,
+    jmp: 0,
+  });
+  P({
+    layer: "board",
+    into: tb,
+    pts: rect(TX - 13, TY + 34, 26, 300),
+    fill: "#d9482f",
+    lift: 0,
+    pad: 0,
+    jmp: 0,
+    flow: true,
+    anim: (t) => ({ y: 170 - 110 * room(t) + 2 * Math.sin(t * 3) }),
+  });
+  P({
+    layer: "board",
+    pts: oval(TX, TY + 344, 30, 30, 14),
+    smooth: true,
+    fill: "#d9482f",
+    stock: "sugar",
+    lift: 2,
+    jmp: 0,
+  });
   // --- le frigo en coupe : la carrosserie, la cuve froide, les clayettes, les aliments ---
-  P({ pts: rrect(FX0, FY0, FX1 - FX0, FY1 - FY0, 30), fill: "#eef2f6", stock: "sugar", lift: 8, jmp: 0, res: 1 });
-  P({ pts: rrect(FX0 + 10, FY0 + 40, FX1 - FX0 - 60, 660, 18), fill: "#dff3ff", stock: "fine", lift: 0, jmp: 0, flow: true, anim: (t) => ({ a: 1 }) });
-  for (const k of [0.3, 0.54, 0.78]) P({ pts: rect(FX0 + 10, FY0 + 40 + 660 * k, FX1 - FX0 - 110, 12), fill: "#aacfe3", lift: 2, jmp: 0 });
+  P({
+    pts: rrect(FX0, FY0, FX1 - FX0, FY1 - FY0, 30),
+    fill: "#eef2f6",
+    stock: "sugar",
+    lift: 8,
+    jmp: 0,
+    res: 1,
+  });
+  P({
+    pts: rrect(FX0 + 10, FY0 + 40, FX1 - FX0 - 60, 660, 18),
+    fill: "#dff3ff",
+    stock: "fine",
+    lift: 0,
+    jmp: 0,
+    flow: true,
+    anim: (t) => ({ a: 1 }),
+  });
+  for (const k of [0.3, 0.54, 0.78])
+    P({
+      pts: rect(FX0 + 10, FY0 + 40 + 660 * k, FX1 - FX0 - 110, 12),
+      fill: "#aacfe3",
+      lift: 2,
+      jmp: 0,
+    });
   const FOOD = [
-    [FX0 + 60, 0.3, 76, 150, "#fbfcfe", (w, h) => `<rect x="0" y="${h * 0.4}" width="${w}" height="${h * 0.3}" fill="#4aa3e6"/><rect x="${w * 0.3}" y="0" width="${w * 0.4}" height="16" fill="#2f6f8f"/>`],
+    [
+      FX0 + 60,
+      0.3,
+      76,
+      150,
+      "#fbfcfe",
+      (w, h) =>
+        `<rect x="0" y="${h * 0.4}" width="${w}" height="${h * 0.3}" fill="#4aa3e6"/><rect x="${w * 0.3}" y="0" width="${w * 0.4}" height="16" fill="#2f6f8f"/>`,
+    ],
     [FX0 + 190, 0.3, 120, 70, "#ffd84a", null],
-    [FX0 + 70, 0.54, 60, 80, "#fbf8f0", (w, h) => `<rect x="0" y="0" width="${w}" height="16" fill="#d9486e"/>`],
-    [FX0 + 150, 0.54, 60, 80, "#fbf8f0", (w, h) => `<rect x="0" y="0" width="${w}" height="16" fill="#3a9d6e"/>`],
+    [
+      FX0 + 70,
+      0.54,
+      60,
+      80,
+      "#fbf8f0",
+      (w, h) => `<rect x="0" y="0" width="${w}" height="16" fill="#d9486e"/>`,
+    ],
+    [
+      FX0 + 150,
+      0.54,
+      60,
+      80,
+      "#fbf8f0",
+      (w, h) => `<rect x="0" y="0" width="${w}" height="16" fill="#3a9d6e"/>`,
+    ],
     [FX0 + 240, 0.54, 110, 90, "#f2812e", null],
-    [FX0 + 80, 0.78, 150, 100, "#e8a24a", (w, h) => `<rect x="0" y="0" width="${w}" height="26" fill="#fbf3dc"/>`],
+    [
+      FX0 + 80,
+      0.78,
+      150,
+      100,
+      "#e8a24a",
+      (w, h) => `<rect x="0" y="0" width="${w}" height="26" fill="#fbf3dc"/>`,
+    ],
     [FX0 + 270, 0.78, 80, 130, "#8cc56a", null],
   ];
-  FOOD.forEach(([x, k, w, h, fill, extra]) => P({ pts: rrect(x, FY0 + 40 + 660 * k - h, w, h, 12), fill, stock: "sugar", lift: 4, jmp: 0, extra: extra || undefined }));
+  FOOD.forEach(([x, k, w, h, fill, extra]) =>
+    P({
+      pts: rrect(x, FY0 + 40 + 660 * k - h, w, h, 12),
+      fill,
+      stock: "sugar",
+      lift: 4,
+      jmp: 0,
+      extra: extra || undefined,
+    }),
+  );
   // la plaque froide (l'évaporateur), au fond de la cuve
-  P({ pts: rrect(1066, 190, 50, 560, 20), fill: "#bfe6ff", stock: "sugar", lift: 2, jmp: 0, flow: true, anim: (t) => ({ a: 0.75 + 0.25 * Math.sin(t * 3) }) });
+  P({
+    pts: rrect(1066, 190, 50, 560, 20),
+    fill: "#bfe6ff",
+    stock: "sugar",
+    lift: 2,
+    jmp: 0,
+    flow: true,
+    anim: (t) => ({ a: 0.75 + 0.25 * Math.sin(t * 3) }),
+  });
   // le compartiment du moteur, le compresseur (il ronronne)
-  P({ pts: rect(FX0 + 300, 800, FX1 - FX0 - 300, 160), fill: "#c5ccd8", stock: "sugar", lift: 0, pad: 0, jmp: 0 });
-  P({ pts: [[1030, 940], [1036, 860], [1090, 826], [1150, 860], [1156, 940]], smooth: true, fill: "#2a2f3b", stock: "sugar", lift: 6, jmp: 0, flow: true, pivot: [1093, 940], anim: (t) => ({ x: 2 * Math.sin(t * 46), sy: 1 + 0.02 * Math.sin(t * 23) }) });
+  P({
+    pts: rect(FX0 + 300, 800, FX1 - FX0 - 300, 160),
+    fill: "#c5ccd8",
+    stock: "sugar",
+    lift: 0,
+    pad: 0,
+    jmp: 0,
+  });
+  P({
+    pts: [
+      [1030, 940],
+      [1036, 860],
+      [1090, 826],
+      [1150, 860],
+      [1156, 940],
+    ],
+    smooth: true,
+    fill: "#2a2f3b",
+    stock: "sugar",
+    lift: 6,
+    jmp: 0,
+    flow: true,
+    pivot: [1093, 940],
+    anim: (t) => ({ x: 2 * Math.sin(t * 46), sy: 1 + 0.02 * Math.sin(t * 23) }),
+  });
   // la grille noire, derrière : elle est chaude
-  for (let i = 0; i < 9; i++) P({ pts: rect(1196, 230 + i * 56, 110, 12), fill: "#2a2f3b", lift: 3, jmp: 0 });
-  P({ pts: oval(1250, 470, 90, 290, 20), smooth: true, fill: CHAUD, alpha: 0.16, lift: 0, jmp: 0, flow: true, anim: (t) => ({ s: 1 + 0.06 * Math.sin(t * 4) }) });
+  for (let i = 0; i < 9; i++)
+    P({ pts: rect(1196, 230 + i * 56, 110, 12), fill: "#2a2f3b", lift: 3, jmp: 0 });
+  P({
+    pts: oval(1250, 470, 90, 290, 20),
+    smooth: true,
+    fill: CHAUD,
+    alpha: 0.16,
+    lift: 0,
+    jmp: 0,
+    flow: true,
+    anim: (t) => ({ s: 1 + 0.06 * Math.sin(t * 4) }),
+  });
   // --- le tuyau du circuit et ce qui circule dedans ---
   P({ pts: strip(CIRCUIT, 22), fill: "#3a4252", stock: "sugar", lift: 5, jmp: 0, res: 1 });
   for (let i = 0; i < 16; i++)
@@ -2438,7 +2630,7 @@ const CIRCUIT = curve(
       jmp: 0,
       flow: true,
       anim: (t) => {
-        const u = ((t * 0.13 + i / 16) % 1 + 1) % 1,
+        const u = (((t * 0.13 + i / 16) % 1) + 1) % 1,
           p = along(CIRCUIT, u);
         return { x: p[0], y: p[1], s: u > 0.42 && u < 0.86 ? 1.3 : 0.9 };
       },
@@ -2453,7 +2645,7 @@ const CIRCUIT = curve(
       jmp: 0,
       flow: true,
       anim: (t) => {
-        const u = ((t * 0.13 + i / 16) % 1 + 1) % 1,
+        const u = (((t * 0.13 + i / 16) % 1) + 1) % 1,
           p = along(CIRCUIT, u);
         return u > 0.44 && u < 0.86 ? { o: 0 } : { x: p[0], y: p[1] };
       },
@@ -2467,7 +2659,7 @@ const CIRCUIT = curve(
       jmp: 0,
       flow: true,
       anim: (t) => {
-        const u = ((t * 0.13 + i / 16) % 1 + 1) % 1,
+        const u = (((t * 0.13 + i / 16) % 1) + 1) % 1,
           p = along(CIRCUIT, u);
         return u > 0.44 && u < 0.86 ? { x: p[0], y: p[1] } : { o: 0 };
       },
@@ -2476,32 +2668,63 @@ const CIRCUIT = curve(
   const heatOn = (t) => (t > tAttrape - 0.2 && t < C0) || (t > tDevant - 0.3 && t < tClose + 0.5);
   FOOD.forEach(([x, k, w, h], i) =>
     P({
-      pts: curveStrip([[0, 0], [12, -22], [-12, -44], [0, -66]], 11),
+      pts: curveStrip(
+        [
+          [0, 0],
+          [12, -22],
+          [-12, -44],
+          [0, -66],
+        ],
+        11,
+      ),
       fill: CHAUD,
       lift: 6,
       jmp: 0,
       flow: true,
       anim: (t) => {
         if (!heatOn(t)) return { o: 0 };
-        const u = ((t * 0.55 + i * 0.14) % 1 + 1) % 1,
+        const u = (((t * 0.55 + i * 0.14) % 1) + 1) % 1,
           x0 = x + w / 2,
           y0 = FY0 + 40 + 660 * k - h - 6;
-        return { x: lerp(x0, 1080, EASES.in(u)), y: lerp(y0, y0 - 40, u) + 14 * Math.sin(u * 7 + i), r: 90 * u, a: Math.sin(u * Math.PI), s: 0.9 - 0.3 * u };
+        return {
+          x: lerp(x0, 1080, EASES.in(u)),
+          y: lerp(y0, y0 - 40, u) + 14 * Math.sin(u * 7 + i),
+          r: 90 * u,
+          a: Math.sin(u * Math.PI),
+          s: 0.9 - 0.3 * u,
+        };
       },
     }),
   );
   for (let i = 0; i < 7; i++)
     P({
-      pts: curveStrip([[0, 0], [14, -26], [-14, -52], [0, -78]], 13),
+      pts: curveStrip(
+        [
+          [0, 0],
+          [14, -26],
+          [-14, -52],
+          [0, -78],
+        ],
+        13,
+      ),
       fill: CHAUD,
       lift: 6,
       jmp: 0,
       flow: true,
       anim: (t) => {
-        const on = (t > tTouch - 1.2 && t < G0) || (t > tJette - 0.2 && t < C0) || (t > tRejetee - 0.3 && t < tClose + 1);
+        const on =
+          (t > tTouch - 1.2 && t < G0) ||
+          (t > tJette - 0.2 && t < C0) ||
+          (t > tRejetee - 0.3 && t < tClose + 1);
         if (!on) return { o: 0 };
-        const u = ((t * 0.5 + i * 0.143) % 1 + 1) % 1;
-        return { x: 1320 + 240 * u + 20 * Math.sin(u * 6 + i), y: 280 + i * 62 - 150 * u, a: Math.sin(u * Math.PI), s: 0.9 + 0.5 * u, r: 20 * Math.sin(u * 5) };
+        const u = (((t * 0.5 + i * 0.143) % 1) + 1) % 1;
+        return {
+          x: 1320 + 240 * u + 20 * Math.sin(u * 6 + i),
+          y: 280 + i * 62 - 150 * u,
+          a: Math.sin(u * Math.PI),
+          s: 0.9 + 0.5 * u,
+          r: 20 * Math.sin(u * 5),
+        };
       },
     });
   // le froid qui s'échappe par la porte ouverte (bleu clair)
@@ -2515,12 +2738,26 @@ const CIRCUIT = curve(
       jmp: 0,
       anim: (t) => {
         if (door(t) < 0.5) return { o: 0 };
-        const u = ((t * 0.3 + i / 5) % 1 + 1) % 1;
-        return { x: FX0 - 40 - 420 * u, y: 420 + i * 70 + 140 * u * u, a: Math.sin(u * Math.PI) * 0.7, s: 0.6 + 0.6 * u };
+        const u = (((t * 0.3 + i / 5) % 1) + 1) % 1;
+        return {
+          x: FX0 - 40 - 420 * u,
+          y: 420 + i * 70 + 140 * u * u,
+          a: Math.sin(u * Math.PI) * 0.7,
+          s: 0.6 + 0.6 * u,
+        };
       },
     });
   // --- la porte, à gauche : fermée (une tranche épaisse), ouverte (elle bascule vers nous) ---
-  P({ pts: rrect(FX0 - 56, FY0 + 4, 70, 690, 20), fill: "#f4f6fa", stock: "sugar", lift: 9, jmp: 0, show: (t) => door(t) < 0.12, extra: (w, h) => `<rect x="8" y="${h * 0.4}" width="14" height="${h * 0.24}" rx="7" fill="#8b95a6"/>` });
+  P({
+    pts: rrect(FX0 - 56, FY0 + 4, 70, 690, 20),
+    fill: "#f4f6fa",
+    stock: "sugar",
+    lift: 9,
+    jmp: 0,
+    show: (t) => door(t) < 0.12,
+    extra: (w, h) =>
+      `<rect x="8" y="${h * 0.4}" width="14" height="${h * 0.24}" rx="7" fill="#8b95a6"/>`,
+  });
   // ouverte, elle se présente de face, avec ses balconnets
   P({
     pts: rrect(FX0 - 330, FY0 + 4, 290, 690, 22),
@@ -2539,19 +2776,113 @@ const CIRCUIT = curve(
   // --- la main : d'abord dans le froid, puis derrière… aïe ! ---
   const hand = (flip) => {
     const k = flip ? -1 : 1;
-    P({ pts: rrect(k > 0 ? -900 : 60, -46, 840, 92, 44), fill: "#f2c9a0", stock: "sugar", lift: 6, jmp: 0, res: 2 });
-    P({ pts: oval(0, 0, 66, 56, 14), smooth: true, fill: "#f2c9a0", stock: "sugar", lift: 7, jmp: 0, res: 2 });
-    for (let f = 0; f < 4; f++) P({ pts: rrect(k > 0 ? 30 : -110, -50 + f * 26, 80, 22, 11), fill: "#f2c9a0", stock: "sugar", lift: 5, jmp: 0, res: 2 });
-    P({ pts: rrect(k > 0 ? -900 : 380, -56, 520, 112, 50), fill: "#d9482f", stock: "sugar", lift: 8, jmp: 0, res: 1.5 });
+    P({
+      pts: rrect(k > 0 ? -900 : 60, -46, 840, 92, 44),
+      fill: "#f2c9a0",
+      stock: "sugar",
+      lift: 6,
+      jmp: 0,
+      res: 2,
+    });
+    P({
+      pts: oval(0, 0, 66, 56, 14),
+      smooth: true,
+      fill: "#f2c9a0",
+      stock: "sugar",
+      lift: 7,
+      jmp: 0,
+      res: 2,
+    });
+    for (let f = 0; f < 4; f++)
+      P({
+        pts: rrect(k > 0 ? 30 : -110, -50 + f * 26, 80, 22, 11),
+        fill: "#f2c9a0",
+        stock: "sugar",
+        lift: 5,
+        jmp: 0,
+        res: 2,
+      });
+    P({
+      pts: rrect(k > 0 ? -900 : 380, -56, 520, 112, 50),
+      fill: "#d9482f",
+      stock: "sugar",
+      lift: 8,
+      jmp: 0,
+      res: 1.5,
+    });
   };
-  group({ pivot: [0, 0], flow: true, show: (t) => t < G0, anim: (t) => ({ x: lerp(-200, FX0 + 250, EASES.out(lin(t, 0.5, 1.3))) - 500 * E(t, tAie - 0.9, tAie - 0.4), y: 380 + 4 * Math.sin(t * 2) + 3 * Math.sin(t * 50) * E(t, tBrrr, tBrrr + 0.2) * (1 - E(t, tFroid + 0.6, tFroid + 1)), r: -4 }) }, () => hand(false));
-  group({ pivot: [0, 0], flow: true, show: (t) => t > tAie - 0.8 && t < G0, anim: (t) => ({ x: lerp(2300, 1340, EASES.out(lin(t, tAie - 0.7, tTouch))) + 260 * EASES.out(lin(t, tTouch, tTouch + 0.2)) - 40 * Math.max(0, wob(t, tTouch + 0.2, 4, 5)), y: 430 - 60 * Math.max(0, wob(t, tTouch, 3, 5)), r: 5 + 12 * Math.max(0, wob(t, tTouch, 4, 5)) }) }, () => hand(true));
-  P({ pts: starPts(1330, 430, 110, 50, 10, 0.2), fill: CHAUD, stock: "sugar", lift: 10, jmp: 0, tin: tTouch, tout: tTouch + 0.5, to: [0, 0, 30], snd: false });
+  group(
+    {
+      pivot: [0, 0],
+      flow: true,
+      show: (t) => t < G0,
+      anim: (t) => ({
+        x: lerp(-200, FX0 + 250, EASES.out(lin(t, 0.5, 1.3))) - 500 * E(t, tAie - 0.9, tAie - 0.4),
+        y:
+          380 +
+          4 * Math.sin(t * 2) +
+          3 * Math.sin(t * 50) * E(t, tBrrr, tBrrr + 0.2) * (1 - E(t, tFroid + 0.6, tFroid + 1)),
+        r: -4,
+      }),
+    },
+    () => hand(false),
+  );
+  group(
+    {
+      pivot: [0, 0],
+      flow: true,
+      show: (t) => t > tAie - 0.8 && t < G0,
+      anim: (t) => ({
+        x:
+          lerp(2300, 1340, EASES.out(lin(t, tAie - 0.7, tTouch))) +
+          260 * EASES.out(lin(t, tTouch, tTouch + 0.2)) -
+          40 * Math.max(0, wob(t, tTouch + 0.2, 4, 5)),
+        y: 430 - 60 * Math.max(0, wob(t, tTouch, 3, 5)),
+        r: 5 + 12 * Math.max(0, wob(t, tTouch, 4, 5)),
+      }),
+    },
+    () => hand(true),
+  );
+  P({
+    pts: starPts(1330, 430, 110, 50, 10, 0.2),
+    fill: CHAUD,
+    stock: "sugar",
+    lift: 10,
+    jmp: 0,
+    tin: tTouch,
+    tout: tTouch + 0.5,
+    to: [0, 0, 30],
+    snd: false,
+  });
   onomato("BRRR !", tBrrr + 0.02, 130, 150, { size: 130, dur: 1.0, k: 2, fill: "#8fd3ff" });
   onomato("AÏE !", tTouch + 0.03, 1360, 150, { size: 130, dur: 1.0, k: 1 });
   // --- « il ne fabrique pas de froid » : le flocon barré ---
-  P({ layer: "fixed", res: 1, pts: oval(330, 300, 130, 130, 28), smooth: true, fill: "#fbf8f0", stock: "fine", lift: 10, jmp: 0, tin: tFabrique - 0.1, tout: tAttrape - 0.1, to: [-200, 0, -10], from: [-200, 0, -10], snd: "pop", over: (w, h) => `<g transform="translate(${w / 2} ${h / 2})" stroke="${FROID}" stroke-width="14" stroke-linecap="round"><path d="M0 -84V84M-73 -42L73 42M73 -42L-73 42"/></g>` });
-  verdict(430, 210, false, { layer: "fixed", res: 1, r: 54, tin: tPasFroid, tout: tAttrape - 0.1, to: [-200, 0, -10], jmp: 0 });
+  P({
+    layer: "fixed",
+    res: 1,
+    pts: oval(330, 300, 130, 130, 28),
+    smooth: true,
+    fill: "#fbf8f0",
+    stock: "fine",
+    lift: 10,
+    jmp: 0,
+    tin: tFabrique - 0.1,
+    tout: tAttrape - 0.1,
+    to: [-200, 0, -10],
+    from: [-200, 0, -10],
+    snd: "pop",
+    over: (w, h) =>
+      `<g transform="translate(${w / 2} ${h / 2})" stroke="${FROID}" stroke-width="14" stroke-linecap="round"><path d="M0 -84V84M-73 -42L73 42M73 -42L-73 42"/></g>`,
+  });
+  verdict(430, 210, false, {
+    layer: "fixed",
+    res: 1,
+    r: 54,
+    tin: tPasFroid,
+    tout: tAttrape - 0.1,
+    to: [-200, 0, -10],
+    jmp: 0,
+  });
   // --- « il déménage la chaleur ? » : un petit camion orange fait le tour du circuit ---
   group(
     {
@@ -2567,16 +2898,47 @@ const CIRCUIT = curve(
     () => {
       P({ pts: rrect(-46, -34, 64, 50, 8), fill: CHAUD, stock: "sugar", lift: 8, jmp: 0 });
       P({ pts: rrect(18, -20, 34, 36, 8), fill: "#fbf8f0", stock: "sugar", lift: 8, jmp: 0 });
-      for (const dx of [-28, 28]) P({ pts: oval(dx, 20, 12, 12, 10), smooth: true, fill: INK, lift: 9, jmp: 0 });
+      for (const dx of [-28, 28])
+        P({ pts: oval(dx, 20, 12, 12, 10), smooth: true, fill: INK, lift: 9, jmp: 0 });
     },
   );
   // --- la fin de la scène e : l'afficheur « 4° » sur la porte refermée ---
-  P({ pts: rrect(FX0 - 150, 250, 170, 110, 18), fill: "#2a2f3b", stock: "sugar", lift: 11, jmp: 0, tin: tQuatre - 0.2, from: [-120, 0, -8], snd: "chime", rot: -3, over: (w, h) => `<text x="${w / 2}" y="${h / 2 + 24}" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="68" fill="#8cf0a0">4 °C</text>` });
-  label(110, 930, "il attrape la chaleur des aliments…", { tin: tAttrape + 0.2, tout: tJette - 0.1, fs: 54 });
+  P({
+    pts: rrect(FX0 - 150, 250, 170, 110, 18),
+    fill: "#2a2f3b",
+    stock: "sugar",
+    lift: 11,
+    jmp: 0,
+    tin: tQuatre - 0.2,
+    from: [-120, 0, -8],
+    snd: "chime",
+    rot: -3,
+    over: (w, h) =>
+      `<text x="${w / 2}" y="${h / 2 + 24}" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="68" fill="#8cf0a0">4 °C</text>`,
+  });
+  label(110, 930, "il attrape la chaleur des aliments…", {
+    tin: tAttrape + 0.2,
+    tout: tJette - 0.1,
+    fs: 54,
+  });
   label(700, 930, "…et la rejette dans la cuisine", { tin: tJette + 0.2, tout: B2 + 0.2, fs: 54 });
-  label(110, 60, "un liquide dans un tuyau en boucle", { tin: tTuyau, tout: C0 - 0.15, fs: 54, rot: -1.5 });
-  label(110, 930, "porte ouverte : la cuisine se réchauffe !", { tin: tRechauffe - 0.2, tout: E3 + 0.6, fs: 52 });
-  label(250, 60, "La prochaine fois : pourquoi la glace flotte ?", { tin: tProch + 0.2, fs: 52, rot: -1.5, from: [0, -90, -4] });
+  label(110, 60, "un liquide dans un tuyau en boucle", {
+    tin: tTuyau,
+    tout: C0 - 0.15,
+    fs: 54,
+    rot: -1.5,
+  });
+  label(110, 930, "porte ouverte : la cuisine se réchauffe !", {
+    tin: tRechauffe - 0.2,
+    tout: E3 + 0.6,
+    fs: 52,
+  });
+  label(250, 60, "La prochaine fois : pourquoi la glace flotte ?", {
+    tin: tProch + 0.2,
+    fs: 52,
+    rot: -1.5,
+    from: [0, -90, -4],
+  });
 }
 
       // ===== circuit.js =====
@@ -2627,25 +2989,136 @@ const CIRCUIT = curve(
     [tLait, { x: 1400, y: 600, z: 1.3 }],
     [D0, { x: 1410, y: 590, z: 1.38 }, "lin"],
   ]);
-  P({ layer: "board", pts: rect(-500, -400, 2920, 1880), fill: "#2f6f8f", stock: "sugar", lift: 0, pad: 0, jmp: 0, res: 1, extra: dots("p-dots", 0.18) });
-  P({ layer: "board", pts: oval(600, 520, 560, 520, 40), smooth: true, fill: "#3f86a8", alpha: 0.7, lift: 0, jmp: 0, res: 0.6 });
-  // --- le verre d'eau où l'on trempe le doigt ---
-  P({ pts: rect(130, 700, 220, 200), fill: "#8fd3ff", stock: "sugar", lift: 2, pad: 0, jmp: 0, flow: true, anim: (t) => ({ y: 3 * Math.sin(t * 2.3) + 10 * Math.max(0, wob(t, tMouille + 0.1, 3, 4)) }) });
-  P({ pts: rect(110, 610, 260, 310), fill: "none", lift: 6, jmp: 0, pad: 20, free: `<path d="M120 616L138 908H342L360 616" fill="#ffffff" fill-opacity=".16" stroke="#e9f6ff" stroke-width="12" stroke-linejoin="round"/>` });
-  // --- la main : un index dressé ; elle plonge dans le verre, puis se présente au souffle ---
-  const dip = (t) => E(t, tMouille - 0.3, tMouille + 0.1) * (1 - E(t, tMouille + 0.3, tMouille + 0.8));
-  group({ pivot: [FXX, 700], flow: true, anim: (t) => ({ x: -320 * dip(t), y: 330 * dip(t) + 5 * Math.sin(t * 1.5), r: -150 * dip(t) + 2 * Math.sin(t * 0.9) }) }, () => {
-    P({ pts: rrect(FXX - 210, 760, 420, 700, 110), fill: SKIN, stock: "sugar", lift: 5, jmp: 0, res: 1.6 });
-    for (let k = 0; k < 3; k++) P({ pts: rrect(FXX + 30 + k * 62, 690, 60, 170, 30), fill: "#e0a878", stock: "sugar", lift: 6, jmp: 0 });
-    P({ pts: rrect(FXX - 190, 720, 76, 190, 36), fill: SKIN, stock: "sugar", lift: 4, jmp: 0, rot: -28, pivot: [FXX - 150, 880] });
-    P({ pts: rrect(FXX - 62, TIP, 124, 600, 60), fill: SKIN, stock: "sugar", lift: 8, jmp: 0, res: 2.4 });
-    // la peau qui refroidit (un voile bleu), l'ongle
-    P({ pts: rrect(FXX - 62, TIP, 124, 260, 60), fill: "#8fd3ff", lift: 0, jmp: 0, res: 2.4, flow: true, anim: (t) => { const a = 0.55 * cold(t); return a < 0.02 ? { o: 0 } : { a }; } });
-    P({ pts: rrect(FXX - 36, TIP + 14, 72, 84, 30), fill: "#fbe3d0", stock: "fine", lift: 0, jmp: 0, res: 2.4 });
-    // la pellicule d'eau et ses gouttes
-    P({ pts: rrect(FXX - 70, TIP - 8, 140, 250, 66), fill: "#4aa3e6", alpha: 0.5, lift: 2, jmp: 0, res: 2.4, flow: true, pivot: [FXX, TIP + 240], anim: (t) => { const w = wet(t) * (1 - 0.8 * E(t, tEvap, C2)); return w < 0.03 ? { o: 0 } : { a: w, sy: 0.4 + 0.6 * w }; } });
-    for (let i = 0; i < 5; i++) bouleEau(FXX - 44 + i * 22, TIP + 60 + (i % 2) * 70, 10 - (i % 2) * 3, { res: 2.4, show: (t) => wet(t) > 0.5 && t < tEvap + 0.4 + i * 0.5 });
+  P({
+    layer: "board",
+    pts: rect(-500, -400, 2920, 1880),
+    fill: "#2f6f8f",
+    stock: "sugar",
+    lift: 0,
+    pad: 0,
+    jmp: 0,
+    res: 1,
+    extra: dots("p-dots", 0.18),
   });
+  P({
+    layer: "board",
+    pts: oval(600, 520, 560, 520, 40),
+    smooth: true,
+    fill: "#3f86a8",
+    alpha: 0.7,
+    lift: 0,
+    jmp: 0,
+    res: 0.6,
+  });
+  // --- le verre d'eau où l'on trempe le doigt ---
+  P({
+    pts: rect(130, 700, 220, 200),
+    fill: "#8fd3ff",
+    stock: "sugar",
+    lift: 2,
+    pad: 0,
+    jmp: 0,
+    flow: true,
+    anim: (t) => ({ y: 3 * Math.sin(t * 2.3) + 10 * Math.max(0, wob(t, tMouille + 0.1, 3, 4)) }),
+  });
+  P({
+    pts: rect(110, 610, 260, 310),
+    fill: "none",
+    lift: 6,
+    jmp: 0,
+    pad: 20,
+    free: `<path d="M120 616L138 908H342L360 616" fill="#ffffff" fill-opacity=".16" stroke="#e9f6ff" stroke-width="12" stroke-linejoin="round"/>`,
+  });
+  // --- la main : un index dressé ; elle plonge dans le verre, puis se présente au souffle ---
+  const dip = (t) =>
+    E(t, tMouille - 0.3, tMouille + 0.1) * (1 - E(t, tMouille + 0.3, tMouille + 0.8));
+  group(
+    {
+      pivot: [FXX, 700],
+      flow: true,
+      anim: (t) => ({
+        x: -320 * dip(t),
+        y: 330 * dip(t) + 5 * Math.sin(t * 1.5),
+        r: -150 * dip(t) + 2 * Math.sin(t * 0.9),
+      }),
+    },
+    () => {
+      P({
+        pts: rrect(FXX - 210, 760, 420, 700, 110),
+        fill: SKIN,
+        stock: "sugar",
+        lift: 5,
+        jmp: 0,
+        res: 1.6,
+      });
+      for (let k = 0; k < 3; k++)
+        P({
+          pts: rrect(FXX + 30 + k * 62, 690, 60, 170, 30),
+          fill: "#e0a878",
+          stock: "sugar",
+          lift: 6,
+          jmp: 0,
+        });
+      P({
+        pts: rrect(FXX - 190, 720, 76, 190, 36),
+        fill: SKIN,
+        stock: "sugar",
+        lift: 4,
+        jmp: 0,
+        rot: -28,
+        pivot: [FXX - 150, 880],
+      });
+      P({
+        pts: rrect(FXX - 62, TIP, 124, 600, 60),
+        fill: SKIN,
+        stock: "sugar",
+        lift: 8,
+        jmp: 0,
+        res: 2.4,
+      });
+      // la peau qui refroidit (un voile bleu), l'ongle
+      P({
+        pts: rrect(FXX - 62, TIP, 124, 260, 60),
+        fill: "#8fd3ff",
+        lift: 0,
+        jmp: 0,
+        res: 2.4,
+        flow: true,
+        anim: (t) => {
+          const a = 0.55 * cold(t);
+          return a < 0.02 ? { o: 0 } : { a };
+        },
+      });
+      P({
+        pts: rrect(FXX - 36, TIP + 14, 72, 84, 30),
+        fill: "#fbe3d0",
+        stock: "fine",
+        lift: 0,
+        jmp: 0,
+        res: 2.4,
+      });
+      // la pellicule d'eau et ses gouttes
+      P({
+        pts: rrect(FXX - 70, TIP - 8, 140, 250, 66),
+        fill: "#4aa3e6",
+        alpha: 0.5,
+        lift: 2,
+        jmp: 0,
+        res: 2.4,
+        flow: true,
+        pivot: [FXX, TIP + 240],
+        anim: (t) => {
+          const w = wet(t) * (1 - 0.8 * E(t, tEvap, C2));
+          return w < 0.03 ? { o: 0 } : { a: w, sy: 0.4 + 0.6 * w };
+        },
+      });
+      for (let i = 0; i < 5; i++)
+        bouleEau(FXX - 44 + i * 22, TIP + 60 + (i % 2) * 70, 10 - (i % 2) * 3, {
+          res: 2.4,
+          show: (t) => wet(t) > 0.5 && t < tEvap + 0.4 + i * 0.5,
+        });
+    },
+  );
   // le souffle : des traits blancs qui arrivent de la gauche
   for (let i = 0; i < 6; i++)
     P({
@@ -2658,8 +3131,12 @@ const CIRCUIT = curve(
       anim: (t) => {
         const b = blow(t);
         if (b < 0.1) return { o: 0 };
-        const u = ((t * 1.6 + i * 0.17) % 1 + 1) % 1;
-        return { x: -60 + 760 * u, y: TIP + 10 + i * 44 + 10 * Math.sin(u * 7 + i), a: b * Math.sin(u * Math.PI) * 0.8 };
+        const u = (((t * 1.6 + i * 0.17) % 1) + 1) % 1;
+        return {
+          x: -60 + 760 * u,
+          y: TIP + 10 + i * 44 + 10 * Math.sin(u * 7 + i),
+          a: b * Math.sin(u * Math.PI) * 0.8,
+        };
       },
     });
   // l'eau s'évapore : de petits nuages partent vers la droite, chacun emporte un peu de chaleur (orange)
@@ -2670,63 +3147,262 @@ const CIRCUIT = curve(
         flow: true,
         anim: (t) => {
           if (t < tEvap - 0.3 || t > C2 + 0.6) return { o: 0 };
-          const u = ((t * 0.42 + i / 7) % 1 + 1) % 1;
-          return { x: FXX + 40 + 520 * u, y: TIP + 40 + (i % 4) * 50 - 150 * u + 16 * Math.sin(u * 6 + i), s: 0.5 + 0.7 * u, a: Math.sin(u * Math.PI) };
+          const u = (((t * 0.42 + i / 7) % 1) + 1) % 1;
+          return {
+            x: FXX + 40 + 520 * u,
+            y: TIP + 40 + (i % 4) * 50 - 150 * u + 16 * Math.sin(u * 6 + i),
+            s: 0.5 + 0.7 * u,
+            a: Math.sin(u * Math.PI),
+          };
         },
       },
       () => {
-        P({ pts: blob(0, 0, 40, 28, 8, i + 3, 0.2), smooth: true, fill: "#e9f6ff", lift: 4, jmp: 0 });
-        P({ pts: curveStrip([[-6, 12], [4, 0], [-4, -12], [6, -24]], 8), fill: CHAUD, lift: 5, jmp: 0 });
+        P({
+          pts: blob(0, 0, 40, 28, 8, i + 3, 0.2),
+          smooth: true,
+          fill: "#e9f6ff",
+          lift: 4,
+          jmp: 0,
+        });
+        P({
+          pts: curveStrip(
+            [
+              [-6, 12],
+              [4, 0],
+              [-4, -12],
+              [6, -24],
+            ],
+            8,
+          ),
+          fill: CHAUD,
+          lift: 5,
+          jmp: 0,
+        });
       },
     );
   // le petit thermomètre de la peau, qui descend
   const TX = 250,
     TY = 180;
-  const tg = { tin: tFroid - 0.3, tout: C2 + 0.2, to: [-200, 0, -10], from: [-200, 0, -10], jmp: 0 };
-  P({ ...tg, pts: rrect(TX - 40, TY, 80, 340, 36), fill: "#fbf3dc", stock: "fine", lift: 8, snd: "pop", rot: -3 });
+  const tg = {
+    tin: tFroid - 0.3,
+    tout: C2 + 0.2,
+    to: [-200, 0, -10],
+    from: [-200, 0, -10],
+    jmp: 0,
+  };
+  P({
+    ...tg,
+    pts: rrect(TX - 40, TY, 80, 340, 36),
+    fill: "#fbf3dc",
+    stock: "fine",
+    lift: 8,
+    snd: "pop",
+    rot: -3,
+  });
   const tb = clipbox(TX - 12, TY + 30, 24, 230, "world");
   const inT = (t) => t > tFroid - 0.2 && t < C2 + 0.2;
-  P({ into: tb, pts: rect(TX - 12, TY + 30, 24, 230), fill: "#e9eef4", lift: 0, pad: 0, jmp: 0, show: inT });
-  P({ into: tb, pts: rect(TX - 12, TY + 30, 24, 250), fill: "#d9482f", lift: 0, pad: 0, jmp: 0, flow: true, show: inT, anim: (t) => ({ y: 40 + 130 * E(t, tFroid - 0.1, tPeau) }) });
-  P({ ...tg, snd: false, pts: oval(TX, TY + 290, 28, 28, 14), smooth: true, fill: "#d9482f", stock: "sugar", lift: 2 });
+  P({
+    into: tb,
+    pts: rect(TX - 12, TY + 30, 24, 230),
+    fill: "#e9eef4",
+    lift: 0,
+    pad: 0,
+    jmp: 0,
+    show: inT,
+  });
+  P({
+    into: tb,
+    pts: rect(TX - 12, TY + 30, 24, 250),
+    fill: "#d9482f",
+    lift: 0,
+    pad: 0,
+    jmp: 0,
+    flow: true,
+    show: inT,
+    anim: (t) => ({ y: 40 + 130 * E(t, tFroid - 0.1, tPeau) }),
+  });
+  P({
+    ...tg,
+    snd: false,
+    pts: oval(TX, TY + 290, 28, 28, 14),
+    smooth: true,
+    fill: "#d9482f",
+    stock: "sugar",
+    lift: 2,
+  });
   // --- à droite : le tuyau du frigo en gros plan, et les aliments dont il aspire la chaleur ---
   const PX0 = 1020,
     PX1 = 1820,
     PYY = 330;
-  P({ pts: rect(PX0 - 60, 110, PX1 - PX0 + 120, 800, 4, 3), fill: "#dff3ff", stock: "fine", lift: 5, jmp: 0, rot: 1 });
-  P({ pts: rrect(PX0, PYY - 70, PX1 - PX0, 140, 60), fill: "#3a4252", stock: "sugar", lift: 6, jmp: 0 });
-  P({ pts: rrect(PX0 + 24, PYY - 46, PX1 - PX0 - 48, 92, 44), fill: "#cfe9f7", stock: "fine", lift: 0, jmp: 0 });
+  P({
+    pts: rect(PX0 - 60, 110, PX1 - PX0 + 120, 800, 4, 3),
+    fill: "#dff3ff",
+    stock: "fine",
+    lift: 5,
+    jmp: 0,
+    rot: 1,
+  });
+  P({
+    pts: rrect(PX0, PYY - 70, PX1 - PX0, 140, 60),
+    fill: "#3a4252",
+    stock: "sugar",
+    lift: 6,
+    jmp: 0,
+  });
+  P({
+    pts: rrect(PX0 + 24, PYY - 46, PX1 - PX0 - 48, 92, 44),
+    fill: "#cfe9f7",
+    stock: "fine",
+    lift: 0,
+    jmp: 0,
+  });
   // dans le tuyau : des gouttes de liquide (bleu) à gauche, qui deviennent des bulles de gaz chargées de chaleur à droite
   for (let i = 0; i < 9; i++) {
-    const pos = (t) => ((t * 0.16 + i / 9) % 1 + 1) % 1;
-    P({ pts: oval(0, 0, 17, 17, 12), smooth: true, fill: FROID, stock: "sugar", lift: 2, jmp: 0, flow: true, anim: (t) => { const u = pos(t); return u > 0.5 ? { o: 0 } : { x: PX0 + 50 + (PX1 - PX0 - 100) * u, y: PYY + 14 * Math.sin(u * 20 + i), s: 1 - 0.4 * lin(u, 0.35, 0.5) }; } });
-    P({ pts: oval(0, 0, 26, 26, 14), smooth: true, fill: "#fbf8f0", lift: 2, jmp: 0, flow: true, anim: (t) => { const u = pos(t); return u < 0.45 ? { o: 0 } : { x: PX0 + 50 + (PX1 - PX0 - 100) * u, y: PYY + 14 * Math.sin(u * 20 + i), s: 0.5 + 0.7 * lin(u, 0.45, 0.7) }; }, extra: (w, h) => `<circle cx="${w / 2}" cy="${h / 2}" r="${w * 0.24}" fill="${CHAUD}"/>` });
+    const pos = (t) => (((t * 0.16 + i / 9) % 1) + 1) % 1;
+    P({
+      pts: oval(0, 0, 17, 17, 12),
+      smooth: true,
+      fill: FROID,
+      stock: "sugar",
+      lift: 2,
+      jmp: 0,
+      flow: true,
+      anim: (t) => {
+        const u = pos(t);
+        return u > 0.5
+          ? { o: 0 }
+          : {
+              x: PX0 + 50 + (PX1 - PX0 - 100) * u,
+              y: PYY + 14 * Math.sin(u * 20 + i),
+              s: 1 - 0.4 * lin(u, 0.35, 0.5),
+            };
+      },
+    });
+    P({
+      pts: oval(0, 0, 26, 26, 14),
+      smooth: true,
+      fill: "#fbf8f0",
+      lift: 2,
+      jmp: 0,
+      flow: true,
+      anim: (t) => {
+        const u = pos(t);
+        return u < 0.45
+          ? { o: 0 }
+          : {
+              x: PX0 + 50 + (PX1 - PX0 - 100) * u,
+              y: PYY + 14 * Math.sin(u * 20 + i),
+              s: 0.5 + 0.7 * lin(u, 0.45, 0.7),
+            };
+      },
+      extra: (w, h) => `<circle cx="${w / 2}" cy="${h / 2}" r="${w * 0.24}" fill="${CHAUD}"/>`,
+    });
   }
   // le lait, le beurre, les yaourts : leur chaleur monte vers le tuyau
   const items = [
-    [PX0 + 150, tLait, (x, y) => P({ pts: rrect(x - 50, y - 200, 100, 200, 14), fill: "#fbfcfe", stock: "sugar", lift: 6, jmp: 0, tin: tPareil, from: [0, 100, 0], snd: "pop", extra: (w, h) => `<rect x="0" y="${h * 0.4}" width="${w}" height="${h * 0.3}" fill="#4aa3e6"/><rect x="${w * 0.3}" y="0" width="${w * 0.4}" height="20" fill="#2f6f8f"/>` })],
-    [PX0 + 400, tBeurre, (x, y) => P({ pts: rrect(x - 90, y - 90, 180, 90, 12), fill: "#ffd84a", stock: "sugar", lift: 6, jmp: 0, tin: tPareil + 0.2, from: [0, 100, 0], snd: "pop", extra: (w, h) => `<rect x="0" y="0" width="${w * 0.4}" height="${h}" fill="#fbf3dc"/>` })],
-    [PX0 + 650, tYaourts, (x, y) => [0, 1].forEach((k) => P({ pts: [[x - 80 + k * 90, y - 110], [x - 6 + k * 90, y - 110], [x - 18 + k * 90, y], [x - 68 + k * 90, y]], fill: "#fbf8f0", stock: "sugar", lift: 6, jmp: 0, tin: tPareil + 0.4 + k * 0.1, from: [0, 100, 0], snd: k ? false : "pop", extra: (w, h) => `<rect x="0" y="0" width="${w}" height="20" fill="${k ? "#3a9d6e" : "#d9486e"}"/>` }))],
+    [
+      PX0 + 150,
+      tLait,
+      (x, y) =>
+        P({
+          pts: rrect(x - 50, y - 200, 100, 200, 14),
+          fill: "#fbfcfe",
+          stock: "sugar",
+          lift: 6,
+          jmp: 0,
+          tin: tPareil,
+          from: [0, 100, 0],
+          snd: "pop",
+          extra: (w, h) =>
+            `<rect x="0" y="${h * 0.4}" width="${w}" height="${h * 0.3}" fill="#4aa3e6"/><rect x="${w * 0.3}" y="0" width="${w * 0.4}" height="20" fill="#2f6f8f"/>`,
+        }),
+    ],
+    [
+      PX0 + 400,
+      tBeurre,
+      (x, y) =>
+        P({
+          pts: rrect(x - 90, y - 90, 180, 90, 12),
+          fill: "#ffd84a",
+          stock: "sugar",
+          lift: 6,
+          jmp: 0,
+          tin: tPareil + 0.2,
+          from: [0, 100, 0],
+          snd: "pop",
+          extra: (w, h) => `<rect x="0" y="0" width="${w * 0.4}" height="${h}" fill="#fbf3dc"/>`,
+        }),
+    ],
+    [
+      PX0 + 650,
+      tYaourts,
+      (x, y) =>
+        [0, 1].forEach((k) =>
+          P({
+            pts: [
+              [x - 80 + k * 90, y - 110],
+              [x - 6 + k * 90, y - 110],
+              [x - 18 + k * 90, y],
+              [x - 68 + k * 90, y],
+            ],
+            fill: "#fbf8f0",
+            stock: "sugar",
+            lift: 6,
+            jmp: 0,
+            tin: tPareil + 0.4 + k * 0.1,
+            from: [0, 100, 0],
+            snd: k ? false : "pop",
+            extra: (w, h) =>
+              `<rect x="0" y="0" width="${w}" height="20" fill="${k ? "#3a9d6e" : "#d9486e"}"/>`,
+          }),
+        ),
+    ],
   ];
   items.forEach(([x, t0, draw], n) => {
     draw(x, 840);
     for (let i = 0; i < 3; i++)
       P({
-        pts: curveStrip([[0, 0], [12, -22], [-12, -44], [0, -66]], 11),
+        pts: curveStrip(
+          [
+            [0, 0],
+            [12, -22],
+            [-12, -44],
+            [0, -66],
+          ],
+          11,
+        ),
         fill: CHAUD,
         lift: 7,
         jmp: 0,
         flow: true,
         anim: (t) => {
           if (t < tAspire - 0.2) return { o: 0 };
-          const u = ((t * 0.6 + i / 3 + n * 0.2) % 1 + 1) % 1;
-          return { x: x + (i - 1) * 40 + 12 * Math.sin(u * 7 + i), y: 600 - (600 - PYY - 60) * u, a: Math.sin(u * Math.PI), s: 1 - 0.3 * u };
+          const u = (((t * 0.6 + i / 3 + n * 0.2) % 1) + 1) % 1;
+          return {
+            x: x + (i - 1) * 40 + 12 * Math.sin(u * 7 + i),
+            y: 600 - (600 - PYY - 60) * u,
+            a: Math.sin(u * Math.PI),
+            s: 1 - 0.3 * u,
+          };
         },
       });
   });
-  label(110, 930, "l'eau s'évapore… et emporte la chaleur", { tin: tEmporte - 0.2, tout: C2 + 0.3, fs: 54 });
-  label(960, 20, "le liquide s'évapore dans le tuyau", { tin: tLiquide + 0.4, tout: tAspire + 0.3, fs: 50, rot: 1.5 });
-  label(560, 930, "il aspire la chaleur des aliments", { tin: tLait - 0.2, tout: D0 - 0.15, fs: 54 });
+  label(110, 930, "l'eau s'évapore… et emporte la chaleur", {
+    tin: tEmporte - 0.2,
+    tout: C2 + 0.3,
+    fs: 54,
+  });
+  label(960, 20, "le liquide s'évapore dans le tuyau", {
+    tin: tLiquide + 0.4,
+    tout: tAspire + 0.3,
+    fs: 50,
+    rot: 1.5,
+  });
+  label(560, 930, "il aspire la chaleur des aliments", {
+    tin: tLait - 0.2,
+    tout: D0 - 0.15,
+    fs: 54,
+  });
 }
 {
   const S = set("D", [
@@ -2801,75 +3477,322 @@ const CIRCUIT = curve(
     [E0, { x: 960, y: 540, z: 1.04 }, "lin"],
   ]);
   // --- le plan : papier bleu quadrillé, la zone froide (dedans) à gauche, la zone chaude (derrière) à droite ---
-  P({ layer: "board", pts: rect(-500, -400, 2920, 1880), fill: "#24345a", stock: "sugar", lift: 0, pad: 0, jmp: 0, res: 1, extra: (w, h) => `<rect width="${w}" height="${h}" fill="url(#p-grid)" opacity=".25"/>` });
-  P({ pts: rrect(170, 150, 520, 790, 40), fill: "#dff3ff", stock: "fine", lift: 4, jmp: 0, rot: -1 });
-  P({ pts: rrect(1240, 150, 540, 790, 40), fill: "#fbe3c4", stock: "fine", lift: 4, jmp: 0, rot: 1 });
+  P({
+    layer: "board",
+    pts: rect(-500, -400, 2920, 1880),
+    fill: "#24345a",
+    stock: "sugar",
+    lift: 0,
+    pad: 0,
+    jmp: 0,
+    res: 1,
+    extra: (w, h) => `<rect width="${w}" height="${h}" fill="url(#p-grid)" opacity=".25"/>`,
+  });
+  P({
+    pts: rrect(170, 150, 520, 790, 40),
+    fill: "#dff3ff",
+    stock: "fine",
+    lift: 4,
+    jmp: 0,
+    rot: -1,
+  });
+  P({
+    pts: rrect(1240, 150, 540, 790, 40),
+    fill: "#fbe3c4",
+    stock: "fine",
+    lift: 4,
+    jmp: 0,
+    rot: 1,
+  });
   // de petits pictos pour situer : des aliments dedans, la fenêtre de la cuisine dehors
-  P({ pts: rrect(210, 700, 70, 150, 12), fill: "#fbfcfe", stock: "sugar", lift: 3, jmp: 0, extra: (w, h) => `<rect x="0" y="${h * 0.4}" width="${w}" height="${h * 0.3}" fill="#4aa3e6"/>` });
+  P({
+    pts: rrect(210, 700, 70, 150, 12),
+    fill: "#fbfcfe",
+    stock: "sugar",
+    lift: 3,
+    jmp: 0,
+    extra: (w, h) => `<rect x="0" y="${h * 0.4}" width="${w}" height="${h * 0.3}" fill="#4aa3e6"/>`,
+  });
   P({ pts: rrect(300, 780, 120, 70, 10), fill: "#ffd84a", stock: "sugar", lift: 3, jmp: 0 });
-  P({ pts: rect(1600, 200, 150, 170, 4, 2), fill: "#fbf8f0", lift: 3, jmp: 0, extra: (w, h) => `<rect x="12" y="12" width="${w - 24}" height="${h - 24}" fill="#bfe6ff"/><path d="M${w / 2} 12V${h - 12}M12 ${h / 2}H${w - 12}" stroke="#fbf8f0" stroke-width="8"/>` });
+  P({
+    pts: rect(1600, 200, 150, 170, 4, 2),
+    fill: "#fbf8f0",
+    lift: 3,
+    jmp: 0,
+    extra: (w, h) =>
+      `<rect x="12" y="12" width="${w - 24}" height="${h - 24}" fill="#bfe6ff"/><path d="M${w / 2} 12V${h - 12}M12 ${h / 2}H${w - 12}" stroke="#fbf8f0" stroke-width="8"/>`,
+  });
   // --- le tuyau ---
   P({ pts: strip(LOOP, 44), fill: "#3a4252", stock: "sugar", lift: 6, jmp: 0, res: 1 });
   P({ pts: strip(LOOP, 26), fill: "#16203c", lift: 0, jmp: 0, res: 1 });
   // l'évaporateur : des ailettes bleues le long du côté gauche
-  for (let i = 0; i < 7; i++) P({ pts: rrect(X0 - 70, Y0 + 90 + i * 58, 140, 16, 8), fill: "#8fd3ff", stock: "sugar", lift: 3, jmp: 0, flow: true, anim: (t) => ({ a: 0.7 + 0.3 * Math.sin(t * 3 + i) }) });
+  for (let i = 0; i < 7; i++)
+    P({
+      pts: rrect(X0 - 70, Y0 + 90 + i * 58, 140, 16, 8),
+      fill: "#8fd3ff",
+      stock: "sugar",
+      lift: 3,
+      jmp: 0,
+      flow: true,
+      anim: (t) => ({ a: 0.7 + 0.3 * Math.sin(t * 3 + i) }),
+    });
   // la grille : des ailettes noires le long du côté droit, et la chaleur qui s'en va
-  for (let i = 0; i < 7; i++) P({ pts: rrect(X1 - 80, Y0 + 90 + i * 58, 160, 16, 8), fill: "#2a2f3b", stock: "sugar", lift: 3, jmp: 0 });
+  for (let i = 0; i < 7; i++)
+    P({
+      pts: rrect(X1 - 80, Y0 + 90 + i * 58, 160, 16, 8),
+      fill: "#2a2f3b",
+      stock: "sugar",
+      lift: 3,
+      jmp: 0,
+    });
   for (let i = 0; i < 6; i++)
     P({
-      pts: curveStrip([[0, 0], [14, -26], [-14, -52], [0, -78]], 13),
+      pts: curveStrip(
+        [
+          [0, 0],
+          [14, -26],
+          [-14, -52],
+          [0, -78],
+        ],
+        13,
+      ),
       fill: CHAUD,
       lift: 7,
       jmp: 0,
       flow: true,
       anim: (t) => {
         if (t < tBrulant) return { o: 0 };
-        const u = ((t * 0.5 + i / 6) % 1 + 1) % 1;
-        return { x: X1 + 90 + 190 * u + 16 * Math.sin(u * 6 + i), y: Y0 + 160 + i * 68 - 110 * u, a: Math.sin(u * Math.PI), s: 0.9 + 0.5 * u, r: 70 };
+        const u = (((t * 0.5 + i / 6) % 1) + 1) % 1;
+        return {
+          x: X1 + 90 + 190 * u + 16 * Math.sin(u * 6 + i),
+          y: Y0 + 160 + i * 68 - 110 * u,
+          a: Math.sin(u * Math.PI),
+          s: 0.9 + 0.5 * u,
+          r: 70,
+        };
       },
     });
   // le compresseur : un gros moteur en bas, avec son piston qui écrase le gaz
   const KX = (X0 + X1) / 2,
     KY = Y1;
-  P({ pts: rrect(KX - 170, KY - 80, 340, 160, 50), fill: "#2a2f3b", stock: "sugar", lift: 9, jmp: 0, flow: true, pivot: [KX, KY], anim: (t) => ({ x: 2.5 * Math.sin(t * 44) * (t > tCompr - 0.3 ? 1 : 0), sy: 1 + 0.03 * pump(t) }) });
-  P({ pts: rrect(KX - 130, KY - 44, 260, 88, 30), fill: "#5d6b80", stock: "sugar", lift: 0, jmp: 0 });
-  P({ pts: rrect(KX - 120, KY - 34, 90, 68, 14), fill: "#f2b134", stock: "sugar", lift: 2, jmp: 0, flow: true, anim: (t) => ({ x: 130 * pump(t) }) });
-  P({ pts: rect(KX - 220, KY - 8, 110, 16), fill: "#8b95a6", lift: 1, jmp: 0, flow: true, anim: (t) => ({ x: 130 * pump(t) }) });
+  P({
+    pts: rrect(KX - 170, KY - 80, 340, 160, 50),
+    fill: "#2a2f3b",
+    stock: "sugar",
+    lift: 9,
+    jmp: 0,
+    flow: true,
+    pivot: [KX, KY],
+    anim: (t) => ({
+      x: 2.5 * Math.sin(t * 44) * (t > tCompr - 0.3 ? 1 : 0),
+      sy: 1 + 0.03 * pump(t),
+    }),
+  });
+  P({
+    pts: rrect(KX - 130, KY - 44, 260, 88, 30),
+    fill: "#5d6b80",
+    stock: "sugar",
+    lift: 0,
+    jmp: 0,
+  });
+  P({
+    pts: rrect(KX - 120, KY - 34, 90, 68, 14),
+    fill: "#f2b134",
+    stock: "sugar",
+    lift: 2,
+    jmp: 0,
+    flow: true,
+    anim: (t) => ({ x: 130 * pump(t) }),
+  });
+  P({
+    pts: rect(KX - 220, KY - 8, 110, 16),
+    fill: "#8b95a6",
+    lift: 1,
+    jmp: 0,
+    flow: true,
+    anim: (t) => ({ x: 130 * pump(t) }),
+  });
   // le détendeur : un rétrécissement, en haut
   const VX = (X0 + X1) / 2,
     VY = Y0;
-  P({ pts: [[VX - 110, VY - 44], [VX - 30, VY - 14], [VX + 30, VY - 14], [VX + 110, VY - 44], [VX + 110, VY + 44], [VX + 30, VY + 14], [VX - 30, VY + 14], [VX - 110, VY + 44]], fill: "#8b95a6", stock: "sugar", lift: 9, jmp: 0 });
+  P({
+    pts: [
+      [VX - 110, VY - 44],
+      [VX - 30, VY - 14],
+      [VX + 30, VY - 14],
+      [VX + 110, VY - 44],
+      [VX + 110, VY + 44],
+      [VX + 30, VY + 14],
+      [VX - 30, VY + 14],
+      [VX - 110, VY + 44],
+    ],
+    fill: "#8b95a6",
+    stock: "sugar",
+    lift: 9,
+    jmp: 0,
+  });
   // --- ce qui circule : 30 grains, dont l'allure change selon l'endroit ---
   for (let i = 0; i < 30; i++) {
-    const pos = (t) => ((t * 0.075 + i / 30) % 1 + 1) % 1;
+    const pos = (t) => (((t * 0.075 + i / 30) % 1) + 1) % 1;
     const at = (t) => along(LOOP, pos(t));
     // liquide froid (bleu) : du détendeur au milieu de l'évaporateur
-    P({ pts: oval(0, 0, 9, 9, 8), smooth: true, fill: FROID, lift: 1, jmp: 0, flow: true, anim: (t) => { const u = pos(t); if (u > 0.12 && u < 0.66) return { o: 0 }; const p = at(t); return { x: p[0], y: p[1], s: u > 0.86 || u < 0.12 ? 0.9 : 1.1 }; } });
+    P({
+      pts: oval(0, 0, 9, 9, 8),
+      smooth: true,
+      fill: FROID,
+      lift: 1,
+      jmp: 0,
+      flow: true,
+      anim: (t) => {
+        const u = pos(t);
+        if (u > 0.12 && u < 0.66) return { o: 0 };
+        const p = at(t);
+        return { x: p[0], y: p[1], s: u > 0.86 || u < 0.12 ? 0.9 : 1.1 };
+      },
+    });
     // gaz chargé de chaleur (bulle claire au cœur orange) : de l'évaporateur au compresseur
-    P({ pts: oval(0, 0, 12, 12, 10), smooth: true, fill: "#fbf8f0", lift: 1, jmp: 0, flow: true, anim: (t) => { const u = pos(t); if (u < 0.08 || u > 0.37) return { o: 0 }; const p = at(t); return { x: p[0], y: p[1], s: 0.5 + 0.6 * lin(u, 0.08, 0.2) }; }, extra: (w, h) => `<circle cx="${w / 2}" cy="${h / 2}" r="${w * 0.22}" fill="${CHAUD}"/>` });
+    P({
+      pts: oval(0, 0, 12, 12, 10),
+      smooth: true,
+      fill: "#fbf8f0",
+      lift: 1,
+      jmp: 0,
+      flow: true,
+      anim: (t) => {
+        const u = pos(t);
+        if (u < 0.08 || u > 0.37) return { o: 0 };
+        const p = at(t);
+        return { x: p[0], y: p[1], s: 0.5 + 0.6 * lin(u, 0.08, 0.2) };
+      },
+      extra: (w, h) => `<circle cx="${w / 2}" cy="${h / 2}" r="${w * 0.22}" fill="${CHAUD}"/>`,
+    });
     // gaz écrasé, brûlant (rouge) : du compresseur à la grille, où il refroidit
-    P({ pts: oval(0, 0, 10, 10, 10), smooth: true, fill: "#e4572e", lift: 1, jmp: 0, flow: true, anim: (t) => { const u = pos(t); if (u < 0.36 || u > 0.7) return { o: 0 }; const p = at(t); return { x: p[0] + 2 * Math.sin(t * 40 + i), y: p[1] + 2 * Math.cos(t * 37 + i), s: 1.1 - 0.4 * lin(u, 0.55, 0.7), a: 1 - 0.6 * lin(u, 0.6, 0.7) }; } });
+    P({
+      pts: oval(0, 0, 10, 10, 10),
+      smooth: true,
+      fill: "#e4572e",
+      lift: 1,
+      jmp: 0,
+      flow: true,
+      anim: (t) => {
+        const u = pos(t);
+        if (u < 0.36 || u > 0.7) return { o: 0 };
+        const p = at(t);
+        return {
+          x: p[0] + 2 * Math.sin(t * 40 + i),
+          y: p[1] + 2 * Math.cos(t * 37 + i),
+          s: 1.1 - 0.4 * lin(u, 0.55, 0.7),
+          a: 1 - 0.6 * lin(u, 0.6, 0.7),
+        };
+      },
+    });
   }
   // --- « c'est lui que tu entends ronronner » ---
-  letters("RRRR", 720, 930, { layer: "fixed", size: 90, tin: tRonron - 0.3, tout: D2 + 0.1, to: [0, 80, 12], dt: 0.07, jmp: 0, snd: false });
+  letters("RRRR", 720, 930, {
+    layer: "fixed",
+    size: 90,
+    tin: tRonron - 0.3,
+    tout: D2 + 0.1,
+    to: [0, 80, 12],
+    dt: 0.07,
+    jmp: 0,
+    snd: false,
+  });
   // « voilà pourquoi c'est chaud derrière » : la main revient toucher la grille
-  P({ pts: starPts(X1 + 130, (Y0 + Y1) / 2, 90, 42, 10, 0.2), fill: CHAUD, stock: "sugar", lift: 10, jmp: 0, tin: tChaud, tout: tChaud + 0.6, to: [0, 0, 30], snd: false });
-  group({ pivot: [0, 0], flow: true, show: (t) => t > D3 - 0.2 && t < D4, anim: (t) => ({ x: lerp(2400, X1 + 150, EASES.out(lin(t, D3 - 0.2, tChaud))) + 200 * EASES.out(lin(t, tChaud, tChaud + 0.2)), y: (Y0 + Y1) / 2 - 40 * Math.max(0, wob(t, tChaud, 3, 5)), r: 4 }) }, () => {
-    P({ pts: rrect(60, -44, 800, 88, 42), fill: "#f2c9a0", stock: "sugar", lift: 6, jmp: 0 });
-    P({ pts: oval(0, 0, 62, 54, 14), smooth: true, fill: "#f2c9a0", stock: "sugar", lift: 7, jmp: 0 });
-    for (let f = 0; f < 4; f++) P({ pts: rrect(-106, -48 + f * 25, 78, 21, 10), fill: "#f2c9a0", stock: "sugar", lift: 5, jmp: 0 });
+  P({
+    pts: starPts(X1 + 130, (Y0 + Y1) / 2, 90, 42, 10, 0.2),
+    fill: CHAUD,
+    stock: "sugar",
+    lift: 10,
+    jmp: 0,
+    tin: tChaud,
+    tout: tChaud + 0.6,
+    to: [0, 0, 30],
+    snd: false,
   });
+  group(
+    {
+      pivot: [0, 0],
+      flow: true,
+      show: (t) => t > D3 - 0.2 && t < D4,
+      anim: (t) => ({
+        x:
+          lerp(2400, X1 + 150, EASES.out(lin(t, D3 - 0.2, tChaud))) +
+          200 * EASES.out(lin(t, tChaud, tChaud + 0.2)),
+        y: (Y0 + Y1) / 2 - 40 * Math.max(0, wob(t, tChaud, 3, 5)),
+        r: 4,
+      }),
+    },
+    () => {
+      P({ pts: rrect(60, -44, 800, 88, 42), fill: "#f2c9a0", stock: "sugar", lift: 6, jmp: 0 });
+      P({
+        pts: oval(0, 0, 62, 54, 14),
+        smooth: true,
+        fill: "#f2c9a0",
+        stock: "sugar",
+        lift: 7,
+        jmp: 0,
+      });
+      for (let f = 0; f < 4; f++)
+        P({
+          pts: rrect(-106, -48 + f * 25, 78, 21, 10),
+          fill: "#f2c9a0",
+          stock: "sugar",
+          lift: 5,
+          jmp: 0,
+        });
+    },
+  );
   // « jour et nuit » : le soleil et la lune tournent au milieu de la boucle
-  group({ pivot: [960, 540], flow: true, show: (t) => t > tBoucle, anim: (t) => ({ r: (t - tBoucle) * 150, s: EASES.back(lin(t, tBoucle, tBoucle + 0.4)) }) }, () => {
-    P({ pts: starPts(960, 440, 70, 48, 10, 0), fill: "#ffd84a", stock: "sugar", lift: 6, jmp: 0 });
-    P({ pts: oval(960, 640, 50, 50, 20), smooth: true, fill: "#fdf1c4", stock: "sugar", lift: 6, jmp: 0, extra: (w, h) => `<circle cx="${w * 0.7}" cy="${h * 0.36}" r="${w * 0.4}" fill="#24345a"/>` });
-  });
+  group(
+    {
+      pivot: [960, 540],
+      flow: true,
+      show: (t) => t > tBoucle,
+      anim: (t) => ({ r: (t - tBoucle) * 150, s: EASES.back(lin(t, tBoucle, tBoucle + 0.4)) }),
+    },
+    () => {
+      P({
+        pts: starPts(960, 440, 70, 48, 10, 0),
+        fill: "#ffd84a",
+        stock: "sugar",
+        lift: 6,
+        jmp: 0,
+      });
+      P({
+        pts: oval(960, 640, 50, 50, 20),
+        smooth: true,
+        fill: "#fdf1c4",
+        stock: "sugar",
+        lift: 6,
+        jmp: 0,
+        extra: (w, h) => `<circle cx="${w * 0.7}" cy="${h * 0.36}" r="${w * 0.4}" fill="#24345a"/>`,
+      });
+    },
+  );
   label(110, 60, "un gaz chargé de chaleur", { tin: tCharge, tout: tMoteur - 0.1, fs: 54 });
   label(110, 930, "le compresseur l'écrase", { tin: tCompr + 0.2, tout: tRonron - 0.5, fs: 56 });
-  label(110, 60, "écrasé, le gaz devient brûlant", { tin: tBrulant - 0.3, tout: tGrille - 0.1, fs: 52 });
-  label(110, 930, "la grille donne la chaleur à la cuisine", { tin: tDonne, tout: D3 + 0.9, fs: 52 });
-  label(110, 930, "refroidi, il redevient liquide", { tin: tLiquide - 0.3, tout: tRetourne + 0.3, fs: 54 });
-  label(640, 30, "et la boucle recommence", { tin: tBoucle + 0.2, tout: E0 - 0.15, fs: 56, rot: -1.5 });
+  label(110, 60, "écrasé, le gaz devient brûlant", {
+    tin: tBrulant - 0.3,
+    tout: tGrille - 0.1,
+    fs: 52,
+  });
+  label(110, 930, "la grille donne la chaleur à la cuisine", {
+    tin: tDonne,
+    tout: D3 + 0.9,
+    fs: 52,
+  });
+  label(110, 930, "refroidi, il redevient liquide", {
+    tin: tLiquide - 0.3,
+    tout: tRetourne + 0.3,
+    fs: 54,
+  });
+  label(640, 30, "et la boucle recommence", {
+    tin: tBoucle + 0.2,
+    tout: E0 - 0.15,
+    fs: 56,
+    rot: -1.5,
+  });
 }
 
       // ===== film.js =====

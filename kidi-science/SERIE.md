@@ -167,7 +167,7 @@ Chaque sujet vient avec son **accroche** (la première image, selon les règles 
 | La Terre     | Pourquoi il y a des vagues ?                      | Une vague géante qui se dresse                               |
 | L'espace     | ✅ Comment vivent les astronautes ? (épisode 34)  | Une goutte d'eau qui flotte en boule devant un nez           |
 | L'espace     | C'est quoi, un trou noir ?                        | Une étoile aspirée comme des spaghettis                      |
-| Les machines | Comment marche un frigo ?                         | La porte s'ouvre : il fait froid, mais d'où vient le froid ? |
+| Les machines | ✅ Comment marche un frigo ? (épisode 38)         | La porte s'ouvre : il fait froid, mais d'où vient le froid ? |
 | Les machines | ✅ Comment un bateau flotte ? (épisode 36)        | Un énorme paquebot en acier… et un caillou qui coule         |
 | Les machines | Comment marche un écran tactile ?                 | Un doigt qui touche l'écran, plongée dans la vitre           |
 | La vie       | Comment respirent les poissons ?                  | Un poisson qui « boit » l'eau en continu                     |
@@ -226,6 +226,7 @@ sur YouTube.
 | 35      | Pourquoi on bâille ?              | 2 min 42 s |
 | 36      | Comment un bateau flotte ?        | 2 min 20 s |
 | 37      | Pourquoi j'ai la chair de poule ? | 1 min 53 s |
+| 38      | Comment marche un frigo ?         | 1 min 47 s |
 
 Ce qui a été amélioré :
 
@@ -241,7 +242,7 @@ Ce qui a été amélioré :
   réellement prononcé, niveau sonore (−14 LUFS), aucune image figée plus d'une demi-seconde, bandes d'images autour des
   moments forts.
 - Fiches de publication prêtes (titre, description, chapitres, sous-titres, miniature) dans `chaine/publication/ep31` à
-  `ep37`. Cette production automatique n'a rien publié sur YouTube.
+  `ep38`. Cette production automatique n'a rien publié sur YouTube.
 
 Ce qui reste perfectible :
 
@@ -249,13 +250,11 @@ Ce qui reste perfectible :
 - Les « hic » de l'épisode 31 sont en partie des bruitages (la voix de synthèse les prononce mal).
 - Pic sonore un peu au-dessus de −1,5 dB sur les épisodes 31 et 32 (corrigé à partir du 33).
 - Les personnages sont vus de face seulement ; un profil et des mains plus expressives enrichiraient le jeu.
-- Les épisodes 32, 33 et 36 sont plus courts que les autres : le sujet était traité, rien n'a été rallongé
-  artificiellement.
+- Les épisodes 32, 33 et 36 à 38 sont plus courts que les autres (moins de 2 min pour les 37 et 38) : le sujet était
+  traité, rien n'a été rallongé artificiellement.
 
-Épisodes en cours au moment de cet enregistrement :
+Épisode en cours au moment de cet enregistrement : aucun. Les épisodes 31 à 38 sont terminés, contrôlés et envoyés.
 
-- **épisode 38, « Comment marche un frigo ? »** (`ep38-frigo/`) : dialogue, voix, trois décors, contrôle passé ; il reste
-  le rendu, les contrôles, l'envoi et la fiche. Sa fin annonce « pourquoi la glace flotte ».
-
-Sujets prévus pour le jeudi suivant, dans l'ordre : finir les épisodes 37 et 38 s'ils ne le sont pas, puis pourquoi la
-glace flotte, et les autres sujets validés du tableau ci-dessus.
+Sujets prévus pour le jeudi suivant, dans l'ordre : pourquoi la glace flotte (annoncé à la fin de l'épisode 38), puis les
+autres sujets validés du tableau ci-dessus (doigts fripés, coupure, vagues, trou noir, écran tactile, poissons, chats,
+fourmis, savon).

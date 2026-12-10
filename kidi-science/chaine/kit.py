@@ -114,6 +114,9 @@ EPS = [
     ("ep37-chair-de-poule", "Pourquoi j'ai la chair de poule ?", "Pourquoi j'ai la chair de poule ?",
      "Brrr ! Devant le frigo ouvert, tous les poils du bras se dressent. Zoé et Max plongent sous la peau : au pied de chaque poil, un muscle minuscule tire dessus quand il fait froid. À quoi ça sert ? Le chat en hiver et nos lointains ancêtres ont la réponse. Et aussi : la chair de poule de la peur, d'où vient ce drôle de nom, et le vrai chauffage du corps, le frisson.",
      ["chair de poule", "poils", "peau", "froid", "frisson", "réflexe", "corps humain"], ("a", 0.6)),
+    ("ep38-frigo", "Comment marche un frigo ?", "Comment marche un frigo ?",
+     "Brrr ! Dedans c'est froid… et derrière, c'est tout chaud ! Zoé et Max découvrent qu'un frigo ne fabrique pas de froid : il déménage la chaleur. Un doigt mouillé pour comprendre que s'évaporer refroidit, puis la grande boucle du tuyau : le liquide s'évapore, le compresseur l'écrase, la grille rejette la chaleur dans la cuisine. Et la question piège : porte ouverte, est-ce que ça rafraîchit la cuisine ?",
+     ["frigo", "réfrigérateur", "froid", "chaleur", "compresseur", "évaporation", "machines"], ("a", 0.17)),
 ]
 COMMON_TAGS = ["Kidi-science", "sciences pour enfants", "comment ça marche", "vulgarisation scientifique", "dessin animé éducatif", "école primaire"]
 ts = lambda s: f"{int(s // 60)}:{int(s % 60):02d}"
