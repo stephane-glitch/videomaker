@@ -2482,10 +2482,30 @@ function mainOuverte(x, y, o = {}) {
   return group({ pivot: [x, y], anim: o.anim, show: o.show, flow: true }, () => {
     const arm = o.arm ?? 900;
     if (o.sleeve !== false)
-      P({ ...base, pts: rrect(x - 100 * s, y - 20 * s, 200 * s, arm * s, 70 * s), fill: o.sleeve || "#d9482f", stock: "sugar", lift: 8, res: o.res ?? 1 });
+      P({
+        ...base,
+        pts: rrect(x - 100 * s, y - 20 * s, 200 * s, arm * s, 70 * s),
+        fill: o.sleeve || "#d9482f",
+        stock: "sugar",
+        lift: 8,
+        res: o.res ?? 1,
+      });
     else
-      P({ ...base, pts: rrect(x - 78 * s, y - 30 * s, 156 * s, arm * s, 60 * s), fill: skin, stock: "sugar", lift: 5, res: o.res ?? 1 });
-    P({ ...base, pts: rrect(x - 120 * s, y - 270 * s, 240 * s, 270 * s, 70 * s), fill: skin, stock: "sugar", lift: 6 });
+      P({
+        ...base,
+        pts: rrect(x - 78 * s, y - 30 * s, 156 * s, arm * s, 60 * s),
+        fill: skin,
+        stock: "sugar",
+        lift: 5,
+        res: o.res ?? 1,
+      });
+    P({
+      ...base,
+      pts: rrect(x - 120 * s, y - 270 * s, 240 * s, 270 * s, 70 * s),
+      fill: skin,
+      stock: "sugar",
+      lift: 6,
+    });
     // le pouce
     for (let k = 0; k < 3; k++)
       P({
@@ -2522,7 +2542,9 @@ function mainOuverte(x, y, o = {}) {
           lift: 7,
           pivot: [fx + 26 * s, y - 250 * s],
           show: (t) => lvl(t, f) === k,
-          anim: (t) => ({ r: (f - 1.5) * 5 + 7 * Math.sin(t * 6 + f * 1.3) * (o.wig ? o.wig(t) : 0) }),
+          anim: (t) => ({
+            r: (f - 1.5) * 5 + 7 * Math.sin(t * 6 + f * 1.3) * (o.wig ? o.wig(t) : 0),
+          }),
           over:
             k === 0
               ? (w, h) =>
@@ -2626,28 +2648,69 @@ const PEAU = "#f2c9a0",
     jmp: 0,
     res: 1,
     extra: (w, h) =>
-      Array.from({ length: 22 }, (_, i) => `<rect x="${i * 135}" y="0" width="5" height="${h}" fill="#a2d2ce"/>`).join("") +
-      Array.from({ length: 15 }, (_, i) => `<rect x="0" y="${i * 135}" width="${w}" height="5" fill="#a2d2ce"/>`).join(""),
+      Array.from(
+        { length: 22 },
+        (_, i) => `<rect x="${i * 135}" y="0" width="5" height="${h}" fill="#a2d2ce"/>`,
+      ).join("") +
+      Array.from(
+        { length: 15 },
+        (_, i) => `<rect x="0" y="${i * 135}" width="${w}" height="5" fill="#a2d2ce"/>`,
+      ).join(""),
   });
-  P({ layer: "board", pts: band(-500, 2420, 930, 1500, 3, 4, 220), fill: "#4f9a9a", stock: "sugar", lift: 2, jmp: 0, res: 1 });
+  P({
+    layer: "board",
+    pts: band(-500, 2420, 930, 1500, 3, 4, 220),
+    fill: "#4f9a9a",
+    stock: "sugar",
+    lift: 2,
+    jmp: 0,
+    res: 1,
+  });
   fenetre(120, 70, 300, 320, { layer: "board", sky: "#dff3ff" });
   // l'étagère et ses flacons
-  P({ layer: "board", pts: rect(1340, 330, 440, 24, 3, 2), fill: "#fbf8f0", stock: "sugar", lift: 6, jmp: 0 });
+  P({
+    layer: "board",
+    pts: rect(1340, 330, 440, 24, 3, 2),
+    fill: "#fbf8f0",
+    stock: "sugar",
+    lift: 6,
+    jmp: 0,
+  });
   [
     [1400, 70, 150, "#d9486e"],
     [1500, 90, 100, "#f2b134"],
     [1610, 60, 180, "#3a9d6e"],
     [1710, 80, 120, "#4a7fd0"],
   ].forEach(([x, w, h, fill]) => {
-    P({ layer: "board", pts: rrect(x - w / 2, 330 - h, w, h, 14), fill, stock: "sugar", lift: 4, jmp: 0 });
-    P({ layer: "board", pts: rect(x - 14, 330 - h - 26, 28, 30), fill: "#fbf8f0", lift: 3, jmp: 0 });
+    P({
+      layer: "board",
+      pts: rrect(x - w / 2, 330 - h, w, h, 14),
+      fill,
+      stock: "sugar",
+      lift: 4,
+      jmp: 0,
+    });
+    P({
+      layer: "board",
+      pts: rect(x - 14, 330 - h - 26, 28, 30),
+      fill: "#fbf8f0",
+      lift: 3,
+      jmp: 0,
+    });
   });
   // l'horloge : vingt minutes passent
   const KX = 700,
     KY = 190,
     KR = 92;
   const mins = (t) => 10 + 20 * smooth(t) + t / 60;
-  P({ layer: "board", pts: oval(KX, KY, KR, KR, 30), smooth: true, fill: "#e4572e", lift: 7, jmp: 0 });
+  P({
+    layer: "board",
+    pts: oval(KX, KY, KR, KR, 30),
+    smooth: true,
+    fill: "#e4572e",
+    lift: 7,
+    jmp: 0,
+  });
   P({
     layer: "board",
     pts: oval(KX, KY, KR * 0.81, KR * 0.81, 30),
@@ -2691,7 +2754,8 @@ const PEAU = "#f2c9a0",
     stock: "sugar",
     lift: 5,
     jmp: 0.3,
-    extra: (w, h) => `<rect x="0" y="${h - 70}" width="${w}" height="16" fill="#fbf8f0"/><rect x="0" y="${h - 40}" width="${w}" height="16" fill="#fbf8f0"/>`,
+    extra: (w, h) =>
+      `<rect x="0" y="${h - 70}" width="${w}" height="16" fill="#fbf8f0"/><rect x="0" y="${h - 40}" width="${w}" height="16" fill="#fbf8f0"/>`,
     pivot: [565, 420],
     flow: true,
     anim: (t) => ({ r: 1.5 * Math.sin(t * 0.9) }),
@@ -2708,7 +2772,12 @@ const PEAU = "#f2c9a0",
       jmp: 0,
       anim: (t) => {
         const u = (((t * 0.1 + i / 4) % 1) + 1) % 1;
-        return { x: 500 + i * 330 + 40 * Math.sin(t * 0.6 + i), y: 600 - 520 * u, a: Math.sin(u * Math.PI) * 0.6, s: 0.7 + 0.6 * u };
+        return {
+          x: 500 + i * 330 + 40 * Math.sin(t * 0.6 + i),
+          y: 600 - 520 * u,
+          a: Math.sin(u * Math.PI) * 0.6,
+          s: 0.7 + 0.6 * u,
+        };
       },
     });
   // --- la main de Zoé : elle sort de la mousse ---
@@ -2718,20 +2787,35 @@ const PEAU = "#f2c9a0",
       : t < Z0
         ? 0
         : EASES.back(lin(t, Z0 + 0.25, Z0 + 0.7));
+  // (la main est masquée sous le bord de la baignoire : elle ne peut pas dépasser en dessous)
+  const handBox = clipbox(300, -600, 1300, RIM + 600 + 14);
   mainOuverte(HX, RIM + 40, {
+    into: handBox,
     sleeve: false,
     arm: 250,
     show: (t) => up(t) > 0.02,
     fripe: (t) => 1 - smooth(t),
-    wig: (t) => E(t, tDoigts - 0.1, tDoigts + 0.2) * (1 - E(t, tDis, tDis + 0.5)) + E(t, tSors, tSors + 0.3) * (1 - E(t, tVingt, tVingt + 0.4)),
+    wig: (t) =>
+      E(t, tDoigts - 0.1, tDoigts + 0.2) * (1 - E(t, tDis, tDis + 0.5)) +
+      E(t, tSors, tSors + 0.3) * (1 - E(t, tVingt, tVingt + 0.4)),
     anim: (t) => ({
       y: 640 * (1 - up(t)) + 5 * Math.sin(t * 2),
       x:
         t > Z0
-          ? -120 * EASES.io(lin(t, tCut - 0.6, tCut - 0.05)) * (1 - EASES.out(lin(t, tCut, tCut + 0.25))) +
+          ? -120 *
+              EASES.io(lin(t, tCut - 0.6, tCut - 0.05)) *
+              (1 - EASES.out(lin(t, tCut, tCut + 0.25))) +
             50 * EASES.out(lin(t, tCut, tCut + 0.25))
           : 0,
-      r: -3 + 3 * Math.sin(t * 1.4) + (t > Z0 ? -10 * EASES.io(lin(t, tCut - 0.6, tCut - 0.05)) * (1 - EASES.out(lin(t, tCut, tCut + 0.25))) + 8 * wob(t, tCut, 3, 5) : 0),
+      r:
+        -3 +
+        3 * Math.sin(t * 1.4) +
+        (t > Z0
+          ? -10 *
+              EASES.io(lin(t, tCut - 0.6, tCut - 0.05)) *
+              (1 - EASES.out(lin(t, tCut, tCut + 0.25))) +
+            8 * wob(t, tCut, 3, 5)
+          : 0),
     }),
     more: (base, s, tips) => {
       // la petite coupure au bout de l'index
@@ -2779,9 +2863,23 @@ const PEAU = "#f2c9a0",
     res: 1,
     extra: (w, h) => `<rect x="0" y="${h - 60}" width="${w}" height="60" fill="#dfe8ef"/>`,
   });
-  P({ pts: rrect(270, RIM - 22, 1360, 48, 24), fill: "#ffffff", stock: "sugar", lift: 9, jmp: 0, res: 1 });
+  P({
+    pts: rrect(270, RIM - 22, 1360, 48, 24),
+    fill: "#ffffff",
+    stock: "sugar",
+    lift: 9,
+    jmp: 0,
+    res: 1,
+  });
   [460, 1440].forEach((x) =>
-    P({ pts: blob(x, 934, 50, 34, 8, x, 0.12), smooth: true, fill: "#f2b134", stock: "sugar", lift: 6, jmp: 0 }),
+    P({
+      pts: blob(x, 934, 50, 34, 8, x, 0.12),
+      smooth: true,
+      fill: "#f2b134",
+      stock: "sugar",
+      lift: 6,
+      jmp: 0,
+    }),
   );
   for (let i = 0; i < 12; i++)
     cloud(350 + i * 108, RIM - 34 - (i % 3) * 12, 100 + (i % 4) * 16, {
@@ -2790,41 +2888,77 @@ const PEAU = "#f2c9a0",
       torn: 1,
       lift: 10,
       jmp: 0,
-      anim: (t) => ({ y: 5 * Math.sin(t * 1.3 + i * 1.1) + 14 * wob(t, tOh + 0.05 + Math.abs(i - 6) * 0.03, 2, 3), s: 1 + 0.03 * Math.sin(t * 2 + i) }),
+      anim: (t) => ({
+        y: 5 * Math.sin(t * 1.3 + i * 1.1) + 14 * wob(t, tOh + 0.05 + Math.abs(i - 6) * 0.03, 2, 3),
+        s: 1 + 0.03 * Math.sin(t * 2 + i),
+      }),
     });
   bubbles(340, 240, 1240, 360, 6, { r: 12, speed: 26, fill: "#ffffff", alpha: 0.7, jmp: 0 });
   // le canard
-  group({ pivot: [1250, RIM - 50], flow: true, anim: (t) => ({ y: 7 * Math.sin(t * 1.6), r: 5 * Math.sin(t * 1.1) + 14 * wob(t, tOh + 0.1, 2, 3), x: 16 * Math.sin(t * 0.5) }) }, () => {
-    P({ pts: blob(1250, RIM - 62, 74, 50, 10, 2, 0.06), smooth: true, fill: "#ffd84a", stock: "sugar", lift: 11, jmp: 0 });
-    P({ pts: oval(1302, RIM - 128, 40, 38, 16), smooth: true, fill: "#ffd84a", stock: "sugar", lift: 12, jmp: 0, over: (w, h) => `<circle cx="${w * 0.62}" cy="${h * 0.4}" r="6" fill="${INK}"/>` });
-    P({
-      pts: [
-        [1332, RIM - 132],
-        [1372, RIM - 122],
-        [1334, RIM - 108],
-      ],
-      fill: "#f2812e",
-      stock: "sugar",
-      lift: 12,
-      jmp: 0,
-    });
-    P({
-      pts: [
-        [1210, RIM - 76],
-        [1170, RIM - 96],
-        [1188, RIM - 54],
-      ],
-      fill: "#f2b134",
-      stock: "sugar",
-      lift: 12,
-      jmp: 0,
-    });
-  });
+  group(
+    {
+      pivot: [1250, RIM - 50],
+      flow: true,
+      anim: (t) => ({
+        y: 7 * Math.sin(t * 1.6),
+        r: 5 * Math.sin(t * 1.1) + 14 * wob(t, tOh + 0.1, 2, 3),
+        x: 16 * Math.sin(t * 0.5),
+      }),
+    },
+    () => {
+      P({
+        pts: blob(1250, RIM - 62, 74, 50, 10, 2, 0.06),
+        smooth: true,
+        fill: "#ffd84a",
+        stock: "sugar",
+        lift: 11,
+        jmp: 0,
+      });
+      P({
+        pts: oval(1302, RIM - 128, 40, 38, 16),
+        smooth: true,
+        fill: "#ffd84a",
+        stock: "sugar",
+        lift: 12,
+        jmp: 0,
+        over: (w, h) => `<circle cx="${w * 0.62}" cy="${h * 0.4}" r="6" fill="${INK}"/>`,
+      });
+      P({
+        pts: [
+          [1332, RIM - 132],
+          [1372, RIM - 122],
+          [1334, RIM - 108],
+        ],
+        fill: "#f2812e",
+        stock: "sugar",
+        lift: 12,
+        jmp: 0,
+      });
+      P({
+        pts: [
+          [1210, RIM - 76],
+          [1170, RIM - 96],
+          [1188, RIM - 54],
+        ],
+        fill: "#f2b134",
+        stock: "sugar",
+        lift: 12,
+        jmp: 0,
+      });
+    },
+  );
   // le robinet, à droite, et sa goutte
   P({ pts: rect(1500, 470, 34, 160), fill: "#8b95a6", stock: "sugar", lift: 7, jmp: 0 });
   P({ pts: rrect(1410, 450, 130, 36, 18), fill: "#8b95a6", stock: "sugar", lift: 8, jmp: 0 });
   P({ pts: rect(1410, 480, 30, 34), fill: "#8b95a6", stock: "sugar", lift: 7, jmp: 0 });
-  P({ pts: oval(1517, 440, 30, 22, 12), smooth: true, fill: "#d9482f", stock: "sugar", lift: 9, jmp: 0 });
+  P({
+    pts: oval(1517, 440, 30, 22, 12),
+    smooth: true,
+    fill: "#d9482f",
+    stock: "sugar",
+    lift: 9,
+    jmp: 0,
+  });
   P({
     pts: oval(1425, 0, 9, 13, 10),
     smooth: true,
@@ -2853,8 +2987,12 @@ const PEAU = "#f2c9a0",
     rot: -12,
     over: (w, h) =>
       [0, 1, 2, 3]
-        .map((j) => `<path d="M${20 + j * 34} 22q-12 ${h * 0.3} 0 ${h * 0.55}" stroke="#3b183f" stroke-width="6" fill="none" stroke-linecap="round"/>`)
-        .join("") + `<path d="M26 26q30 -14 60 -4" stroke="#8a5a8e" stroke-width="6" fill="none" stroke-linecap="round"/>`,
+        .map(
+          (j) =>
+            `<path d="M${20 + j * 34} 22q-12 ${h * 0.3} 0 ${h * 0.55}" stroke="#3b183f" stroke-width="6" fill="none" stroke-linecap="round"/>`,
+        )
+        .join("") +
+      `<path d="M26 26q30 -14 60 -4" stroke="#8a5a8e" stroke-width="6" fill="none" stroke-linecap="round"/>`,
   });
   // --- le livre de la fin : la page qui coupe ---
   const BKX = 600,
@@ -2871,7 +3009,13 @@ const PEAU = "#f2c9a0",
       }),
     },
     () => {
-      P({ pts: rrect(BKX - 210, BKY - 140, 420, 290, 16), fill: "#2f6fd0", stock: "sugar", lift: 8, jmp: 0 });
+      P({
+        pts: rrect(BKX - 210, BKY - 140, 420, 290, 16),
+        fill: "#2f6fd0",
+        stock: "sugar",
+        lift: 8,
+        jmp: 0,
+      });
       [-1, 1].forEach((k) =>
         P({
           pts: rect(k < 0 ? BKX - 196 : BKX + 4, BKY - 128, 192, 262, 4, 2),
@@ -2880,7 +3024,11 @@ const PEAU = "#f2c9a0",
           lift: 9,
           jmp: 0,
           over: (w, h) =>
-            Array.from({ length: 8 }, (_, i) => `<rect x="18" y="${26 + i * 28}" width="${w - 36 - (i % 3) * 20}" height="7" rx="3" fill="#b9c2cf"/>`).join(""),
+            Array.from(
+              { length: 8 },
+              (_, i) =>
+                `<rect x="18" y="${26 + i * 28}" width="${w - 36 - (i % 3) * 20}" height="7" rx="3" fill="#b9c2cf"/>`,
+            ).join(""),
         }),
       );
       // la page qui tourne (elle se rabat de droite à gauche)
@@ -2893,7 +3041,9 @@ const PEAU = "#f2c9a0",
         pivot: [BKX + 2, BKY],
         flow: true,
         show: (t) => t > tCut - 0.5,
-        anim: (t) => ({ sx: Math.cos(Math.PI * EASES.io(lin(t, tCut - 0.45, tCut + 0.25))) || 0.02 }),
+        anim: (t) => ({
+          sx: Math.cos(Math.PI * EASES.io(lin(t, tCut - 0.45, tCut + 0.25))) || 0.02,
+        }),
       });
     },
   );
@@ -2910,8 +3060,21 @@ const PEAU = "#f2c9a0",
   });
   onomato("AÏE !", tCut + 0.03, 1130, 110, { size: 120, dur: 1.0, k: 1 });
   // un peu de premier plan, flou : le tapis de bain
-  P({ layer: "front", pts: rrect(-260, 960, 700, 300, 60), fill: "#f2812e", stock: "sugar", lift: 8, jmp: 0, res: 1 });
-  label(170, 60, "La prochaine fois : comment guérit une coupure ?", { tin: tProch + 0.2, fs: 52, rot: -1.5, from: [0, -90, -4] });
+  P({
+    layer: "front",
+    pts: rrect(-260, 960, 700, 300, 60),
+    fill: "#f2812e",
+    stock: "sugar",
+    lift: 8,
+    jmp: 0,
+    res: 1,
+  });
+  label(170, 60, "La prochaine fois : comment guérit une coupure ?", {
+    tin: tProch + 0.2,
+    fs: 52,
+    rot: -1.5,
+    from: [0, -90, -4],
+  });
 }
 
       // ===== eponge.js =====
@@ -2935,8 +3098,23 @@ function labo(x0, x1) {
     res: 1,
     extra: dots("p-dots", 0.22),
   });
-  P({ pts: band(x0 - 700, x1 + 700, TABLE, 1500, 4, 5, 200), fill: "#d9a866", stock: "kraft", lift: 3, jmp: 0, res: 1 });
-  P({ pts: rect(x0 - 700, TABLE + 4, x1 - x0 + 1400, 24, 2, 2), fill: "#eccb94", stock: "kraft", lift: 0, pad: 0, jmp: 0, res: 1 });
+  P({
+    pts: band(x0 - 700, x1 + 700, TABLE, 1500, 4, 5, 200),
+    fill: "#d9a866",
+    stock: "kraft",
+    lift: 3,
+    jmp: 0,
+    res: 1,
+  });
+  P({
+    pts: rect(x0 - 700, TABLE + 4, x1 - x0 + 1400, 24, 2, 2),
+    fill: "#eccb94",
+    stock: "kraft",
+    lift: 0,
+    pad: 0,
+    jmp: 0,
+    res: 1,
+  });
 }
 // un bocal en verre (en coupe) rempli d'eau : renvoie la boîte où poser ce qui trempe
 function bocal(x0, x1, y0, lvl, o = {}) {
@@ -2979,9 +3157,13 @@ function doigtDresse(x, y, k, o = {}) {
     over: k
       ? (W, H) =>
           [0, 1, 2, 3]
-            .map((j) => `<path d="M${16 + j * 21} 26q-10 18 0 36t0 36t0 36t0 30" stroke="#c98f6a" stroke-width="6" fill="none" stroke-linecap="round"/>`)
+            .map(
+              (j) =>
+                `<path d="M${16 + j * 21} 26q-10 18 0 36t0 36t0 36t0 30" stroke="#c98f6a" stroke-width="6" fill="none" stroke-linecap="round"/>`,
+            )
             .join("")
-      : (W, H) => `<path d="M22 ${H * 0.42}q${W / 2 - 22} 12 ${W - 44} 0" stroke="#c98f6a" stroke-width="5" fill="none" stroke-linecap="round" opacity=".7"/>`,
+      : (W, H) =>
+          `<path d="M22 ${H * 0.42}q${W / 2 - 22} 12 ${W - 44} 0" stroke="#c98f6a" stroke-width="5" fill="none" stroke-linecap="round" opacity=".7"/>`,
   });
 }
 {
@@ -3045,21 +3227,46 @@ function doigtDresse(x, y, k, o = {}) {
   labo(0, 2900);
   fenetre(1050, 80, 300, 320, { layer: "board" });
   // l'étagère aux bocaux
-  P({ layer: "board", pts: rect(120, 330, 620, 26, 3, 2), fill: "#8a5a3a", stock: "kraft", lift: 6, jmp: 0 });
+  P({
+    layer: "board",
+    pts: rect(120, 330, 620, 26, 3, 2),
+    fill: "#8a5a3a",
+    stock: "kraft",
+    lift: 6,
+    jmp: 0,
+  });
   [
     [200, 90, 150, "#8fd3ff"],
     [330, 110, 110, "#f2b134"],
     [470, 80, 180, "#d9486e"],
     [620, 100, 130, "#3a9d6e"],
   ].forEach(([x, w, h, fill]) =>
-    P({ layer: "board", pts: rrect(x - w / 2, 330 - h, w, h, 16), fill, alpha: 0.85, stock: "sugar", lift: 4, jmp: 0, extra: (W, H) => `<rect x="0" y="0" width="${W}" height="20" fill="#fbf8f0"/>` }),
+    P({
+      layer: "board",
+      pts: rrect(x - w / 2, 330 - h, w, h, 16),
+      fill,
+      alpha: 0.85,
+      stock: "sugar",
+      lift: 4,
+      jmp: 0,
+      extra: (W, H) => `<rect x="0" y="0" width="${W}" height="20" fill="#fbf8f0"/>`,
+    }),
   );
   horloge(1750, 210, 84, { layer: "board", jmp: 0 });
   // --- 1. le bocal et l'éponge ---
   const EX = 450,
     LV = 620;
-  const cb = bocal(240, 660, 540, LV, { level: (t) => 16 * swell(t) + 8 * wob(t, tDrop + 0.3, 2.2, 3) });
-  bubbles(280, LV + 40, 340, 140, 5, { into: cb, r: 6, speed: 60, fill: "#e8f6ff", jmp: 0, show: (t) => t > tDrop + 0.3 && swell(t) < 0.98 });
+  const cb = bocal(240, 660, 540, LV, {
+    level: (t) => 16 * swell(t) + 8 * wob(t, tDrop + 0.3, 2.2, 3),
+  });
+  bubbles(280, LV + 40, 340, 140, 5, {
+    into: cb,
+    r: 6,
+    speed: 60,
+    fill: "#e8f6ff",
+    jmp: 0,
+    show: (t) => t > tDrop + 0.3 && swell(t) < 0.98,
+  });
   P({
     pts: rrect(EX - 95, -52, 190, 104, 16),
     fill: "#ffd84a",
@@ -3069,7 +3276,10 @@ function doigtDresse(x, y, k, o = {}) {
     flow: true,
     show: (t) => t > tDrop - 0.05,
     anim: (t) => ({
-      y: lerp(-200, LV + 16, EASES.in(lin(t, tDrop, tDrop + 0.3))) - 20 * Math.max(0, wob(t, tDrop + 0.3, 2.5, 4)) + 4 * Math.sin(t * 1.8),
+      y:
+        lerp(-200, LV + 16, EASES.in(lin(t, tDrop, tDrop + 0.3))) -
+        20 * Math.max(0, wob(t, tDrop + 0.3, 2.5, 4)) +
+        4 * Math.sin(t * 1.8),
       s: 1 + 0.32 * swell(t) + 0.04 * Math.sin(t * 5) * (swell(t) > 0 && swell(t) < 1 ? 1 : 0),
       r: 4 * Math.sin(t * 1.3),
     }),
@@ -3089,7 +3299,14 @@ function doigtDresse(x, y, k, o = {}) {
   eclabousse(tDrop + 0.3, EX, LV, 8, { seed: 4 });
   // --- l'idée fausse : un doigt qui boirait l'eau et gonflerait (en pointillés) ---
   const IX = 900;
-  doigtDresse(IX, TABLE - 10, 0, { tin: tPeau - 0.1, tout: tMesure + 0.2, from: [0, 300, 0], to: [0, 300, 0], snd: "pop", pivot: [IX, TABLE - 10] });
+  doigtDresse(IX, TABLE - 10, 0, {
+    tin: tPeau - 0.1,
+    tout: tMesure + 0.2,
+    from: [0, 300, 0],
+    to: [0, 300, 0],
+    snd: "pop",
+    pivot: [IX, TABLE - 10],
+  });
   P({
     pts: rrect(IX - 80, TABLE - 380, 160, 400, 76),
     fill: "none",
@@ -3099,7 +3316,11 @@ function doigtDresse(x, y, k, o = {}) {
     pivot: [IX, TABLE - 10],
     flow: true,
     show: (t) => t > tGonflait - 0.2 && t < tMesure + 0.2,
-    anim: (t) => ({ s: 0.75 + 0.25 * EASES.back(lin(t, tGonflait - 0.2, tGonflait + 0.4)) + 0.03 * Math.sin(t * 5), a: 1 - E(t, tSauf + 0.6, tSauf + 1) * 0.5 }),
+    anim: (t) => ({
+      s:
+        0.75 + 0.25 * EASES.back(lin(t, tGonflait - 0.2, tGonflait + 0.4)) + 0.03 * Math.sin(t * 5),
+      a: 1 - E(t, tSauf + 0.6, tSauf + 1) * 0.5,
+    }),
     free: `<rect x="${IX - 80}" y="${TABLE - 380}" width="160" height="400" rx="76" fill="#5fb0e0" fill-opacity=".25" stroke="#2f7fc4" stroke-width="7" stroke-dasharray="18 14"/>`,
   });
   // les gouttes que la peau « boirait »
@@ -3115,7 +3336,12 @@ function doigtDresse(x, y, k, o = {}) {
       anim: (t) => {
         const u = (((t * 0.9 + i / 5) % 1) + 1) % 1,
           a = i * 1.26 + 0.4;
-        return { x: IX + Math.cos(a) * 190 * (1 - u), y: TABLE - 200 + Math.sin(a) * 190 * (1 - u), a: Math.sin(u * Math.PI), s: 1 - 0.5 * u };
+        return {
+          x: IX + Math.cos(a) * 190 * (1 - u),
+          y: TABLE - 200 + Math.sin(a) * 190 * (1 - u),
+          a: Math.sin(u * Math.PI),
+          s: 1 - 0.5 * u,
+        };
       },
     });
   verdict(IX + 120, TABLE - 420, true, { r: 54, tin: tLogique, tout: tSauf, jmp: 0 });
@@ -3129,8 +3355,22 @@ function doigtDresse(x, y, k, o = {}) {
     doigtDresse(x, TABLE - 10, k, { tin: t0, from: [0, 300, 0], snd: n ? false : "pop" });
     // la pince à mesurer : toujours le même écart
     const g = { tin: t0 + 0.25, from: [0, -260, 0], snd: false, jmp: 0 };
-    P({ ...g, pts: rrect(x - 130, TABLE - 420, 260, 44, 12), fill: "#2f6fd0", stock: "sugar", lift: 8 });
-    [-1, 1].forEach((d) => P({ ...g, pts: rect(x + d * 69 - 13, TABLE - 390, 26, 190), fill: "#2f6fd0", stock: "sugar", lift: 7 }));
+    P({
+      ...g,
+      pts: rrect(x - 130, TABLE - 420, 260, 44, 12),
+      fill: "#2f6fd0",
+      stock: "sugar",
+      lift: 8,
+    });
+    [-1, 1].forEach((d) =>
+      P({
+        ...g,
+        pts: rect(x + d * 69 - 13, TABLE - 390, 26, 190),
+        fill: "#2f6fd0",
+        stock: "sugar",
+        lift: 7,
+      }),
+    );
     P({
       ...g,
       pts: rrect(x - 120, TABLE - 500, 240, 62, 14),
@@ -3138,7 +3378,8 @@ function doigtDresse(x, y, k, o = {}) {
       stock: "fine",
       lift: 6,
       rot: n ? 2 : -2,
-      over: (w, h) => `<text x="${w / 2}" y="${h / 2 + 13}" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="34" fill="${INK}">${txt}</text>`,
+      over: (w, h) =>
+        `<text x="${w / 2}" y="${h / 2 + 13}" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="34" fill="${INK}">${txt}</text>`,
     });
   });
   // l'écart qui apparaît de chaque côté du doigt fripé
@@ -3166,15 +3407,62 @@ function doigtDresse(x, y, k, o = {}) {
     lisse: [1],
     wig: (t) => 0.5 * E(t, tCorps, tCorps + 0.3) * (1 - E(t, tExpres + 0.5, tExpres + 1)),
     show: (t) => t > tUp - 0.05,
-    anim: (t) => ({ y: 560 * (1 - EASES.back(lin(t, tUp, tUp + 0.5))) + 4 * Math.sin(t * 2), r: 2 * Math.sin(t * 1.3) }),
+    anim: (t) => ({
+      y: 560 * (1 - EASES.back(lin(t, tUp, tUp + 0.5))) + 4 * Math.sin(t * 2),
+      r: 2 * Math.sin(t * 1.3),
+    }),
     more: (base, s, tips) => {
       // les nerfs (jaunes) : celui du majeur est interrompu
       tips.forEach(([tx, ty], f) => {
-        const g = { ...base, fill: NERF, lift: 8, flow: true, show: (t) => t > tNerf - 0.2, anim: (t) => ({ a: E(t, tNerf - 0.2, tNerf + 0.2) }) };
-        if (f !== 1) P({ ...g, pts: strip(curve([[MX - 20 + f * 14, 690], [tx - 6 + f * 4, 470], [tx, ty + 60]], 6), 9) });
+        const g = {
+          ...base,
+          fill: NERF,
+          lift: 8,
+          flow: true,
+          show: (t) => t > tNerf - 0.2,
+          anim: (t) => ({ a: E(t, tNerf - 0.2, tNerf + 0.2) }),
+        };
+        if (f !== 1)
+          P({
+            ...g,
+            pts: strip(
+              curve(
+                [
+                  [MX - 20 + f * 14, 690],
+                  [tx - 6 + f * 4, 470],
+                  [tx, ty + 60],
+                ],
+                6,
+              ),
+              9,
+            ),
+          });
         else {
-          P({ ...g, pts: strip(curve([[MX - 6, 690], [tx - 2, 500], [tx, 440]], 6), 9) });
-          P({ ...g, pts: strip([[tx, 360], [tx, ty + 60]], 9), fill: "#c9b46a" });
+          P({
+            ...g,
+            pts: strip(
+              curve(
+                [
+                  [MX - 6, 690],
+                  [tx - 2, 500],
+                  [tx, 440],
+                ],
+                6,
+              ),
+              9,
+            ),
+          });
+          P({
+            ...g,
+            pts: strip(
+              [
+                [tx, 360],
+                [tx, ty + 60],
+              ],
+              9,
+            ),
+            fill: "#c9b46a",
+          });
         }
       });
       const [bx] = tips[1];
@@ -3192,7 +3480,14 @@ function doigtDresse(x, y, k, o = {}) {
       // l'ordre qui file le long des nerfs intacts
       tips.forEach(([tx, ty], f) => {
         if (f === 1) return;
-        const path = curve([[MX - 20 + f * 14, 690], [tx - 6 + f * 4, 470], [tx, ty + 60]], 6);
+        const path = curve(
+          [
+            [MX - 20 + f * 14, 690],
+            [tx - 6 + f * 4, 470],
+            [tx, ty + 60],
+          ],
+          6,
+        );
         for (let i = 0; i < 2; i++)
           P({
             ...base,
@@ -3227,11 +3522,35 @@ function doigtDresse(x, y, k, o = {}) {
       },
     });
   // un peu de premier plan, flou
-  P({ layer: "front", pts: rrect(-300, 930, 520, 400, 40), fill: "#8fd3ff", stock: "sugar", lift: 8, jmp: 0, res: 1 });
-  label(110, 930, "l'idée d'avant : la peau boit l'eau et gonfle", { tin: tGonflait, tout: tSauf + 0.2, fs: 52 });
-  label(110, 930, "après le bain, le doigt est plus fin !", { tin: tFins + 0.1, tout: B4 + 0.5, fs: 54 });
-  label(110, 930, "nerf abîmé : le doigt reste lisse", { tin: tLisse - 0.2, tout: B5 + 0.6, fs: 54 });
-  label(110, 930, "c'est donc le corps qui commande", { tin: tExpres - 0.2, tout: C0 - 0.3, fs: 54 });
+  P({
+    layer: "front",
+    pts: rrect(-300, 930, 520, 400, 40),
+    fill: "#8fd3ff",
+    stock: "sugar",
+    lift: 8,
+    jmp: 0,
+    res: 1,
+  });
+  label(110, 930, "l'idée d'avant : la peau boit l'eau et gonfle", {
+    tin: tGonflait,
+    tout: tSauf + 0.2,
+    fs: 52,
+  });
+  label(110, 930, "après le bain, le doigt est plus fin !", {
+    tin: tFins + 0.1,
+    tout: B4 + 0.5,
+    fs: 54,
+  });
+  label(110, 930, "nerf abîmé : le doigt reste lisse", {
+    tin: tLisse - 0.2,
+    tout: B5 + 0.6,
+    fs: 54,
+  });
+  label(110, 930, "c'est donc le corps qui commande", {
+    tin: tExpres - 0.2,
+    tout: C0 - 0.3,
+    fs: 54,
+  });
 }
 {
   // --- X : le test des billes mouillées ---
@@ -3259,8 +3578,22 @@ function doigtDresse(x, y, k, o = {}) {
   const CX = 960,
     CY = 230;
   P({ layer: "board", pts: rect(CX - 14, CY - 130, 28, 40), fill: "#8b95a6", lift: 5, jmp: 0 });
-  P({ layer: "board", pts: oval(CX, CY, 104, 104, 30), smooth: true, fill: "#3a4252", lift: 7, jmp: 0 });
-  P({ layer: "board", pts: oval(CX, CY, 86, 86, 30), smooth: true, fill: "#fbf8f0", lift: 2, jmp: 0 });
+  P({
+    layer: "board",
+    pts: oval(CX, CY, 104, 104, 30),
+    smooth: true,
+    fill: "#3a4252",
+    lift: 7,
+    jmp: 0,
+  });
+  P({
+    layer: "board",
+    pts: oval(CX, CY, 86, 86, 30),
+    smooth: true,
+    fill: "#fbf8f0",
+    lift: 2,
+    jmp: 0,
+  });
   P({
     layer: "board",
     pts: rect(CX - 5, CY - 72, 10, 80),
@@ -3307,10 +3640,21 @@ function doigtDresse(x, y, k, o = {}) {
       lift: 6,
       jmp: 0,
       rot: fripe ? 2 : -2,
-      over: (w, h) => `<text x="${w / 2}" y="${h / 2 + 15}" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="40" fill="${INK}">${txt}</text>`,
+      over: (w, h) =>
+        `<text x="${w / 2}" y="${h / 2 + 15}" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="40" fill="${INK}">${txt}</text>`,
     });
     const bowl = clipbox(xb - 130, TABLE - 120, 260, 110);
-    P({ into: bowl, pts: rect(xb - 130, TABLE - 90, 260, 100), fill: "#5fb0e0", alpha: 0.9, lift: 0, pad: 0, jmp: 0, flow: true, anim: (t) => ({ y: 2 * Math.sin(t * 3 + cx) }) });
+    P({
+      into: bowl,
+      pts: rect(xb - 130, TABLE - 90, 260, 100),
+      fill: "#5fb0e0",
+      alpha: 0.9,
+      lift: 0,
+      pad: 0,
+      jmp: 0,
+      flow: true,
+      anim: (t) => ({ y: 2 * Math.sin(t * 3 + cx) }),
+    });
     // les billes
     const done = (t) => trips.filter(([t0, ok]) => ok && t >= t0 + 0.72 * period).length;
     let nOk = 0;
@@ -3349,11 +3693,26 @@ function doigtDresse(x, y, k, o = {}) {
           });
           return { x: pos[0], y: pos[1] };
         },
-        over: (w, h) => `<circle cx="${w * 0.36}" cy="${h * 0.34}" r="5" fill="#fff" opacity=".8"/>`,
+        over: (w, h) =>
+          `<circle cx="${w * 0.36}" cy="${h * 0.34}" r="5" fill="#fff" opacity=".8"/>`,
       });
     }
-    P({ pts: rect(xb - 150, TABLE - 124, 300, 130), fill: "none", lift: 5, jmp: 0, pad: 16, free: `<path d="M${xb - 140} ${TABLE - 118}Q${xb - 130} ${TABLE - 4} ${xb - 70} ${TABLE - 4}H${xb + 70}Q${xb + 130} ${TABLE - 4} ${xb + 140} ${TABLE - 118}" fill="#ffffff" fill-opacity=".14" stroke="#e9f6ff" stroke-width="12" stroke-linecap="round"/>` });
-    P({ pts: rect(xx - 110, TABLE - 100, 220, 100), fill: "none", lift: 5, jmp: 0, pad: 12, free: `<path d="M${xx - 104} ${TABLE - 96}V${TABLE - 6}H${xx + 104}V${TABLE - 96}" fill="none" stroke="#8a5a3a" stroke-width="14" stroke-linejoin="round" stroke-linecap="round"/>` });
+    P({
+      pts: rect(xb - 150, TABLE - 124, 300, 130),
+      fill: "none",
+      lift: 5,
+      jmp: 0,
+      pad: 16,
+      free: `<path d="M${xb - 140} ${TABLE - 118}Q${xb - 130} ${TABLE - 4} ${xb - 70} ${TABLE - 4}H${xb + 70}Q${xb + 130} ${TABLE - 4} ${xb + 140} ${TABLE - 118}" fill="#ffffff" fill-opacity=".14" stroke="#e9f6ff" stroke-width="12" stroke-linecap="round"/>`,
+    });
+    P({
+      pts: rect(xx - 110, TABLE - 100, 220, 100),
+      fill: "none",
+      lift: 5,
+      jmp: 0,
+      pad: 12,
+      free: `<path d="M${xx - 104} ${TABLE - 96}V${TABLE - 6}H${xx + 104}V${TABLE - 96}" fill="none" stroke="#8a5a3a" stroke-width="14" stroke-linejoin="round" stroke-linecap="round"/>`,
+    });
     // la main, doigts vers le bas
     mainOuverte(0, 0, {
       s: S_,
@@ -3366,7 +3725,8 @@ function doigtDresse(x, y, k, o = {}) {
       },
     });
     compteur(cx - 36, 170, 1, done, { w: 72, h: 100 });
-    if (slip >= 0) eclabousse(trips[slip][0] + 0.75 * period, xb, TABLE - 90, 6, { seed: 9, v: 360 });
+    if (slip >= 0)
+      eclabousse(trips[slip][0] + 0.75 * period, xb, TABLE - 90, 6, { seed: 9, v: 360 });
     return trips;
   };
   const tr0 = lane(470, 0, 1.25, 2, "doigts lisses");
@@ -3375,7 +3735,11 @@ function doigtDresse(x, y, k, o = {}) {
   sfx(tr0[2][0] + 0.75 * 1.25, "plouf", 0.4);
   for (let k = 0; k < 5; k++) sfx(tGo + k * 0.93 + 0.72 * 0.93, "tic", 0.5);
   verdict(1450, 330, true, { r: 70, tin: tVite - 0.2, tout: X1 - 0.1, jmp: 0 });
-  label(110, 930, "billes mouillées : les doigts fripés vont plus vite", { tin: tFripes, tout: X1 - 0.3, fs: 50 });
+  label(110, 930, "billes mouillées : les doigts fripés vont plus vite", {
+    tin: tFripes,
+    tout: X1 - 0.3,
+    fs: 50,
+  });
 }
 {
   // --- Y : ce qu'on ne sait pas encore ---
@@ -3410,8 +3774,22 @@ function doigtDresse(x, y, k, o = {}) {
   const QX = 1180,
     QY = 250,
     QR = 96;
-  P({ layer: "board", pts: oval(QX, QY, QR, QR, 30), smooth: true, fill: "#e4572e", lift: 7, jmp: 0 });
-  P({ layer: "board", pts: oval(QX, QY, QR * 0.81, QR * 0.81, 30), smooth: true, fill: "#fbf8f0", lift: 2, jmp: 0 });
+  P({
+    layer: "board",
+    pts: oval(QX, QY, QR, QR, 30),
+    smooth: true,
+    fill: "#e4572e",
+    lift: 7,
+    jmp: 0,
+  });
+  P({
+    layer: "board",
+    pts: oval(QX, QY, QR * 0.81, QR * 0.81, 30),
+    smooth: true,
+    fill: "#fbf8f0",
+    lift: 2,
+    jmp: 0,
+  });
   [
     [0.42, 12, INK, 40],
     [0.7, 8, "#d9482f", 480],
@@ -3434,7 +3812,10 @@ function doigtDresse(x, y, k, o = {}) {
     sleeve: "#d9482f",
     fripe: () => 1,
     wig: () => 0.6,
-    anim: (t) => ({ r: 6 * Math.sin(t * 2.4), y: 500 * (1 - EASES.back(lin(t, E0 + 0.1, E0 + 0.6))) }),
+    anim: (t) => ({
+      r: 6 * Math.sin(t * 2.4),
+      y: 500 * (1 - EASES.back(lin(t, E0 + 0.1, E0 + 0.6))),
+    }),
   });
   // la chercheuse
   personnage(1080, 700, {
@@ -3444,7 +3825,10 @@ function doigtDresse(x, y, k, o = {}) {
     coiffe: "long",
     hair: "#3b2a20",
     show: (t) => t > tPersonne - 0.4,
-    anim: (t) => ({ x: 600 * (1 - EASES.out(lin(t, tPersonne - 0.3, tPersonne + 0.3))), y: 5 * Math.sin(t * 2) }),
+    anim: (t) => ({
+      x: 600 * (1 - EASES.out(lin(t, tPersonne - 0.3, tPersonne + 0.3))),
+      y: 5 * Math.sin(t * 2),
+    }),
     pose: (t) => ({
       aR: 150 + 8 * Math.sin(t * 6),
       aL: 20,
@@ -3490,10 +3874,26 @@ function doigtDresse(x, y, k, o = {}) {
       flow: true,
       anim: (t) => ({ y: -14 * Math.abs(Math.sin(t * 3 + k)) }),
       over: k
-        ? (W, H) => [0, 1, 2, 3].map((j) => `<path d="M${14 + j * 19} ${H - 150}q-9 18 0 36t0 36t0 36" stroke="#c98f6a" stroke-width="6" fill="none" stroke-linecap="round"/>`).join("")
+        ? (W, H) =>
+            [0, 1, 2, 3]
+              .map(
+                (j) =>
+                  `<path d="M${14 + j * 19} ${H - 150}q-9 18 0 36t0 36t0 36" stroke="#c98f6a" stroke-width="6" fill="none" stroke-linecap="round"/>`,
+              )
+              .join("")
         : undefined,
     });
-    for (let i = 0; i < 5; i++) P({ pts: oval(x - 60 + i * 30, TABLE - 12, 9, 9, 10), smooth: true, fill: "#8a5a3a", lift: 2, jmp: 0, tin: tPeutEtre + 0.1, tout: tCherchent + 0.2, snd: false });
+    for (let i = 0; i < 5; i++)
+      P({
+        pts: oval(x - 60 + i * 30, TABLE - 12, 9, 9, 10),
+        smooth: true,
+        fill: "#8a5a3a",
+        lift: 2,
+        jmp: 0,
+        tin: tPeutEtre + 0.1,
+        tout: tCherchent + 0.2,
+        snd: false,
+      });
     // le signal du toucher (jaune) : net pour le doigt lisse, faible pour le doigt fripé
     P({
       pts: starPts(x, TABLE - 110, k ? 26 : 56, k ? 12 : 26, 8, 0.2),
@@ -3506,9 +3906,25 @@ function doigtDresse(x, y, k, o = {}) {
       anim: (t) => ({ s: 1 + 0.25 * Math.sin(t * 8 + k), r: 40 * t, a: k ? 0.55 : 1 }),
     });
   });
-  P({ layer: "front", pts: rrect(1700, 930, 520, 400, 40), fill: "#f2b134", stock: "sugar", lift: 8, jmp: 0, res: 1 });
-  label(110, 930, "pourquoi pas tout le temps ? on ne sait pas encore", { tin: tPersonne + 0.6, tout: tSentirait - 0.1, fs: 50 });
-  label(110, 930, "peut-être qu'on sentirait moins bien", { tin: tSentirait + 0.2, tout: Z0 - 0.3, fs: 54 });
+  P({
+    layer: "front",
+    pts: rrect(1700, 930, 520, 400, 40),
+    fill: "#f2b134",
+    stock: "sugar",
+    lift: 8,
+    jmp: 0,
+    res: 1,
+  });
+  label(110, 930, "pourquoi pas tout le temps ? on ne sait pas encore", {
+    tin: tPersonne + 0.6,
+    tout: tSentirait - 0.1,
+    fs: 50,
+  });
+  label(110, 930, "peut-être qu'on sentirait moins bien", {
+    tin: tSentirait + 0.2,
+    tout: Z0 - 0.3,
+    fs: 54,
+  });
 }
 
       // ===== doigt.js =====
@@ -3544,7 +3960,8 @@ function doigtDresse(x, y, k, o = {}) {
     XC = 1230,
     XL = -500;
   const squeeze = (t) => E(t, tSerrez, tResserrent + 0.5); // les tuyaux se resserrent
-  const fr = (t) => 0.5 * E(t, tDegonfle - 0.3, tDegonfle + 1.3) + 0.5 * E(t, tGrande - 0.2, tPlis + 0.4); // le doigt dégonfle, la peau plisse
+  const fr = (t) =>
+    0.5 * E(t, tDegonfle - 0.3, tDegonfle + 1.3) + 0.5 * E(t, tGrande - 0.2, tPlis + 0.4); // le doigt dégonfle, la peau plisse
   const LV = 6;
   const lvl = (t) => Math.round(fr(t) * (LV - 1));
   // le contour du doigt (k = 0 lisse … 1 fripé), rentré de `inset` vers l'intérieur
@@ -3608,7 +4025,15 @@ function doigtDresse(x, y, k, o = {}) {
   for (let i = 0; i < 6; i++)
     P({
       layer: "board",
-      pts: blob(100 + i * 360, -100 + ((i * 431) % 1100), 300 + (i % 3) * 60, 150 + (i % 2) * 50, 10, i + 5, 0.2),
+      pts: blob(
+        100 + i * 360,
+        -100 + ((i * 431) % 1100),
+        300 + (i % 3) * 60,
+        150 + (i % 2) * 50,
+        10,
+        i + 5,
+        0.2,
+      ),
       smooth: true,
       fill: i % 2 ? "#5aa5de" : "#2f7fc4",
       alpha: 0.5,
@@ -3618,11 +4043,36 @@ function doigtDresse(x, y, k, o = {}) {
       flow: true,
       anim: (t) => ({ x: 40 * Math.sin(t * 0.5 + i), y: 24 * Math.cos(t * 0.4 + i * 2) }),
     });
-  bubbles(-200, -300, 2300, 1400, 9, { layer: "board", r: 12, speed: 50, fill: "#cfeaff", alpha: 0.7, jmp: 0 });
+  bubbles(-200, -300, 2300, 1400, 9, {
+    layer: "board",
+    r: 12,
+    speed: 50,
+    fill: "#cfeaff",
+    alpha: 0.7,
+    jmp: 0,
+  });
   // --- la peau et la chair du doigt : six formes, de lisse à fripé ---
   for (let k = 0; k < LV; k++) {
-    P({ pts: contour(k / (LV - 1), 0), smooth: true, fill: PEAU, stock: "sugar", lift: 6, jmp: 0, res: 1.2, show: (t) => lvl(t) === k });
-    P({ pts: contour(k / (LV - 1), 34), smooth: true, fill: "#f7b3a2", stock: "sugar", lift: 0, jmp: 0, res: 1.2, show: (t) => lvl(t) === k });
+    P({
+      pts: contour(k / (LV - 1), 0),
+      smooth: true,
+      fill: PEAU,
+      stock: "sugar",
+      lift: 6,
+      jmp: 0,
+      res: 1.2,
+      show: (t) => lvl(t) === k,
+    });
+    P({
+      pts: contour(k / (LV - 1), 34),
+      smooth: true,
+      fill: "#f7b3a2",
+      stock: "sugar",
+      lift: 0,
+      jmp: 0,
+      res: 1.2,
+      show: (t) => lvl(t) === k,
+    });
   }
   // l'ongle
   P({
@@ -3635,8 +4085,21 @@ function doigtDresse(x, y, k, o = {}) {
     anim: (t) => ({ y: 26 * fr(t) }),
   });
   // l'os
-  P({ pts: rrect(XL, CY - 62, 880, 124, 60), fill: "#fbf3dc", stock: "sugar", lift: 2, jmp: 0, res: 1 });
-  P({ pts: rrect(XL + 920, CY - 54, 560, 108, 54), fill: "#fbf3dc", stock: "sugar", lift: 2, jmp: 0 });
+  P({
+    pts: rrect(XL, CY - 62, 880, 124, 60),
+    fill: "#fbf3dc",
+    stock: "sugar",
+    lift: 2,
+    jmp: 0,
+    res: 1,
+  });
+  P({
+    pts: rrect(XL + 920, CY - 54, 560, 108, 54),
+    fill: "#fbf3dc",
+    stock: "sugar",
+    lift: 2,
+    jmp: 0,
+  });
   // --- les tuyaux du sang : une artère (en bas), une veine (en haut), des petites boucles vers la peau ---
   const LOOP = curve(
     [
@@ -3667,8 +4130,25 @@ function doigtDresse(x, y, k, o = {}) {
   const WIDE = [34, 27, 21, 15];
   const sq = (t) => Math.round(squeeze(t) * 3);
   WIDE.forEach((w, n) => {
-    P({ pts: strip(LOOP, w), fill: SANG, stock: "sugar", lift: 3, jmp: 0, res: 1.2, show: (t) => sq(t) === n });
-    SMALL.forEach((c) => P({ pts: strip(c, w * 0.55), fill: SANG, stock: "sugar", lift: 2, jmp: 0, show: (t) => sq(t) === n }));
+    P({
+      pts: strip(LOOP, w),
+      fill: SANG,
+      stock: "sugar",
+      lift: 3,
+      jmp: 0,
+      res: 1.2,
+      show: (t) => sq(t) === n,
+    });
+    SMALL.forEach((c) =>
+      P({
+        pts: strip(c, w * 0.55),
+        fill: SANG,
+        stock: "sugar",
+        lift: 2,
+        jmp: 0,
+        show: (t) => sq(t) === n,
+      }),
+    );
   });
   // le sang qui circule : de moins en moins
   for (let i = 0; i < 30; i++)
@@ -3697,7 +4177,10 @@ function doigtDresse(x, y, k, o = {}) {
         lift: 4,
         jmp: 0,
         flow: true,
-        anim: (t) => ({ y: -d * 13 * squeeze(t) + d * 3 * wob(t, tSerrez + i * 0.08, 4, 6), s: 1 + 0.3 * Math.max(0, wob(t, tSerrez + i * 0.08, 3, 5)) }),
+        anim: (t) => ({
+          y: -d * 13 * squeeze(t) + d * 3 * wob(t, tSerrez + i * 0.08, 4, 6),
+          s: 1 + 0.3 * Math.max(0, wob(t, tSerrez + i * 0.08, 3, 5)),
+        }),
       }),
     ),
   );
@@ -3768,7 +4251,12 @@ function doigtDresse(x, y, k, o = {}) {
     [XC + R0 + 150, CY, 180],
     [XC - 100, CY + R0 + 150, -90],
   ].forEach(([x, y, deg], i) =>
-    force(x, y, 110, deg, "#fbf8f0", { tin: tDegonfle - 0.1 + i * 0.1, tout: tPeau + 0.3, w: 36, snd: false }),
+    force(x, y, 110, deg, "#fbf8f0", {
+      tin: tDegonfle - 0.1 + i * 0.1,
+      tout: tPeau + 0.3,
+      w: 36,
+      snd: false,
+    }),
   );
   // --- le minuteur : cinq minutes dans l'eau ---
   P({
@@ -3812,7 +4300,10 @@ function doigtDresse(x, y, k, o = {}) {
         `<path d="M${w * 0.28} ${h * 0.22}q${w * 0.1} ${-h * 0.08} ${w * 0.2} ${-h * 0.06}" stroke="#fff" stroke-width="10" fill="none" stroke-linecap="round" opacity=".7"/>` +
         (k
           ? [0, 1, 2, 3, 4]
-              .map((j) => `<path d="M${w * (0.2 + j * 0.15)} ${h * 0.3}q${-w * 0.05} ${h * 0.2} 0 ${h * 0.4}" stroke="#a52f52" stroke-width="7" fill="none" stroke-linecap="round"/>`)
+              .map(
+                (j) =>
+                  `<path d="M${w * (0.2 + j * 0.15)} ${h * 0.3}q${-w * 0.05} ${h * 0.2} 0 ${h * 0.4}" stroke="#a52f52" stroke-width="7" fill="none" stroke-linecap="round"/>`,
+              )
               .join("")
           : ""),
     }),
@@ -3842,12 +4333,29 @@ function doigtDresse(x, y, k, o = {}) {
       show: (t) => defl(t) > 0.02 && defl(t) < 0.98,
       anim: (t) => {
         const u = (((t * 2 + i / 5) % 1) + 1) % 1;
-        return { x: BX + 20 * Math.sin(i * 2 + t * 5), y: BY + 250 + 170 * u, a: 1 - u, s: 0.6 + 0.8 * u };
+        return {
+          x: BX + 20 * Math.sin(i * 2 + t * 5),
+          y: BY + 250 + 170 * u,
+          a: 1 - u,
+          s: 0.6 + 0.8 * u,
+        };
       },
     });
-  label(110, 930, "les nerfs donnent l'ordre : serrez les tuyaux !", { tin: tOrdre + 0.2, tout: C2 + 0.4, fs: 52 });
-  label(110, 930, "moins de sang : le bout du doigt dégonfle", { tin: tDegonfle + 0.2, tout: tPeau + 0.5, fs: 52 });
-  label(110, 930, "la peau, trop grande, fait des plis", { tin: tGrande + 0.3, tout: C3 + 0.5, fs: 54 });
+  label(110, 930, "les nerfs donnent l'ordre : serrez les tuyaux !", {
+    tin: tOrdre + 0.2,
+    tout: C2 + 0.4,
+    fs: 52,
+  });
+  label(110, 930, "moins de sang : le bout du doigt dégonfle", {
+    tin: tDegonfle + 0.2,
+    tout: tPeau + 0.5,
+    fs: 52,
+  });
+  label(110, 930, "la peau, trop grande, fait des plis", {
+    tin: tGrande + 0.3,
+    tout: C3 + 0.5,
+    fs: 54,
+  });
 }
 
       // ===== pluie.js =====
@@ -3885,9 +4393,13 @@ function doigtDresse(x, y, k, o = {}) {
   const ROAD = 800;
   const tCar = tPneu - 0.9; // la voiture arrive
   const carX = (t) =>
-    lerp(2500, 1330, EASES.out(lin(t, tCar, tCar + 1.1))) - 2600 * EASES.in(lin(t, X1 + 0.9, X1 + 2.0));
+    lerp(2500, 1330, EASES.out(lin(t, tCar, tCar + 1.1))) -
+    2600 * EASES.in(lin(t, X1 + 0.9, X1 + 2.0));
   const tStep = tOrteils - 0.35; // le pied se pose dans la flaque
-  S.ones = (t) => (t > tCar && t < tCar + 1.2) || (t > tStep - 0.2 && t < tStep + 0.7) || (t > X1 + 0.9 && t < X1 + 2.0);
+  S.ones = (t) =>
+    (t > tCar && t < tCar + 1.2) ||
+    (t > tStep - 0.2 && t < tStep + 0.7) ||
+    (t > X1 + 0.9 && t < X1 + 2.0);
   S.jump = jumpAt([[tStep + 0.2, 0.5]]);
   sfx(D0, "pluie", 0.3);
   sfx(D0 + 12, "pluie", 0.3);
@@ -3934,15 +4446,30 @@ function doigtDresse(x, y, k, o = {}) {
   });
   cloud(300, 120, 420, { layer: "board", fill: "#7f8fa3", drift: 14, wrap: 2600, seed: 3, jmp: 0 });
   cloud(1100, 80, 520, { layer: "board", fill: "#8c9bb0", drift: 9, wrap: 2600, seed: 8, jmp: 0 });
-  cloud(1800, 160, 380, { layer: "board", fill: "#7f8fa3", drift: 12, wrap: 2600, seed: 12, jmp: 0 });
+  cloud(1800, 160, 380, {
+    layer: "board",
+    fill: "#7f8fa3",
+    drift: 12,
+    wrap: 2600,
+    seed: 12,
+    jmp: 0,
+  });
   maison(260, ROAD - 40, { layer: "board", s: 0.85, jmp: 0 });
   maison(1620, ROAD - 40, { layer: "board", s: 0.95, jmp: 0 });
   arbre(820, ROAD - 40, { layer: "board", s: 0.9 });
   arbre(1160, ROAD - 40, { layer: "board", s: 0.7 });
   // la route mouillée et ses flaques
-  P({ pts: band(-600, 2520, ROAD - 46, 1500, 4, 4, 240), fill: "#59606e", stock: "sugar", lift: 3, jmp: 0, res: 1 });
+  P({
+    pts: band(-600, 2520, ROAD - 46, 1500, 4, 4, 240),
+    fill: "#59606e",
+    stock: "sugar",
+    lift: 3,
+    jmp: 0,
+    res: 1,
+  });
   P({ pts: rect(-600, ROAD - 46, 3120, 16), fill: "#8b95a6", lift: 0, pad: 0, jmp: 0, res: 1 });
-  for (let i = 0; i < 7; i++) P({ pts: rect(-300 + i * 420, ROAD + 100, 190, 16), fill: "#fbf3dc", lift: 0, pad: 0, jmp: 0 });
+  for (let i = 0; i < 7; i++)
+    P({ pts: rect(-300 + i * 420, ROAD + 100, 190, 16), fill: "#fbf3dc", lift: 0, pad: 0, jmp: 0 });
   [
     [520, ROAD + 40, 230, 34],
     [1500, ROAD + 150, 300, 40],
@@ -3957,12 +4484,26 @@ function doigtDresse(x, y, k, o = {}) {
       lift: 0,
       jmp: 0,
       flow: true,
-      anim: (t) => ({ sx: 1 + 0.02 * Math.sin(t * 3 + i) + 0.1 * (i === 0 ? Math.max(0, wob(t, tStep + 0.2, 2, 3)) : 0) }),
+      anim: (t) => ({
+        sx:
+          1 +
+          0.02 * Math.sin(t * 3 + i) +
+          0.1 * (i === 0 ? Math.max(0, wob(t, tStep + 0.2, 2, 3)) : 0),
+      }),
     }),
   );
   // --- la voiture ---
-  group({ pivot: [0, ROAD], flow: true, show: (t) => t > tCar - 0.1 && t < X1 + 2.1, anim: (t) => ({ x: carX(t), y: -5 * Math.abs(Math.sin(t * 9)) * (t < tCar + 1.1 || t > X1 + 0.9 ? 1 : 0.15) }) }, () =>
-    voiture(0, ROAD, { s: 1.1, fill: "#e4572e", jmp: 0 }),
+  group(
+    {
+      pivot: [0, ROAD],
+      flow: true,
+      show: (t) => t > tCar - 0.1 && t < X1 + 2.1,
+      anim: (t) => ({
+        x: carX(t),
+        y: -5 * Math.abs(Math.sin(t * 9)) * (t < tCar + 1.1 || t > X1 + 0.9 ? 1 : 0.15),
+      }),
+    },
+    () => voiture(0, ROAD, { s: 1.1, fill: "#e4572e", jmp: 0 }),
   );
   // --- la main de Zoé, sous la pluie, et son déguisement de mamie ---
   mainOuverte(560, 900, {
@@ -3972,14 +4513,25 @@ function doigtDresse(x, y, k, o = {}) {
     wig: (t) => 0.5 * E(t, D0 + 0.4, D0 + 0.8) * (1 - E(t, tPneu, tPneu + 0.5)),
     show: (t) => t < tSenVa + 0.3,
     anim: (t) => ({
-      y: 760 * (1 - EASES.back(lin(t, D0 + 0.1, D0 + 0.6))) + 760 * EASES.in(lin(t, tPlis - 0.5, tPlis)) + 4 * Math.sin(t * 2),
+      y:
+        760 * (1 - EASES.back(lin(t, D0 + 0.1, D0 + 0.6))) +
+        760 * EASES.in(lin(t, tPlis - 0.5, tPlis)) +
+        4 * Math.sin(t * 2),
       r: -5 + 4 * Math.sin(t * 1.5),
     }),
     more: (base, s, tips) => {
       const [mx, my] = tips[1],
         g = { ...base, tin: tMamie - 0.05, tout: tPneu + 0.2, snd: false };
       // le chignon gris et les petites lunettes rondes
-      P({ ...g, pts: blob(mx, my - 26, 44, 34, 9, 3, 0.12), smooth: true, fill: "#c5ccd8", stock: "sugar", lift: 9, from: [0, -160, 20] });
+      P({
+        ...g,
+        pts: blob(mx, my - 26, 44, 34, 9, 3, 0.12),
+        smooth: true,
+        fill: "#c5ccd8",
+        stock: "sugar",
+        lift: 9,
+        from: [0, -160, 20],
+      });
       P({
         ...g,
         pts: rect(mx - 46, my + 30, 92, 34),
@@ -4020,10 +4572,20 @@ function doigtDresse(x, y, k, o = {}) {
     });
     const cb = clipbox(cx - R, cy - R, 2 * R, 2 * R, "world", true);
     const base = { into: cb, lift: 0, pad: 0, jmp: 0, show: on };
-    P({ ...base, pts: rect(cx - R, cy - R, 2 * R, 2 * R), fill: kind ? "#dff3ff" : "#59606e", stock: "sugar" });
+    P({
+      ...base,
+      pts: rect(cx - R, cy - R, 2 * R, 2 * R),
+      fill: kind ? "#dff3ff" : "#59606e",
+      stock: "sugar",
+    });
     const GY = cy + R * 0.42; // le sol (la route, ou une vitre)
     // la matière (pneu noir, ou peau) : un corps en haut, et des blocs qui descendent jusqu'au sol
-    P({ ...base, pts: rect(cx - R, cy - R, 2 * R, R * 0.8), fill: kind ? PEAU : "#2a2f3b", stock: "sugar" });
+    P({
+      ...base,
+      pts: rect(cx - R, cy - R, 2 * R, R * 0.8),
+      fill: kind ? PEAU : "#2a2f3b",
+      stock: "sugar",
+    });
     for (let i = -3; i <= 3; i++) {
       const bx = cx + i * (R * 0.44);
       P({
@@ -4047,7 +4609,12 @@ function doigtDresse(x, y, k, o = {}) {
     }
     // l'eau sur le sol, et celle qui file dans les creux
     P({ ...base, pts: rect(cx - R, GY - 6, 2 * R, 26), fill: "#5fb0e0" });
-    P({ ...base, pts: rect(cx - R, GY + 18, 2 * R, R), fill: kind ? "#bcdff2" : "#8b95a6", stock: "sugar" });
+    P({
+      ...base,
+      pts: rect(cx - R, GY + 18, 2 * R, R),
+      fill: kind ? "#bcdff2" : "#8b95a6",
+      stock: "sugar",
+    });
     for (let i = 0; i < 18; i++) {
       const gap = cx + (-2.5 + (i % 6)) * (R * 0.44);
       P({
@@ -4059,7 +4626,12 @@ function doigtDresse(x, y, k, o = {}) {
         flow: true,
         anim: (t) => {
           const u = (((t * 1.1 + i * 0.173) % 1) + 1) % 1;
-          return { x: gap + 6 * Math.sin(i + t * 4), y: GY - 10 - (GY - cy + R * 0.2) * u, a: Math.sin(u * Math.PI), s: 1 - 0.3 * u };
+          return {
+            x: gap + 6 * Math.sin(i + t * 4),
+            y: GY - 10 - (GY - cy + R * 0.2) * u,
+            a: Math.sin(u * Math.PI),
+            s: 1 - 0.3 * u,
+          };
         },
       });
     }
@@ -4100,14 +4672,29 @@ function doigtDresse(x, y, k, o = {}) {
       flow: true,
       show: (t) => t > tStep - 0.05,
       anim: (t) => ({
-        y: -760 * (1 - EASES.in(lin(t, tStep, tStep + 0.2))) + 14 * Math.max(0, wob(t, tStep + 0.2, 3, 5)),
+        y:
+          -760 * (1 - EASES.in(lin(t, tStep, tStep + 0.2))) +
+          14 * Math.max(0, wob(t, tStep + 0.2, 3, 5)),
         r: -6 * (1 - lin(t, tStep, tStep + 0.2)) + 2 * Math.sin(t * 1.4),
       }),
     },
     () => {
       // la jambe et le pied, vus de côté
-      P({ pts: rrect(PX - 150, PY - 900, 130, 860, 60), fill: PEAU, stock: "sugar", lift: 6, jmp: 0, res: 1 });
-      P({ pts: rrect(PX - 170, PY - 96, 330, 96, 46), fill: PEAU, stock: "sugar", lift: 7, jmp: 0 });
+      P({
+        pts: rrect(PX - 150, PY - 900, 130, 860, 60),
+        fill: PEAU,
+        stock: "sugar",
+        lift: 6,
+        jmp: 0,
+        res: 1,
+      });
+      P({
+        pts: rrect(PX - 170, PY - 96, 330, 96, 46),
+        fill: PEAU,
+        stock: "sugar",
+        lift: 7,
+        jmp: 0,
+      });
       [0, 1, 2, 3, 4].forEach((i) => {
         const r = 34 - i * 4;
         P({
@@ -4118,9 +4705,16 @@ function doigtDresse(x, y, k, o = {}) {
           lift: 8,
           jmp: 0,
           flow: true,
-          anim: (t) => ({ y: -7 * Math.abs(Math.sin(t * 4 + i * 0.8)) * E(t, tStep + 0.4, tStep + 0.8) }),
+          anim: (t) => ({
+            y: -7 * Math.abs(Math.sin(t * 4 + i * 0.8)) * E(t, tStep + 0.4, tStep + 0.8),
+          }),
           over: (w, h) =>
-            [0, 1].map((j) => `<path d="M${10 + j * 14} 10q-6 ${h * 0.25} 0 ${h * 0.5}" stroke="#c98f6a" stroke-width="4.5" fill="none" stroke-linecap="round"/>`).join(""),
+            [0, 1]
+              .map(
+                (j) =>
+                  `<path d="M${10 + j * 14} 10q-6 ${h * 0.25} 0 ${h * 0.5}" stroke="#c98f6a" stroke-width="4.5" fill="none" stroke-linecap="round"/>`,
+              )
+              .join(""),
         });
       });
     },
@@ -4134,56 +4728,74 @@ function doigtDresse(x, y, k, o = {}) {
     KH = 520;
   const tCard = tPratique - 0.1;
   const cardAnim = (t) => ({ x: 1300 * (1 - EASES.out(lin(t, tCard, tCard + 0.5))), r: 3 });
-  group({ pivot: [KX + KW / 2, KY + KH / 2], flow: true, show: (t) => t > tCard - 0.05, anim: cardAnim }, () => {
-    P({ pts: rect(KX - 24, KY - 24, KW + 48, KH + 48, 5, 4), fill: "#fbf8f0", stock: "fine", lift: 10, jmp: 0 });
-    // le paysage : ciel d'orage, rochers mouillés
-    P({ pts: rect(KX, KY, KW, KH), fill: "#8fa5b8", stock: "sugar", lift: 0, pad: 0, jmp: 0 });
-    P({ pts: blob(KX + 150, KY + 90, 150, 50, 9, 4, 0.2), fill: "#6f8296", lift: 0, jmp: 0 });
-    P({ pts: blob(KX + 470, KY + 70, 170, 54, 9, 6, 0.2), fill: "#6f8296", lift: 0, jmp: 0 });
-    [
-      [KX + 110, 150, 70],
-      [KX + 330, 190, 90],
-      [KX + 560, 150, 60],
-    ].forEach(([x, rx, ry], i) => {
-      const dome = [];
-      for (let k = 0; k <= 14; k++) {
-        const a = Math.PI + (Math.PI * k) / 14;
-        dome.push([clamp(x + rx * Math.cos(a), KX, KX + KW), KY + KH + ry * Math.sin(a)]);
-      }
-      P({ pts: dome, fill: i === 1 ? "#6b7280" : "#7b8492", stock: "sugar", lift: 1, jmp: 0 });
-    });
-    // l'ancêtre : il marche pieds nus sur les rochers
-    personnage(KX + 320, KY + KH - 240, {
-      s: 0.72,
-      suit: "#8a5a3a",
-      pants: "#8a5a3a",
-      hair: "#2a2320",
-      coiffe: "boucles",
-      anim: (t) => ({ x: 60 * Math.sin((t - tCard) * 0.9), y: -8 * Math.abs(Math.sin(t * 4)) }),
-      pose: (t) => ({
-        aL: 30 + 24 * Math.sin(t * 4),
-        aR: 30 - 24 * Math.sin(t * 4),
-        lL: 20 * Math.sin(t * 4),
-        lR: -20 * Math.sin(t * 4),
-        mouth: 0,
-      }),
-    });
-    // la pluie, dans la carte
-    for (let i = 0; i < 12; i++)
+  group(
+    {
+      pivot: [KX + KW / 2, KY + KH / 2],
+      flow: true,
+      show: (t) => t > tCard - 0.05,
+      anim: cardAnim,
+    },
+    () => {
       P({
-        pts: rect(0, 0, 5, 44),
-        fill: "#dff3ff",
-        lift: 0,
-        pad: 2,
+        pts: rect(KX - 24, KY - 24, KW + 48, KH + 48, 5, 4),
+        fill: "#fbf8f0",
+        stock: "fine",
+        lift: 10,
         jmp: 0,
-        rot: 14,
-        flow: true,
-        anim: (t) => {
-          const u = (((t * 1.6 + rnd(i * 3 + 5)) % 1) + 1) % 1;
-          return { x: KX + 30 + rnd(i * 7 + 1) * (KW - 60) - 60 * u, y: KY + 10 + (KH - 90) * u, a: 0.8 };
-        },
       });
-  });
+      // le paysage : ciel d'orage, rochers mouillés
+      P({ pts: rect(KX, KY, KW, KH), fill: "#8fa5b8", stock: "sugar", lift: 0, pad: 0, jmp: 0 });
+      P({ pts: blob(KX + 150, KY + 90, 150, 50, 9, 4, 0.2), fill: "#6f8296", lift: 0, jmp: 0 });
+      P({ pts: blob(KX + 470, KY + 70, 170, 54, 9, 6, 0.2), fill: "#6f8296", lift: 0, jmp: 0 });
+      [
+        [KX + 110, 150, 70],
+        [KX + 330, 190, 90],
+        [KX + 560, 150, 60],
+      ].forEach(([x, rx, ry], i) => {
+        const dome = [];
+        for (let k = 0; k <= 14; k++) {
+          const a = Math.PI + (Math.PI * k) / 14;
+          dome.push([clamp(x + rx * Math.cos(a), KX, KX + KW), KY + KH + ry * Math.sin(a)]);
+        }
+        P({ pts: dome, fill: i === 1 ? "#6b7280" : "#7b8492", stock: "sugar", lift: 1, jmp: 0 });
+      });
+      // l'ancêtre : il marche pieds nus sur les rochers
+      personnage(KX + 320, KY + KH - 240, {
+        s: 0.72,
+        suit: "#8a5a3a",
+        pants: "#8a5a3a",
+        hair: "#2a2320",
+        coiffe: "boucles",
+        anim: (t) => ({ x: 60 * Math.sin((t - tCard) * 0.9), y: -8 * Math.abs(Math.sin(t * 4)) }),
+        pose: (t) => ({
+          aL: 30 + 24 * Math.sin(t * 4),
+          aR: 30 - 24 * Math.sin(t * 4),
+          lL: 20 * Math.sin(t * 4),
+          lR: -20 * Math.sin(t * 4),
+          mouth: 0,
+        }),
+      });
+      // la pluie, dans la carte
+      for (let i = 0; i < 12; i++)
+        P({
+          pts: rect(0, 0, 5, 44),
+          fill: "#dff3ff",
+          lift: 0,
+          pad: 2,
+          jmp: 0,
+          rot: 14,
+          flow: true,
+          anim: (t) => {
+            const u = (((t * 1.6 + rnd(i * 3 + 5)) % 1) + 1) % 1;
+            return {
+              x: KX + 30 + rnd(i * 7 + 1) * (KW - 60) - 60 * u,
+              y: KY + 10 + (KH - 90) * u,
+              a: 0.8,
+            };
+          },
+        });
+    },
+  );
   // --- la pluie ---
   for (let i = 0; i < 34; i++) {
     const front = i % 6 === 0;
@@ -4199,15 +4811,40 @@ function doigtDresse(x, y, k, o = {}) {
       anim: (t) => {
         const sp = 1.3 + rnd(i * 3 + 1) * 0.7;
         const u = (((t * sp + rnd(i * 7 + 2)) % 1) + 1) % 1;
-        return { x: -200 + rnd(i * 5 + 3) * 2500 - 260 * u, y: -120 + 1250 * u, a: front ? 0.5 : 0.75 };
+        return {
+          x: -200 + rnd(i * 5 + 3) * 2500 - 260 * u,
+          y: -120 + 1250 * u,
+          a: front ? 0.5 : 0.75,
+        };
       },
     });
   }
-  label(110, 930, "les rainures du pneu chassent l'eau", { tin: tChassent, tout: tPlis - 0.3, fs: 54 });
-  label(110, 930, "les plis du doigt feraient pareil", { tin: tPareil, tout: tTiens - 0.2, fs: 54 });
-  label(110, 930, "on tient mieux les objets mouillés", { tin: tTiens + 0.2, tout: X0 - 0.4, fs: 54 });
-  label(110, 60, "les orteils fripent aussi !", { tin: tAussi + 0.2, tout: tPratique - 0.2, fs: 54, rot: -1.5 });
-  label(110, 930, "pratique pour marcher sous la pluie", { tin: tAncetres, tout: E0 - 0.3, fs: 54 });
+  label(110, 930, "les rainures du pneu chassent l'eau", {
+    tin: tChassent,
+    tout: tPlis - 0.3,
+    fs: 54,
+  });
+  label(110, 930, "les plis du doigt feraient pareil", {
+    tin: tPareil,
+    tout: tTiens - 0.2,
+    fs: 54,
+  });
+  label(110, 930, "on tient mieux les objets mouillés", {
+    tin: tTiens + 0.2,
+    tout: X0 - 0.4,
+    fs: 54,
+  });
+  label(110, 60, "les orteils fripent aussi !", {
+    tin: tAussi + 0.2,
+    tout: tPratique - 0.2,
+    fs: 54,
+    rot: -1.5,
+  });
+  label(110, 930, "pratique pour marcher sous la pluie", {
+    tin: tAncetres,
+    tout: E0 - 0.3,
+    fs: 54,
+  });
 }
 
       // ===== film.js =====

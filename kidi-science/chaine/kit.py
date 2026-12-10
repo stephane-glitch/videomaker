@@ -120,6 +120,9 @@ EPS = [
     ("ep39-glace", "Pourquoi la glace flotte ?", "Pourquoi la glace flotte ?",
      "Zoé enfonce son glaçon dans le verre… hop, il remonte ! Pourtant il est dur comme un caillou. Max explique : d'habitude, un liquide se serre en durcissant (la cire dure coule dans la cire fondue), mais l'eau fait le contraire. En gelant, ses molécules s'accrochent en anneaux à six côtés, avec un trou au milieu : la glace prend plus de place, elle est plus légère que l'eau. On comprend la bouteille qui craque au congélateur, le lac qui gèle par le dessus (et sauve les poissons), le flocon à six branches… et une devinette : un verre plein à ras bord déborde-t-il quand le glaçon fond ?",
      ["glace", "glaçon", "flotter", "eau", "molécules", "flocon de neige", "physique"], ("a", 0.31)),
+    ("ep40-doigts-fripes", "Pourquoi mes doigts fripent dans le bain ?", "Pourquoi mes doigts fripent dans le bain ?",
+     "Après un long bain, les doigts de Zoé ressemblent à des pruneaux ! Longtemps, on a cru que la peau buvait l'eau comme une éponge. Mais non : le doigt fripé est plus fin, et un doigt dont le nerf est abîmé reste lisse. C'est le corps qui commande : les nerfs font se resserrer les tout petits tuyaux du sang, le bout du doigt dégonfle et la peau, devenue trop grande, fait des plis. À quoi ça sert ? Comme les rainures d'un pneu sous la pluie, les plis chasseraient l'eau pour mieux tenir les objets mouillés. Et il reste un mystère que les chercheurs n'ont pas encore résolu…",
+     ["doigts fripés", "bain", "peau", "nerfs", "sang", "corps humain", "pourquoi"], ("a", 0.5)),
 ]
 COMMON_TAGS = ["Kidi-science", "sciences pour enfants", "comment ça marche", "vulgarisation scientifique", "dessin animé éducatif", "école primaire"]
 ts = lambda s: f"{int(s // 60)}:{int(s % 60):02d}"

@@ -220,7 +220,10 @@ const PEAU = "#f2c9a0",
       : t < Z0
         ? 0
         : EASES.back(lin(t, Z0 + 0.25, Z0 + 0.7));
+  // (la main est masquée sous le bord de la baignoire : elle ne peut pas dépasser en dessous)
+  const handBox = clipbox(300, -600, 1300, RIM + 600 + 14);
   mainOuverte(HX, RIM + 40, {
+    into: handBox,
     sleeve: false,
     arm: 250,
     show: (t) => up(t) > 0.02,
