@@ -111,6 +111,9 @@ EPS = [
     ("ep36-bateau", "Comment un bateau flotte ?", "Comment un bateau flotte ?",
      "Plouf ! Un petit caillou coule, et un paquebot géant en acier flotte… Zoé et Max enfoncent un ballon dans le bain, retrouvent Archimède il y a plus de 2 000 ans, font flotter de la pâte à modeler, regardent un paquebot en coupe (poids contre poussée de l'eau : égalité !), puis découvrent pourquoi un bateau peut couler… et comment le sous-marin coule exprès.",
      ["bateau", "flotter", "Archimède", "poussée d'Archimède", "paquebot", "sous-marin", "physique"], ("a", 0.5)),
+    ("ep37-chair-de-poule", "Pourquoi j'ai la chair de poule ?", "Pourquoi j'ai la chair de poule ?",
+     "Brrr ! Devant le frigo ouvert, tous les poils du bras se dressent. Zoé et Max plongent sous la peau : au pied de chaque poil, un muscle minuscule tire dessus quand il fait froid. À quoi ça sert ? Le chat en hiver et nos lointains ancêtres ont la réponse. Et aussi : la chair de poule de la peur, d'où vient ce drôle de nom, et le vrai chauffage du corps, le frisson.",
+     ["chair de poule", "poils", "peau", "froid", "frisson", "réflexe", "corps humain"], ("a", 0.6)),
 ]
 COMMON_TAGS = ["Kidi-science", "sciences pour enfants", "comment ça marche", "vulgarisation scientifique", "dessin animé éducatif", "école primaire"]
 ts = lambda s: f"{int(s // 60)}:{int(s % 60):02d}"

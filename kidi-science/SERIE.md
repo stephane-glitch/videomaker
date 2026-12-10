@@ -156,26 +156,26 @@ hachurée testés sur les épisodes 28 à 30) ; d'autres styles pourront être e
 
 Chaque sujet vient avec son **accroche** (la première image, selon les règles d'ouverture ci-dessus).
 
-| Série        | Question de Zoé                                  | Accroche (première image)                                    |
-| ------------ | ------------------------------------------------ | ------------------------------------------------------------ |
-| Le corps     | ✅ D'où vient le hoquet ? (épisode 31)           | Un « HIC ! » qui fait sauter tout le décor                   |
-| Le corps     | ✅ Pourquoi on bâille ? (épisode 35)             | Un bâillement qui contamine toute une classe                 |
-| Le corps     | Pourquoi j'ai la chair de poule ?                | Un bras dont les poils se dressent d'un coup                 |
-| Le corps     | Pourquoi mes doigts fripent dans le bain ?       | Des doigts qui deviennent des pruneaux                       |
-| Le corps     | Comment guérit une coupure ?                     | Une armée minuscule qui répare un trou dans la peau          |
-| La Terre     | ✅ Comment se forme un orage ? (épisode 32)      | Un éclair qui coupe l'écran en deux, puis le « BOUM »        |
-| La Terre     | Pourquoi il y a des vagues ?                     | Une vague géante qui se dresse                               |
-| L'espace     | ✅ Comment vivent les astronautes ? (épisode 34) | Une goutte d'eau qui flotte en boule devant un nez           |
-| L'espace     | C'est quoi, un trou noir ?                       | Une étoile aspirée comme des spaghettis                      |
-| Les machines | Comment marche un frigo ?                        | La porte s'ouvre : il fait froid, mais d'où vient le froid ? |
-| Les machines | ✅ Comment un bateau flotte ? (épisode 36)       | Un énorme paquebot en acier… et un caillou qui coule         |
-| Les machines | Comment marche un écran tactile ?                | Un doigt qui touche l'écran, plongée dans la vitre           |
-| La vie       | Comment respirent les poissons ?                 | Un poisson qui « boit » l'eau en continu                     |
-| La vie       | Pourquoi les chats ronronnent ?                  | Un ronron qui fait trembler l'image                          |
-| La vie       | Comment les fourmis trouvent leur chemin ?       | Une file de fourmis qui fait demi-tour pile au bon endroit   |
-| La matière   | Pourquoi la glace flotte ?                       | Un glaçon qui remonte, alors que les cailloux coulent        |
-| La matière   | Comment marche le savon ?                        | Une tache de gras qui s'enfuit devant une bulle              |
-| La matière   | ✅ Pourquoi le pop-corn éclate ? (épisode 33)    | Un grain de maïs qui explose au ralenti                      |
+| Série        | Question de Zoé                                   | Accroche (première image)                                    |
+| ------------ | ------------------------------------------------- | ------------------------------------------------------------ |
+| Le corps     | ✅ D'où vient le hoquet ? (épisode 31)            | Un « HIC ! » qui fait sauter tout le décor                   |
+| Le corps     | ✅ Pourquoi on bâille ? (épisode 35)              | Un bâillement qui contamine toute une classe                 |
+| Le corps     | ✅ Pourquoi j'ai la chair de poule ? (épisode 37) | Un bras dont les poils se dressent d'un coup                 |
+| Le corps     | Pourquoi mes doigts fripent dans le bain ?        | Des doigts qui deviennent des pruneaux                       |
+| Le corps     | Comment guérit une coupure ?                      | Une armée minuscule qui répare un trou dans la peau          |
+| La Terre     | ✅ Comment se forme un orage ? (épisode 32)       | Un éclair qui coupe l'écran en deux, puis le « BOUM »        |
+| La Terre     | Pourquoi il y a des vagues ?                      | Une vague géante qui se dresse                               |
+| L'espace     | ✅ Comment vivent les astronautes ? (épisode 34)  | Une goutte d'eau qui flotte en boule devant un nez           |
+| L'espace     | C'est quoi, un trou noir ?                        | Une étoile aspirée comme des spaghettis                      |
+| Les machines | Comment marche un frigo ?                         | La porte s'ouvre : il fait froid, mais d'où vient le froid ? |
+| Les machines | ✅ Comment un bateau flotte ? (épisode 36)        | Un énorme paquebot en acier… et un caillou qui coule         |
+| Les machines | Comment marche un écran tactile ?                 | Un doigt qui touche l'écran, plongée dans la vitre           |
+| La vie       | Comment respirent les poissons ?                  | Un poisson qui « boit » l'eau en continu                     |
+| La vie       | Pourquoi les chats ronronnent ?                   | Un ronron qui fait trembler l'image                          |
+| La vie       | Comment les fourmis trouvent leur chemin ?        | Une file de fourmis qui fait demi-tour pile au bon endroit   |
+| La matière   | Pourquoi la glace flotte ?                        | Un glaçon qui remonte, alors que les cailloux coulent        |
+| La matière   | Comment marche le savon ?                         | Une tache de gras qui s'enfuit devant une bulle              |
+| La matière   | ✅ Pourquoi le pop-corn éclate ? (épisode 33)     | Un grain de maïs qui explose au ralenti                      |
 
 ## Rythme de production (décidé le 27/11/2026)
 
@@ -217,14 +217,15 @@ sur YouTube.
 
 Épisodes terminés et envoyés (papier découpé, 1080p, 30 images/s) :
 
-| Épisode | Titre                            | Durée      |
-| ------- | -------------------------------- | ---------- |
-| 31      | D'où vient le hoquet ?           | 3 min 27 s |
-| 32      | Comment se forme un orage ?      | 2 min 50 s |
-| 33      | Pourquoi le pop-corn éclate ?    | 2 min 28 s |
-| 34      | Comment vivent les astronautes ? | 3 min 08 s |
-| 35      | Pourquoi on bâille ?             | 2 min 42 s |
-| 36      | Comment un bateau flotte ?       | 2 min 20 s |
+| Épisode | Titre                             | Durée      |
+| ------- | --------------------------------- | ---------- |
+| 31      | D'où vient le hoquet ?            | 3 min 27 s |
+| 32      | Comment se forme un orage ?       | 2 min 50 s |
+| 33      | Pourquoi le pop-corn éclate ?     | 2 min 28 s |
+| 34      | Comment vivent les astronautes ?  | 3 min 08 s |
+| 35      | Pourquoi on bâille ?              | 2 min 42 s |
+| 36      | Comment un bateau flotte ?        | 2 min 20 s |
+| 37      | Pourquoi j'ai la chair de poule ? | 1 min 53 s |
 
 Ce qui a été amélioré :
 
@@ -240,7 +241,7 @@ Ce qui a été amélioré :
   réellement prononcé, niveau sonore (−14 LUFS), aucune image figée plus d'une demi-seconde, bandes d'images autour des
   moments forts.
 - Fiches de publication prêtes (titre, description, chapitres, sous-titres, miniature) dans `chaine/publication/ep31` à
-  `ep36`. Rien n'a été publié sur YouTube.
+  `ep37`. Cette production automatique n'a rien publié sur YouTube.
 
 Ce qui reste perfectible :
 
@@ -253,8 +254,6 @@ Ce qui reste perfectible :
 
 Épisodes en cours au moment de cet enregistrement :
 
-- **épisode 37, « Pourquoi j'ai la chair de poule ? »** (`ep37-chair-de-poule/`) : dialogue, voix, six décors, contrôle
-  `hyperframes check` passé ; le rendu final est en cours, il reste les contrôles du rendu, l'envoi et la fiche ;
 - **épisode 38, « Comment marche un frigo ? »** (`ep38-frigo/`) : dialogue, voix, trois décors, contrôle passé ; il reste
   le rendu, les contrôles, l'envoi et la fiche. Sa fin annonce « pourquoi la glace flotte ».
 
