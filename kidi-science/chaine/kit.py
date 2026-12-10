@@ -96,6 +96,9 @@ EPS = [
     ("ep31-hoquet", "D'où vient le hoquet ?", "D'où vient le hoquet ?",
      "Hic ! Le hoquet vient d'un muscle caché sous les poumons : le diaphragme. Zoé et Max le suivent en papier découpé : le spasme, la petite porte de la gorge qui claque, l'estomac qui agace un nerf, le hoquet des bébés avant la naissance, le record de 68 ans… et les trucs pour l'arrêter.",
      ["hoquet", "diaphragme", "glotte", "réflexe", "respiration", "corps humain"], ("a", 0.2)),
+    ("ep32-orage", "Comment se forme un orage ?", "Comment se forme un orage ?",
+     "Un éclair, un BOUM… mais d'où vient l'orage ? Zoé et Max suivent l'air chaud qui monte, le nuage géant qui dépasse l'Everest, les glaçons qui se frottent et transforment le nuage en pile géante, l'éclair à 30 000 degrés, le tonnerre… et l'astuce pour savoir à quelle distance est l'orage.",
+     ["orage", "éclair", "tonnerre", "foudre", "cumulonimbus", "météo", "électricité"], ("a", 0.13)),
 ]
 COMMON_TAGS = ["Kidi-science", "sciences pour enfants", "comment ça marche", "vulgarisation scientifique", "dessin animé éducatif", "école primaire"]
 ts = lambda s: f"{int(s // 60)}:{int(s % 60):02d}"

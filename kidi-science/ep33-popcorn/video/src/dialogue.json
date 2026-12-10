@@ -1,0 +1,165 @@
+[
+  {
+    "id": "a-1",
+    "scene": "a",
+    "who": "zoe",
+    "text": "Oh ! … Dis, Max, pourquoi le pop-corn éclate ?",
+    "tag": "[petite fille de dix ans, émerveillée, curieuse, voix claire] "
+  },
+  {
+    "id": "b-1",
+    "scene": "b",
+    "who": "max",
+    "text": "Parce que chaque grain cache un secret. Regarde : une coque très dure… et tout au milieu, une minuscule goutte d'eau."
+  },
+  {
+    "id": "b-2",
+    "scene": "b",
+    "who": "zoe",
+    "text": "De l'eau ? Dans un grain tout sec ?"
+  },
+  {
+    "id": "b-3",
+    "scene": "b",
+    "who": "max",
+    "text": "Eh oui ! Elle est cachée dans l'amidon, la farine blanche qui remplit le grain."
+  },
+  {
+    "id": "c-1",
+    "scene": "c",
+    "who": "max",
+    "text": "Maintenant, on chauffe. À cent degrés, la goutte d'eau se change en vapeur."
+  },
+  {
+    "id": "c-2",
+    "scene": "c",
+    "who": "zoe",
+    "text": "Et la vapeur, ça prend de la place !"
+  },
+  {
+    "id": "c-3",
+    "scene": "c",
+    "who": "max",
+    "text": "Mille sept cents fois plus de place que l'eau ! Mais la coque est fermée à double tour. Alors la vapeur pousse, pousse, pousse…"
+  },
+  {
+    "id": "c-4",
+    "scene": "c",
+    "who": "zoe",
+    "text": "Comme dans une cocotte-minute !"
+  },
+  {
+    "id": "c-5",
+    "scene": "c",
+    "who": "max",
+    "text": "Une cocotte-minute pas plus grosse qu'un petit pois. La pression grimpe, grimpe… jusqu'à quatre fois celle d'un pneu de voiture."
+  },
+  {
+    "id": "d-1",
+    "scene": "d",
+    "who": "max",
+    "text": "Et à cent quatre-vingts degrés… la coque craque !"
+  },
+  {
+    "id": "d-2",
+    "scene": "d",
+    "who": "max",
+    "text": "La vapeur jaillit, et l'amidon, devenu tout mou, gonfle comme une mousse. Puis il refroidit, et il durcit aussitôt."
+  },
+  {
+    "id": "d-3",
+    "scene": "d",
+    "who": "zoe",
+    "text": "Le grain se retourne comme une chaussette !"
+  },
+  {
+    "id": "d-4",
+    "scene": "d",
+    "who": "max",
+    "text": "Exactement ! Et il devient quarante fois plus gros."
+  },
+  {
+    "id": "d-5",
+    "scene": "d",
+    "who": "zoe",
+    "text": "Quarante fois ! Voilà pourquoi le saladier déborde toujours."
+  },
+  {
+    "id": "e-1",
+    "scene": "e",
+    "who": "zoe",
+    "text": "Et le « pop », il vient d'où ?"
+  },
+  {
+    "id": "e-2",
+    "scene": "e",
+    "who": "max",
+    "text": "De la vapeur qui s'échappe d'un seul coup. Comme quand on débouche une bouteille."
+  },
+  {
+    "id": "e-3",
+    "scene": "e",
+    "who": "max",
+    "text": "Et tu sais pourquoi il saute ? Une petite patte d'amidon sort la première, et pousse sur la casserole. Hop ! Un vrai salto de gymnaste."
+  },
+  {
+    "id": "f-1",
+    "scene": "f",
+    "who": "zoe",
+    "text": "Mais pourquoi il reste toujours des grains pas éclatés, au fond ?"
+  },
+  {
+    "id": "f-2",
+    "scene": "f",
+    "who": "max",
+    "text": "Leur coque est fêlée. La vapeur s'enfuit par la fente… et la pression ne monte jamais."
+  },
+  {
+    "id": "f-3",
+    "scene": "f",
+    "who": "zoe",
+    "text": "Une cocotte qui fuit, quoi."
+  },
+  {
+    "id": "f-4",
+    "scene": "f",
+    "who": "zoe",
+    "text": "Et le maïs en boîte, je peux le faire éclater ?"
+  },
+  {
+    "id": "f-5",
+    "scene": "f",
+    "who": "max",
+    "text": "Raté ! Sa peau est trop fine : la vapeur passe à travers. Seul le maïs à pop-corn a une coque assez solide."
+  },
+  {
+    "id": "h-1",
+    "scene": "h",
+    "who": "max",
+    "text": "Et le pop-corn, ce n'est pas nouveau : on en mangeait déjà au Pérou, il y a plus de six mille ans !"
+  },
+  {
+    "id": "h-2",
+    "scene": "h",
+    "who": "zoe",
+    "text": "Six mille ans ?! Et ils regardaient quoi, comme film ?"
+  },
+  {
+    "id": "h-3",
+    "scene": "h",
+    "who": "max",
+    "text": "Le feu de camp, sûrement."
+  },
+  {
+    "id": "z-1",
+    "scene": "z",
+    "who": "zoe",
+    "text": "Dis, Max… les astronautes, ils mangent du pop-corn, dans l'espace ?"
+  },
+  {
+    "id": "z-2",
+    "scene": "z",
+    "who": "max",
+    "text": "Là-haut, il s'envolerait partout ! Mais ça, c'est pour la prochaine fois."
+  }
+]

@@ -59,5 +59,16 @@
     "h-3": 0.4
   },
   "gap": 0.22,
-  "js": ["@paper", "@pieces", "terrain", "nuit", "jour", "nuage", "film", "@run"]
+  "js": [
+    "@paper",
+    "@pieces",
+    "terrain",
+    "nuit",
+    "jour",
+    "nuage",
+    "distance",
+    "abri",
+    "film",
+    "@run"
+  ]
 }

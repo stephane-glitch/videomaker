@@ -108,8 +108,8 @@ const FIXED = {
   pieces: [],
 };
 
-// Boîte qui masque ce qui dépasse (fenêtre, écran, hublot) : P({ into: boite, … }) pose le papier dedans.
-function clipbox(x, y, w, h, layer) {
+// Boîte qui masque ce qui dépasse (fenêtre, écran, hublot ; `round` : masque rond) : P({ into: boite, … }) pose le papier dedans.
+function clipbox(x, y, w, h, layer, round) {
   const el = document.createElement("div");
   el.className = "clipb";
   el.setAttribute("data-layout-allow-overflow", "");
@@ -117,6 +117,7 @@ function clipbox(x, y, w, h, layer) {
   el.style.top = f1(y) + "px";
   el.style.width = f1(w) + "px";
   el.style.height = f1(h) + "px";
+  if (round) el.style.borderRadius = "50%"; // masque rond (hublot, planète)
   CUR.layers[layer || "world"].el.appendChild(el);
   return { el, x, y };
 }

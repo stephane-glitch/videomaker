@@ -8,4 +8,8 @@ const SHOTS = [
   { set: "J", at: T("b"), tr: "whip" },
   { set: "I", at: T("d"), tr: "up" },
   { set: "N", at: T("e"), tr: "down" },
+  { set: "D", at: cue("f-3", "La") - 0.3, tr: "whip" },
+  { set: "S", at: T("h"), tr: "whip" },
+  { set: "T", at: cue("h-3", "Et") - 0.25, tr: "up" },
+  { set: "N", at: T("k"), tr: "down" },
 ];

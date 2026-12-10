@@ -65,7 +65,7 @@
     jmp: 0,
     res: 0.5,
     extra: (w, h) =>
-      `<defs><linearGradient id="clg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6f84a6"/><stop offset="0.5" stop-color="#4a5876"/><stop offset="1" stop-color="#2c3650"/></linearGradient></defs><rect width="${w}" height="${h}" fill="url(#clg)"/>`,
+      `<defs><linearGradient id="clg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b4c2da"/><stop offset="0.5" stop-color="#8496b6"/><stop offset="1" stop-color="#4d5b7c"/></linearGradient></defs><rect width="${w}" height="${h}" fill="url(#clg)"/>`,
   });
   // les parois cotonneuses du nuage
   [
@@ -93,12 +93,33 @@
       anim: (t) => ({ x: 14 * Math.sin(t * 0.4 + i), y: 10 * Math.sin(t * 0.3 + i * 2) }),
     }),
   );
+  // de grandes nappes de brume qui dérivent
+  [
+    [500, -600, 520, 200, 2],
+    [1400, -200, 560, 220, 7],
+    [600, 300, 600, 220, 11],
+    [1350, 800, 560, 210, 17],
+    [300, 1000, 480, 180, 21],
+  ].forEach(([x, y, rx, ry, seed], i) =>
+    P({
+      layer: "back",
+      pts: blob(x, y, rx, ry, 14, seed, 0.16),
+      smooth: true,
+      fill: "#e3ebf7",
+      alpha: 0.26,
+      lift: 0,
+      res: 1,
+      jmp: 0,
+      flow: true,
+      anim: (t) => ({ x: 60 * Math.sin(t * 0.25 + i * 2), y: 20 * Math.sin(t * 0.2 + i) }),
+    }),
+  );
   // le courant d'air qui monte, au milieu
   for (let i = 0; i < 6; i++)
     P({
       layer: "back",
       pts: arrowPts(0, 130, 260, -90, 90),
-      fill: "#dbe6f7",
+      fill: "#ffffff",
       alpha: 0.3,
       lift: 0,
       pivot: [0, 0],
@@ -113,10 +134,13 @@
   const sepUp = (t) => E(t, tMontent - 0.2, tMontent + 1.6),
     sepDn = (t) => E(t, tMontent + 0.4, tBas + 0.6);
   const badgeT = (i) => tElec - 0.1 + (i % 9) * 0.07;
-  const flake = (r) => starPts(0, 0, r, r * 0.42, 6, 0.2);
+  // un petit glaçon : un cube de glace
+  const flake = (r) => rrect(-r, -r, 2 * r, 2 * r, r * 0.28, 3);
+  const ice = (r) => (w, h) =>
+    `<path d="M${w * 0.14} ${h * 0.14}L${w * 0.86} ${h * 0.14}L${w * 0.14} ${h * 0.86}Z" fill="#ffffff" opacity=".75"/><rect x="${w * 0.2}" y="${h * 0.2}" width="${w * 0.6}" height="${h * 0.6}" rx="${r * 0.2}" fill="none" stroke="#8fc4e6" stroke-width="${Math.max(3, r * 0.14)}"/>`;
   for (let i = 0; i < 24; i++) {
     const x0 = 180 + ((i * 197) % 1560),
-      r = 17 + (i % 4) * 4,
+      r = 22 + (i % 4) * 4,
       sp = 150 + (i % 5) * 34,
       top = [TOPY - 330 + ((i * 137) % 560), 300 + ((i * 211) % 1320)];
     group(
@@ -130,15 +154,15 @@
           return {
             x: lerp(x, top[1], u) + 10 * Math.sin(t * 2 + i),
             y: lerp(y, top[0], u) + 8 * Math.cos(t * 1.7 + i),
-            r: t * (40 + i * 3),
+            r: 25 * Math.sin(t * 1.3 + i * 2),
           };
         },
       },
       () => {
         P({
           pts: flake(r),
-          fill: i % 3 ? "#ffffff" : "#e6f0ff",
-          stock: "sugar",
+          fill: "#c9ecff",
+          over: ice(r),
           lift: 4,
           pivot: [0, 0],
           jmp: 0,
@@ -278,8 +302,8 @@
   });
   P({
     pts: flake(46),
-    fill: "#ffffff",
-    stock: "sugar",
+    fill: "#c9ecff",
+    over: ice(46),
     lift: 10,
     pivot: [0, 0],
     jmp: 0,
@@ -461,8 +485,8 @@
   for (let i = 0; i < 5; i++)
     P({
       layer: "front",
-      pts: flake(70 + i * 12),
-      fill: "#eef4ff",
+      pts: flake(60 + i * 10),
+      fill: "#d6f3ff",
       lift: 10,
       pivot: [0, 0],
       jmp: 0,

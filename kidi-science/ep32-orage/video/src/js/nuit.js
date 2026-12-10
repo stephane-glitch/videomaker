@@ -32,7 +32,7 @@
     K0 = T("k"),
     tUn = cue("k-1", "Un"),
     tFk = tUn - 1.0, // l'éclair lointain : on compte à partir de lui
-    tBk = tFk + 6.0, // son tonnerre arrive six secondes plus tard
+    tBk = tFk + 6.55, // son tonnerre arrive juste après « six »
     tSix = cue("k-2", "Six"),
     tDeux = cue("k-2", "deux"),
     tBravo = cue("k-3", "Bravo"),
@@ -549,12 +549,12 @@
     },
   );
   // --- le pop-corn qui jaillit de la cheminée ---
-  for (let i = 0; i < 16; i++) {
-    const t0 = tPop - 0.1 + i * 0.16 + rnd(i) * 0.1,
+  for (let i = 0; i < 24; i++) {
+    const t0 = tPop - 0.1 + i * 0.13 + rnd(i) * 0.1,
       vx = (rnd(i + 3) - 0.4) * 520,
       vy = -620 - rnd(i + 5) * 380;
     P({
-      pts: blob(0, 0, 20, 17, 7, i, 0.34),
+      pts: blob(0, 0, 27, 23, 7, i, 0.34),
       smooth: true,
       fill: i % 4 === 0 ? "#f6d86b" : "#fdf8e8",
       stock: "sugar",

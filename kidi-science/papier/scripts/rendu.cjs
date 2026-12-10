@@ -136,7 +136,7 @@ const path = require("node:path");
       "-vf",
       "format=gbrp,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p",
       "-af",
-      `volume=${gain.toFixed(2)}dB,alimiter=limit=0.84:level=false`,
+      `volume=${gain.toFixed(2)}dB,alimiter=limit=0.79:level=false`,
       "-c:v",
       "libx264",
       "-preset",

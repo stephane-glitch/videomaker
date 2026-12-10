@@ -578,3 +578,179 @@ function charge(x, y, sign, o = {}) {
         : ""),
   });
 }
+// pastille « oui » (verte, coche) ou « non » (rouge, croix) ; o : r, tin, tout, layer…
+function verdict(x, y, ok, o = {}) {
+  const r = o.r ?? 70;
+  return P({
+    from: [0, -80, ok ? -30 : 30],
+    snd: "pop",
+    jmp: 0.4,
+    ...o,
+    pts: oval(x, y, r, r, 24),
+    smooth: true,
+    fill: ok ? "#3a9d6e" : "#d9482f",
+    stock: "sugar",
+    lift: o.lift ?? 12,
+    over: (w, h) =>
+      ok
+        ? `<path d="M${w / 2 - r * 0.45} ${h / 2 + r * 0.02}l${r * 0.3} ${r * 0.32} ${r * 0.58} -${r * 0.62}" fill="none" stroke="#fff6e0" stroke-width="${r * 0.22}" stroke-linecap="round" stroke-linejoin="round"/>`
+        : `<path d="M${w / 2 - r * 0.38} ${h / 2 - r * 0.38}l${r * 0.76} ${r * 0.76}M${w / 2 + r * 0.38} ${h / 2 - r * 0.38}l-${r * 0.76} ${r * 0.76}" fill="none" stroke="#fff6e0" stroke-width="${r * 0.22}" stroke-linecap="round"/>`,
+  });
+}
+// petite voiture vue de côté ; (x, y) = milieu du bas des roues ; o : s, fill, night (phares allumés), layer
+function voiture(x, y, o = {}) {
+  const s = o.s ?? 1,
+    L = o.layer,
+    j = o.jmp ?? 0.5;
+  const q = (pts) => pts.map(([px, py]) => [x + px * s, y + py * s]);
+  const base = { layer: L, jmp: j };
+  if (o.night)
+    P({
+      ...base,
+      pts: q([
+        [200, -96],
+        [520, -150],
+        [520, -10],
+        [200, -66],
+      ]),
+      fill: "#ffe9a0",
+      alpha: 0.4,
+      lift: 0,
+    });
+  P({
+    ...base,
+    pts: q([
+      [-130, -110],
+      [-90, -196],
+      [70, -196],
+      [130, -110],
+    ]),
+    smooth: false,
+    fill: o.fill || "#e4572e",
+    stock: "sugar",
+    lift: 5,
+  });
+  P({
+    ...base,
+    pts: q(rrect(-210, -122, 420, 96, 30)),
+    fill: o.fill || "#e4572e",
+    stock: "sugar",
+    lift: 7,
+  });
+  for (const wx of [-78, 12])
+    P({
+      ...base,
+      pts: q(rect(wx, -182, 78, 62, 2, 2)),
+      fill: o.night ? "#ffe9a0" : "#a8d5ee",
+      lift: 1,
+    });
+  P({ ...base, pts: q(oval(196, -84, 14, 18, 10)), smooth: true, fill: "#ffd84a", lift: 1 });
+  P({ ...base, pts: q(rect(-214, -52, 428, 14, 1, 1)), fill: "#2b2b2b", lift: 1 });
+  for (const wx of [-120, 120]) {
+    P({ ...base, pts: q(oval(wx, -30, 46, 46, 20)), smooth: true, fill: "#2b2b2b", lift: 4 });
+    P({ ...base, pts: q(oval(wx, -30, 18, 18, 12)), smooth: true, fill: "#c9cfe0", lift: 1 });
+  }
+}
+
+// --- Cuisine ---
+// contour d'un grain de maïs à pop-corn (pointe en bas), centré sur (x, y), à l'échelle s
+const maisPts = (x, y, s = 1) =>
+  [
+    [-40, -46],
+    [0, -58],
+    [40, -46],
+    [56, -10],
+    [42, 34],
+    [16, 60],
+    [0, 64],
+    [-16, 60],
+    [-42, 34],
+    [-56, -10],
+  ].map(([px, py]) => [x + px * s, y + py * s]);
+// un grain de maïs à pop-corn ; o : s, fill, layer, anim, show… (pivot au centre)
+function mais(x, y, o = {}) {
+  const s = o.s ?? 1;
+  return P({
+    pivot: [x, y],
+    ...o,
+    pts: maisPts(x, y, s),
+    smooth: true,
+    fill: o.fill || "#f2b134",
+    stock: "sugar",
+    lift: o.lift ?? 5,
+    over: (w, h) =>
+      `<ellipse cx="${w * 0.36}" cy="${h * 0.3}" rx="${w * 0.14}" ry="${h * 0.1}" fill="#ffe9a0" opacity=".9" transform="rotate(-24 ${w * 0.36} ${h * 0.3})"/><path d="M${w * 0.36} ${h * 0.84}Q${w / 2} ${h * 1.02} ${w * 0.64} ${h * 0.84}Q${w / 2} ${h * 0.74} ${w * 0.36} ${h * 0.84}Z" fill="#fdf3d0"/>`,
+  });
+}
+// un pop-corn éclaté : une mousse blanche à plusieurs bosses, avec un reste de coque ; o : s, seed, layer, anim…
+function popcorn(x, y, o = {}) {
+  const s = o.s ?? 1,
+    seed = o.seed ?? 1;
+  const base = { pivot: [x, y], lift: o.lift ?? 5, ...o };
+  const out = [];
+  [
+    [0, 0, 44, 40, "#fdf8e8"],
+    [-34, -18, 30, 28, "#fffdf4"],
+    [30, -24, 32, 28, "#f6eccb"],
+    [26, 24, 30, 26, "#fffdf4"],
+    [-28, 26, 28, 24, "#f6eccb"],
+  ].forEach(([dx, dy, rx, ry, fill], i) =>
+    out.push(
+      P({
+        ...base,
+        snd: i ? false : base.snd,
+        pts: blob(x + dx * s, y + dy * s, rx * s, ry * s, 9, seed * 7 + i, 0.16),
+        smooth: true,
+        fill,
+        stock: "sugar",
+        lift: (base.lift ?? 5) - (i ? 2 : 0),
+      }),
+    ),
+  );
+  out.push(
+    P({
+      ...base,
+      snd: false,
+      pts: [
+        [x - 12 * s, y + 4 * s],
+        [x + 14 * s, y - 2 * s],
+        [x + 6 * s, y + 16 * s],
+      ],
+      fill: "#c98a1c",
+      lift: 1,
+    }),
+  );
+  return out;
+}
+// flammes : trois formes de rechange qui dansent ; (x, y) = milieu du pied, w = largeur, h = hauteur
+function flammes(x, y, w, h, o = {}) {
+  const n = o.n ?? 3;
+  for (let k = 0; k < 3; k++)
+    for (let i = 0; i < n; i++) {
+      const fx = x - w / 2 + ((i + 0.5) * w) / n,
+        fw = (w / n) * 0.62,
+        fh = h * (0.7 + 0.3 * rnd(i * 3 + k * 7)),
+        lean = (rnd(i + k * 5) - 0.5) * fw * 0.9;
+      for (const [c, sc] of [
+        [o.outer || "#ff8a1f", 1],
+        [o.inner || "#ffd23f", 0.55],
+      ])
+        P({
+          layer: o.layer,
+          into: o.into,
+          pts: [
+            [fx - fw * sc, y],
+            [fx - fw * 0.7 * sc, y - fh * 0.5 * sc],
+            [fx + lean * sc, y - fh * sc],
+            [fx + fw * 0.6 * sc, y - fh * 0.45 * sc],
+            [fx + fw * sc, y],
+          ],
+          smooth: true,
+          fill: c,
+          stock: "sugar",
+          lift: o.lift ?? 2,
+          jmp: o.jmp ?? 0.4,
+          show: (t, st) => (o.show ? o.show(t) : true) && Math.floor(st / 2 + i) % 3 === k,
+        });
+    }
+}
