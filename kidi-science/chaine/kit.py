@@ -117,6 +117,9 @@ EPS = [
     ("ep38-frigo", "Comment marche un frigo ?", "Comment marche un frigo ?",
      "Brrr ! Dedans c'est froid… et derrière, c'est tout chaud ! Zoé et Max découvrent qu'un frigo ne fabrique pas de froid : il déménage la chaleur. Un doigt mouillé pour comprendre que s'évaporer refroidit, puis la grande boucle du tuyau : le liquide s'évapore, le compresseur l'écrase, la grille rejette la chaleur dans la cuisine. Et la question piège : porte ouverte, est-ce que ça rafraîchit la cuisine ?",
      ["frigo", "réfrigérateur", "froid", "chaleur", "compresseur", "évaporation", "machines"], ("a", 0.17)),
+    ("ep39-glace", "Pourquoi la glace flotte ?", "Pourquoi la glace flotte ?",
+     "Zoé enfonce son glaçon dans le verre… hop, il remonte ! Pourtant il est dur comme un caillou. Max explique : d'habitude, un liquide se serre en durcissant (la cire dure coule dans la cire fondue), mais l'eau fait le contraire. En gelant, ses molécules s'accrochent en anneaux à six côtés, avec un trou au milieu : la glace prend plus de place, elle est plus légère que l'eau. On comprend la bouteille qui craque au congélateur, le lac qui gèle par le dessus (et sauve les poissons), le flocon à six branches… et une devinette : un verre plein à ras bord déborde-t-il quand le glaçon fond ?",
+     ["glace", "glaçon", "flotter", "eau", "molécules", "flocon de neige", "physique"], ("a", 0.31)),
 ]
 COMMON_TAGS = ["Kidi-science", "sciences pour enfants", "comment ça marche", "vulgarisation scientifique", "dessin animé éducatif", "école primaire"]
 ts = lambda s: f"{int(s // 60)}:{int(s % 60):02d}"
