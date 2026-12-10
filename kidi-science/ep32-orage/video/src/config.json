@@ -1,0 +1,63 @@
+{
+  "title": "Comment se forme un orage ?",
+  "scenes": [
+    {
+      "id": "a",
+      "lead": 1.5,
+      "tail": 0.4
+    },
+    {
+      "id": "g",
+      "lead": 2.6,
+      "tail": 0
+    },
+    {
+      "id": "b",
+      "lead": 0.35,
+      "tail": 0.5
+    },
+    {
+      "id": "c",
+      "lead": 0.3,
+      "tail": 0.6
+    },
+    {
+      "id": "d",
+      "lead": 0.5,
+      "tail": 0.6
+    },
+    {
+      "id": "e",
+      "lead": 0.5,
+      "tail": 0.6
+    },
+    {
+      "id": "f",
+      "lead": 0.5,
+      "tail": 0.5
+    },
+    {
+      "id": "h",
+      "lead": 0.5,
+      "tail": 0.7
+    },
+    {
+      "id": "k",
+      "lead": 1.3,
+      "tail": 0.5
+    },
+    {
+      "id": "z",
+      "lead": 0.3,
+      "tail": 3.4
+    }
+  ],
+  "pre": {
+    "k-2": 1.3,
+    "e-2": 0.5,
+    "f-3": 0.5,
+    "h-3": 0.4
+  },
+  "gap": 0.22,
+  "js": ["@paper", "@pieces", "terrain", "nuit", "jour", "nuage", "film", "@run"]
+}

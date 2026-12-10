@@ -140,8 +140,7 @@
       const hold = a === tEng ? tFerme + 0.9 - a : a === tHic ? 0.7 : 0.4,
         k = (t - a) * 30;
       const up = k < 2 ? k / 2 : 1 - E(t, a + hold, a + hold + 1.0);
-      b =
-        lerp(b, 1.3 * f + (1 - f) * b, up) + (k >= 2 && t < a + hold ? 0.03 * Math.sin(t * 34) : 0);
+      b = lerp(b, 1.3 * f + (1 - f) * b, up);
     }
     for (const [a, f] of twitch) {
       const k = Math.round((t - a) * 30);
@@ -346,6 +345,7 @@
     fill: INK,
     lift: 2,
     show: (t) => !holding(t),
+    anim: (t) => ({ sy: (t + 1.1) % 3.1 < 0.12 ? 0.12 : 1 }),
   });
   P({ pts: rect(986, 201, 30, 7, 2, 1), fill: INK, lift: 2, rot: 8, show: holding });
   // le chemin de l'air : bouche, gorge, trachée
@@ -539,23 +539,28 @@
       flow: true,
       anim: (t) => {
         const b = breath(t),
-          v = (breath(t + 0.04) - breath(t - 0.04)) / 0.08;
-        if (Math.abs(v) < 0.12 && !(t > tEng && t < tFerme + 1.9) && !near(t, tHic, 0, 0.7))
-          return { o: 0 };
+          v = (breath(t + 0.04) - breath(t - 0.04)) / 0.08,
+          rush = spasms.some(
+            ([a]) => t >= a - 0.03 && t < a + (a === tEng ? tFerme + 1.9 - tEng : 0.75),
+          );
+        if (Math.abs(v) < 0.12 && !rush) return { o: 0 };
         let u = (((b * 1.15 + i / 5) % 1) + 1) % 1;
-        if (t > tEng + 0.07 && t < tFerme) u = ((((t - tEng) * 1.3 + i / 5) % 1) + 1) % 1; // l'air s'engouffre
+        const sp = spasms.find(([a]) => t >= a && t < a + 0.75);
+        if (sp) u = ((((t - sp[0]) * 1.5 + i / 5) % 1) + 1) % 1; // l'air s'engouffre
+        if (t > tEng + 0.07 && t < tFerme) u = ((((t - tEng) * 1.3 + i / 5) % 1) + 1) % 1;
         const shut = door(t) < 12;
         if (shut) {
           // la porte est fermée : l'air s'entasse dessus
-          u = uDoor - 0.035 - i * 0.05 + (Math.floor(t * 30) % 4 < 2 ? 0.006 : 0);
+          u = uDoor - 0.035 - i * 0.062;
           if (u < 0.02) return { o: 0 };
         }
         const [x, y, r] = along(AP, u);
         return {
           x,
           y,
-          r: r + (v < -0.12 && !shut ? 180 : 0),
-          sx: shut ? 0.8 : 1 + Math.min(0.5, Math.abs(v) * 0.12),
+          r: r + (v < -0.12 && !shut && !rush ? 180 : 0),
+          s: shut ? 0.8 : 1,
+          sx: shut ? 1 : 1 + Math.min(0.5, Math.abs(v) * 0.12),
         };
       },
     });

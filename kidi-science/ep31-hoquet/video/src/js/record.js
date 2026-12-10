@@ -294,7 +294,7 @@
           smooth: true,
           fill: INK,
           lift: 1,
-          anim: (t) => ({ sy: hicNow(t) ? 1.5 : 1 }),
+          anim: (t) => ({ sy: hicNow(t) ? 1.5 : (t + 0.4) % 2.6 < 0.12 ? 0.12 : 1 }),
         });
         P({
           ...q,

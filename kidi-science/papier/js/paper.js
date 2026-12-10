@@ -284,7 +284,7 @@ const dots = (id, op) => (w, h) =>
 // --- Un morceau de papier ---
 // o : pts (contour), smooth, fill, stock, torn, deckle, extra(w,h), over(w,h), art (SVG en coordonnées du décor),
 //     alpha, pivot, rot, layer, lift (hauteur au-dessus du carton), jmp (sensibilité aux sauts du décor),
-//     tin/tout/from/to (entrée et sortie), anim(t, pose) → {x, y, r, s, sx, sy, o, lift}, show(t, pose) → vrai/faux,
+//     tin/tout/from/to (entrée et sortie), anim(t, pose) → {x, y, r, s, sx, sy, o, a (transparence), lift}, show(t, pose) → vrai/faux,
 //     flow (vrai : bouge à chaque image, pour les mouvements lents et continus), res (finesse de l'image)
 function P(o) {
   const pts = o.pts;

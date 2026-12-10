@@ -1,0 +1,183 @@
+[
+  {
+    "id": "a-1",
+    "scene": "a",
+    "who": "zoe",
+    "text": "Waouh ! … Dis, Max, comment ça se forme, un orage ?",
+    "tag": "[petite fille de dix ans, sursaute, impressionnée, voix claire] "
+  },
+  {
+    "id": "b-1",
+    "scene": "b",
+    "who": "max",
+    "text": "Il faut trois choses : de la chaleur, de l'eau… et de l'air qui monte."
+  },
+  {
+    "id": "b-2",
+    "scene": "b",
+    "who": "max",
+    "text": "En été, le soleil chauffe le sol. L'air chaud et humide devient léger, et il s'envole."
+  },
+  {
+    "id": "b-3",
+    "scene": "b",
+    "who": "zoe",
+    "text": "Comme une montgolfière !"
+  },
+  {
+    "id": "b-4",
+    "scene": "b",
+    "who": "max",
+    "text": "Exactement. Mais là-haut, il fait froid : sa vapeur d'eau se change en gouttelettes. Un nuage est né."
+  },
+  {
+    "id": "c-1",
+    "scene": "c",
+    "who": "max",
+    "text": "Et tant que l'air chaud pousse en dessous, le nuage grandit. Il peut dépasser dix kilomètres de haut."
+  },
+  {
+    "id": "c-2",
+    "scene": "c",
+    "who": "zoe",
+    "text": "Plus haut que l'Everest ?!"
+  },
+  {
+    "id": "c-3",
+    "scene": "c",
+    "who": "max",
+    "text": "Bien plus haut ! Ce géant a un nom : le cumulonimbus. C'est le roi des nuages."
+  },
+  {
+    "id": "c-4",
+    "scene": "c",
+    "who": "zoe",
+    "text": "Un roi avec la tête toute plate !"
+  },
+  {
+    "id": "d-1",
+    "scene": "d",
+    "who": "max",
+    "text": "Dedans, c'est la bagarre. Le vent secoue des millions de petits glaçons et de gros grêlons. Ils se cognent, ils se frottent…"
+  },
+  {
+    "id": "d-2",
+    "scene": "d",
+    "who": "zoe",
+    "text": "Comme quand je frotte un ballon sur mes cheveux ?"
+  },
+  {
+    "id": "d-3",
+    "scene": "d",
+    "who": "max",
+    "text": "Pareil ! Ça fabrique de l'électricité. Les petits glaçons montent avec une charge « plus ». Les gros grêlons restent en bas, avec une charge « moins »."
+  },
+  {
+    "id": "d-4",
+    "scene": "d",
+    "who": "zoe",
+    "text": "Le nuage devient une pile géante !"
+  },
+  {
+    "id": "e-1",
+    "scene": "e",
+    "who": "max",
+    "text": "Et quand la pile est trop chargée… une étincelle énorme jaillit : l'éclair !"
+  },
+  {
+    "id": "e-2",
+    "scene": "e",
+    "who": "max",
+    "text": "Il est cinq fois plus chaud que la surface du Soleil : trente mille degrés."
+  },
+  {
+    "id": "e-3",
+    "scene": "e",
+    "who": "zoe",
+    "text": "Et il est gros comment ?"
+  },
+  {
+    "id": "e-4",
+    "scene": "e",
+    "who": "max",
+    "text": "À peine plus large que ton pouce ! Mais long de plusieurs kilomètres."
+  },
+  {
+    "id": "f-1",
+    "scene": "f",
+    "who": "zoe",
+    "text": "Et le boum, alors ?"
+  },
+  {
+    "id": "f-2",
+    "scene": "f",
+    "who": "max",
+    "text": "L'éclair chauffe l'air d'un seul coup. L'air gonfle si vite… qu'il claque. C'est le tonnerre."
+  },
+  {
+    "id": "f-3",
+    "scene": "f",
+    "who": "max",
+    "text": "La lumière arrive tout de suite. Le son, lui, traîne : il met trois secondes pour faire un kilomètre."
+  },
+  {
+    "id": "f-4",
+    "scene": "f",
+    "who": "zoe",
+    "text": "Donc si je compte les secondes entre l'éclair et le tonnerre, et que je divise par trois… je sais où est l'orage !"
+  },
+  {
+    "id": "f-5",
+    "scene": "f",
+    "who": "max",
+    "text": "Tu as tout compris."
+  },
+  {
+    "id": "h-1",
+    "scene": "h",
+    "who": "zoe",
+    "text": "Et si l'orage arrive sur moi ?"
+  },
+  {
+    "id": "h-2",
+    "scene": "h",
+    "who": "max",
+    "text": "Tu rentres dans une maison, ou dans une voiture. Et jamais sous un arbre : l'éclair adore ce qui est grand et pointu."
+  },
+  {
+    "id": "h-3",
+    "scene": "h",
+    "who": "max",
+    "text": "Et il a de quoi faire : sur la Terre, il y a plus de quarante éclairs… chaque seconde !"
+  },
+  {
+    "id": "k-1",
+    "scene": "k",
+    "who": "zoe",
+    "text": "Un… deux… trois… quatre… cinq… six…"
+  },
+  {
+    "id": "k-2",
+    "scene": "k",
+    "who": "zoe",
+    "text": "Six divisé par trois : il est à deux kilomètres !"
+  },
+  {
+    "id": "k-3",
+    "scene": "k",
+    "who": "max",
+    "text": "Bravo ! Et nous, on est bien à l'abri."
+  },
+  {
+    "id": "z-1",
+    "scene": "z",
+    "who": "zoe",
+    "text": "Dis, Max… et le pop-corn, pourquoi il éclate ?"
+  },
+  {
+    "id": "z-2",
+    "scene": "z",
+    "who": "max",
+    "text": "Ça… c'est une autre explosion. La prochaine fois !"
+  }
+]

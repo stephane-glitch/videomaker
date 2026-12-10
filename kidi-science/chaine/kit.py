@@ -93,6 +93,9 @@ EPS = [
     ("ep30-wifi", "Comment marche le Wi-Fi ?", "Comment marche le Wi-Fi ?",
      "Le Wi-Fi n'a pas de fil : il voyage dans l'air, sur des ondes invisibles. Zoé et Max suivent le signal, du câble caché dans le mur jusqu'à la box, puis en ondes jusqu'à la tablette, à travers les murs et jusqu'au fond du jardin.",
      ["Wi-Fi", "wifi", "ondes", "box internet", "Internet", "technologie"], ("s1", 0.8)),
+    ("ep31-hoquet", "D'où vient le hoquet ?", "D'où vient le hoquet ?",
+     "Hic ! Le hoquet vient d'un muscle caché sous les poumons : le diaphragme. Zoé et Max le suivent en papier découpé : le spasme, la petite porte de la gorge qui claque, l'estomac qui agace un nerf, le hoquet des bébés avant la naissance, le record de 68 ans… et les trucs pour l'arrêter.",
+     ["hoquet", "diaphragme", "glotte", "réflexe", "respiration", "corps humain"], ("a", 0.2)),
 ]
 COMMON_TAGS = ["Kidi-science", "sciences pour enfants", "comment ça marche", "vulgarisation scientifique", "dessin animé éducatif", "école primaire"]
 ts = lambda s: f"{int(s // 60)}:{int(s % 60):02d}"
@@ -123,6 +126,9 @@ for n, (d, title, thumb, summary, tags, (shot_scene, shot_frac)) in enumerate(EP
         f = f"{v}/src/scenes/{sid}.html"
         m = re.search(r'class="chap">([^<]+)<', open(f).read()) if os.path.exists(f) else None
         if m and sc["start"] - chapters[-1][0] >= 10: chapters.append((sc["start"], html.unescape(m.group(1)).replace("’", "'")))
+    # épisodes en papier découpé (moteur commun kidi-science/papier) : les chapitres sont dans src/chapitres.json
+    if os.path.exists(f"{v}/src/chapitres.json"):
+        for sid, c in json.load(open(f"{v}/src/chapitres.json")).items(): chapters.append((sch["scenes"][sid]["start"], c))
     desc = f"{summary}\n\nKidi-science : les sciences expliquées aux enfants, en moins de 5 minutes. Dans chaque épisode, Zoé pose une question et Max l'aide à trouver la réponse.\n\nAu programme :\n" + "\n".join(f"{ts(t)} {c}" for t, c in chapters)
     out = f"publication/ep{n:02d}"; os.makedirs(out, exist_ok=True)
     mp4 = glob.glob(f"{v}/renders/*-v1.mp4")

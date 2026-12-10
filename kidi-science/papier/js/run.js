@@ -24,7 +24,8 @@
       sx = 1,
       sy = 1,
       o = true,
-      l = p.lift;
+      l = p.lift,
+      op = 1;
     if (p.tin != null) {
       const k = Math.floor((t - p.tin) * 15 + 1e-4);
       if (k < 0) o = false;
@@ -57,6 +58,7 @@
         sx *= (a.s ?? 1) * (a.sx ?? 1);
         sy *= (a.s ?? 1) * (a.sy ?? 1);
         l += a.lift || 0;
+        if (a.a != null) op *= a.a;
         if (a.o === 0) o = false;
       }
     }
@@ -82,6 +84,7 @@
         px = g.pivot[0] + dx * c - dy * s + (a.x || 0);
         py = g.pivot[1] + dx * s + dy * c + (a.y || 0);
         l += a.lift || 0;
+        if (a.a != null) op *= a.a;
         if (a.r || gsx !== 1 || gsy !== 1)
           chain =
             `rotate(${(a.r || 0).toFixed(2)}deg) scale(${gsx.toFixed(3)},${gsy.toFixed(3)}) ` +
@@ -110,6 +113,9 @@
     const up = 1 + (l - p.lift) * 0.0016;
     const tr = `translate(${f1(x)}px,${f1(y)}px) ${chain}rotate(${r.toFixed(2)}deg) scale(${(sx * up).toFixed(3)},${(sy * up).toFixed(3)})`;
     if (p.last === "h" || p.last === "") p.el.style.visibility = "inherit";
+    // transparence animée (anim → { a: 0…1 }) : pour un fondu entre deux papiers
+    const ops = op >= 0.995 ? "" : op.toFixed(2);
+    if (p.opS !== ops) p.el.style.opacity = p.opS = ops;
     if (p.last !== tr) p.el.style.transform = tr;
     p.last = tr;
     if (p.sh) {

@@ -721,7 +721,8 @@ function P(o) {
   el.innerHTML =
     (hasSh
       ? `<img class="sh" decoding="sync" src="assets/pieces/${key}s.png" width="${W}" height="${H}" alt="">`
-      : "") + `<img decoding="sync" src="assets/pieces/${key}.png" width="${W}" height="${H}" alt="">`;
+      : "") +
+    `<img decoding="sync" src="assets/pieces/${key}.png" width="${W}" height="${H}" alt="">`;
   (o.into
     ? o.into.el
     : S.layers[o.layer === "fixed" ? "fixed" : o.layer || "world"].el
@@ -1287,8 +1288,8 @@ function generique(id, t0, t1) {
     extra: dots("p-grid", 0.5),
     anim: (t) => ({ s: 1 + 0.03 * wob(t, t0 + 0.3, 3, 5) }),
   });
-  letters("Kidi-science", 960 - lettersW("Kidi-science", 104) / 2, 474, {
-    size: 104,
+  letters("Kidi-science", 960 - lettersW("Kidi-science", 94) / 2, 480, {
+    size: 94,
     tin: t0 + 0.16,
     dt: 0.05,
     from: [0, -140, 30],
@@ -2034,7 +2035,7 @@ const pastille = (t0) =>
       const hold = a === tEng ? tFerme + 0.9 - a : a === tHic ? 0.7 : 0.4,
         k = (t - a) * 30;
       const up = k < 2 ? k / 2 : 1 - E(t, a + hold, a + hold + 1.0);
-      b = lerp(b, 1.3 * f + (1 - f) * b, up) + (k >= 2 && t < a + hold ? 0.03 * Math.sin(t * 34) : 0);
+      b = lerp(b, 1.3 * f + (1 - f) * b, up);
     }
     for (const [a, f] of twitch) {
       const k = Math.round((t - a) * 30);
@@ -2143,7 +2144,13 @@ const pastille = (t0) =>
     stock: "sugar",
     lift: 7,
   });
-  P({ pts: blob(900, 235, 150, 162, 30, 3, 0.02), smooth: true, fill: SKIN, stock: "sugar", lift: 7 });
+  P({
+    pts: blob(900, 235, 150, 162, 30, 3, 0.02),
+    smooth: true,
+    fill: SKIN,
+    stock: "sugar",
+    lift: 7,
+  });
   P({
     pts: [
       [1036, 210],
@@ -2165,7 +2172,13 @@ const pastille = (t0) =>
     show: holding,
     anim: (t, st) => ({ s: [1, 1.05][Math.floor(st / 3) % 2] }),
   });
-  P({ pts: blob(1012, 262, 24, 16, 10, 6, 0.04), smooth: true, fill: "#f4978e", alpha: 0.55, lift: 1 });
+  P({
+    pts: blob(1012, 262, 24, 16, 10, 6, 0.04),
+    smooth: true,
+    fill: "#f4978e",
+    alpha: 0.55,
+    lift: 1,
+  });
   // le cerveau (en coupe)
   group(
     {
@@ -2221,7 +2234,14 @@ const pastille = (t0) =>
     lift: 6,
   });
   // l'œil : ouvert, ou plissé quand on retient son souffle
-  P({ pts: oval(1000, 205, 11, 13, 10), smooth: true, fill: INK, lift: 2, show: (t) => !holding(t) });
+  P({
+    pts: oval(1000, 205, 11, 13, 10),
+    smooth: true,
+    fill: INK,
+    lift: 2,
+    show: (t) => !holding(t),
+    anim: (t) => ({ sy: (t + 1.1) % 3.1 < 0.12 ? 0.12 : 1 }),
+  });
   P({ pts: rect(986, 201, 30, 7, 2, 1), fill: INK, lift: 2, rot: 8, show: holding });
   // le chemin de l'air : bouche, gorge, trachée
   const CL = [
@@ -2337,7 +2357,8 @@ const pastille = (t0) =>
       snd: i % 2 ? false : "tic",
       flow: true,
       anim: (t) => ({ x: 4 * Math.sin(t * 2 + i), y: 4 * Math.cos(t * 1.7 + i * 2) }),
-      over: (w, h) => `<circle cx="${w / 2 - 5}" cy="${h / 2 - 5}" r="5" fill="#fff" opacity=".5"/>`,
+      over: (w, h) =>
+        `<circle cx="${w / 2 - 5}" cy="${h / 2 - 5}" r="5" fill="#fff" opacity=".5"/>`,
     }),
   );
   // les côtes, qui s'écartent quand on inspire
@@ -2413,18 +2434,27 @@ const pastille = (t0) =>
       flow: true,
       anim: (t) => {
         const b = breath(t),
-          v = (breath(t + 0.04) - breath(t - 0.04)) / 0.08;
-        if (Math.abs(v) < 0.12 && !(t > tEng && t < tFerme + 1.9) && !near(t, tHic, 0, 0.7)) return { o: 0 };
+          v = (breath(t + 0.04) - breath(t - 0.04)) / 0.08,
+          rush = spasms.some(([a]) => t >= a - 0.03 && t < a + (a === tEng ? tFerme + 1.9 - tEng : 0.75));
+        if (Math.abs(v) < 0.12 && !rush) return { o: 0 };
         let u = (((b * 1.15 + i / 5) % 1) + 1) % 1;
-        if (t > tEng + 0.07 && t < tFerme) u = (((t - tEng) * 1.3 + i / 5) % 1 + 1) % 1; // l'air s'engouffre
+        const sp = spasms.find(([a]) => t >= a && t < a + 0.75);
+        if (sp) u = ((((t - sp[0]) * 1.5 + i / 5) % 1) + 1) % 1; // l'air s'engouffre
+        if (t > tEng + 0.07 && t < tFerme) u = ((((t - tEng) * 1.3 + i / 5) % 1) + 1) % 1;
         const shut = door(t) < 12;
         if (shut) {
           // la porte est fermée : l'air s'entasse dessus
-          u = uDoor - 0.035 - i * 0.05 + ((Math.floor(t * 30) % 4) < 2 ? 0.006 : 0);
+          u = uDoor - 0.035 - i * 0.062;
           if (u < 0.02) return { o: 0 };
         }
         const [x, y, r] = along(AP, u);
-        return { x, y, r: r + (v < -0.12 && !shut ? 180 : 0), sx: shut ? 0.8 : 1 + Math.min(0.5, Math.abs(v) * 0.12) };
+        return {
+          x,
+          y,
+          r: r + (v < -0.12 && !shut && !rush ? 180 : 0),
+          s: shut ? 0.8 : 1,
+          sx: shut ? 1 : 1 + Math.min(0.5, Math.abs(v) * 0.12),
+        };
       },
     });
   // --- le compte « dans sa tête » pendant qu'on retient son souffle (scène k) ---
@@ -2443,7 +2473,10 @@ const pastille = (t0) =>
     {
       pivot: [1420, 560],
       flow: true,
-      anim: (t) => ({ y: 10 * Math.sin(t * 5), r: 4 * Math.sin(t * 3.3) + 14 * wob(t, tPeur - 0.1, 3, 4) }),
+      anim: (t) => ({
+        y: 10 * Math.sin(t * 5),
+        r: 4 * Math.sin(t * 3.3) + 14 * wob(t, tPeur - 0.1, 3, 4),
+      }),
     },
     () => {
       const g = { tin: tPeur - 0.15, tout: tSurp - 0.25, from: [260, 60, 30], to: [300, -40, 30] };
@@ -2474,11 +2507,27 @@ const pastille = (t0) =>
     },
   );
   // la surprise : un « ! » au-dessus de la tête
-  letters("!", 1090, 90, { size: 150, n0: 5, tin: tSurp, tout: tTruc - 0.35, to: [0, -80, 20], snd: "pop", jmp: 0 });
+  letters("!", 1090, 90, {
+    size: 150,
+    n0: 5,
+    tin: tSurp,
+    tout: tTruc - 0.35,
+    to: [0, -80, 20],
+    snd: "pop",
+    jmp: 0,
+  });
   // « pas de truc magique » : la baguette, puis la croix
   group({ pivot: [1330, 420], anim: (t) => ({ r: 8 * wob(t, tTruc, 3, 3) }) }, () => {
     const g = { tin: tTruc - 0.15, tout: tPart - 0.5, to: [120, -160, 50], from: [0, -80, -30] };
-    P({ ...g, snd: "chime", pts: rect(1322, 330, 16, 250, 2, 1), fill: "#2b2b2b", lift: 8, rot: 32, pivot: [1330, 455] });
+    P({
+      ...g,
+      snd: "chime",
+      pts: rect(1322, 330, 16, 250, 2, 1),
+      fill: "#2b2b2b",
+      lift: 8,
+      rot: 32,
+      pivot: [1330, 455],
+    });
     P({ ...g, snd: false, pts: starPts(1264, 348, 56, 24, 5, -0.3), fill: "#ffd84a", lift: 10 });
     for (const r of [45, -45])
       P({
@@ -2528,15 +2577,27 @@ const pastille = (t0) =>
     over: (w, h) =>
       Array.from(
         { length: 30 },
-        (_, i) => `<rect x="0" y="${i * 30 + 10}" width="${i % 5 ? 26 : 46}" height="4" fill="#6b5a3a"/>`,
+        (_, i) =>
+          `<rect x="0" y="${i * 30 + 10}" width="${i % 5 ? 26 : 46}" height="4" fill="#6b5a3a"/>`,
       ).join(""),
   });
   // --- les étiquettes (une seule à la fois) ---
   label(1150, 830, "le diaphragme", { tin: tDia + 0.15, tout: tDesc - 0.3 });
   label(1130, 190, "il descend : l'air entre", { tin: tDesc + 0.1, tout: tRem - 0.25, fs: 50 });
-  label(1130, 190, "il remonte : l'air sort", { tin: tRem + 0.05, tout: tBravo + 0.5, fs: 50, rot: 2 });
+  label(1130, 190, "il remonte : l'air sort", {
+    tin: tRem + 0.05,
+    tout: tBravo + 0.5,
+    fs: 50,
+    rot: 2,
+  });
   label(1140, 820, "20 000 fois par jour !", { tin: tMille, tout: C0 + 0.9, fs: 54, rot: -3 });
-  label(1180, 190, "d'un coup !", { tin: tCoup + 0.05, tout: tEng - 0.3, fill: "#2b2b2b", ink: "#ffd84a", rot: 3 });
+  label(1180, 190, "d'un coup !", {
+    tin: tCoup + 0.05,
+    tout: tEng - 0.3,
+    fill: "#2b2b2b",
+    ink: "#ffd84a",
+    rot: 3,
+  });
   label(1100, 700, "une petite porte", { tin: tPorte + 0.35, tout: tHic - 0.4, fs: 52 });
   label(1160, 840, "le gaz carbonique", { tin: tGaz, tout: tPeur - 0.3, fs: 52, fill: "#e3e7ec" });
   hicWord(tHic, 1170, 170, 4, 130);
@@ -2592,7 +2653,8 @@ const pastille = (t0) =>
   };
   const closed = (t) => door(t) < 14;
   S.jump = jumpAt([...slams.map(([a], i) => [a, i === 0 ? 0.55 : 0.3]), [tHicP, 0.8]]);
-  S.ones = (t) => slams.some(([a]) => t > a - 0.25 && t < a + 0.5) || (t > tFonce - 0.2 && t < tClaque);
+  S.ones = (t) =>
+    slams.some(([a]) => t > a - 0.25 && t < a + 0.5) || (t > tFonce - 0.2 && t < tClaque);
   slams.forEach(([a], i) => sfx(a, "porte", i === 0 ? 0.5 : 0.36));
   sfx(tFonce - 0.15, "souffle", 0.4);
   sfx(tHicP - 0.05, "hic-zoe", 0.5);
@@ -2630,7 +2692,8 @@ const pastille = (t0) =>
     extra: (w, h) =>
       Array.from(
         { length: 9 },
-        (_, i) => `<rect x="0" y="${i * 210 + 30}" width="${w}" height="70" fill="#7a2c45" opacity=".7"/>`,
+        (_, i) =>
+          `<rect x="0" y="${i * 210 + 30}" width="${w}" height="70" fill="#7a2c45" opacity=".7"/>`,
       ).join(""),
   });
   // les deux parois de la gorge, avec leurs anneaux
@@ -2770,9 +2833,21 @@ const pastille = (t0) =>
     });
   });
   // la charnière et le butoir
-  P({ pts: rrect(640, Y_DOOR - 56, 76, 112, 18), fill: "#8a5a3a", stock: "kraft", lift: 16, jmp: 0.3 });
+  P({
+    pts: rrect(640, Y_DOOR - 56, 76, 112, 18),
+    fill: "#8a5a3a",
+    stock: "kraft",
+    lift: 16,
+    jmp: 0.3,
+  });
   brass(690, Y_DOOR, "world", 17);
-  P({ pts: rrect(1214, Y_DOOR - 40, 60, 80, 14), fill: "#8a5a3a", stock: "kraft", lift: 16, jmp: 0.3 });
+  P({
+    pts: rrect(1214, Y_DOOR - 40, 60, 80, 14),
+    fill: "#8a5a3a",
+    stock: "kraft",
+    lift: 16,
+    jmp: 0.3,
+  });
   // l'éclat du choc, à chaque claquement
   slams.forEach(([a], i) =>
     P({
@@ -2806,8 +2881,22 @@ const pastille = (t0) =>
     () => {
       const g = { tin: tElle + 0.35, from: [0, -420, 12], jmp: 0.5 };
       P({ ...g, snd: "whoosh", pts: rect(1440, 250, 420, 560, 3, 4), fill: "#fdf6d8", lift: 22 });
-      P({ ...g, snd: false, pts: oval(CX, CY - R - 44, 34, 34, 14), smooth: true, fill: "#2f6f8f", lift: 22 });
-      P({ ...g, snd: false, pts: oval(CX, CY, R + 26, R + 26, 36), smooth: true, fill: "#2f6f8f", lift: 24 });
+      P({
+        ...g,
+        snd: false,
+        pts: oval(CX, CY - R - 44, 34, 34, 14),
+        smooth: true,
+        fill: "#2f6f8f",
+        lift: 22,
+      });
+      P({
+        ...g,
+        snd: false,
+        pts: oval(CX, CY, R + 26, R + 26, 36),
+        smooth: true,
+        fill: "#2f6f8f",
+        lift: 24,
+      });
       P({
         ...g,
         snd: false,
@@ -2851,7 +2940,9 @@ const pastille = (t0) =>
         lift: 28,
         pivot: [CX, CY],
         flow: true,
-        anim: (t) => ({ r: 12.6 * E(t, tTrente, tTrente + 0.12) + 37.4 * E(t, tClin, tClin + 0.4) }),
+        anim: (t) => ({
+          r: 12.6 * E(t, tTrente, tTrente + 0.12) + 37.4 * E(t, tClin, tClin + 0.4),
+        }),
       });
       P({ ...g, snd: false, pts: oval(CX, CY, 14, 14, 12), smooth: true, fill: INK, lift: 29 });
       P({
@@ -2879,19 +2970,40 @@ const pastille = (t0) =>
     const g = { tin: tBien + 0.2, from: [0, -420, -12], jmp: 0.5 };
     P({ ...g, snd: "whoosh", pts: rect(70, 270, 440, 500, 6, 4), fill: "#fdf6d8", lift: 22 });
     const almond = [];
-    for (let i = 0; i <= 12; i++) almond.push([EX - 170 + (340 * i) / 12, EY - 112 * Math.sin((Math.PI * i) / 12)]);
-    for (let i = 12; i >= 0; i--) almond.push([EX - 170 + (340 * i) / 12, EY + 88 * Math.sin((Math.PI * i) / 12)]);
+    for (let i = 0; i <= 12; i++)
+      almond.push([EX - 170 + (340 * i) / 12, EY - 112 * Math.sin((Math.PI * i) / 12)]);
+    for (let i = 12; i >= 0; i--)
+      almond.push([EX - 170 + (340 * i) / 12, EY + 88 * Math.sin((Math.PI * i) / 12)]);
     P({ ...g, snd: false, pts: almond, smooth: true, fill: "#ffffff", lift: 4 });
-    P({ ...g, snd: false, pts: oval(EX, EY - 8, 74, 74, 24), smooth: true, fill: "#2f8f8a", stock: "sugar", lift: 3 });
+    P({
+      ...g,
+      snd: false,
+      pts: oval(EX, EY - 8, 74, 74, 24),
+      smooth: true,
+      fill: "#2f8f8a",
+      stock: "sugar",
+      lift: 3,
+    });
     P({ ...g, snd: false, pts: oval(EX, EY - 8, 34, 34, 18), smooth: true, fill: INK, lift: 2 });
-    P({ ...g, snd: false, pts: oval(EX - 22, EY - 32, 12, 12, 10), smooth: true, fill: "#ffffff", lift: 1 });
+    P({
+      ...g,
+      snd: false,
+      pts: oval(EX - 22, EY - 32, 12, 12, 10),
+      smooth: true,
+      fill: "#ffffff",
+      lift: 1,
+    });
     // la paupière : cinq formes de rechange
     for (let k = 1; k <= 4; k++) {
       const drop = (k / 4) * 200;
       const pts = [];
-      for (let i = 0; i <= 12; i++) pts.push([EX - 186 + (372 * i) / 12, EY - 126 * Math.sin((Math.PI * i) / 12) - 4]);
+      for (let i = 0; i <= 12; i++)
+        pts.push([EX - 186 + (372 * i) / 12, EY - 126 * Math.sin((Math.PI * i) / 12) - 4]);
       for (let i = 12; i >= 0; i--)
-        pts.push([EX - 186 + (372 * i) / 12, EY - 112 * Math.sin((Math.PI * i) / 12) + drop * Math.sin((Math.PI * i) / 12)]);
+        pts.push([
+          EX - 186 + (372 * i) / 12,
+          EY - 112 * Math.sin((Math.PI * i) / 12) + drop * Math.sin((Math.PI * i) / 12),
+        ]);
       P({
         ...g,
         snd: false,
@@ -2918,14 +3030,37 @@ const pastille = (t0) =>
     tapeG(230, 252, -5, g);
   });
   // devant, flou : deux bourrelets de la gorge
-  P({ layer: "front", pts: blob(-80, 1120, 420, 220, 12, 3, 0.1), smooth: true, fill: "#c4546a", lift: 14, jmp: 0.4 });
-  P({ layer: "front", pts: blob(2010, -60, 380, 200, 12, 8, 0.1), smooth: true, fill: "#c4546a", lift: 14, jmp: 0.4 });
+  P({
+    layer: "front",
+    pts: blob(-80, 1120, 420, 220, 12, 3, 0.1),
+    smooth: true,
+    fill: "#c4546a",
+    lift: 14,
+    jmp: 0.4,
+  });
+  P({
+    layer: "front",
+    pts: blob(2010, -60, 380, 200, 12, 8, 0.1),
+    smooth: true,
+    fill: "#c4546a",
+    lift: 14,
+    jmp: 0.4,
+  });
   // --- étiquettes et onomatopées ---
   label(1190, 800, "la glotte", { tin: tGlotte - 0.1, tout: tFonce - 0.25, fs: 60 });
   hicWord(tHicP, 1180, 160, 2, 140);
   onomato("CLAC !", tClaque2 + 0.03, 190, 180, { size: 110, k: 3, dur: 0.8 });
-  label(250, 860, "35 millièmes de seconde", { tin: tTrente + 0.1, tout: tBien + 0.15, fs: 54, rot: -2 });
-  label(620, 880, "bien plus vite qu'un clin d'œil !", { tin: tClin + 0.05, fs: 50, tout: PEND - 0.05 });
+  label(250, 860, "35 millièmes de seconde", {
+    tin: tTrente + 0.1,
+    tout: tBien + 0.15,
+    fs: 54,
+    rot: -2,
+  });
+  label(620, 880, "bien plus vite qu'un clin d'œil !", {
+    tin: tClin + 0.05,
+    fs: 50,
+    tout: PEND - 0.05,
+  });
 }
 
       // ===== estomac.js =====
@@ -2983,7 +3118,9 @@ const pastille = (t0) =>
   sfx(tLimo - 0.2, "bulles", 0.35);
   const near = (t, a, pre = 0.08, post = 0.45) => t > a - pre && t < a + post;
   S.ones = (t) =>
-    spasms.some((a) => near(t, a)) || (t > tMange - 0.1 && t < tMange + 1.3) || (t > tGonfle - 0.1 && t < tGonfle + 1.1);
+    spasms.some((a) => near(t, a)) ||
+    (t > tMange - 0.1 && t < tMange + 1.3) ||
+    (t > tGonfle - 0.1 && t < tGonfle + 1.1);
   S.cam = camKeys([
     [D0, { x: 960, y: 1500, z: 1.0 }],
     [tDessous - 0.2, { x: 960, y: 1490, z: 1.08 }, "lin"],
@@ -3044,7 +3181,10 @@ const pastille = (t0) =>
       extra: dots("p-alv", 0.7),
       flow: true,
       pivot: [cx, 1300],
-      anim: (t) => ({ sy: 1 + 0.025 * Math.sin((t - D0) * 1.9), sx: 1 + 0.015 * Math.sin((t - D0) * 1.9) }),
+      anim: (t) => ({
+        sy: 1 + 0.025 * Math.sin((t - D0) * 1.9),
+        sx: 1 + 0.015 * Math.sin((t - D0) * 1.9),
+      }),
     });
   // le cœur, qui bat
   P({
@@ -3064,7 +3204,12 @@ const pastille = (t0) =>
     stock: "sugar",
     lift: 7,
     jmp: 0.4,
-    anim: (t) => ({ s: 1 + 0.09 * Math.max(0, wob(t, Math.floor(t / 0.85) * 0.85, 2.4, 7)) + (((t / 0.85) % 1) < 0.12 ? 0.06 : 0) }),
+    anim: (t) => ({
+      s:
+        1 +
+        0.09 * Math.max(0, wob(t, Math.floor(t / 0.85) * 0.85, 2.4, 7)) +
+        ((t / 0.85) % 1 < 0.12 ? 0.06 : 0),
+    }),
   });
   // --- en haut : le crâne et le cerveau qui somnole ---
   P({
@@ -3103,7 +3248,14 @@ const pastille = (t0) =>
     ],
     8,
   );
-  P({ pts: strip(EP, 120, 130), fill: "#e98a9a", stock: "sugar", lift: 5, jmp: 0.3, extra: dots("p-rings", 0.8) });
+  P({
+    pts: strip(EP, 120, 130),
+    fill: "#e98a9a",
+    stock: "sugar",
+    lift: 5,
+    jmp: 0.3,
+    extra: dots("p-rings", 0.8),
+  });
   // le tronc, par où passent le message et l'ordre
   P({
     pts: strip(
@@ -3131,7 +3283,8 @@ const pastille = (t0) =>
       extra: (w, h) =>
         Array.from(
           { length: 9 },
-          (_, i) => `<path d="M${10} ${i * 26 + 14}q${w / 2} 22 ${w - 20} 0" stroke="#c4546a" stroke-width="5" fill="none"/>`,
+          (_, i) =>
+            `<path d="M${10} ${i * 26 + 14}q${w / 2} 22 ${w - 20} 0" stroke="#c4546a" stroke-width="5" fill="none"/>`,
         ).join(""),
     });
     P({
@@ -3218,7 +3371,14 @@ const pastille = (t0) =>
     [NU, [UP1, UP2], 0],
     [ND, [DN1, DN2], 1],
   ]) {
-    P({ pts: strip(path, 34), fill: "#fff3a0", alpha: 0.75, lift: 2, jmp: 0.3, show: (t, st) => wins.some((w) => active(t, w)) && st % 2 === 0 });
+    P({
+      pts: strip(path, 34),
+      fill: "#fff3a0",
+      alpha: 0.75,
+      lift: 2,
+      jmp: 0.3,
+      show: (t, st) => wins.some((w) => active(t, w)) && st % 2 === 0,
+    });
     P({ pts: strip(path, 17), fill: "#ffe14d", stock: "sugar", lift: 7, jmp: 0.3 });
   }
   // le message qui monte : une étincelle et sa traîne
@@ -3273,8 +3433,9 @@ const pastille = (t0) =>
       pivot: [SC[0], SC[1] + 200],
       anim: (t) => ({
         y: stomY(t),
-        sx: 1 + 0.05 * wob(t, tGonfle + 0.75, 3, 3.5) + 0.02 * wob(t, tMange + 0.5, 5, 6),
-        sy: 1 - 0.05 * wob(t, tGonfle + 0.75, 3, 3.5),
+        // il gargouille tout le temps, tout doucement
+        sx: 1 + 0.05 * wob(t, tGonfle + 0.75, 3, 3.5) + 0.02 * wob(t, tMange + 0.5, 5, 6) + 0.014 * Math.sin((t - D0) * 3.1),
+        sy: 1 - 0.05 * wob(t, tGonfle + 0.75, 3, 3.5) - 0.014 * Math.sin((t - D0) * 3.1),
       }),
     },
     () => {
@@ -3319,10 +3480,27 @@ const pastille = (t0) =>
       }
       // les bouts de sandwich avalés trop vite : ils dégringolent, puis flottent
       const chunks = [
-        ["#ebc47a", [[-40, -30], [44, -20], [0, 34]], 0],
+        [
+          "#ebc47a",
+          [
+            [-40, -30],
+            [44, -20],
+            [0, 34],
+          ],
+          0,
+        ],
         ["#74c05a", blob(0, 0, 34, 22, 8, 4, 0.3), 0.2],
         ["#e4472a", oval(0, 0, 30, 30, 12), 0.42],
-        ["#e6b86a", [[-36, -28], [36, -28], [30, 26], [-30, 26]], 0.62],
+        [
+          "#e6b86a",
+          [
+            [-36, -28],
+            [36, -28],
+            [30, 26],
+            [-30, 26],
+          ],
+          0.62,
+        ],
       ];
       chunks.forEach(([fill, pts, d], i) => {
         const land = [SC[0] - 120 + i * 82, SC[1] + 70 + (i % 2) * 26];
@@ -3340,13 +3518,14 @@ const pastille = (t0) =>
             if (u <= 0) return { o: 0 };
             if (u < 1) {
               const [x, y] = along(EP, 0.1 + 0.9 * u * u);
-              return { x: lerp(x, land[0], u * u * u), y: lerp(y, land[1], u * u * u), r: 500 * u };
+              return { x: lerp(x, land[0], u * u * u), y: lerp(y, land[1], u * u * u), r: 500 * u, s: 1.6 };
             }
             const b = a + 0.5;
             return {
               x: land[0],
               y: land[1] - 16 * lvl(t) + 14 * wob(t, b, 3, 5) + 5 * Math.sin(t * 2 + i),
               r: 500 + 20 * Math.sin(t * 1.3 + i),
+              s: 1.6,
             };
           },
         });
@@ -3384,7 +3563,10 @@ const pastille = (t0) =>
     for (let i = 0; i <= 30; i++) {
       const u = i / 30,
         x = 120 + 1680 * u;
-      cl.push([x, 1500 - h * Math.sin(Math.PI * u) ** 0.9 - bump * Math.exp(-(((x - 900) / 190) ** 2))]);
+      cl.push([
+        x,
+        1500 - h * Math.sin(Math.PI * u) ** 0.9 - bump * Math.exp(-(((x - 900) / 190) ** 2)),
+      ]);
     }
     P({
       pts: strip(cl, 84, 84),
@@ -3490,7 +3672,13 @@ const pastille = (t0) =>
   label(1310, 820, "le cerveau", { tin: tCerv + 0.3, tout: tRenvoie + 0.3, fs: 60, rot: 2 });
   hicWord(tSnap, 1090, 190, 1, 140);
   label(1210, 150, "un réflexe", { tin: tReflexe, tout: tEtern - 0.2, fs: 62, rot: 3 });
-  onomato("ATCHOUM !", tEtern, 960 - lettersW("ATCHOUM !", 100) / 2, 150, { size: 100, k: 3, dur: 1.2, n: 16, halo: 3.4 });
+  onomato("ATCHOUM !", tEtern, 960 - lettersW("ATCHOUM !", 100) / 2, 150, {
+    size: 100,
+    k: 3,
+    dur: 1.2,
+    n: 16,
+    halo: 3.4,
+  });
 }
 
       // ===== bebe.js =====
@@ -3539,7 +3727,8 @@ const pastille = (t0) =>
     lineEnd("e-5") + 0.2,
   ];
   HB.forEach((h, i) => sfx(h - 0.04, "hic-zoe", i >= 5 && i <= 7 ? 0.16 : 0.22));
-  S.ones = (t) => HB.some((h) => t > h - 0.1 && t < h + 0.35) || (t > tOpen - 0.05 && t < tOpen + 0.7);
+  S.ones = (t) =>
+    HB.some((h) => t > h - 0.1 && t < h + 0.35) || (t > tOpen - 0.05 && t < tOpen + 0.85);
   const WC = [1100, 580];
   S.cam = camKeys([
     [E0, { x: 430, y: 330, z: 1.5 }],
@@ -3561,8 +3750,26 @@ const pastille = (t0) =>
   ]);
   // --- la nuit : ciel, lune, étoiles ---
   board("board", "#27335e", "sugar");
-  P({ layer: "sky", pts: blob(-60, 1180, 900, 420, 14, 3, 0.08), smooth: true, fill: "#313f72", stock: "sugar", lift: 3, res: 1, jmp: 0 });
-  P({ layer: "sky", pts: blob(2000, -120, 800, 420, 14, 8, 0.08), smooth: true, fill: "#313f72", stock: "sugar", lift: 3, res: 1, jmp: 0 });
+  P({
+    layer: "sky",
+    pts: blob(-60, 1180, 900, 420, 14, 3, 0.08),
+    smooth: true,
+    fill: "#313f72",
+    stock: "sugar",
+    lift: 3,
+    res: 1,
+    jmp: 0,
+  });
+  P({
+    layer: "sky",
+    pts: blob(2000, -120, 800, 420, 14, 8, 0.08),
+    smooth: true,
+    fill: "#313f72",
+    stock: "sugar",
+    lift: 3,
+    res: 1,
+    jmp: 0,
+  });
   [
     [120, 620, 22],
     [330, 800, 16],
@@ -3582,50 +3789,83 @@ const pastille = (t0) =>
       lift: 2,
       jmp: 0,
       flow: true,
-      anim: (t) => ({ s: 1 + 0.18 * Math.sin(t * (1.1 + i * 0.13) + i * 2), r: 8 * Math.sin(t * 0.5 + i) }),
+      anim: (t) => ({
+        s: 1 + 0.18 * Math.sin(t * (1.1 + i * 0.13) + i * 2),
+        r: 8 * Math.sin(t * 0.5 + i),
+      }),
     }),
   );
   // la lune
-  P({ layer: "sky", pts: oval(170, 190, 130, 130, 30), smooth: true, fill: "#fdf1c4", stock: "sugar", lift: 5, jmp: 0 });
-  P({ layer: "sky", pts: oval(224, 158, 111, 111, 30), smooth: true, fill: "#27335e", stock: "sugar", lift: 0, jmp: 0 });
-  // le mobile, qui se balance doucement
-  group({ pivot: [390, -40], flow: true, anim: (t) => ({ r: 2.6 * Math.sin((t - E0) * 0.9) }) }, () => {
-    P({ pts: rect(210, 468, 360, 14, 2, 1), fill: "#b98a55", stock: "kraft", lift: 8, jmp: 0 });
-    P({ pts: rect(388, -60, 5, 530), fill: "#e9e2d0", lift: 2, jmp: 0 });
-    [
-      [240, 170, "cloud"],
-      [390, 250, "star"],
-      [540, 150, "heart"],
-    ].forEach(([x, len, kind], i) =>
-      group(
-        { pivot: [x, 478], flow: true, anim: (t) => ({ r: 5 * Math.sin((t - E0) * 1.3 + i * 2) }) },
-        () => {
-          P({ pts: rect(x - 2, 478, 4, len), fill: "#e9e2d0", lift: 2, jmp: 0 });
-          const y = 478 + len;
-          if (kind === "cloud")
-            P({ pts: blob(x, y + 34, 70, 36, 11, 5, 0.2), smooth: true, fill: "#ffffff", lift: 7, jmp: 0 });
-          if (kind === "star") P({ pts: starPts(x, y + 46, 54, 24, 5, -0.3), fill: "#f2b134", lift: 7, jmp: 0 });
-          if (kind === "heart")
-            P({
-              pts: [
-                [x, y + 90],
-                [x - 50, y + 36],
-                [x - 50, y + 6],
-                [x - 24, y - 8],
-                [x, y + 10],
-                [x + 24, y - 8],
-                [x + 50, y + 6],
-                [x + 50, y + 36],
-              ],
-              smooth: true,
-              fill: "#d9486e",
-              lift: 7,
-              jmp: 0,
-            });
-        },
-      ),
-    );
+  P({
+    layer: "sky",
+    pts: oval(170, 190, 130, 130, 30),
+    smooth: true,
+    fill: "#fdf1c4",
+    stock: "sugar",
+    lift: 5,
+    jmp: 0,
   });
+  P({
+    layer: "sky",
+    pts: oval(224, 158, 111, 111, 30),
+    smooth: true,
+    fill: "#27335e",
+    stock: "sugar",
+    lift: 0,
+    jmp: 0,
+  });
+  // le mobile, qui se balance doucement
+  group(
+    { pivot: [390, -40], flow: true, anim: (t) => ({ r: 2.6 * Math.sin((t - E0) * 0.9) }) },
+    () => {
+      P({ pts: rect(210, 468, 360, 14, 2, 1), fill: "#b98a55", stock: "kraft", lift: 8, jmp: 0 });
+      P({ pts: rect(388, -60, 5, 530), fill: "#e9e2d0", lift: 2, jmp: 0 });
+      [
+        [240, 170, "cloud"],
+        [390, 250, "star"],
+        [540, 150, "heart"],
+      ].forEach(([x, len, kind], i) =>
+        group(
+          {
+            pivot: [x, 478],
+            flow: true,
+            anim: (t) => ({ r: 5 * Math.sin((t - E0) * 1.3 + i * 2) }),
+          },
+          () => {
+            P({ pts: rect(x - 2, 478, 4, len), fill: "#e9e2d0", lift: 2, jmp: 0 });
+            const y = 478 + len;
+            if (kind === "cloud")
+              P({
+                pts: blob(x, y + 34, 70, 36, 11, 5, 0.2),
+                smooth: true,
+                fill: "#ffffff",
+                lift: 7,
+                jmp: 0,
+              });
+            if (kind === "star")
+              P({ pts: starPts(x, y + 46, 54, 24, 5, -0.3), fill: "#f2b134", lift: 7, jmp: 0 });
+            if (kind === "heart")
+              P({
+                pts: [
+                  [x, y + 90],
+                  [x - 50, y + 36],
+                  [x - 50, y + 6],
+                  [x - 24, y - 8],
+                  [x, y + 10],
+                  [x + 24, y - 8],
+                  [x + 50, y + 6],
+                  [x + 50, y + 36],
+                ],
+                smooth: true,
+                fill: "#d9486e",
+                lift: 7,
+                jmp: 0,
+              });
+          },
+        ),
+      );
+    },
+  );
   // --- la maman : son tee-shirt rayé, et la fenêtre ronde sur son ventre ---
   P({
     pts: [
@@ -3645,10 +3885,18 @@ const pastille = (t0) =>
     extra: (w, h) =>
       Array.from(
         { length: 22 },
-        (_, i) => `<rect x="0" y="${i * 78}" width="${w}" height="34" fill="#2f6f8f" opacity=".9"/>`,
+        (_, i) =>
+          `<rect x="0" y="${i * 78}" width="${w}" height="34" fill="#2f6f8f" opacity=".9"/>`,
       ).join(""),
   });
-  P({ pts: oval(WC[0], WC[1], 446, 446, 44), smooth: true, fill: "#f3c9a0", stock: "sugar", lift: 4, jmp: 0 });
+  P({
+    pts: oval(WC[0], WC[1], 446, 446, 44),
+    smooth: true,
+    fill: "#f3c9a0",
+    stock: "sugar",
+    lift: 4,
+    jmp: 0,
+  });
   P({
     pts: blob(WC[0], WC[1], 400, 400, 40, 4, 0.015),
     smooth: true,
@@ -3681,7 +3929,8 @@ const pastille = (t0) =>
         `<ellipse cx="${w / 2}" cy="${h / 2}" rx="${w / 2 - 6}" ry="${h / 2 - 6}" fill="none" stroke="#fde3d6" stroke-width="7" opacity=".7"/>`,
       anim: (t) => {
         let u = -1;
-        for (const h of HB) if (t >= h + k * 0.14 && t < h + k * 0.14 + 0.6) u = (t - h - k * 0.14) / 0.6;
+        for (const h of HB)
+          if (t >= h + k * 0.14 && t < h + k * 0.14 + 0.6) u = (t - h - k * 0.14) / 0.6;
         return u < 0 ? { o: 0 } : { s: 0.55 + 0.75 * u };
       },
     }),
@@ -3708,7 +3957,8 @@ const pastille = (t0) =>
     extra: (w, h) =>
       Array.from(
         { length: 16 },
-        (_, i) => `<rect x="${i * 22}" y="0" width="8" height="${h}" fill="#6d5aa8" opacity=".6" transform="skewX(-20)"/>`,
+        (_, i) =>
+          `<rect x="${i * 22}" y="0" width="8" height="${h}" fill="#6d5aa8" opacity=".6" transform="skewX(-20)"/>`,
       ).join(""),
   });
   // --- le bébé, roulé en boule ---
@@ -3719,7 +3969,8 @@ const pastille = (t0) =>
     for (const h of HB) {
       const k = Math.round((t - h) * 30);
       if (k >= -2 && k < 0) return { y: 5, sy: 0.95, sx: 1.03 };
-      if (k >= 0 && k < HOP.length) return { y: HOP[k], sy: 1 + (k < 4 ? 0.05 : -0.02), sx: 1 - (k < 4 ? 0.03 : -0.01) };
+      if (k >= 0 && k < HOP.length)
+        return { y: HOP[k], sy: 1 + (k < 4 ? 0.05 : -0.02), sx: 1 - (k < 4 ? 0.03 : -0.01) };
     }
     return null;
   };
@@ -3759,9 +4010,25 @@ const pastille = (t0) =>
         lift: 4,
         jmp: 0,
       });
-      P({ pts: oval(1050, 800, 44, 30, 14), smooth: true, fill: SK2, stock: "sugar", lift: 4, rot: 20, jmp: 0 });
+      P({
+        pts: oval(1050, 800, 44, 30, 14),
+        smooth: true,
+        fill: SK2,
+        stock: "sugar",
+        lift: 4,
+        rot: 20,
+        jmp: 0,
+      });
       // le corps
-      P({ pts: blob(1100, 680, 165, 130, 18, 3, 0.03), smooth: true, fill: SK, stock: "sugar", lift: 6, rot: 28, jmp: 0 });
+      P({
+        pts: blob(1100, 680, 165, 130, 18, 3, 0.03),
+        smooth: true,
+        fill: SK,
+        stock: "sugar",
+        lift: 6,
+        rot: 28,
+        jmp: 0,
+      });
       // le petit diaphragme, qui fait ses exercices
       [0, 1].forEach((k) =>
         P({
@@ -3788,13 +4055,49 @@ const pastille = (t0) =>
         }),
       );
       // le bras, la main près de la bouche
-      P({ pts: oval(1106, 648, 62, 34, 16), smooth: true, fill: SK2, stock: "sugar", lift: 5, rot: -28, jmp: 0 });
-      P({ pts: oval(1150, 606, 27, 24, 12), smooth: true, fill: SK2, stock: "sugar", lift: 4, jmp: 0 });
+      P({
+        pts: oval(1106, 648, 62, 34, 16),
+        smooth: true,
+        fill: SK2,
+        stock: "sugar",
+        lift: 5,
+        rot: -28,
+        jmp: 0,
+      });
+      P({
+        pts: oval(1150, 606, 27, 24, 12),
+        smooth: true,
+        fill: SK2,
+        stock: "sugar",
+        lift: 4,
+        jmp: 0,
+      });
       // la tête
-      P({ pts: oval(960, 500, 132, 128, 30), smooth: true, fill: SK, stock: "sugar", lift: 8, jmp: 0 });
+      P({
+        pts: oval(960, 500, 132, 128, 30),
+        smooth: true,
+        fill: SK,
+        stock: "sugar",
+        lift: 8,
+        jmp: 0,
+      });
       P({ pts: oval(884, 520, 22, 30, 12), smooth: true, fill: SK2, lift: 3, jmp: 0 });
-      P({ pts: oval(1088, 524, 16, 14, 10), smooth: true, fill: SK, stock: "sugar", lift: 3, jmp: 0 });
-      P({ pts: oval(1022, 562, 30, 20, 12), smooth: true, fill: "#f4978e", alpha: 0.6, lift: 1, jmp: 0 });
+      P({
+        pts: oval(1088, 524, 16, 14, 10),
+        smooth: true,
+        fill: SK,
+        stock: "sugar",
+        lift: 3,
+        jmp: 0,
+      });
+      P({
+        pts: oval(1022, 562, 30, 20, 12),
+        smooth: true,
+        fill: "#f4978e",
+        alpha: 0.6,
+        lift: 1,
+        jmp: 0,
+      });
       // l'œil : fermé (il dort), ouvert pour la première respiration
       P({
         pts: strip(
@@ -3813,8 +4116,22 @@ const pastille = (t0) =>
         jmp: 0,
         show: (t) => !awake(t),
       });
-      P({ pts: oval(1032, 508, 13, 15, 10), smooth: true, fill: INK, lift: 1, jmp: 0, show: awake });
-      P({ pts: oval(1070, 590, 9, 11, 8), smooth: true, fill: "#b3443a", lift: 1, jmp: 0, show: awake });
+      P({
+        pts: oval(1032, 508, 13, 15, 10),
+        smooth: true,
+        fill: INK,
+        lift: 1,
+        jmp: 0,
+        show: awake,
+      });
+      P({
+        pts: oval(1070, 590, 9, 11, 8),
+        smooth: true,
+        fill: "#b3443a",
+        lift: 1,
+        jmp: 0,
+        show: awake,
+      });
       // la mèche
       P({
         pts: strip(
@@ -3854,7 +4171,8 @@ const pastille = (t0) =>
         to: [-60, -80, -30],
         from: [0, -70, -10],
         snd: "pop",
-        over: (w, h) => `<path d="M10 ${h - 26}Q${w / 2} ${-6} ${w - 10} ${h - 28}" stroke="#fff6e0" stroke-width="5" fill="none"/>`,
+        over: (w, h) =>
+          `<path d="M10 ${h - 26}Q${w / 2} ${-6} ${w - 10} ${h - 28}" stroke="#fff6e0" stroke-width="5" fill="none"/>`,
       });
     },
   );
@@ -3898,21 +4216,43 @@ const pastille = (t0) =>
     extra: (w, h) =>
       Array.from(
         { length: 14 },
-        (_, i) => `<rect x="0" y="${i * 78 - 8}" width="${w}" height="34" fill="#2f6f8f" opacity=".9"/>`,
+        (_, i) =>
+          `<rect x="0" y="${i * 78 - 8}" width="${w}" height="34" fill="#2f6f8f" opacity=".9"/>`,
       ).join(""),
     anim: (t) => {
-      const u = EASES.in(lin(t, tOpen, tOpen + 0.55));
-      return u >= 1 ? { o: 0 } : { r: 115 * u, x: 500 * u, y: -260 * u, lift: 60 * Math.sin(Math.PI * Math.min(1, u * 1.4)) };
+      const u = EASES.in(lin(t, tOpen, tOpen + 0.7));
+      return u >= 1
+        ? { o: 0 }
+        : {
+            r: 115 * u,
+            x: 500 * u,
+            y: -260 * u,
+            lift: 60 * Math.sin(Math.PI * Math.min(1, u * 1.4)),
+          };
     },
   });
   sfx(tOpen, "whoosh", 0.3);
   // --- la fiche du « grand jour » et les flèches de la première respiration ---
   group({ pivot: [330, 560], anim: (t) => ({ r: -4 + 6 * wob(t, tJour + 0.1, 2.4, 3) }) }, () => {
-    const g = { tin: tJour - 0.1, tout: tAlors - 0.1, from: [0, -360, -14], to: [-340, 0, -30], jmp: 0 };
+    const g = {
+      tin: tJour - 0.1,
+      tout: tAlors - 0.1,
+      from: [0, -360, -14],
+      to: [-340, 0, -30],
+      jmp: 0,
+    };
     P({ ...g, snd: "whoosh", pts: rect(180, 590, 300, 330, 4, 4), fill: "#fdf6d8", lift: 16 });
     P({ ...g, snd: false, pts: rect(180, 590, 300, 74, 5, 2), fill: "#d9482f", lift: 2 });
-    P({ ...g, snd: false, pts: starPts(330, 786, 92, 40, 5, -0.31), fill: "#f2b134", stock: "sugar", lift: 5 });
-    for (const rx of [250, 410]) P({ ...g, snd: false, pts: rrect(rx - 9, 566, 18, 56, 8), fill: "#a7afba", lift: 6 });
+    P({
+      ...g,
+      snd: false,
+      pts: starPts(330, 786, 92, 40, 5, -0.31),
+      fill: "#f2b134",
+      stock: "sugar",
+      lift: 5,
+    });
+    for (const rx of [250, 410])
+      P({ ...g, snd: false, pts: rrect(rx - 9, 566, 18, 56, 8), fill: "#a7afba", lift: 6 });
   });
   for (let i = 0; i < 3; i++)
     P({
@@ -3926,7 +4266,12 @@ const pastille = (t0) =>
       anim: (t) => {
         const u = lin(t, tPrem + 0.1 + i * 0.16, tResp + 0.6 + i * 0.16);
         if (u <= 0 || u >= 1) return { o: 0 };
-        return { x: lerp(1620, 1150, ease(u)), y: 400 + i * 70 + 40 * Math.sin(u * 3 + i), s: 1 - 0.5 * u * u, r: -8 + i * 8 };
+        return {
+          x: lerp(1620, 1150, ease(u)),
+          y: 400 + i * 70 + 40 * Math.sin(u * 3 + i),
+          s: 1 - 0.5 * u * u,
+          r: -8 + i * 8,
+        };
       },
     });
   sfx(tPrem + 0.1, "souffle", 0.35);
@@ -3934,7 +4279,14 @@ const pastille = (t0) =>
   group({ pivot: [330, 560], anim: (t) => ({ r: 3 + 6 * wob(t, tOublie, 2.4, 3) }) }, () => {
     const g = { tin: tOublie - 0.2, from: [0, -360, 12], jmp: 0 };
     P({ ...g, snd: "whoosh", pts: rect(170, 610, 320, 300, 6, 4), fill: "#fdf6d8", lift: 16 });
-    P({ ...g, snd: false, pts: rrect(220, 690, 220, 110, 54), fill: "#3a9d6e", stock: "sugar", lift: 3 });
+    P({
+      ...g,
+      snd: false,
+      pts: rrect(220, 690, 220, 110, 54),
+      fill: "#3a9d6e",
+      stock: "sugar",
+      lift: 3,
+    });
     P({
       ...g,
       snd: false,
@@ -3970,12 +4322,37 @@ const pastille = (t0) =>
     tapeG(266, 592, -4, g);
   });
   // devant, flou : le rebord du berceau
-  P({ layer: "front", pts: rrect(-300, 1010, 1200, 200, 60), fill: "#f2b134", stock: "sugar", lift: 14, jmp: 0 });
-  P({ layer: "front", pts: blob(1960, 1120, 380, 240, 12, 3, 0.1), smooth: true, fill: "#d9486e", lift: 14, jmp: 0 });
+  P({
+    layer: "front",
+    pts: rrect(-300, 1010, 1200, 200, 60),
+    fill: "#f2b134",
+    stock: "sugar",
+    lift: 14,
+    jmp: 0,
+  });
+  P({
+    layer: "front",
+    pts: blob(1960, 1120, 380, 240, 12, 3, 0.1),
+    smooth: true,
+    fill: "#d9486e",
+    lift: 14,
+    jmp: 0,
+  });
   // --- étiquettes ---
   label(70, 900, "des mois avant la naissance", { tin: tPlus + 0.05, tout: tScient - 0.1, fs: 50 });
-  label(70, 900, "il entraîne son diaphragme", { tin: tEntr + 0.1, tout: tJour - 0.25, fs: 50, rot: 2 });
-  label(1090, 940, "la première respiration", { tin: tPrem + 0.1, tout: tAlors - 0.05, fs: 52, rot: -2, fill: "#d8efff" });
+  label(70, 900, "il entraîne son diaphragme", {
+    tin: tEntr + 0.1,
+    tout: tJour - 0.25,
+    fs: 50,
+    rot: 2,
+  });
+  label(1090, 940, "la première respiration", {
+    tin: tPrem + 0.1,
+    tout: tAlors - 0.05,
+    fs: 52,
+    rot: -2,
+    fill: "#d8efff",
+  });
 }
 
       // ===== record.js =====
@@ -4084,20 +4461,42 @@ const pastille = (t0) =>
     [100, 880, 420, 140, 2],
     [1250, 860, 300, 170, -2],
   ].forEach(([x, y, w, h, rot], i) =>
-    P({ layer: "page", pts: rect(x, y, w, h, i, 4), fill: "#e4dcc8", lift: 2, rot, jmp: 0.2, extra: newsprint }),
+    P({
+      layer: "page",
+      pts: rect(x, y, w, h, i, 4),
+      fill: "#e4dcc8",
+      lift: 2,
+      rot,
+      jmp: 0.2,
+      extra: newsprint,
+    }),
   );
   for (const [x, y, r] of [
     [900, 250, 40],
     [1700, 900, 30],
     [640, 960, 26],
   ])
-    P({ layer: "page", pts: starPts(x, y, r, r * 0.45, 5, x), fill: "#d9482f", lift: 2, jmp: 0.3, rot: 12 });
+    P({
+      layer: "page",
+      pts: starPts(x, y, r, r * 0.45, 5, x),
+      fill: "#d9482f",
+      lift: 2,
+      jmp: 0.3,
+      rot: 12,
+    });
   // --- la fiche du minuteur (« quelques minutes ») ---
   const MX = 1370,
     MY = 330;
   group({ pivot: [MX, 150], anim: (t) => ({ r: 2 }) }, () => {
     P({ pts: rect(1170, 130, 400, 400, 4, 4), fill: "#fdf6d8", lift: 6, jmp: 0.4 });
-    P({ pts: oval(MX, MY, 150, 150, 36), smooth: true, fill: "#2f6f8f", stock: "sugar", lift: 5, jmp: 0.4 });
+    P({
+      pts: oval(MX, MY, 150, 150, 36),
+      smooth: true,
+      fill: "#2f6f8f",
+      stock: "sugar",
+      lift: 5,
+      jmp: 0.4,
+    });
     P({
       pts: oval(MX, MY, 126, 126, 36),
       smooth: true,
@@ -4117,7 +4516,16 @@ const pastille = (t0) =>
       const a = ((i * 30) / 8 - 90) * (Math.PI / 180);
       pts.push([MX + Math.cos(a) * 112, MY + Math.sin(a) * 112]);
     }
-    P({ pts, fill: "#e4572e", lift: 2, jmp: 0.4, tin: tQuelq - 0.1, from: [0, 0, -30], snd: "pop", pivot: [MX, MY] });
+    P({
+      pts,
+      fill: "#e4572e",
+      lift: 2,
+      jmp: 0.4,
+      tin: tQuelq - 0.1,
+      from: [0, 0, -30],
+      snd: "pop",
+      pivot: [MX, MY],
+    });
     P({
       pts: rect(MX - 5, MY - 112, 10, 120),
       fill: INK,
@@ -4164,7 +4572,8 @@ const pastille = (t0) =>
       stock: "sugar",
       lift: 0,
       jmp: 0.3,
-      over: (w, h) => `<ellipse cx="${w / 2}" cy="${h * 0.45}" rx="${w * 0.42}" ry="${h * 0.42}" fill="#e9d9b8" opacity=".8"/>`,
+      over: (w, h) =>
+        `<ellipse cx="${w / 2}" cy="${h * 0.45}" rx="${w * 0.42}" ry="${h * 0.42}" fill="#e9d9b8" opacity=".8"/>`,
     });
     group({ pivot: [HX, 700], anim: (t) => bodyHop(t) }, () => {
       const q = { jmp: 0 };
@@ -4208,21 +4617,43 @@ const pastille = (t0) =>
       });
       P({ ...q, pts: rect(400, 510, 60, 70, 2, 1), fill: "#dba87e", lift: 1 });
       // la tête
-      P({ ...q, pts: oval(HX, 430, 108, 126, 30), smooth: true, fill: "#e8b98f", stock: "sugar", lift: 3 });
-      for (const ex of [318, 542]) P({ ...q, pts: oval(ex, 440, 20, 30, 12), smooth: true, fill: "#dba87e", lift: 1 });
+      P({
+        ...q,
+        pts: oval(HX, 430, 108, 126, 30),
+        smooth: true,
+        fill: "#e8b98f",
+        stock: "sugar",
+        lift: 3,
+      });
+      for (const ex of [318, 542])
+        P({ ...q, pts: oval(ex, 440, 20, 30, 12), smooth: true, fill: "#dba87e", lift: 1 });
       // les favoris : bruns, puis blancs
       for (const ex of [330, 530])
         for (const [fill, when] of [
           ["#5a3a26", (t) => !old(t)],
           ["#f3efe6", old],
         ])
-          P({ ...q, pts: blob(ex, 400, 22, 44, 9, ex, 0.15), smooth: true, fill, lift: 1, show: when });
+          P({
+            ...q,
+            pts: blob(ex, 400, 22, 44, 9, ex, 0.15),
+            smooth: true,
+            fill,
+            lift: 1,
+            show: when,
+          });
       // les yeux, les sourcils, le nez
       for (const [ex, dir] of [
         [390, -1],
         [470, 1],
       ]) {
-        P({ ...q, pts: oval(ex, 425, 10, 12, 10), smooth: true, fill: INK, lift: 1, anim: (t) => ({ sy: hicNow(t) ? 1.5 : 1 }) });
+        P({
+          ...q,
+          pts: oval(ex, 425, 10, 12, 10),
+          smooth: true,
+          fill: INK,
+          lift: 1,
+          anim: (t) => ({ sy: hicNow(t) ? 1.5 : (t + 0.4) % 2.6 < 0.12 ? 0.12 : 1 }),
+        });
         P({
           ...q,
           pts: rect(ex - 24, 392, 48, 10, ex, 1),
@@ -4242,7 +4673,14 @@ const pastille = (t0) =>
         lift: 1,
       });
       // la bouche, qui fait « hic »
-      P({ ...q, pts: oval(HX, 528, 16, 18, 10), smooth: true, fill: "#8a2f2a", lift: 1, show: hicNow });
+      P({
+        ...q,
+        pts: oval(HX, 528, 16, 18, 10),
+        smooth: true,
+        fill: "#8a2f2a",
+        lift: 1,
+        show: hicNow,
+      });
       // la moustache : deux moitiés, brunes puis blanches, qui retombent quand il est triste
       for (const dir of [-1, 1])
         for (const [fill, when] of [
@@ -4347,7 +4785,13 @@ const pastille = (t0) =>
   });
   sfx(tPhoto, "whoosh", 0.3);
   // --- « 68 ANS » ---
-  burst(1310, 640, 330, { tin: tSoix - 0.02, tout: tDe - 0.45, fill: "#ffd84a", n: 16, to: [0, 0, 40] });
+  burst(1310, 640, 330, {
+    tin: tSoix - 0.02,
+    tout: tDe - 0.45,
+    fill: "#ffd84a",
+    n: 16,
+    to: [0, 0, 40],
+  });
   letters("68 ANS", 1310 - lettersW("68 ANS", 150) / 2, 560, {
     size: 150,
     tin: tSoix,
@@ -4364,7 +4808,8 @@ const pastille = (t0) =>
   group({ pivot: [1370, 130], anim: (t) => drop(t, tCal) }, () => {
     P({ pts: rect(1130, 150, 480, 370, 2, 3), fill: "#fbf8f0", lift: 12, jmp: 0.3 });
     P({ pts: rect(1130, 130, 480, 96, 3, 2), fill: "#d9482f", stock: "sugar", lift: 3, jmp: 0.3 });
-    for (let i = 0; i < 5; i++) P({ pts: rrect(1180 + i * 90, 100, 20, 64, 9), fill: "#a7afba", lift: 5, jmp: 0.3 });
+    for (let i = 0; i < 5; i++)
+      P({ pts: rrect(1180 + i * 90, 100, 20, 64, 9), fill: "#a7afba", lift: 5, jmp: 0.3 });
     compteur(1166, 262, 4, year, { w: 96, h: 190, gap: 8, lift: 3, jmp: 0.3 });
   });
   sfx(tCal, "whoosh", 0.3);
@@ -4395,7 +4840,15 @@ const pastille = (t0) =>
     P({ pts: rrect(1000, 596, 760, 210, 30), fill: "#2b2b2b", stock: "sugar", lift: 12, jmp: 0.3 });
     for (const sx of [1026, 1734]) brass(sx, 622, "world", 10);
     for (const sx of [1026, 1734]) brass(sx, 780, "world", 10);
-    compteur(1036, 636, 9, hics, { w: 66, h: 130, gap: 6, sep: 22, lift: 2, jmp: 0.3, fill: "#f7f0dc" });
+    compteur(1036, 636, 9, hics, {
+      w: 66,
+      h: 130,
+      gap: 6,
+      sep: 22,
+      lift: 2,
+      jmp: 0.3,
+      fill: "#f7f0dc",
+    });
   });
   sfx(tCount, "whoosh", 0.3);
   // --- la cocarde du record ---
@@ -4405,7 +4858,11 @@ const pastille = (t0) =>
       anim: (t) => {
         if (t < tRec - 0.17) return { o: 0 };
         const u = lin(t, tRec - 0.17, tRec);
-        return { s: 2.6 - 1.6 * EASES.in(u) + 0.12 * wob(t, tRec, 4, 6), r: -24 * (1 - u) + 4 * wob(t, tRec, 3, 4), lift: 70 * (1 - u) };
+        return {
+          s: 2.6 - 1.6 * EASES.in(u) + 0.12 * wob(t, tRec, 4, 6),
+          r: -24 * (1 - u) + 4 * wob(t, tRec, 3, 4),
+          lift: 70 * (1 - u),
+        };
       },
     },
     () => {
@@ -4428,9 +4885,21 @@ const pastille = (t0) =>
           pivot: [880 + dx, 560],
           jmp: 0.4,
         });
-      P({ pts: starPts(880, 500, 150, 124, 18, 0), fill: "#d9482f", stock: "sugar", lift: 9, jmp: 0.4 });
+      P({
+        pts: starPts(880, 500, 150, 124, 18, 0),
+        fill: "#d9482f",
+        stock: "sugar",
+        lift: 9,
+        jmp: 0.4,
+      });
       P({ pts: oval(880, 500, 104, 104, 30), smooth: true, fill: "#fdf6d8", lift: 3, jmp: 0.4 });
-      P({ pts: starPts(880, 494, 74, 32, 5, -0.31), fill: "#f2b134", stock: "sugar", lift: 3, jmp: 0.4 });
+      P({
+        pts: starPts(880, 494, 74, 32, 5, -0.31),
+        fill: "#f2b134",
+        stock: "sugar",
+        lift: 3,
+        jmp: 0.4,
+      });
     },
   );
   sfx(tRec, "pop", 0.5);
@@ -4441,7 +4910,11 @@ const pastille = (t0) =>
       anim: (t) => {
         if (t < tMoi) return { o: 0 };
         const u = lin(t, tMoi, tMoi + 0.25);
-        return { y: 300 * (1 - u) * (1 - u), r: -3 + 6 * wob(t, tMoi + 0.24, 3.4, 5) + 5 * wob(t, tOnze, 4, 5), sy: 1 + 0.08 * wob(t, tOnze, 5, 7) };
+        return {
+          y: 300 * (1 - u) * (1 - u),
+          r: -3 + 6 * wob(t, tMoi + 0.24, 3.4, 5) + 5 * wob(t, tOnze, 4, 5),
+          sy: 1 + 0.08 * wob(t, tOnze, 5, 7),
+        };
       },
     },
     () => {
@@ -4455,7 +4928,15 @@ const pastille = (t0) =>
         over: (w, h) =>
           `<text x="${w / 2}" y="${h / 2 + 22}" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="62" fill="#d9486e">Zoé</text>`,
       });
-      compteur(900, 726, 2, (t) => (t < tOnze ? 10 : 11), { w: 86, h: 170, gap: 8, lift: 4, jmp: 0.6, fill: "#2f6f8f", ink: "#fff6e0" });
+      compteur(900, 726, 2, (t) => (t < tOnze ? 10 : 11), {
+        w: 86,
+        h: 170,
+        gap: 8,
+        lift: 4,
+        jmp: 0.6,
+        fill: "#2f6f8f",
+        ink: "#fff6e0",
+      });
       tapeG(860, 672, 3, { jmp: 0.6 });
     },
   );
@@ -4471,11 +4952,23 @@ const pastille = (t0) =>
     jmp: 0.4,
     over: (w, h) => `<rect x="${w - 150}" y="0" width="150" height="${h}" fill="#d4a640"/>`,
   });
-  P({ layer: "front", pts: rrect(1700, -40, 120, 300, 56), fill: "#a7afba", lift: 12, rot: 18, jmp: 0.4 });
+  P({
+    layer: "front",
+    pts: rrect(1700, -40, 120, 300, 56),
+    fill: "#a7afba",
+    lift: 12,
+    rot: 18,
+    jmp: 0.4,
+  });
   // --- étiquettes ---
   label(1020, 840, "quelques minutes", { tin: tQuelq, tout: tMais + 0.2, fs: 56 });
   label(1010, 900, "430 millions de « hic »", { tin: tMill, tout: tCest - 0.1, fs: 54, rot: 2 });
-  label(1130, 880, "le record du monde", { tin: tRec + 0.08, tout: tMoi - 0.1, fs: 60, fill: "#fff3a0" });
+  label(1130, 880, "le record du monde", {
+    tin: tRec + 0.08,
+    tout: tMoi - 0.1,
+    fs: 60,
+    fill: "#fff3a0",
+  });
   hicWord(tHicF, 1180, 170, 0, 130);
 }
 

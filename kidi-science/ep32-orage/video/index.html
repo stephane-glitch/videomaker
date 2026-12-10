@@ -1,0 +1,3221 @@
+<!doctype html>
+<html lang="fr" data-resolution="landscape">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Kidi-science — Comment se forme un orage ?</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: "Fredoka";
+        font-weight: 600;
+        src: url("assets/commun/fonts/fredoka-600.woff2") format("woff2");
+      }
+      @font-face {
+        font-family: "Fredoka";
+        font-weight: 700;
+        src: url("assets/commun/fonts/fredoka-700.woff2") format("woff2");
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #b9a283;
+      }
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        font-family: "Fredoka", sans-serif;
+        background: #b9a283;
+      }
+      .layer,
+      .pc,
+      .fx {
+        position: absolute;
+        left: 0;
+        top: 0;
+      }
+      .scene {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1920px;
+        height: 1080px;
+      }
+      .clipb {
+        position: absolute;
+        overflow: hidden;
+      }
+      .layer {
+        width: 1920px;
+        height: 1080px;
+        will-change: transform;
+      }
+      .pc img {
+        position: absolute;
+        left: 0;
+        top: 0;
+        display: block;
+      }
+      #grain img {
+        display: block;
+      }
+      #sets {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1920px;
+        height: 1080px;
+      }
+      .fx {
+        width: 1920px;
+        height: 1080px;
+        pointer-events: none;
+      }
+      #lamp {
+        background: radial-gradient(ellipse 75% 80% at 46% 42%, rgba(255, 244, 214, 0.1) 0%, rgba(40, 22, 6, 0) 45%, rgba(40, 22, 6, 0.5) 100%);
+      }
+      #grain {
+        left: -60px;
+        top: -60px;
+        width: 2040px;
+        height: 1200px;
+        opacity: 0.2;
+        mix-blend-mode: multiply;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="169.6" data-width="1920" data-height="1080">
+      <svg width="0" height="0" style="position: absolute">
+        <defs>
+          <!-- Grains de papier : chaque « stock » éclaire un bruit comme un relief -->
+          <filter id="st-sugar" x="0" y="0" width="100%" height="100%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.035 0.7" numOctaves="3" seed="4" result="n" />
+            <feDiffuseLighting in="n" surfaceScale="1.5" lighting-color="#ffffff" result="l"><feDistantLight azimuth="225" elevation="60" /></feDiffuseLighting>
+            <feBlend in="SourceGraphic" in2="l" mode="multiply" result="b" />
+            <feComposite in="b" in2="SourceGraphic" operator="in" />
+          </filter>
+          <filter id="st-fine" x="0" y="0" width="100%" height="100%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="9" result="n" />
+            <feDiffuseLighting in="n" surfaceScale="1.1" lighting-color="#ffffff" result="l"><feDistantLight azimuth="225" elevation="63" /></feDiffuseLighting>
+            <feBlend in="SourceGraphic" in2="l" mode="multiply" result="b" />
+            <feComposite in="b" in2="SourceGraphic" operator="in" />
+          </filter>
+          <filter id="st-kraft" x="0" y="0" width="100%" height="100%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.012 0.9" numOctaves="4" seed="2" result="n" />
+            <feDiffuseLighting in="n" surfaceScale="2.4" lighting-color="#ffffff" result="l"><feDistantLight azimuth="250" elevation="56" /></feDiffuseLighting>
+            <feBlend in="SourceGraphic" in2="l" mode="multiply" result="b" />
+            <feComposite in="b" in2="SourceGraphic" operator="in" />
+          </filter>
+          <filter id="st-board" x="0" y="0" width="100%" height="100%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.5 0.02" numOctaves="4" seed="11" result="n" />
+            <feDiffuseLighting in="n" surfaceScale="2.2" lighting-color="#ffffff" result="l"><feDistantLight azimuth="200" elevation="58" /></feDiffuseLighting>
+            <feBlend in="SourceGraphic" in2="l" mode="multiply" />
+          </filter>
+          <filter id="st-marble" x="0" y="0" width="100%" height="100%">
+            <feTurbulence type="turbulence" baseFrequency="0.0035 0.009" numOctaves="4" seed="8" result="t" />
+            <feColorMatrix in="t" type="matrix" values="0 0 0 0 0.62  0 0 0 0 0.1  0 0 0 0 0.04  7 0 0 0 -1.15" result="v1" />
+            <feColorMatrix in="t" type="matrix" values="0 0 0 0 1  0 0 0 0 0.78  0 0 0 0 0.25  0 -9 0 0 1.25" result="v2" />
+            <feMerge result="m"><feMergeNode in="SourceGraphic" /><feMergeNode in="v1" /><feMergeNode in="v2" /></feMerge>
+            <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" seed="5" result="n" />
+            <feDiffuseLighting in="n" surfaceScale="1.1" lighting-color="#ffffff" result="l"><feDistantLight azimuth="225" elevation="62" /></feDiffuseLighting>
+            <feBlend in="m" in2="l" mode="multiply" result="b" />
+            <feComposite in="b" in2="SourceGraphic" operator="in" />
+          </filter>
+          <!-- Bords déchirés : on déplace le contour avec un bruit -->
+          <filter id="tear1" x="-5%" y="-5%" width="110%" height="110%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="3" result="n" />
+            <feDisplacementMap in="SourceGraphic" in2="n" scale="16" xChannelSelector="R" yChannelSelector="G" />
+          </filter>
+          <filter id="tear2" x="-5%" y="-5%" width="110%" height="110%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="3" seed="17" result="n" />
+            <feDisplacementMap in="SourceGraphic" in2="n" scale="13" xChannelSelector="G" yChannelSelector="R" />
+          </filter>
+          <filter id="tearW" x="-5%" y="-5%" width="110%" height="110%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.07" numOctaves="4" seed="29" result="n" />
+            <feDisplacementMap in="SourceGraphic" in2="n" scale="22" xChannelSelector="R" yChannelSelector="G" result="d" />
+            <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="6" result="f" />
+            <feDiffuseLighting in="f" surfaceScale="2.2" lighting-color="#ffffff" result="l"><feDistantLight azimuth="225" elevation="60" /></feDiffuseLighting>
+            <feBlend in="d" in2="l" mode="multiply" result="b" />
+            <feComposite in="b" in2="d" operator="in" />
+          </filter>
+          <filter id="grainF" x="0" y="0" width="100%" height="100%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.95" numOctaves="2" seed="21" />
+            <feColorMatrix type="matrix" values="0 0 0 0 0.3  0 0 0 0 0.24  0 0 0 0 0.18  0 0 0 0.75 -0.08" />
+          </filter>
+          <pattern id="p-half" width="20" height="20" patternUnits="userSpaceOnUse" patternTransform="rotate(28)">
+            <circle cx="10" cy="10" r="6" fill="#e2571c" />
+          </pattern>
+          <pattern id="p-half2" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(-20)">
+            <circle cx="7" cy="7" r="3.4" fill="#f39a1d" />
+          </pattern>
+          <pattern id="p-grid" width="26" height="26" patternUnits="userSpaceOnUse">
+            <path d="M0 0H26M0 0V26" stroke="#8fb6d9" stroke-width="1.6" fill="none" />
+          </pattern>
+          <pattern id="p-ori" width="44" height="44" patternUnits="userSpaceOnUse" patternTransform="rotate(12)">
+            <circle cx="11" cy="11" r="6" fill="#f6d9a0" />
+            <circle cx="33" cy="33" r="6" fill="#f6d9a0" />
+            <path d="M28 6l10 10M38 6l-10 10M6 28l10 10M16 28l-10 10" stroke="#9c2f1f" stroke-width="3" />
+          </pattern>
+          <pattern id="p-stripe" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(40)">
+            <rect width="9" height="22" fill="#2f6f8f" />
+          </pattern>
+          <!-- Ombre portée d'un papier : sa silhouette, assombrie et adoucie -->
+          <filter id="toSh" x="-20%" y="-20%" width="140%" height="140%">
+            <feColorMatrix type="matrix" values="0 0 0 0 0.16  0 0 0 0 0.09  0 0 0 0 0.03  0 0 0 1 0" />
+            <feGaussianBlur stdDeviation="3.5" />
+          </filter>
+          <pattern id="p-ging" width="60" height="60" patternUnits="userSpaceOnUse">
+            <rect width="30" height="60" fill="#d9482f" opacity=".45" />
+            <rect width="60" height="30" fill="#d9482f" opacity=".45" />
+          </pattern>
+          <pattern id="p-wall" width="64" height="64" patternUnits="userSpaceOnUse">
+            <rect width="18" height="64" fill="#e3c77e" opacity=".55" />
+            <circle cx="42" cy="18" r="5" fill="#d9486e" opacity=".55" />
+            <circle cx="42" cy="50" r="3" fill="#3a9d6e" opacity=".55" />
+          </pattern>
+          <pattern id="p-rings" width="40" height="18" patternUnits="userSpaceOnUse">
+            <rect width="40" height="6" fill="#c4546a" opacity=".55" />
+          </pattern>
+          <pattern id="p-alv" width="34" height="34" patternUnits="userSpaceOnUse" patternTransform="rotate(18)">
+            <circle cx="9" cy="9" r="6" fill="#ffd3de" opacity=".8" />
+            <circle cx="26" cy="25" r="4" fill="#e0607e" opacity=".5" />
+          </pattern>
+          <pattern id="p-muscle" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(-70)">
+            <rect width="5" height="16" fill="#8e2f22" opacity=".45" />
+          </pattern>
+
+        </defs>
+      </svg>
+
+      <div id="sets"></div>
+      <div class="layer" id="L-fixed"></div>
+      <div class="fx" id="grain"><img src="assets/pieces/grain.png" width="2040" height="1200" alt="" /></div>
+      <div class="fx" id="lamp"></div>
+      <audio id="vo-a-1" src="assets/vo/a-1.mp3" data-start="1.5" data-duration="3.45" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-b-1" src="assets/vo/b-1.mp3" data-start="8.32" data-duration="5.57" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-b-2" src="assets/vo/b-2.mp3" data-start="14.13" data-duration="6.87" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-b-3" src="assets/vo/b-3.mp3" data-start="21.24" data-duration="1.47" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-b-4" src="assets/vo/b-4.mp3" data-start="22.95" data-duration="6.7" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-c-1" src="assets/vo/c-1.mp3" data-start="30.47" data-duration="6.61" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-c-2" src="assets/vo/c-2.mp3" data-start="37.32" data-duration="1.63" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-c-3" src="assets/vo/c-3.mp3" data-start="39.19" data-duration="6.87" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-c-4" src="assets/vo/c-4.mp3" data-start="46.3" data-duration="2.67" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-d-1" src="assets/vo/d-1.mp3" data-start="50.1" data-duration="9.41" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-d-2" src="assets/vo/d-2.mp3" data-start="59.75" data-duration="2.67" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-d-3" src="assets/vo/d-3.mp3" data-start="62.66" data-duration="8.52" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-d-4" src="assets/vo/d-4.mp3" data-start="71.42" data-duration="2.57" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-e-1" src="assets/vo/e-1.mp3" data-start="75.1" data-duration="5.23" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-e-2" src="assets/vo/e-2.mp3" data-start="80.85" data-duration="4.6" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-e-3" src="assets/vo/e-3.mp3" data-start="85.69" data-duration="2.41" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-e-4" src="assets/vo/e-4.mp3" data-start="88.34" data-duration="4.37" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-f-1" src="assets/vo/f-1.mp3" data-start="93.83" data-duration="2.91" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-f-2" src="assets/vo/f-2.mp3" data-start="96.98" data-duration="8.7" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-f-3" src="assets/vo/f-3.mp3" data-start="106.2" data-duration="7.82" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-f-4" src="assets/vo/f-4.mp3" data-start="114.26" data-duration="7.79" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-f-5" src="assets/vo/f-5.mp3" data-start="122.29" data-duration="1.21" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-h-1" src="assets/vo/h-1.mp3" data-start="124.53" data-duration="2.18" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-h-2" src="assets/vo/h-2.mp3" data-start="126.95" data-duration="8.26" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-h-3" src="assets/vo/h-3.mp3" data-start="135.63" data-duration="6.27" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-k-1" src="assets/vo/k-1.mp3" data-start="143.93" data-duration="6.23" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-k-2" src="assets/vo/k-2.mp3" data-start="151.48" data-duration="3.84" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-k-3" src="assets/vo/k-3.mp3" data-start="155.56" data-duration="3.4" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-z-1" src="assets/vo/z-1.mp3" data-start="159.8" data-duration="3.06" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-z-2" src="assets/vo/z-2.mp3" data-start="163.1" data-duration="3.06" data-track-index="3" data-volume="1"></audio>
+      <audio id="fx-0-pluie" src="assets/sfx/pluie.mp3" data-start="0" data-duration="6.01" data-track-index="10" data-volume="0.12"></audio>
+      <audio id="fx-1-pluie" src="assets/sfx/pluie.mp3" data-start="5.9" data-duration="6.01" data-track-index="11" data-volume="0.12"></audio>
+      <audio id="fx-2-pluie" src="assets/sfx/pluie.mp3" data-start="11.8" data-duration="6.01" data-track-index="10" data-volume="0.12"></audio>
+      <audio id="fx-3-pluie" src="assets/sfx/pluie.mp3" data-start="17.7" data-duration="6.01" data-track-index="11" data-volume="0.12"></audio>
+      <audio id="fx-4-pluie" src="assets/sfx/pluie.mp3" data-start="23.6" data-duration="6.01" data-track-index="10" data-volume="0.12"></audio>
+      <audio id="fx-5-pluie" src="assets/sfx/pluie.mp3" data-start="29.5" data-duration="6.01" data-track-index="11" data-volume="0.12"></audio>
+      <audio id="fx-6-pluie" src="assets/sfx/pluie.mp3" data-start="35.4" data-duration="6.01" data-track-index="10" data-volume="0.12"></audio>
+      <audio id="fx-7-pluie" src="assets/sfx/pluie.mp3" data-start="41.3" data-duration="6.01" data-track-index="11" data-volume="0.12"></audio>
+      <audio id="fx-8-pluie" src="assets/sfx/pluie.mp3" data-start="47.2" data-duration="6.01" data-track-index="10" data-volume="0.12"></audio>
+      <audio id="fx-9-pluie" src="assets/sfx/pluie.mp3" data-start="53.1" data-duration="6.01" data-track-index="11" data-volume="0.12"></audio>
+      <audio id="fx-10-pluie" src="assets/sfx/pluie.mp3" data-start="59" data-duration="6.01" data-track-index="10" data-volume="0.12"></audio>
+      <audio id="fx-11-pluie" src="assets/sfx/pluie.mp3" data-start="64.9" data-duration="6.01" data-track-index="11" data-volume="0.12"></audio>
+      <audio id="fx-12-pluie" src="assets/sfx/pluie.mp3" data-start="70.8" data-duration="6.01" data-track-index="10" data-volume="0.12"></audio>
+      <audio id="fx-13-pluie" src="assets/sfx/pluie.mp3" data-start="76.7" data-duration="6.01" data-track-index="11" data-volume="0.12"></audio>
+      <audio id="fx-14-pluie" src="assets/sfx/pluie.mp3" data-start="82.6" data-duration="6.01" data-track-index="10" data-volume="0.12"></audio>
+      <audio id="fx-15-pluie" src="assets/sfx/pluie.mp3" data-start="88.5" data-duration="6.01" data-track-index="11" data-volume="0.12"></audio>
+      <audio id="fx-16-pluie" src="assets/sfx/pluie.mp3" data-start="94.4" data-duration="6.01" data-track-index="10" data-volume="0.12"></audio>
+      <audio id="fx-17-pluie" src="assets/sfx/pluie.mp3" data-start="100.3" data-duration="6.01" data-track-index="11" data-volume="0.12"></audio>
+      <audio id="fx-18-pluie" src="assets/sfx/pluie.mp3" data-start="106.2" data-duration="6.01" data-track-index="10" data-volume="0.12"></audio>
+      <audio id="fx-19-pluie" src="assets/sfx/pluie.mp3" data-start="112.1" data-duration="6.01" data-track-index="11" data-volume="0.12"></audio>
+      <audio id="fx-20-pluie" src="assets/sfx/pluie.mp3" data-start="118" data-duration="6.01" data-track-index="10" data-volume="0.12"></audio>
+      <audio id="fx-21-pluie" src="assets/sfx/pluie.mp3" data-start="123.9" data-duration="6.01" data-track-index="11" data-volume="0.12"></audio>
+      <audio id="fx-22-pluie" src="assets/sfx/pluie.mp3" data-start="129.8" data-duration="6.01" data-track-index="10" data-volume="0.12"></audio>
+      <audio id="fx-23-pluie" src="assets/sfx/pluie.mp3" data-start="135.7" data-duration="6.01" data-track-index="11" data-volume="0.12"></audio>
+      <audio id="fx-24-pluie" src="assets/sfx/pluie.mp3" data-start="141.6" data-duration="6.01" data-track-index="10" data-volume="0.12"></audio>
+      <audio id="fx-25-pluie" src="assets/sfx/pluie.mp3" data-start="147.5" data-duration="6.01" data-track-index="11" data-volume="0.12"></audio>
+      <audio id="fx-26-pluie" src="assets/sfx/pluie.mp3" data-start="153.4" data-duration="6.01" data-track-index="10" data-volume="0.12"></audio>
+      <audio id="fx-27-pluie" src="assets/sfx/pluie.mp3" data-start="159.3" data-duration="6.01" data-track-index="11" data-volume="0.12"></audio>
+      <audio id="fx-28-pluie" src="assets/sfx/pluie.mp3" data-start="165.2" data-duration="4.38" data-track-index="10" data-volume="0.12"></audio>
+    </div>
+    <script>
+      const SCHED = {"total":169.6,"scenes":{"a":{"start":0,"end":5.37},"g":{"start":5.37,"end":7.97},"b":{"start":7.97,"end":30.17},"c":{"start":30.17,"end":49.6},"d":{"start":49.6,"end":74.6},"e":{"start":74.6,"end":93.33},"f":{"start":93.33,"end":124.03},"h":{"start":124.03,"end":142.63},"k":{"start":142.63,"end":159.5},"z":{"start":159.5,"end":169.6}},"parts":{"a":{"start":0,"end":4.97},"g":{"start":5.37,"end":7.97},"b":{"start":7.97,"end":29.67},"c":{"start":30.17,"end":48.99},"d":{"start":49.6,"end":74.01},"e":{"start":74.6,"end":92.73},"f":{"start":93.33,"end":123.52},"h":{"start":124.03,"end":141.92},"k":{"start":142.63,"end":158.98},"z":{"start":159.5,"end":166.18}},"lines":{"a-1":{"start":1.5,"end":4.97,"who":"zoe","words":[["Waouh",1.83,2.09],["!",2.37,2.65],["…",2.69,2.73],["Dis,",2.77,3.09],["Max,",3.14,3.45],["comment",3.47,3.61],["ça",3.67,3.77],["se",3.85,4.01],["forme,",4.05,4.33],["un",4.36,4.41],["orage",4.47,4.89],["?",4.93,4.97]]},"b-1":{"start":8.32,"end":13.91,"who":"max","words":[["Il",8.49,8.49],["faut",8.54,8.75],["trois",8.79,9.01],["choses",9.07,9.44],[":",9.79,10.14],["de",10.17,10.23],["la",10.28,10.4],["chaleur,",10.46,11.44],["de",11.47,11.53],["l'eau…",11.57,12.57],["et",12.66,12.83],["de",12.92,13.09],["l'air",13.14,13.36],["qui",13.38,13.44],["monte.",13.5,13.96]]},"b-2":{"start":14.13,"end":21.02,"who":"max","words":[["En",14.34,14.35],["été,",14.43,15.3],["le",15.36,15.48],["soleil",15.53,15.82],["chauffe",15.87,16.26],["le",16.29,16.35],["sol.",16.45,17.17],["L'air",17.37,17.82],["chaud",17.88,18.17],["et",18.2,18.26],["humide",18.32,18.69],["devient",18.78,19.3],["léger,",19.36,20.08],["et",20.11,20.17],["il",20.2,20.26],["s'envole.",20.35,21.04]]},"b-3":{"start":21.24,"end":22.73,"who":"zoe","words":[["Comme",21.36,21.44],["une",21.48,21.6],["montgolfière",21.63,22.32],["!",22.52,22.72]]},"b-4":{"start":22.95,"end":29.67,"who":"max","words":[["Exactement.",23.28,24.16],["Mais",24.24,24.59],["là-haut,",24.65,24.98],["il",25,25.03],["fait",25.06,25.2],["froid",25.29,25.55],[":",25.9,26.24],["sa",26.3,26.42],["vapeur",26.49,26.85],["d'eau",26.9,27.11],["se",27.17,27.29],["change",27.34,27.64],["en",27.67,27.72],["gouttelettes.",27.77,28.42],["Un",28.56,28.85],["nuage",28.94,29.29],["est",29.33,29.46],["né.",29.52,29.72]]},"c-1":{"start":30.47,"end":37.1,"who":"max","words":[["Et",30.69,30.72],["tant",30.77,30.98],["que",31,31.07],["l'air",31.11,31.33],["chaud",31.37,31.59],["pousse",31.63,31.85],["en",31.88,31.94],["dessous,",31.99,32.81],["le",32.86,32.98],["nuage",33.04,33.33],["grandit.",33.39,34.28],["Il",34.4,34.63],["peut",34.67,34.81],["dépasser",34.86,35.33],["dix",35.54,35.85],["kilomètres",35.94,36.63],["de",36.69,36.81],["haut.",36.84,37.15]]},"c-2":{"start":37.32,"end":38.97,"who":"zoe","words":[["Plus",37.7,37.72],["haut",37.75,37.88],["que",37.92,38.04],["l'Everest",38.08,38.68],["?!",38.76,38.92]]},"c-3":{"start":39.19,"end":46.08,"who":"max","words":[["Bien",39.53,39.7],["plus",39.77,40.05],["haut",40.1,40.31],["!",40.61,40.92],["Ce",40.98,41.09],["géant",41.18,41.53],["a",41.66,41.79],["un",41.85,41.96],["nom",42.01,42.14],[":",42.4,42.66],["le",42.72,42.83],["cumulonimbus.",42.94,44.05],["C'est",44.27,44.57],["le",44.6,44.66],["roi",44.77,45.09],["des",45.14,45.27],["nuages.",45.32,46.14]]},"c-4":{"start":46.3,"end":48.99,"who":"zoe","words":[["Un",46.57,46.58],["roi",46.66,46.9],["avec",46.95,47.14],["la",47.19,47.3],["tête",47.38,47.7],["toute",47.75,48.02],["plate",48.09,48.42],["!",48.5,48.58]]},"d-1":{"start":50.1,"end":59.53,"who":"max","words":[["Dedans,",50.29,50.87],["c'est",50.92,51.05],["la",51.08,51.13],["bagarre.",51.22,52.18],["Le",52.23,52.35],["vent",52.42,52.7],["secoue",52.79,53.26],["des",53.3,53.39],["millions",53.44,53.83],["de",53.89,54],["petits",54.05,54.35],["glaçons",54.41,55.05],["et",55.08,55.13],["de",55.19,55.31],["gros",55.36,55.57],["grêlons.",55.63,56.52],["Ils",56.57,56.7],["se",56.73,56.79],["cognent,",56.87,57.57],["ils",57.59,57.66],["se",57.71,57.83],["frottent…",57.92,59.57]]},"d-2":{"start":59.75,"end":62.44,"who":"zoe","words":[["Comme",59.94,60.03],["quand",60.06,60.19],["je",60.24,60.35],["frotte",60.39,60.59],["un",60.62,60.67],["ballon",60.72,60.99],["sur",61.03,61.15],["mes",61.19,61.31],["cheveux",61.35,61.63],["?",62.03,62.43]]},"d-3":{"start":62.66,"end":71.2,"who":"max","words":[["Pareil",63.03,63.16],["!",63.47,63.77],["Ça",63.82,63.99],["fabrique",64.02,64.29],["de",64.32,64.38],["l'électricité.",64.38,65.16],["Les",65.27,65.6],["petits",65.64,65.86],["glaçons",65.89,66.29],["montent",66.35,66.64],["avec",66.68,66.82],["une",66.86,66.99],["charge",67.05,67.43],["«",67.47,67.51],["plus",67.58,67.86],["».",67.92,68.03],["Les",68.14,68.47],["gros",68.52,68.73],["grêlons",68.79,69.16],["restent",69.22,69.51],["en",69.54,69.6],["bas,",69.64,69.86],["avec",69.93,70.21],["une",70.25,70.38],["charge",70.43,70.73],["«",70.77,70.82],["moins",70.85,70.99],["».",71.08,71.25]]},"d-4":{"start":71.42,"end":74.01,"who":"zoe","words":[["Le",71.66,71.67],["nuage",71.75,72.15],["devient",72.21,72.47],["une",72.51,72.63],["pile",72.71,73.03],["géante",73.14,73.83],["!",73.91,73.99]]},"e-1":{"start":75.1,"end":80.35,"who":"max","words":[["Et",75.23,75.26],["quand",75.29,75.44],["la",75.47,75.53],["pile",75.58,75.79],["est",75.81,75.87],["trop",75.91,76.05],["chargée…",76.1,76.66],["une",76.83,77.35],["étincelle",77.44,77.96],["énorme",78.18,78.74],["jaillit",78.83,79.18],[":",79.39,79.61],["l'éclair",79.66,80.22],["!",80.31,80.39]]},"e-2":{"start":80.85,"end":85.47,"who":"max","words":[["Il",81.04,81.1],["est",81.17,81.36],["cinq",81.41,81.62],["fois",81.68,81.88],["plus",81.94,82.14],["chaud",82.17,82.32],["que",82.36,82.49],["la",82.52,82.58],["surface",82.64,83.1],["du",83.13,83.19],["Soleil",83.24,83.54],[":",83.97,84.41],["trente",84.45,84.75],["mille",84.84,85.01],["degrés.",85.1,85.54]]},"e-3":{"start":85.69,"end":88.12,"who":"zoe","words":[["Et",85.88,85.89],["il",85.91,85.97],["est",85.99,86.05],["gros",86.09,86.29],["comment",86.35,86.77],["?",87.45,88.13]]},"e-4":{"start":88.34,"end":92.73,"who":"max","words":[["À",88.57,88.58],["peine",88.67,89.02],["plus",89.05,89.19],["large",89.24,89.45],["que",89.47,89.54],["ton",89.58,89.71],["pouce",89.78,90.15],["!",90.41,90.67],["Mais",90.72,90.93],["long",90.97,91.11],["de",91.22,91.45],["plusieurs",91.51,92.06],["kilomètres.",92.11,92.76]]},"f-1":{"start":93.83,"end":96.76,"who":"zoe","words":[["Et",94.72,94.73],["le",94.78,94.89],["boum,",94.95,95.41],["alors",95.44,95.61],["?",96.17,96.73]]},"f-2":{"start":96.98,"end":105.7,"who":"max","words":[["L'éclair",97.19,97.8],["chauffe",97.88,98.41],["l'air",98.46,98.85],["d'un",98.89,99.11],["seul",99.16,99.37],["coup.",99.4,100.24],["L'air",100.28,100.67],["gonfle",100.74,101.11],["si",101.25,101.54],["vite…",101.61,102.85],["qu'il",102.88,103.02],["claque.",103.11,103.63],["C'est",104.28,105.02],["le",105.05,105.11],["tonnerre.",105.15,105.72]]},"f-3":{"start":106.2,"end":114.04,"who":"max","words":[["La",106.43,106.44],["lumière",106.49,106.88],["arrive",106.94,107.31],["tout",107.33,107.4],["de",107.43,107.49],["suite.",107.54,107.92],["Le",108.21,108.79],["son,",108.9,109.31],["lui,",109.42,109.83],["traîne",110.01,110.79],[":",111.18,111.57],["il",111.63,111.75],["met",111.81,112.01],["trois",112.05,112.27],["secondes",112.33,112.79],["pour",112.84,113.05],["faire",113.08,113.23],["un",113.26,113.31],["kilomètre.",113.38,114.1]]},"f-4":{"start":114.26,"end":122.07,"who":"zoe","words":[["Donc",114.38,114.46],["si",114.51,114.62],["je",114.67,114.78],["compte",114.81,115.02],["les",115.06,115.18],["secondes",115.24,115.66],["entre",115.73,116.06],["l'éclair",116.1,116.7],["et",116.75,116.86],["le",116.91,117.02],["tonnerre,",117.08,117.66],["et",117.82,118.14],["que",118.18,118.3],["je",118.33,118.38],["divise",118.42,118.7],["par",118.74,118.86],["trois…",118.97,119.58],["je",120.01,120.86],["sais",120.92,121.18],["où",121.23,121.34],["est",121.36,121.42],["l'orage",121.44,121.9],["!",121.98,122.06]]},"f-5":{"start":122.29,"end":123.52,"who":"max","words":[["Tu",122.5,122.51],["as",122.62,122.85],["tout",122.89,123.03],["compris.",123.07,123.55]]},"h-1":{"start":124.53,"end":126.73,"who":"zoe","words":[["Et",125.3,125.33],["si",125.38,125.49],["l'orage",125.53,125.89],["arrive",125.92,126.13],["sur",126.19,126.37],["moi",126.41,126.53],["?",126.61,126.69]]},"h-2":{"start":126.95,"end":135.23,"who":"max","words":[["Tu",127.18,127.19],["rentres",127.25,127.54],["dans",127.56,127.63],["une",127.67,127.8],["maison,",127.85,128.67],["ou",128.76,128.93],["dans",128.98,129.19],["une",129.24,129.37],["voiture.",129.43,130.58],["Et",130.64,130.76],["jamais",130.82,131.19],["sous",131.23,131.37],["un",131.42,131.54],["arbre",131.57,131.8],[":",131.93,132.06],["l'éclair",132.11,132.67],["adore",132.76,133.19],["ce",133.25,133.37],["qui",133.41,133.54],["est",133.56,133.63],["grand",133.69,133.98],["et",134.06,134.24],["pointu.",134.29,135.28]]},"h-3":{"start":135.63,"end":141.92,"who":"max","words":[["Et",135.76,135.79],["il",135.82,135.88],["a",135.92,135.97],["de",136.03,136.14],["quoi",136.18,136.32],["faire",136.36,136.58],[":",136.84,137.1],["sur",137.14,137.27],["la",137.3,137.36],["Terre,",137.42,137.79],["il",137.82,137.88],["y",137.92,137.97],["a",138.01,138.05],["plus",138.09,138.23],["de",138.32,138.49],["quarante",138.52,138.84],["éclairs…",138.92,139.97],["chaque",140.02,140.32],["seconde",140.37,140.75],["!",141.36,141.97]]},"k-1":{"start":143.93,"end":150.18,"who":"zoe","words":[["Un…",143.95,144.63],["deux…",144.95,145.63],["trois…",145.95,146.63],["quatre…",146.95,147.63],["cinq…",147.95,148.63],["six…",148.95,149.63]]},"k-2":{"start":151.48,"end":155.34,"who":"zoe","words":[["Six",151.87,151.89],["divisé",151.93,152.21],["par",152.25,152.37],["trois",152.42,152.69],[":",152.89,153.09],["il",153.12,153.17],["est",153.21,153.33],["à",153.37,153.41],["deux",153.44,153.57],["kilomètres",153.63,154.37],["!",154.85,155.33]]},"k-3":{"start":155.56,"end":158.98,"who":"max","words":[["Bravo",156.26,156.3],["!",156.69,157.08],["Et",157.11,157.17],["nous,",157.22,157.51],["on",157.63,157.86],["est",157.88,157.95],["bien",158.02,158.3],["à",158.34,158.38],["l'abri.",158.43,158.99]]},"z-1":{"start":159.8,"end":162.88,"who":"zoe","words":[["Dis,",160.04,160.29],["Max…",160.35,160.61],["et",160.69,160.85],["le",160.88,160.93],["pop-corn,",160.97,161.57],["pourquoi",161.63,162.13],["il",162.18,162.29],["éclate",162.33,162.77],["?",162.81,162.85]]},"z-2":{"start":163.1,"end":166.18,"who":"max","words":[["Ça…",163.33,163.91],["c'est",164.02,164.31],["une",164.33,164.39],["autre",164.42,164.57],["explosion.",164.62,165.17],["La",165.32,165.61],["prochaine",165.65,165.96],["fois",165.99,166.13],["!",166.18,166.22]]}}};
+      // ===== @paper.js =====
+/* eslint-disable no-unused-vars -- fragment assemblé par papier/scripts/build.mjs : ces fonctions servent aux décors des épisodes */
+// Moteur « papier découpé » de Kidi-science (outil commun à tous les épisodes).
+// Chaque morceau de papier est fabriqué une fois en image (grain, déchirure) avec, à part, son ombre portée.
+// À chaque pose, le morceau bouge et son ombre s'écarte et s'adoucit quand il se soulève du carton.
+// Règle anti-tremblement : rien ne frémit tout seul. La caméra glisse en continu (30 images/s),
+// les papiers changent de pose « sur deux » (15 poses/s) et « sur un » pendant les actions rapides.
+const TAU = Math.PI * 2;
+const rnd = (i) => {
+  const x = Math.sin(i * 127.1 + 311.7) * 43758.5453;
+  return x - Math.floor(x);
+};
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const lin = (t, a, b) => clamp((t - a) / (b - a));
+const ease = (u) => u * u * (3 - 2 * u);
+const E = (t, a, b) => ease(lin(t, a, b));
+const lerp = (a, b, u) => a + (b - a) * u;
+const f1 = (v) => v.toFixed(1);
+// Courbes d'animation : départ lent (« in »), arrivée lente (« out »), les deux (« io »), dépassement (« back »)
+const EASES = {
+  lin: (u) => u,
+  io: ease,
+  in: (u) => u * u * u,
+  out: (u) => 1 - (1 - u) ** 3,
+  back: (u) => 1 + 2.4 * (u - 1) ** 3 + 1.4 * (u - 1) ** 2,
+  hold: (u) => (u >= 1 ? 1 : 0),
+};
+// Valeur animée par poses clés : kf(t, [[t0, v0], [t1, v1, "out"], …]) — la courbe est celle de la pose d'arrivée
+function kf(t, keys) {
+  if (t <= keys[0][0]) return keys[0][1];
+  for (let i = 1; i < keys.length; i++)
+    if (t <= keys[i][0]) {
+      const u = EASES[keys[i][2] || "io"](lin(t, keys[i - 1][0], keys[i][0]));
+      return lerp(keys[i - 1][1], keys[i][1], u);
+    }
+  return keys[keys.length - 1][1];
+}
+// Petit rebond amorti après l'instant t0 (pour une arrivée, un choc) : vaut 0 avant, oscille puis s'éteint
+const wob = (t, t0, freq = 5, damp = 6) =>
+  t < t0 ? 0 : Math.sin((t - t0) * freq * TAU) * Math.exp(-(t - t0) * damp);
+const hashStr = (s) => {
+  let a = 5381,
+    b = 52711;
+  for (let i = 0; i < s.length; i++) {
+    const c = s.charCodeAt(i);
+    a = (a * 33) ^ c;
+    b = (b * 33) ^ c;
+  }
+  return (a >>> 0).toString(36) + (b >>> 0).toString(36);
+};
+const INK = "#2a2320";
+const LIGHT = [0.55, 0.9]; // la lampe est en haut à gauche : les ombres tombent en bas à droite
+
+// --- Repères de voix ---
+const normW = (w) =>
+  w
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[̀-ͯ]/g, "")
+    .replace(/[^a-z0-9]/g, "");
+const cue = (id, frag, nth = 0) => {
+  const l = SCHED.lines[id];
+  if (!frag) return l.start;
+  const hits = l.words.filter(([w]) => normW(w).includes(normW(frag)));
+  return hits[nth] ? hits[nth][1] : l.start;
+};
+const lineEnd = (id) => SCHED.lines[id].end;
+const scn = (id) => SCHED.scenes[id];
+const T = (id) => scn(id).start;
+const SFX_LOG = (window.__SFX = []);
+const sfx = (t, kind = "pop", vol) => SFX_LOG.push([t, kind, vol]);
+
+// --- Décors (« sets ») et calques ---
+// set(id, [[nom, parallaxe, flou], …], { res }) : `res` = finesse des images (1,5 pour un décor vu en gros plan)
+const SETS = {};
+let CUR = null;
+let uid = 0;
+function set(id, layers, o = {}) {
+  const root = document.createElement("div");
+  root.className = "scene";
+  root.style.visibility = "hidden";
+  document.getElementById("sets").appendChild(root);
+  CUR = SETS[id] = {
+    id,
+    root,
+    res: o.res ?? 1.5,
+    layers: {},
+    pieces: [],
+    cam: () => ({ x: 960, y: 540, z: 1 }),
+    jump: null,
+    ones: null,
+  };
+  for (const [name, k, blur] of layers) {
+    const el = document.createElement("div");
+    el.className = "layer";
+    el.setAttribute("data-layout-allow-overflow", "");
+    el.style.transformOrigin = "0 0";
+    if (blur) el.style.filter = `blur(${blur}px)`;
+    root.appendChild(el);
+    CUR.layers[name] = { el, k };
+  }
+  return CUR;
+}
+const FIXED = {
+  id: "fixed",
+  root: null,
+  res: 1,
+  layers: { fixed: { el: document.getElementById("L-fixed"), k: 0 } },
+  pieces: [],
+};
+
+// Boîte qui masque ce qui dépasse (fenêtre, écran, hublot) : P({ into: boite, … }) pose le papier dedans.
+function clipbox(x, y, w, h, layer) {
+  const el = document.createElement("div");
+  el.className = "clipb";
+  el.setAttribute("data-layout-allow-overflow", "");
+  el.style.left = f1(x) + "px";
+  el.style.top = f1(y) + "px";
+  el.style.width = f1(w) + "px";
+  el.style.height = f1(h) + "px";
+  CUR.layers[layer || "world"].el.appendChild(el);
+  return { el, x, y };
+}
+
+// --- Groupes : plusieurs papiers qui bougent ensemble (un personnage, un objet articulé) ---
+// group({ pivot: [x, y], anim: (t, st) => ({ x, y, r, s, sx, sy, o, lift }), flow }, () => { P(…); P(…); })
+const GSTACK = [];
+function group(o, fn) {
+  const g = { pivot: o.pivot || [0, 0], anim: o.anim, show: o.show, flow: o.flow, _t: null };
+  GSTACK.push(g);
+  fn(g);
+  GSTACK.pop();
+  return g;
+}
+
+// --- Formes ---
+const poly = (pts) => "M" + pts.map((p) => f1(p[0]) + " " + f1(p[1])).join("L") + "Z";
+// contour arrondi passant au milieu des points (formes organiques : poumon, nuages…)
+function smoothD(pts) {
+  const n = pts.length,
+    m = (i) => [
+      (pts[i % n][0] + pts[(i + 1) % n][0]) / 2,
+      (pts[i % n][1] + pts[(i + 1) % n][1]) / 2,
+    ];
+  let d = `M${f1(m(n - 1)[0])} ${f1(m(n - 1)[1])}`;
+  for (let i = 0; i < n; i++)
+    d += `Q${f1(pts[i][0])} ${f1(pts[i][1])} ${f1(m(i)[0])} ${f1(m(i)[1])}`;
+  return d + "Z";
+}
+function blob(cx, cy, rx, ry, n, seed, jag = 0.1) {
+  const pts = [];
+  for (let i = 0; i < n; i++) {
+    const a = (i / n) * TAU,
+      r = 1 + (rnd(seed + i) - 0.5) * 2 * jag;
+    pts.push([cx + Math.cos(a) * rx * r, cy + Math.sin(a) * ry * r]);
+  }
+  return pts;
+}
+// disque ou ovale net
+const oval = (cx, cy, rx, ry = rx, n = 28) => blob(cx, cy, rx, ry, n, 0, 0);
+function band(x0, x1, y0, y1, seed, amp = 18, stepx = 95) {
+  const pts = [],
+    n = Math.round((x1 - x0) / stepx);
+  const side = (i, s) => (i === 0 || i === n ? (rnd(seed + s + i) - 0.5) * 26 : 0);
+  for (let i = 0; i <= n; i++)
+    pts.push([x0 + ((x1 - x0) * i) / n + side(i, 60), y0 + (rnd(seed + i) - 0.5) * 2 * amp]);
+  for (let i = n; i >= 0; i--)
+    pts.push([x0 + ((x1 - x0) * i) / n + side(i, 80), y1 + (rnd(seed + 100 + i) - 0.5) * 2 * amp]);
+  return pts;
+}
+function rect(x, y, w, h, seed = 0, j = 0) {
+  const q = (k) => (rnd(seed + k) - 0.5) * 2 * j;
+  return [
+    [x + q(1), y + q(2)],
+    [x + w + q(3), y + q(4)],
+    [x + w + q(5), y + h + q(6)],
+    [x + q(7), y + h + q(8)],
+  ];
+}
+// rectangle aux coins arrondis (r = rayon)
+function rrect(x, y, w, h, r = 20, n = 5) {
+  const pts = [];
+  const corner = (cx, cy, a0) => {
+    for (let i = 0; i <= n; i++) {
+      const a = a0 + (i / n) * (Math.PI / 2);
+      pts.push([cx + Math.cos(a) * r, cy + Math.sin(a) * r]);
+    }
+  };
+  corner(x + w - r, y + r, -Math.PI / 2);
+  corner(x + w - r, y + h - r, 0);
+  corner(x + r, y + h - r, Math.PI / 2);
+  corner(x + r, y + r, Math.PI);
+  return pts;
+}
+function starPts(cx, cy, r1, r2, n, rot = 0) {
+  const pts = [];
+  for (let i = 0; i < n * 2; i++) {
+    const a = rot + (i / (n * 2)) * TAU,
+      r = i % 2 ? r2 : r1;
+    pts.push([cx + Math.cos(a) * r, cy + Math.sin(a) * r]);
+  }
+  return pts;
+}
+function arrowPts(x, y, len, deg, wd = 26) {
+  const a = (deg * Math.PI) / 180,
+    c = Math.cos(a),
+    s = Math.sin(a);
+  const q = (u, v) => [x + u * c - v * s, y + u * s + v * c];
+  const h = wd * 1.9;
+  return [
+    q(0, -wd / 2),
+    q(len - h, -wd / 2),
+    q(len - h, -wd * 1.25),
+    q(len, 0),
+    q(len - h, wd * 1.25),
+    q(len - h, wd / 2),
+    q(0, wd / 2),
+  ];
+}
+// bande de largeur w (de w0 à w1) autour d'une ligne médiane
+function strip(cl, w0, w1 = w0) {
+  const L = [],
+    R = [],
+    n = cl.length;
+  for (let i = 0; i < n; i++) {
+    const a = cl[Math.max(0, i - 1)],
+      b = cl[Math.min(n - 1, i + 1)],
+      dx = b[0] - a[0],
+      dy = b[1] - a[1],
+      l = Math.hypot(dx, dy) || 1,
+      w = lerp(w0, w1, i / (n - 1)) / 2;
+    L.push([cl[i][0] - (dy / l) * w, cl[i][1] + (dx / l) * w]);
+    R.unshift([cl[i][0] + (dy / l) * w, cl[i][1] - (dx / l) * w]);
+  }
+  return L.concat(R);
+}
+// point à la fraction u d'une ligne brisée
+function along(cl, u) {
+  const seg = [];
+  let tot = 0;
+  for (let i = 1; i < cl.length; i++) {
+    const l = Math.hypot(cl[i][0] - cl[i - 1][0], cl[i][1] - cl[i - 1][1]);
+    seg.push(l);
+    tot += l;
+  }
+  let d = clamp(u) * tot;
+  for (let i = 0; i < seg.length; i++) {
+    if (d <= seg[i] || i === seg.length - 1) {
+      const k = seg[i] ? d / seg[i] : 0;
+      return [
+        lerp(cl[i][0], cl[i + 1][0], k),
+        lerp(cl[i][1], cl[i + 1][1], k),
+        (Math.atan2(cl[i + 1][1] - cl[i][1], cl[i + 1][0] - cl[i][0]) * 180) / Math.PI,
+      ];
+    }
+    d -= seg[i];
+  }
+  return [cl[0][0], cl[0][1], 0];
+}
+// courbe douce passant par quelques points de passage (pour les lignes médianes : tuyaux, bras, éclairs…)
+function curve(pts, n = 8) {
+  const out = [];
+  const g = (i) => pts[clamp(i, 0, pts.length - 1)];
+  for (let i = 0; i < pts.length - 1; i++)
+    for (let k = 0; k < n; k++) {
+      const u = k / n,
+        p0 = g(i - 1),
+        p1 = g(i),
+        p2 = g(i + 1),
+        p3 = g(i + 2);
+      const c = (a, b, cc, d) =>
+        0.5 *
+        (2 * b +
+          (-a + cc) * u +
+          (2 * a - 5 * b + 4 * cc - d) * u * u +
+          (-a + 3 * b - 3 * cc + d) * u * u * u);
+      out.push([c(p0[0], p1[0], p2[0], p3[0]), c(p0[1], p1[1], p2[1], p3[1])]);
+    }
+  out.push(pts[pts.length - 1]);
+  return out;
+}
+const dots = (id, op) => (w, h) =>
+  `<rect width="${w}" height="${h}" fill="url(#${id})" opacity="${op}"/>`;
+
+// --- Un morceau de papier ---
+// o : pts (contour), smooth, fill, stock, torn, deckle, extra(w,h), over(w,h), art (SVG en coordonnées du décor),
+//     alpha, pivot, rot, layer, lift (hauteur au-dessus du carton), jmp (sensibilité aux sauts du décor),
+//     tin/tout/from/to (entrée et sortie), anim(t, pose) → {x, y, r, s, sx, sy, o, a (transparence), lift}, show(t, pose) → vrai/faux,
+//     flow (vrai : bouge à chaque image, pour les mouvements lents et continus), res (finesse de l'image)
+function P(o) {
+  const pts = o.pts;
+  let x0 = 1e9,
+    y0 = 1e9,
+    x1 = -1e9,
+    y1 = -1e9;
+  for (const [x, y] of pts) {
+    x0 = Math.min(x0, x);
+    y0 = Math.min(y0, y);
+    x1 = Math.max(x1, x);
+    y1 = Math.max(y1, y);
+  }
+  const pad = o.pad ?? 36,
+    w = x1 - x0,
+    h = y1 - y0,
+    W = Math.ceil(w + 2 * pad),
+    H = Math.ceil(h + 2 * pad);
+  const loc = pts.map(([x, y]) => [x - x0, y - y0]);
+  const d = o.smooth ? smoothD(loc) : poly(loc);
+  uid++;
+  const S = o.layer === "fixed" ? FIXED : CUR;
+  const size = Math.max(w, h);
+  const res = o.res ?? (size > 2300 ? 1 : S.res);
+  const tear = o.torn ? ` filter="url(#tear${o.torn})"` : "";
+  const stock = ` filter="url(#st-${o.stock || "fine"})"`;
+  const extra = o.extra ? `<g clip-path="url(#cP)">${o.extra(w, h)}</g>` : "";
+  const art = o.art
+    ? `<g clip-path="url(#cP)"><g transform="translate(${f1(-x0)} ${f1(-y0)})">${o.art}</g></g>`
+    : "";
+  const free = o.free ? `<g transform="translate(${f1(-x0)} ${f1(-y0)})">${o.free}</g>` : "";
+  const dk = o.dk || [-2, -6];
+  const white =
+    o.torn && o.deckle !== false
+      ? `<path d="${d}" transform="translate(${dk[0]} ${dk[1]})" fill="#f6f0e2" stroke="#f6f0e2" stroke-width="${o.dw ?? 8}" stroke-linejoin="round" filter="url(#tearW)"/>`
+      : "";
+  const body = `<defs><clipPath id="cP"><path d="${d}"/></clipPath></defs>${white}<g${tear}><g${stock}><path d="${d}" fill="${o.fill}"/>${extra}${o.over ? o.over(w, h) : ""}${art}</g></g>${free}`;
+  const head = `<svg xmlns="http://www.w3.org/2000/svg" width="${Math.round(W * res)}" height="${Math.round(H * res)}" viewBox="${-pad} ${-pad} ${W} ${H}">`;
+  const html = head + (o.alpha ? `<g opacity="${o.alpha}">${body}</g>` : body) + "</svg>";
+  const key = hashStr(html);
+  const lift = o.lift ?? 6;
+  const hasSh = lift > 0 || o.shadow;
+  if (window.__BAKE) {
+    window.__BAKE[key] = { html, w: Math.round(W * res), h: Math.round(H * res) };
+    if (hasSh)
+      window.__BAKE[key + "s"] = {
+        html:
+          head +
+          `<g filter="url(#toSh)" opacity="${o.alpha ? Math.min(1, o.alpha + 0.2) : 1}">${body}</g></svg>`,
+        w: Math.round(W * res),
+        h: Math.round(H * res),
+      };
+  }
+  const el = document.createElement("div");
+  el.className = "pc";
+  el.setAttribute("data-layout-allow-overflow", "");
+  el.style.left = f1(x0 - pad - (o.into ? o.into.x : 0)) + "px";
+  el.style.top = f1(y0 - pad - (o.into ? o.into.y : 0)) + "px";
+  el.style.width = W + "px";
+  el.style.height = H + "px";
+  const pw = o.pivot ? o.pivot : [x0 + w / 2, y0 + h / 2]; // pivot, en coordonnées du décor
+  el.style.transformOrigin = `${f1(pw[0] - x0 + pad)}px ${f1(pw[1] - y0 + pad)}px`;
+  el.innerHTML =
+    (hasSh
+      ? `<img class="sh" decoding="sync" src="assets/pieces/${key}s.png" width="${W}" height="${H}" alt="">`
+      : "") +
+    `<img decoding="sync" src="assets/pieces/${key}.png" width="${W}" height="${H}" alt="">`;
+  (o.into
+    ? o.into.el
+    : S.layers[o.layer === "fixed" ? "fixed" : o.layer || "world"].el
+  ).appendChild(el);
+  const groups = GSTACK.slice().reverse(); // du plus proche au plus englobant
+  const p = {
+    el,
+    sh: hasSh ? el.firstChild : null,
+    seed: o.seed ?? uid * 7.3,
+    rot: o.rot || 0,
+    lift,
+    pw,
+    groups,
+    flow: o.flow ?? groups.some((g) => g.flow),
+    jmp: o.jmp ?? (size > 1200 ? 0.12 : 1),
+    tin: o.tin,
+    tout: o.tout,
+    from: o.from || [0, -50, 10],
+    to: o.to,
+    anim: o.anim,
+    show: o.show,
+    boil: o.boil ?? 0,
+    last: "",
+  };
+  if (o.tin != null && o.snd !== false) sfx(o.tin, o.snd || "tic");
+  S.pieces.push(p);
+  return p;
+}
+
+// Étiquette en papier quadrillé tenue par un ruban, à taille fixe à l'écran.
+// Règle de la série : une seule étiquette à la fois (vérifié : deux étiquettes qui se chevauchent dans le temps = erreur).
+const LABELS = [];
+function label(x, y, text, o = {}) {
+  const fs = o.fs ?? 56,
+    w = o.w ?? text.length * fs * 0.54 + 90,
+    h = fs * 1.75;
+  if (o.tin != null && o.solo !== false) {
+    const a = o.tin,
+      b = o.tout ?? 1e9;
+    for (const [c, d, other] of LABELS)
+      if (a < d + 0.2 && c < b + 0.2)
+        throw new Error(`deux étiquettes en même temps : « ${text} » et « ${other} »`);
+    LABELS.push([a, b, text]);
+  }
+  const base = {
+    layer: o.layer ?? "fixed",
+    tin: o.tin,
+    tout: o.tout,
+    from: o.from || [80, -40, 10],
+    to: o.to || [70, -50, 9],
+    rot: o.rot ?? -2,
+    seed: x * 1.7 + y,
+    pivot: [x + w / 2, y + h / 2],
+    jmp: 0,
+    res: o.res ?? (o.layer ? undefined : 1),
+  };
+  P({
+    ...base,
+    snd: o.snd ?? "pop",
+    pts: rect(x, y, w, h, x + y, 4),
+    fill: o.fill || "#f7f0dc",
+    lift: 9,
+    extra: (W, H) => `<rect width="${W}" height="${H}" fill="url(#p-grid)" opacity=".5"/>`,
+    over: (W, H) =>
+      `<text x="${W / 2}" y="${H / 2 + fs * 0.35}" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="${fs}" fill="${o.ink || INK}">${text}</text>`,
+  });
+  const tx = x + w * 0.5 - 60,
+    ty = y - 22;
+  P({
+    ...base,
+    snd: false,
+    pts: [
+      [tx, ty + 4],
+      [tx + 8, ty - 2],
+      [tx + 112, ty],
+      [tx + 120, ty + 6],
+      [tx + 114, ty + 40],
+      [tx + 122, ty + 46],
+      [tx + 6, ty + 44],
+      [tx - 2, ty + 38],
+    ],
+    fill: "#ead9a6",
+    alpha: 0.82,
+    lift: 3,
+  });
+}
+
+// Lettres découpées façon « lettre anonyme »
+const LCOL = [
+  ["#e4572e", "#fff6e0"],
+  ["#f2b134", INK],
+  ["#2f6f8f", "#fff6e0"],
+  ["#f7f0dc", INK],
+  ["#3a9d6e", "#fff6e0"],
+  ["#d9486e", "#fff6e0"],
+  ["#2b2b2b", "#ffd84a"],
+];
+function letters(text, x, y, o = {}) {
+  const k = (o.size ?? 78) / 78;
+  let n = o.n0 ?? 0;
+  const out = [];
+  for (const ch of text) {
+    if (ch === " ") {
+      x += 44 * k;
+      continue;
+    }
+    const narrow = "'-il!.:,1".includes(ch);
+    const tw = (narrow ? 50 : "mwMW".includes(ch) ? 92 : 76) * k,
+      th = (102 + (rnd(n) - 0.5) * 10) * k;
+    const [bg, fg] = (o.col || LCOL)[(n * 3 + (o.shift ?? 0)) % (o.col || LCOL).length];
+    const yy = y + (rnd(n + 9) - 0.5) * 14 * k,
+      i = n - (o.n0 ?? 0);
+    out.push(
+      P({
+        layer: o.layer,
+        res: o.res ?? (o.layer === "fixed" ? 1 : undefined),
+        pts: rect(x, yy, tw, th, n * 5 + (o.seed || 0), 4 * k),
+        fill: bg,
+        stock: n % 3 ? "fine" : "sugar",
+        lift: 7,
+        jmp: o.jmp ?? 0.6,
+        rot: (rnd(n + 3 + (o.seed || 0)) - 0.5) * 12,
+        tin: o.tin != null ? o.tin + i * (o.dt ?? 0.067) : undefined,
+        tout: o.tout != null ? o.tout + i * (o.dto ?? 0) : undefined,
+        to: o.to,
+        snd: o.snd === false ? false : i % 3 === 0 ? o.snd || "tic" : false,
+        from: o.from || [0, -60, 18 * (n % 2 ? 1 : -1)],
+        anim: o.anim ? (t, s) => o.anim(t, s, i) : undefined,
+        show: o.show,
+        over: (w, h) =>
+          `<text x="${w / 2}" y="${h / 2 + 27 * k}" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="${78 * k}" fill="${fg}">${ch}</text>`,
+      }),
+    );
+    x += tw + 8 * k;
+    n++;
+  }
+  return out;
+}
+// largeur d'un mot en lettres découpées (pour le centrer)
+const lettersW = (text, size = 78) => {
+  let w = 0;
+  for (const ch of text)
+    w += ch === " " ? 44 : ("'-il!.:,1".includes(ch) ? 50 : "mwMW".includes(ch) ? 92 : 76) + 8;
+  return (w * size) / 78;
+};
+
+// Caméra : liste de [temps, {x, y, z}, courbe] (x, y = point visé au centre de l'image), reliés en douceur.
+// La caméra est calculée à chaque image (30/s) : ses mouvements sont toujours fluides.
+function camKeys(keys) {
+  return (t) => {
+    if (t <= keys[0][0]) return keys[0][1];
+    for (let i = 1; i < keys.length; i++)
+      if (t <= keys[i][0]) {
+        const u = EASES[keys[i][2] || "io"](lin(t, keys[i - 1][0], keys[i][0]));
+        const a = keys[i - 1][1],
+          b = keys[i][1];
+        // le zoom s'interpole en proportion (plus naturel qu'en ligne droite)
+        return {
+          x: lerp(a.x, b.x, u),
+          y: lerp(a.y, b.y, u),
+          z: a.z * Math.pow(b.z / a.z, u),
+        };
+      }
+    return keys[keys.length - 1][1];
+  };
+}
+// Saut de tout le décor (le « hic », un choc) : forme du saut image par image autour de l'instant t0,
+// avec une petite anticipation (le décor se tasse) puis un rebond.
+const JUMP = [-0.14, -0.22, 0.5, 0.92, 1, 0.92, 0.72, 0.42, 0.12, -0.12, -0.07, 0.03];
+const JUMP_PRE = 2;
+// times : liste d'instants, ou de paires [instant, force]
+const jumpAt = (times) => (t) => {
+  let j = 0;
+  for (const e of times) {
+    const [t0, a] = Array.isArray(e) ? e : [e, 1],
+      k = Math.round((t - t0) * 30) + JUMP_PRE;
+    if (k >= 0 && k < JUMP.length) {
+      const v = a * JUMP[k];
+      if (Math.abs(v) > Math.abs(j)) j = v;
+    }
+  }
+  return j;
+};
+
+      // ===== @pieces.js =====
+/* eslint-disable no-unused-vars -- fragment assemblé par papier/scripts/build.mjs : bibliothèque de pièces commune aux épisodes */
+// Bibliothèque de pièces en papier découpé. Elle s'enrichit à chaque épisode : toute pièce réutilisable
+// (fenêtre, nuage, horloge, éclat, bulles…) est écrite ici plutôt que dans le décor d'un épisode.
+
+// --- Fonds et accessoires de bricolage ---
+const newsprint = (w, h) => {
+  let s = `<g fill="#33302c" opacity=".38">`,
+    k = 0;
+  for (let y = 8; y < h; y += 12) {
+    let x = 6;
+    while (x < w - 10) {
+      const ww = 8 + rnd(k++) * 30;
+      s += `<rect x="${f1(x)}" y="${y}" width="${f1(Math.min(ww, w - 6 - x))}" height="5"/>`;
+      x += ww + 6;
+    }
+  }
+  return s + "</g>";
+};
+// le carton de fond (dépasse largement l'image pour les mouvements de caméra)
+const board = (layer, fill = "#c4ab88", stock = "board") =>
+  P({
+    layer,
+    pts: rect(-700, -500, 3320, 2080),
+    fill,
+    stock,
+    lift: 0,
+    pad: 0,
+    jmp: 0,
+  });
+const tape = (x, y, rot, layer) =>
+  P({
+    layer,
+    pts: rect(x, y, 130, 42, x, 3),
+    fill: "#ead9a6",
+    alpha: 0.82,
+    lift: 2,
+    rot,
+    jmp: 0.3,
+  });
+// ruban adhésif qui suit un objet animé : g = { tin, from, … } de l'objet
+const tapeG = (x, y, rot, g, layer) =>
+  P({
+    ...g,
+    snd: false,
+    layer,
+    pts: rect(x, y, 130, 42, x, 3),
+    fill: "#ead9a6",
+    alpha: 0.82,
+    lift: 26,
+    rot,
+  });
+const brass = (x, y, layer, r = 15) =>
+  P({
+    layer,
+    pts: blob(x, y, r, r, 12, x + y, 0.02),
+    smooth: true,
+    fill: "#d4a640",
+    lift: 3,
+    jmp: 0.2,
+    over: (w, h) =>
+      `<circle cx="${w / 2 - 4}" cy="${h / 2 - 4}" r="${r / 3}" fill="#fff0b8" opacity=".8"/><path d="M${w / 2 - r / 2} ${h / 2}h${r}" stroke="#8a6a1c" stroke-width="3"/>`,
+  });
+// punaise ronde de couleur
+const pin = (x, y, layer, fill = "#d9482f", r = 13) =>
+  P({
+    layer,
+    pts: oval(x, y, r, r, 14),
+    smooth: true,
+    fill,
+    lift: 5,
+    jmp: 0.2,
+    over: (w, h) =>
+      `<circle cx="${w / 2 - 4}" cy="${h / 2 - 4}" r="${r / 3}" fill="#fff" opacity=".6"/>`,
+  });
+
+// --- Ciel ---
+// nuage déchiré ; drift = vitesse de dérive (px/s), wrap = largeur de la boucle
+function cloud(x, y, w, o = {}) {
+  return P({
+    layer: o.layer,
+    into: o.into,
+    pts: blob(x, y, w, w * (o.flat ?? 0.36), o.n ?? 11, o.seed ?? x, 0.22),
+    fill: o.fill || "#ffffff",
+    torn: o.torn ?? 2,
+    deckle: false,
+    alpha: o.alpha ?? 0.95,
+    lift: o.lift ?? 4,
+    jmp: o.jmp ?? 0.6,
+    flow: true,
+    show: o.show,
+    anim:
+      o.anim ||
+      (o.drift ? (t) => ({ x: (((t * o.drift) % o.wrap) + o.wrap) % o.wrap }) : undefined),
+  });
+}
+// éclat en étoile derrière une onomatopée (« BOUM », « HIC »…) : entre en tournant, palpite deux poses
+function burst(x, y, r, o = {}) {
+  return P({
+    layer: o.layer,
+    res: o.res,
+    pts: starPts(x, y, r, r * (o.inner ?? 0.62), o.n ?? 12, o.rot0 ?? 0.2),
+    fill: o.fill || "#ffd84a",
+    stock: "sugar",
+    lift: 8,
+    jmp: o.jmp ?? 0,
+    tin: o.tin,
+    tout: o.tout,
+    from: [0, 0, -40],
+    to: o.to || [0, 0, 30],
+    snd: o.snd ?? false,
+    anim: (t, st) => ({ s: o.tin != null && t < o.tin + 0.5 ? [1.12, 1][st % 2] : 1 }),
+  });
+}
+// petites bulles rondes qui montent en boucle dans une zone (limonade, verre d'eau, aquarium)
+function bubbles(x, y, w, h, n, o = {}) {
+  for (let i = 0; i < n; i++) {
+    const r = (o.r ?? 6) * (0.7 + rnd(i + (o.seed ?? 0)) * 0.8);
+    P({
+      layer: o.layer,
+      into: o.into,
+      pts: oval(0, 0, r, r, 10),
+      smooth: true,
+      fill: o.fill || "#f2fbe8",
+      alpha: o.alpha,
+      lift: 1,
+      jmp: o.jmp ?? 1,
+      flow: true,
+      show: o.show,
+      anim: (t) => {
+        const sp = (o.speed ?? 70) * (0.7 + rnd(i * 3 + 1) * 0.6);
+        const u = (((t * sp + rnd(i * 7 + 2) * h) % h) + h) % h;
+        return {
+          x: x + rnd(i * 5 + 3) * w + Math.sin(t * 2.2 + i) * 5,
+          y: y + h - u,
+          s: 0.6 + 0.4 * Math.min(1, u / 40),
+        };
+      },
+    });
+  }
+}
+
+// --- Maison ---
+// fenêtre à croisillons avec son ciel ; inside(box, x, y, w, h) y pose nuages, éclairs… (P({ into: box }))
+function fenetre(x, y, w, h, o = {}) {
+  const L = o.layer;
+  P({ layer: L, pts: rect(x, y, w, h, 5, 3), fill: "#fbf8f0", lift: 6, jmp: 0.4 });
+  const m = 24;
+  P({
+    layer: L,
+    pts: rect(x + m, y + m, w - 2 * m, h - 2 * m, 6, 2),
+    fill: o.sky || "#a8d5ee",
+    stock: "sugar",
+    lift: 2,
+    jmp: 0.4,
+  });
+  // ce qui est posé dans `box` (nuages, éclairs…) est masqué par le cadre de la fenêtre
+  const box = clipbox(x + m, y + m, w - 2 * m, h - 2 * m, L);
+  if (o.inside) o.inside(box, x + m, y + m, w - 2 * m, h - 2 * m);
+  P({
+    layer: L,
+    pts: rect(x + w / 2 - 8, y + m, 16, h - 2 * m, 7, 1),
+    fill: "#fbf8f0",
+    lift: 4,
+    jmp: 0.5,
+  });
+  P({
+    layer: L,
+    pts: rect(x + m, y + h / 2 - 8, w - 2 * m, 16, 8, 1),
+    fill: "#fbf8f0",
+    lift: 4,
+    jmp: 0.5,
+  });
+  // rebord
+  P({
+    layer: L,
+    pts: rect(x - 18, y + h - 6, w + 36, 26, 9, 2),
+    fill: "#efe6d2",
+    lift: 7,
+    jmp: 0.4,
+  });
+  return box;
+}
+// horloge murale : la trotteuse avance d'un cran par seconde
+function horloge(x, y, r, o = {}) {
+  const L = o.layer,
+    j = o.jmp ?? 0.8;
+  P({
+    layer: L,
+    pts: oval(x, y, r, r, 30),
+    smooth: true,
+    fill: o.fill || "#e4572e",
+    lift: 7,
+    jmp: j,
+  });
+  P({
+    layer: L,
+    pts: oval(x, y, r * 0.81, r * 0.81, 30),
+    smooth: true,
+    fill: "#fbf8f0",
+    lift: 2,
+    jmp: j,
+    over: (w, h) =>
+      Array.from(
+        { length: 12 },
+        (_, i) =>
+          `<rect x="${w / 2 - 3}" y="8" width="6" height="${i % 3 ? 10 : 18}" fill="${INK}" transform="rotate(${i * 30} ${w / 2} ${h / 2})"/>`,
+      ).join(""),
+  });
+  P({
+    layer: L,
+    pts: rect(x - 5.5, y - r * 0.42, 11, r * 0.48),
+    fill: INK,
+    lift: 4,
+    pivot: [x, y],
+    rot: o.hour ?? 60,
+    jmp: j,
+  });
+  P({
+    layer: L,
+    pts: rect(x - 4, y - r * 0.7, 8, r * 0.77),
+    fill: "#d9482f",
+    lift: 5,
+    pivot: [x, y],
+    jmp: j,
+    anim: (t) => ({ r: Math.floor(t) * 6 + 12 * wob(t, Math.floor(t), 7, 14) }),
+  });
+  brass(x, y, L, r * 0.085);
+}
+// verre d'eau avec paille ; `slosh(t, pose)` renvoie 0…4 (forme de rechange de la surface : 2 = à plat)
+function verre(x, y, w, h, slosh, o = {}) {
+  P({ layer: o.layer, pts: rect(x, y, w, h, 3, 2), fill: "#d6ecf7", alpha: 0.5, lift: 7 });
+  const top0 = y + h * 0.35;
+  for (let k = 0; k < 5; k++) {
+    const tilt = (k - 2) * 12,
+      top = [];
+    for (let i = 0; i <= 8; i++)
+      top.push([x + 6 + (i * (w - 12)) / 8, top0 + tilt * (1 - i / 4) + Math.sin(i * 1.3 + k) * 5]);
+    P({
+      layer: o.layer,
+      pts: top.concat([
+        [x + w - 6, y + h - 8],
+        [x + 6, y + h - 8],
+      ]),
+      fill: o.water || "#5fb0e0",
+      alpha: 0.82,
+      lift: 2,
+      show: (t, st) => slosh(t, st) === k,
+    });
+  }
+  bubbles(x + 20, top0 + 20, w - 40, h * 0.6, 4, {
+    layer: o.layer,
+    r: 6,
+    speed: 55,
+    fill: "#e8f6ff",
+  });
+  P({
+    layer: o.layer,
+    pts: rect(x + 20, y + 20, 22, h - 60, 5, 1),
+    fill: "#ffffff",
+    alpha: 0.55,
+    lift: 1,
+  });
+}
+
+// onomatopée en lettres découpées sur un éclat (« HIC ! », « BOUM ! »), posée par-dessus l'image à taille fixe
+function onomato(text, t0, x, y, o = {}) {
+  const size = o.size ?? 150,
+    dur = o.dur ?? 1.0,
+    k = o.k ?? 0;
+  burst(x + lettersW(text, size) / 2, y + size * 0.6, size * (o.halo ?? 1.9), {
+    layer: "fixed",
+    res: 1,
+    tin: t0 + 0.02,
+    tout: t0 + dur,
+    fill: o.fill || (k % 2 ? "#f2b134" : "#ffd84a"),
+    n: o.n ?? 14,
+    inner: o.inner,
+  });
+  return letters(text, x, y, {
+    layer: "fixed",
+    size,
+    tin: t0 + 0.05,
+    tout: t0 + dur,
+    to: o.to || [0, -90, 14],
+    dt: 0.034,
+    shift: k * 2,
+    seed: k * 40,
+    jmp: 0,
+    snd: false,
+    from: o.from || [0, -120, 30],
+  });
+}
+const hicWord = (t0, x, y, k = 0, size = 150) => onomato("HIC !", t0, x, y, { size, k });
+
+// compteur à chiffres découpés : value(t) → entier. Chaque chiffre est une forme de rechange sur sa petite carte.
+// o : w, h (taille d'une carte), gap, sep (espace en plus tous les 3 chiffres), pad (faux : pas de zéros devant),
+//     fill, ink, layer, g (tin, from… communs), lift
+function compteur(x, y, n, value, o = {}) {
+  const w = o.w ?? 72,
+    h = o.h ?? 110,
+    gap = o.gap ?? 8;
+  let cx = x;
+  for (let i = 0; i < n; i++) {
+    const pos = n - 1 - i; // rang du chiffre (0 = unités)
+    if (o.sep && i > 0 && pos % 3 === 2) cx += o.sep;
+    const x0 = cx;
+    for (let d = 0; d < 10; d++)
+      P({
+        ...(o.g || {}),
+        snd: false,
+        layer: o.layer,
+        pts: rect(x0, y, w, h, i * 3 + 1, 2),
+        fill: o.fill || "#fbf8f0",
+        lift: o.lift ?? 3,
+        jmp: o.jmp ?? 0.5,
+        flow: true,
+        show: (t) => {
+          const v = Math.max(0, Math.round(value(t)));
+          if (o.pad === false && pos > 0 && v < 10 ** pos) return false;
+          return Math.floor(v / 10 ** pos) % 10 === d;
+        },
+        over: (W, H) =>
+          `<text x="${W / 2}" y="${H / 2 + h * 0.28}" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="${h * 0.8}" fill="${o.ink || INK}">${d}</text>`,
+      });
+    cx += w + gap;
+  }
+  return cx - gap - x; // largeur totale
+}
+
+// Le générique court (2 à 3 s) : rayons qui tournent, logo « Kidi-science » en lettres découpées.
+// generique("G", début, fin) crée le décor ; le jingle est posé par l'épisode (src/sfx.json).
+function generique(id, t0, t1) {
+  const S = set(id, [
+    ["board", 1],
+    ["world", 1],
+  ]);
+  S.cam = camKeys([
+    [t0, { x: 960, y: 540, z: 1 }],
+    [t1, { x: 960, y: 540, z: 1.07 }, "lin"],
+  ]);
+  P({
+    layer: "board",
+    pts: rect(-200, -200, 2320, 1480),
+    fill: "#2f5bd3",
+    stock: "sugar",
+    lift: 0,
+    pad: 0,
+    jmp: 0,
+  });
+  for (let i = 0; i < 18; i++) {
+    const a0 = (i / 18) * TAU,
+      a1 = ((i + 0.5) / 18) * TAU;
+    P({
+      pts: [
+        [960, 540],
+        [960 + Math.cos(a0) * 1400, 540 + Math.sin(a0) * 1400],
+        [960 + Math.cos(a1) * 1400, 540 + Math.sin(a1) * 1400],
+      ],
+      fill: i % 2 ? "#f2b134" : "#e4572e",
+      lift: 4,
+      pivot: [960, 540],
+      pad: 10,
+      res: 1,
+      jmp: 0,
+      flow: true,
+      anim: (t) => ({ r: (t - t0) * 14 }),
+    });
+  }
+  P({
+    pts: blob(960, 540, 470, 250, 40, 3, 0.04),
+    torn: 1,
+    fill: "#f7f0dc",
+    lift: 9,
+    tin: t0 + 0.05,
+    from: [0, 0, -20],
+    snd: false,
+    jmp: 0,
+    extra: dots("p-grid", 0.5),
+    anim: (t) => ({ s: 1 + 0.03 * wob(t, t0 + 0.3, 3, 5) }),
+  });
+  letters("Kidi-science", 960 - lettersW("Kidi-science", 94) / 2, 480, {
+    size: 94,
+    tin: t0 + 0.16,
+    dt: 0.05,
+    from: [0, -140, 30],
+    shift: 1,
+    snd: "pop",
+    jmp: 0,
+    anim: (t, st, i) => ({ y: -10 * Math.max(0, wob(t, t0 + 1.1 + i * 0.06, 2.5, 6)) }),
+  });
+  return S;
+}
+// la pastille « Kidi-science » en bas à droite, pendant tout l'épisode (à partir de t0)
+const pastille = (t0) =>
+  label(1560, 975, "Kidi-science", {
+    tin: t0,
+    snd: false,
+    fs: 34,
+    rot: -2,
+    fill: "#2f5bd3",
+    ink: "#fff6e0",
+    solo: false,
+    to: null,
+  });
+
+// --- Dehors ---
+// maison vue de face ; (x, y) = milieu du bas du mur, o.s = échelle, o.night = couleurs de nuit (fenêtre allumée)
+function maison(x, y, o = {}) {
+  const s = o.s ?? 1,
+    L = o.layer,
+    n = o.night,
+    j = o.jmp ?? 0.5;
+  const q = (pts) => pts.map(([px, py]) => [x + px * s, y + py * s]);
+  const base = { layer: L, jmp: j };
+  P({ ...base, pts: q(rect(70, -356, 46, 110, 3, 2)), fill: n ? "#5d3440" : "#b3572c", stock: "kraft", lift: 4 });
+  P({
+    ...base,
+    pts: q(rect(-150, -222, 300, 222, 5, 3)),
+    fill: n ? "#8a8ca6" : "#f7efd8",
+    stock: "sugar",
+    lift: 6,
+  });
+  P({
+    ...base,
+    pts: q([
+      [-190, -212],
+      [0, -384],
+      [190, -212],
+    ]),
+    fill: n ? "#7a3b3b" : "#e4572e",
+    stock: "sugar",
+    lift: 8,
+    extra: (w, h) =>
+      Array.from(
+        { length: 6 },
+        (_, i) => `<rect x="0" y="${i * 34 * s + 20}" width="${w}" height="${5 * s}" fill="#000" opacity=".12"/>`,
+      ).join(""),
+  });
+  P({ ...base, pts: q(rect(-112, -124, 74, 124, 2, 2)), fill: n ? "#3a2d33" : "#2f6f8f", lift: 3 });
+  P({ ...base, pts: q(oval(-52, -62, 7, 7, 8)), smooth: true, fill: "#d4a640", lift: 1 });
+  // la fenêtre : un halo la nuit, puis la vitre et ses croisillons
+  if (n)
+    P({
+      ...base,
+      pts: q(oval(66, -128, 92, 86, 20)),
+      smooth: true,
+      fill: "#ffe9a0",
+      alpha: 0.18,
+      lift: 0,
+      flow: true,
+      anim: (t) => ({ s: 1 + 0.04 * Math.sin(t * 2.3) }),
+    });
+  P({ ...base, pts: q(rect(14, -180, 104, 104, 4, 2)), fill: "#fbf8f0", lift: 3 });
+  P({ ...base, pts: q(rect(24, -170, 84, 84, 5, 1)), fill: n ? "#ffd84a" : "#a8d5ee", stock: "sugar", lift: 1 });
+  P({ ...base, pts: q(rect(62, -170, 8, 84)), fill: "#fbf8f0", lift: 1 });
+  P({ ...base, pts: q(rect(24, -132, 84, 8)), fill: "#fbf8f0", lift: 1 });
+  return { win: [x + 66 * s, y - 128 * s], top: [x, y - 384 * s], chimney: [x + 93 * s, y - 356 * s] };
+}
+// arbre rond ; (x, y) = pied du tronc ; il se balance un peu dans le vent (o.wind)
+function arbre(x, y, o = {}) {
+  const s = o.s ?? 1,
+    n = o.night;
+  let g;
+  group(
+    {
+      pivot: [x, y],
+      flow: true,
+      anim: o.anim || ((t) => ({ r: (o.wind ?? 1) * 1.6 * Math.sin(t * 1.7 + x * 0.01) })),
+    },
+    (gg) => {
+      g = gg;
+      P({
+        layer: o.layer,
+        pts: rect(x - 20 * s, y - 170 * s, 40 * s, 170 * s, x, 3),
+        fill: n ? "#3a2d33" : "#8a5a3a",
+        stock: "kraft",
+        lift: 4,
+        jmp: o.jmp ?? 0.5,
+      });
+      P({
+        layer: o.layer,
+        pts: blob(x, y - 270 * s, 130 * s, 150 * s, 14, x, 0.08),
+        smooth: true,
+        fill: n ? "#1f4a45" : "#3a9d6e",
+        stock: "sugar",
+        torn: 2,
+        deckle: false,
+        lift: 7,
+        jmp: o.jmp ?? 0.5,
+      });
+      P({
+        layer: o.layer,
+        pts: blob(x - 30 * s, y - 300 * s, 70 * s, 80 * s, 10, x + 3, 0.1),
+        smooth: true,
+        fill: n ? "#2a5c55" : "#5db57f",
+        stock: "sugar",
+        lift: 3,
+        jmp: o.jmp ?? 0.5,
+      });
+    },
+  );
+  return g;
+}
+// éclair en zigzag de (x0, y0) à (x1, y1) : renvoie le contour d'un papier pointu vers le bas
+function eclairPts(x0, y0, x1, y1, o = {}) {
+  const n = o.n ?? 7,
+    w = o.w ?? 46,
+    seed = o.seed ?? 1,
+    zig = o.zig ?? 0.16;
+  const len = Math.hypot(x1 - x0, y1 - y0),
+    nx = -(y1 - y0) / len,
+    ny = (x1 - x0) / len;
+  const cl = [];
+  for (let i = 0; i <= n; i++) {
+    const u = i / n,
+      off = i === 0 || i === n ? 0 : (i % 2 ? 1 : -1) * len * zig * (0.5 + rnd(seed + i) * 0.6) * 0.5;
+    cl.push([lerp(x0, x1, u) + nx * off, lerp(y0, y1, u) + ny * off]);
+  }
+  const L = [],
+    R = [];
+  for (let i = 0; i <= n; i++) {
+    const ww = (w * (1 - (i / n) * 0.8)) / 2;
+    L.push([cl[i][0] - ww, cl[i][1] - (i % 2 ? ww * 0.5 : -ww * 0.5)]);
+    R.unshift([cl[i][0] + ww, cl[i][1] + (i % 2 ? ww * 0.5 : -ww * 0.5)]);
+  }
+  return { pts: L.concat(R), cl };
+}
+// éclat de lumière sur toute l'image (deux battements) à chaque instant de la liste
+const flash = (times, o = {}) =>
+  P({
+    layer: "fixed",
+    pts: rect(-20, -20, 1960, 1120),
+    fill: o.fill || "#fffbe0",
+    alpha: o.alpha ?? 0.7,
+    lift: 0,
+    pad: 0,
+    jmp: 0,
+    res: 0.25,
+    flow: true,
+    show: (t) => times.some((a) => (t >= a - 0.001 && t < a + 0.066) || (t >= a + 0.133 && t < a + 0.2)),
+  });
+// pastille de charge électrique : « + » (jaune) ou « − » (bleue) ; o : r, layer, tin, tout, anim, show…
+function charge(x, y, sign, o = {}) {
+  const r = o.r ?? 26,
+    plus = sign === "+";
+  return P({
+    from: [0, 0, plus ? 40 : -40],
+    snd: false,
+    ...o,
+    pts: oval(x, y, r, r, 18),
+    smooth: true,
+    fill: plus ? "#ffe14d" : "#2f5bd3",
+    stock: "sugar",
+    lift: o.lift ?? 5,
+    over: (w, h) =>
+      `<rect x="${w / 2 - r * 0.55}" y="${h / 2 - r * 0.12}" width="${r * 1.1}" height="${r * 0.24}" rx="3" fill="${plus ? INK : "#fff6e0"}"/>` +
+      (plus
+        ? `<rect x="${w / 2 - r * 0.12}" y="${h / 2 - r * 0.55}" width="${r * 0.24}" height="${r * 1.1}" rx="3" fill="${INK}"/>`
+        : ""),
+  });
+}
+
+      // ===== terrain.js =====
+/* eslint-disable no-unused-vars -- fragment assemblé par papier/scripts/build.mjs */
+// Le paysage de l'épisode, commun au décor de jour et au décor de nuit : collines, champ, étang, maison, arbre.
+// Le sol est à y = 640 ; 1 km de hauteur = 150 px (le nuage d'orage monte jusqu'à y = −900).
+const SOL = 640,
+  KM = 150;
+const PAL = {
+  jour: {
+    sky: "#bfe3f5",
+    far: "#9fd0ae",
+    mid: "#7dbd86",
+    field: "#e2d577",
+    stripe: "#cdbd55",
+    lake: "#5fb0e0",
+    path: "#e9d9a8",
+  },
+  nuit: {
+    sky: "#1b2340",
+    far: "#27405a",
+    mid: "#1f3a4a",
+    field: "#2c4a4f",
+    stripe: "#24403f",
+    lake: "#2a4a7a",
+    path: "#4a5a66",
+  },
+};
+function terrain(night, o = {}) {
+  const c = night ? PAL.nuit : PAL.jour;
+  // les collines du fond
+  P({
+    layer: "far",
+    pts: [
+      [-900, 700],
+      [-900, 560],
+      [-500, 470],
+      [-100, 540],
+      [300, 450],
+      [700, 530],
+      [1150, 440],
+      [1600, 520],
+      [2100, 450],
+      [2500, 530],
+      [2820, 480],
+      [2820, 700],
+    ],
+    smooth: true,
+    fill: c.far,
+    stock: "sugar",
+    torn: 2,
+    deckle: false,
+    lift: 5,
+    jmp: 0.15,
+  });
+  P({
+    layer: "far",
+    pts: [
+      [-900, 760],
+      [-900, 640],
+      [-400, 560],
+      [100, 620],
+      [600, 550],
+      [1000, 610],
+      [1500, 560],
+      [2000, 620],
+      [2820, 570],
+      [2820, 760],
+    ],
+    smooth: true,
+    fill: c.mid,
+    stock: "sugar",
+    torn: 1,
+    deckle: false,
+    lift: 6,
+    jmp: 0.2,
+  });
+  // le champ
+  P({
+    pts: band(-900, 2820, SOL, 1500, 11, 8, 110),
+    fill: c.field,
+    stock: "sugar",
+    torn: 1,
+    dw: 8,
+    deckle: !night,
+    lift: 8,
+    jmp: 0.2,
+    extra: (w, h) =>
+      Array.from(
+        { length: 14 },
+        (_, i) =>
+          `<path d="M0 ${40 + i * 34 + i * i * 1.6}q${w / 4} ${-10 - i} ${w / 2} 0t${w / 2} 0" stroke="${c.stripe}" stroke-width="${5 + i * 0.6}" fill="none"/>`,
+      ).join(""),
+  });
+  // l'étang
+  P({
+    pts: blob(520, 800, 330, 74, 22, 5, 0.06),
+    smooth: true,
+    fill: c.lake,
+    stock: "sugar",
+    lift: 2,
+    jmp: 0.3,
+    over: (w, h) =>
+      `<path d="M${w * 0.2} ${h * 0.4}h${w * 0.22}M${w * 0.5} ${h * 0.62}h${w * 0.3}" stroke="#ffffff" stroke-width="6" stroke-linecap="round" opacity=".55"/>`,
+  });
+  // les roseaux
+  [250, 290, 800, 836].forEach((x, i) =>
+    P({
+      pts: rect(x, 716 + (i % 2) * 10, 9, 84, i, 1),
+      fill: night ? "#1f4a45" : "#5a8f4e",
+      lift: 3,
+      pivot: [x + 4, 800],
+      flow: true,
+      jmp: 0.6,
+      anim: (t) => ({ r: (night ? 7 : 3) * Math.sin(t * (night ? 3.1 : 1.6) + i) }),
+    }),
+  );
+  // le chemin, la maison, l'arbre
+  P({
+    pts: [
+      [1420, 760],
+      [1500, 760],
+      [1700, 1120],
+      [1380, 1120],
+    ],
+    smooth: false,
+    fill: c.path,
+    stock: "kraft",
+    lift: 2,
+    jmp: 0.2,
+  });
+  const house = maison(1500, 762, { s: 1.05, night });
+  const tree = arbre(1120, 770, { s: 1.15, night, wind: night ? 2.6 : 1, anim: o.treeAnim });
+  // la barrière
+  for (let i = 0; i < 6; i++)
+    P({
+      pts: rect(1690 + i * 62, 700, 16, 84, i, 2),
+      fill: night ? "#6b6d85" : "#fbf8f0",
+      lift: 4,
+      jmp: 0.6,
+    });
+  P({ pts: rect(1680, 724, 360, 14, 3, 2), fill: night ? "#6b6d85" : "#fbf8f0", lift: 5, jmp: 0.6 });
+  return { house, tree };
+}
+
+      // ===== nuit.js =====
+/* eslint-disable no-unused-vars -- fragment assemblé par papier/scripts/build.mjs */
+// Décor N : la campagne sous l'orage, la nuit. Il ouvre l'épisode (l'éclair qui coupe l'écran), montre l'éclair
+// de près (scène e), le tonnerre (f) et referme l'épisode (on compte les secondes, puis le pop-corn).
+{
+  const S = set("N", [
+    ["board", 0.85],
+    ["far", 0.92],
+    ["world", 1],
+    ["rain", 1.05],
+    ["front", 1.12, 2.6],
+  ]);
+  const tF0 = 0.4, // l'éclair de l'accroche
+    tB0 = 0.85, // son tonnerre
+    A1 = cue("a-1", "Waouh"),
+    tDis = cue("a-1", "Dis"),
+    E0 = T("e"),
+    tPile = cue("e-1", "pile"),
+    tJ = cue("e-1", "jaillit"),
+    tEcl = cue("e-1", "éclair"),
+    tCinq = cue("e-2", "cinq"),
+    tSoleil = cue("e-2", "Soleil"),
+    tTrente = cue("e-2", "trente"),
+    tGros = cue("e-3", "gros"),
+    tPouce = cue("e-4", "pouce"),
+    tLong = cue("e-4", "long"),
+    F0 = T("f"),
+    tChauffe = cue("f-2", "chauffe"),
+    tGonfle = cue("f-2", "gonfle"),
+    tClaque = cue("f-2", "claque"),
+    tTonn = cue("f-2", "tonnerre"),
+    F3 = cue("f-3", "La") - 0.3, // on passe au schéma des distances
+    K0 = T("k"),
+    tUn = cue("k-1", "Un"),
+    tFk = tUn - 1.0, // l'éclair lointain : on compte à partir de lui
+    tBk = tFk + 6.0, // son tonnerre arrive six secondes plus tard
+    tSix = cue("k-2", "Six"),
+    tDeux = cue("k-2", "deux"),
+    tBravo = cue("k-3", "Bravo"),
+    tAbri = cue("k-3", "abri"),
+    Z0 = T("z"),
+    tPop = cue("z-1", "pop-corn"),
+    tEclate = cue("z-1", "éclate"),
+    tCa = cue("z-2", "Ça"),
+    tProch = cue("z-2", "prochaine"),
+    END = SCHED.total;
+  const tStrike = tJ + 0.2; // l'éclair touche le sol
+  S.jump = jumpAt([
+    [tB0, 1.1],
+    [tStrike, 0.5],
+    [tClaque, 0.9],
+    [tBk, 0.6],
+  ]);
+  flash([tF0, tStrike, tChauffe, tFk, tCa + 0.5], { alpha: 0.75 });
+  sfx(tF0, "eclair", 0.5);
+  sfx(tB0, "tonnerre-fort", 0.7);
+  sfx(tStrike - 0.2, "eclair", 0.5);
+  sfx(tStrike + 0.3, "tonnerre", 0.35);
+  sfx(tChauffe, "eclair", 0.4);
+  sfx(tClaque, "tonnerre-fort", 0.6);
+  sfx(tFk, "eclair", 0.3);
+  sfx(tBk, "tonnerre-fort", 0.5);
+  sfx(tCa + 0.7, "tonnerre", 0.3);
+  const near = (t, a, pre, post) => t > a - pre && t < a + post;
+  S.ones = (t) =>
+    near(t, tF0, 0.1, 0.7) ||
+    near(t, tStrike, 0.3, 0.6) ||
+    near(t, tChauffe, 0.1, 0.4) ||
+    near(t, tGonfle, 0.1, 1.2) ||
+    near(t, tFk, 0.1, 0.5) ||
+    near(t, tBk, 0.2, 0.5) ||
+    (t > tPop - 0.2 && t < END);
+  const WIDE = { x: 960, y: 540, z: 1.0 };
+  S.cam = camKeys([
+    [0, { x: 940, y: 520, z: 1.08 }],
+    [tF0, { x: 945, y: 525, z: 1.1 }, "lin"],
+    [tB0 + 0.2, { x: 960, y: 540, z: 1.0 }, "out"],
+    [tDis, { x: 990, y: 550, z: 1.05 }, "lin"],
+    [T("g"), { x: 1330, y: 610, z: 1.55 }],
+    // --- l'éclair, de près (scène e) ---
+    [E0, { x: 880, y: 440, z: 1.1 }, "hold"],
+    [tPile - 0.3, { x: 870, y: 420, z: 1.16 }, "lin"],
+    [tPile + 0.5, { x: 800, y: 330, z: 1.55 }],
+    [tJ - 0.2, { x: 800, y: 335, z: 1.6 }, "lin"],
+    [tStrike + 0.1, { x: 850, y: 470, z: 1.14 }, "out"],
+    [tCinq - 0.3, { x: 855, y: 475, z: 1.17 }, "lin"],
+    [tCinq + 0.5, { x: 700, y: 520, z: 1.3 }],
+    [tGros - 0.2, { x: 695, y: 520, z: 1.36 }, "lin"],
+    [tGros + 0.9, { x: 800, y: 480, z: 2.5 }],
+    [tLong - 0.3, { x: 802, y: 482, z: 2.6 }, "lin"],
+    [tLong + 0.6, { x: 900, y: 470, z: 1.12 }],
+    // --- le tonnerre (scène f) ---
+    [F0 + 0.3, { x: 920, y: 480, z: 1.1 }, "lin"],
+    [tChauffe - 0.3, { x: 900, y: 470, z: 1.16 }, "lin"],
+    [tChauffe + 0.4, { x: 800, y: 440, z: 1.7 }],
+    [tGonfle, { x: 800, y: 442, z: 1.76 }, "lin"],
+    [tClaque + 0.15, { x: 900, y: 500, z: 1.08 }, "out"],
+    [F3, { x: 940, y: 520, z: 1.14 }, "lin"],
+    // --- la fin : on compte les secondes ---
+    [K0, { x: 900, y: 520, z: 1.06 }, "hold"],
+    [tFk + 0.2, { x: 700, y: 480, z: 1.2 }, "out"],
+    [tBk - 0.6, { x: 1150, y: 560, z: 1.22 }, "lin"],
+    [tBk + 0.2, { x: 1100, y: 550, z: 1.12 }, "out"],
+    [tSix + 0.3, { x: 1000, y: 520, z: 1.06 }],
+    [tBravo, { x: 1000, y: 520, z: 1.1 }, "lin"],
+    [tAbri, { x: 1540, y: 640, z: 2.5 }],
+    [Z0 + 0.3, { x: 1545, y: 640, z: 2.6 }, "lin"],
+    [tPop, { x: 1520, y: 470, z: 1.75 }],
+    [tCa, { x: 1510, y: 460, z: 1.8 }, "lin"],
+    [tProch + 0.2, { x: 1180, y: 520, z: 1.14 }],
+    [END, { x: 1160, y: 520, z: 1.2 }, "lin"],
+  ]);
+  // --- le ciel d'orage ---
+  board("board", PAL.nuit.sky, "sugar");
+  // lueur de chaque éclair dans les nuages
+  const glowT = [tF0, tStrike, tChauffe, tFk];
+  [
+    [300, 60, 620, 260, "#2f3a54", 4],
+    [1000, 20, 700, 280, "#3d4a66", 9],
+    [1700, 80, 560, 240, "#2f3a54", 14],
+    [-300, 120, 500, 220, "#3d4a66", 19],
+    [2300, 100, 520, 230, "#3d4a66", 24],
+  ].forEach(([x, y, w, h, fill, seed], i) =>
+    P({
+      layer: "far",
+      pts: blob(x, y, w, h, 16, seed, 0.14),
+      smooth: true,
+      fill,
+      stock: "sugar",
+      torn: 2,
+      deckle: false,
+      lift: 6,
+      res: 1,
+      jmp: 0.2,
+      flow: true,
+      anim: (t) => ({ x: 16 * Math.sin(t * 0.21 + i * 2), y: 6 * Math.sin(t * 0.33 + i) }),
+    }),
+  );
+  [
+    [620, 190, 520, 170, "#4a5876", 31],
+    [1350, 210, 480, 150, "#566a8c", 37],
+    [60, 230, 420, 140, "#4a5876", 43],
+    [1960, 220, 420, 150, "#4a5876", 47],
+  ].forEach(([x, y, w, h, fill, seed], i) =>
+    P({
+      pts: blob(x, y, w, h, 14, seed, 0.16),
+      smooth: true,
+      fill,
+      stock: "sugar",
+      torn: 1,
+      deckle: false,
+      lift: 9,
+      res: 1,
+      jmp: 0.3,
+      flow: true,
+      anim: (t) => ({ x: 22 * Math.sin(t * 0.27 + i * 1.7), y: 8 * Math.sin(t * 0.4 + i) }),
+    }),
+  );
+  const land = terrain(true);
+  // le chat à la fenêtre (on le voit de près à la fin)
+  const [wx, wy] = land.house.win;
+  P({ pts: oval(wx + 4, wy + 26, 17, 20, 12), smooth: true, fill: "#2b2b2b", lift: 0, jmp: 0.5 });
+  P({ pts: oval(wx + 4, wy + 2, 12, 11, 12), smooth: true, fill: "#2b2b2b", lift: 0, jmp: 0.5 });
+  for (const d of [-1, 1])
+    P({
+      pts: [
+        [wx + 4 + d * 11, wy - 2],
+        [wx + 4 + d * 9, wy - 16],
+        [wx + 4 + d * 2, wy - 6],
+      ],
+      fill: "#2b2b2b",
+      lift: 0,
+      jmp: 0.5,
+    });
+  P({
+    pts: strip(
+      curve(
+        [
+          [wx + 18, wy + 40],
+          [wx + 34, wy + 36],
+          [wx + 36, wy + 18],
+        ],
+        5,
+      ),
+      6,
+    ),
+    fill: "#2b2b2b",
+    lift: 0,
+    jmp: 0.5,
+    pivot: [wx + 18, wy + 40],
+    flow: true,
+    anim: (t) => ({ r: 16 * Math.sin(t * 2.2) }),
+  });
+  // la fumée de la cheminée, couchée par le vent
+  const [chx, chy] = land.house.chimney;
+  [0, 1, 2].forEach((k) =>
+    P({
+      pts: strip(
+        curve(
+          [
+            [chx, chy - 6],
+            [chx + 30 + k * 8, chy - 50],
+            [chx + 90 + k * 14, chy - 76],
+            [chx + 170, chy - 84 - k * 10],
+          ],
+          6,
+        ),
+        26,
+        8,
+      ),
+      smooth: true,
+      fill: "#c9cfe0",
+      alpha: 0.5,
+      lift: 2,
+      jmp: 0.3,
+      show: (t, st) => Math.floor(st / 4) % 3 === k && t < tPop - 0.3,
+    }),
+  );
+  // --- la pluie ---
+  for (let i = 0; i < 46; i++)
+    P({
+      layer: "rain",
+      pts: rect(0, 0, 5, 70 + (i % 3) * 20, i, 1),
+      fill: "#c9d6f0",
+      alpha: 0.5,
+      lift: 0,
+      rot: 14,
+      res: 1,
+      jmp: 0,
+      flow: true,
+      anim: (t) => {
+        const sp = 1500 + (i % 5) * 160,
+          u = (((t * sp + rnd(i) * 1500) % 1500) + 1500) % 1500;
+        return { x: -300 + ((i * 53.7) % 2500) - u * 0.25, y: -260 + u };
+      },
+    });
+  // --- les charges : « moins » sous le nuage, « plus » au sol (scène e) ---
+  const tCh = tPile - 1.4;
+  const shake = (t) => (t > tPile - 0.2 && t < tStrike ? 3 * Math.sin(t * 60) : 0);
+  [
+    [520, 300],
+    [650, 330],
+    [780, 310],
+    [910, 335],
+    [1040, 305],
+    [600, 262],
+    [840, 268],
+    [980, 262],
+  ].forEach(([x, y], i) =>
+    charge(x, y, "-", {
+      r: 24,
+      tin: tCh + i * 0.18,
+      tout: tLong + 1.2,
+      to: [0, -60, 0],
+      snd: i % 2 ? false : "tic",
+      jmp: 0.4,
+      flow: true,
+      anim: (t) => ({ x: shake(t + i), y: 4 * Math.sin(t * 2 + i) }),
+    }),
+  );
+  [620, 760, 900, 1020].forEach((x, i) =>
+    charge(x, 670 + (i % 2) * 22, "+", {
+      r: 22,
+      tin: tPile + 0.3 + i * 0.16,
+      tout: tLong + 1.2,
+      to: [0, 40, 0],
+      jmp: 0.4,
+      flow: true,
+      anim: (t) => ({ y: -shake(t + i) }),
+    }),
+  );
+  // --- l'éclair : il descend par à-coups, touche le sol, puis reste « en photo » pour qu'on l'observe ---
+  const B = eclairPts(770, 300, 810, 652, { n: 6, w: 44, seed: 5, zig: 0.34 });
+  const boltOn = (t) =>
+    (t >= tStrike && t < F0 - 0.3) || (t >= tChauffe && t < tClaque + 0.5) || near(t, tStrike, 0.2, 0);
+  for (let i = 0; i < 6; i++) {
+    // les étapes de la descente
+    const seg = [B.pts[i], B.pts[i + 1], B.pts[B.pts.length - 2 - i], B.pts[B.pts.length - 1 - i]];
+    P({
+      pts: seg,
+      fill: "#fff7c0",
+      lift: 3,
+      jmp: 0,
+      flow: true,
+      show: (t) => t >= tStrike - 0.2 + i * 0.033 && t < tStrike,
+    });
+  }
+  P({
+    pts: B.pts,
+    fill: "#ffe14d",
+    stock: "sugar",
+    lift: 10,
+    jmp: 0,
+    flow: true,
+    show: boltOn,
+    anim: (t) => ({
+      sx: t < tStrike + 0.4 && t >= tStrike ? [1.5, 1, 1.3, 1][Math.floor((t - tStrike) * 15) % 4] : 1,
+    }),
+  });
+  P({
+    pts: eclairPts(770, 300, 810, 652, { n: 6, w: 16, seed: 5, zig: 0.34 }).pts,
+    fill: "#fffdf0",
+    lift: 0,
+    jmp: 0,
+    flow: true,
+    show: boltOn,
+  });
+  // l'impact au sol
+  P({
+    pts: starPts(810, 652, 90, 40, 9, 0.2),
+    fill: "#fff7c0",
+    lift: 6,
+    jmp: 0,
+    flow: true,
+    show: (t) => near(t, tStrike, 0, 0.35) || near(t, tChauffe, 0, 0.35),
+    anim: (t) => ({ s: 0.6 + 2 * ((t - (t >= tChauffe ? tChauffe : tStrike)) % 1), r: t * 200 }),
+  });
+  // l'air chauffé autour de l'éclair : il gonfle d'un coup (scène f)
+  P({
+    pts: blob(790, 476, 60, 200, 16, 3, 0.08),
+    smooth: true,
+    fill: "#ff8a1f",
+    alpha: 0.55,
+    lift: 0,
+    jmp: 0,
+    flow: true,
+    pivot: [790, 476],
+    show: (t) => t >= tChauffe + 0.1 && t < tClaque + 0.2,
+    anim: (t) => {
+      const u = EASES.in(lin(t, tGonfle - 0.1, tClaque));
+      return { sx: 1 + 5 * u, sy: 1 + 0.9 * u };
+    },
+  });
+  // les ondes du claquement
+  [0, 1, 2].forEach((k) =>
+    P({
+      pts: oval(790, 476, 150, 190, 30),
+      fill: "none",
+      lift: 0,
+      jmp: 0,
+      flow: true,
+      pivot: [790, 476],
+      over: (w, h) =>
+        `<ellipse cx="${w / 2}" cy="${h / 2}" rx="${w / 2 - 8}" ry="${h / 2 - 8}" fill="none" stroke="#e8f0ff" stroke-width="10" opacity=".8"/>`,
+      anim: (t) => {
+        const u = lin(t, tClaque + k * 0.12, tClaque + k * 0.12 + 0.9);
+        return u <= 0 || u >= 1 ? { o: 0 } : { s: 0.8 + 4.5 * u };
+      },
+    }),
+  );
+  // --- la fiche des températures : le Soleil et l'éclair ---
+  {
+    const g = { tin: tCinq - 0.2, tout: tGros - 0.05, from: [0, -520, -10], to: [-520, 0, -30], jmp: 0.4 };
+    const X = 150,
+      Y = 250,
+      base = Y + 430;
+    group({ pivot: [X + 220, Y], anim: (t) => ({ r: -3 + 5 * wob(t, tCinq + 0.05, 2.4, 3) }) }, () => {
+      P({ ...g, snd: "whoosh", pts: rect(X, Y, 440, 560, 3, 4), fill: "#fdf6d8", lift: 20 });
+      P({ ...g, snd: false, pts: rect(X + 30, base, 380, 8), fill: INK, lift: 0 });
+      // le Soleil : 5 500 degrés
+      P({ ...g, snd: false, pts: starPts(X + 120, Y + 70, 44, 30, 10, 0), fill: "#ff8a1f", lift: 3 });
+      P({ ...g, snd: false, pts: oval(X + 120, Y + 70, 26, 26, 16), smooth: true, fill: "#ffd23f", lift: 2 });
+      P({
+        ...g,
+        snd: false,
+        pts: rect(X + 80, base - 62, 80, 62),
+        fill: "#ff8a1f",
+        stock: "sugar",
+        lift: 3,
+        pivot: [X + 120, base],
+        flow: true,
+        anim: (t) => ({ sy: Math.max(0.02, EASES.out(lin(t, tSoleil - 0.2, tSoleil + 0.3))) }),
+      });
+      // l'éclair : 30 000 degrés
+      P({
+        ...g,
+        snd: false,
+        pts: eclairPts(X + 330, Y + 26, X + 318, Y + 112, { n: 3, w: 34, seed: 2, zig: 0.5 }).pts,
+        fill: "#ffe14d",
+        lift: 3,
+      });
+      P({
+        ...g,
+        snd: false,
+        pts: rect(X + 280, base - 338, 80, 338),
+        fill: "#ffe14d",
+        stock: "sugar",
+        lift: 3,
+        pivot: [X + 320, base],
+        flow: true,
+        anim: (t) => ({ sy: Math.max(0.01, EASES.out(lin(t, tTrente - 0.1, tTrente + 0.6))) }),
+      });
+      P({
+        ...g,
+        snd: false,
+        pts: rect(X + 20, base + 20, 400, 80, 2, 1),
+        fill: "#fdf6d8",
+        lift: 0,
+        res: 2,
+        over: (w, h) =>
+          `<text x="${100}" y="${h / 2 + 14}" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="38" fill="#c4662a">5 500 °C</text><text x="${300}" y="${h / 2 + 14}" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="38" fill="${INK}">30 000 °C</text>`,
+      });
+      tapeG(X + 150, Y - 18, 3, g);
+    });
+  }
+  // --- le pouce, pour mesurer la largeur de l'éclair ---
+  group(
+    {
+      pivot: [1010, 470],
+      flow: true,
+      anim: (t) => {
+        const u = EASES.out(lin(t, tPouce - 0.5, tPouce - 0.1)),
+          v = EASES.in(lin(t, tLong - 0.2, tLong + 0.2));
+        if (t < tPouce - 0.5 || v >= 1) return { o: 0 };
+        return { x: 320 * (1 - u) + 420 * v, y: 3 * Math.sin(t * 5), r: -4 * (1 - u) };
+      },
+    },
+    () => {
+      P({ pts: rrect(852, 446, 330, 52, 26), fill: "#f3c9a0", stock: "sugar", lift: 8, jmp: 0 });
+      P({ pts: rrect(858, 452, 52, 40, 16), fill: "#fbe3cc", lift: 1, jmp: 0 });
+      P({ pts: rect(990, 450, 5, 44), fill: "#dba87e", lift: 0, jmp: 0 });
+      P({ pts: rect(1002, 450, 5, 44), fill: "#dba87e", lift: 0, jmp: 0 });
+    },
+  );
+  // --- la fin : l'éclair lointain, les ondes du tonnerre qui avancent, les secondes qu'on compte ---
+  const FAR = [250, 430];
+  P({
+    layer: "far",
+    pts: eclairPts(FAR[0], 250, FAR[0] + 20, FAR[1] + 40, { n: 5, w: 22, seed: 8, zig: 0.4 }).pts,
+    fill: "#fff7c0",
+    lift: 2,
+    jmp: 0,
+    flow: true,
+    show: (t) => near(t, tFk, 0, 0.3) && Math.floor((t - tFk) * 30) % 3 !== 2,
+  });
+  [0, 1, 2].forEach((k) =>
+    P({
+      pts: strip(
+        curve(
+          [
+            [0, -150],
+            [70, -80],
+            [92, 0],
+            [70, 80],
+            [0, 150],
+          ],
+          6,
+        ),
+        14,
+      ),
+      fill: "#e8f0ff",
+      alpha: 0.85,
+      lift: 6,
+      pivot: [0, 0],
+      jmp: 0,
+      flow: true,
+      anim: (t) => {
+        const u = lin(t, tFk + 0.15, tBk + 0.05);
+        if (u <= 0 || u >= 1) return { o: 0 };
+        return { x: lerp(FAR[0] + 40, 1330, u) - k * 46, y: lerp(470, 600, u), s: 0.5 + 0.7 * u };
+      },
+    }),
+  );
+  "123456".split("").forEach((ch, i) =>
+    letters(ch, 1180 + i * 96, 160 + (i % 2) * 24, {
+      size: 104,
+      n0: i + 1,
+      tin: tUn + i - 0.05,
+      tout: tSix - 0.2 + i * 0.03,
+      to: [0, -120, 20],
+      jmp: 0.5,
+      snd: false,
+      from: [0, 50, i % 2 ? 12 : -12],
+    }),
+  );
+  onomato("BOUM !", tBk, 1150, 330, { size: 120, k: 2, dur: 0.9 });
+  // la fiche du calcul : 6 ÷ 3 = 2 km
+  group({ pivot: [700, 200], anim: (t) => ({ r: -2 + 5 * wob(t, tSix + 0.1, 2.4, 3) + 3 * wob(t, tDeux, 4, 5) }) }, () => {
+    const g = { tin: tSix - 0.1, tout: tAbri - 0.4, from: [0, -520, 8], to: [-900, 0, -20], jmp: 0.4 };
+    P({ ...g, snd: "whoosh", pts: rect(330, 190, 760, 250, 5, 4), fill: "#fdf6d8", lift: 20, extra: dots("p-grid", 0.5) });
+    P({
+      ...g,
+      snd: false,
+      pts: rect(350, 220, 470, 190, 1, 1),
+      fill: "none",
+      lift: 0,
+      res: 2,
+      over: (w, h) =>
+        `<text x="${w / 2}" y="${h / 2 + 46}" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="130" fill="${INK}">6 ÷ 3 =</text>`,
+    });
+    P({
+      ...g,
+      tin: tDeux - 0.05,
+      from: [0, -60, 14],
+      snd: "pop",
+      pts: rect(830, 236, 240, 160, 3, 3),
+      fill: "#e4572e",
+      stock: "sugar",
+      lift: 6,
+      res: 2,
+      over: (w, h) =>
+        `<text x="${w / 2}" y="${h / 2 + 38}" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="104" fill="#fff6e0">2 km</text>`,
+    });
+    tapeG(650, 172, -3, g);
+  });
+  // --- le pop-corn qui jaillit de la cheminée ---
+  for (let i = 0; i < 16; i++) {
+    const t0 = tPop - 0.1 + i * 0.16 + rnd(i) * 0.1,
+      vx = (rnd(i + 3) - 0.4) * 520,
+      vy = -620 - rnd(i + 5) * 380;
+    P({
+      pts: blob(0, 0, 20, 17, 7, i, 0.34),
+      smooth: true,
+      fill: i % 4 === 0 ? "#f6d86b" : "#fdf8e8",
+      stock: "sugar",
+      lift: 6,
+      pivot: [0, 0],
+      jmp: 0,
+      flow: true,
+      anim: (t) => {
+        const u = t - t0;
+        if (u < 0 || u > 1.6) return { o: 0 };
+        return { x: chx + vx * u, y: chy - 20 + vy * u + 900 * u * u, r: 400 * u * (i % 2 ? 1 : -1), s: 0.5 + Math.min(1, u * 6) * 0.7 };
+      },
+    });
+    if (i % 2 === 0) sfx(t0, "pop", 0.3);
+  }
+  sfx(tPop - 0.1, "popcorn", 0.4);
+  // devant, flou : des herbes couchées par le vent
+  for (let i = 0; i < 7; i++)
+    P({
+      layer: "front",
+      pts: [
+        [-60 + i * 330, 1130],
+        [-20 + i * 330, 930 - (i % 3) * 30],
+        [30 + i * 330, 1130],
+      ],
+      fill: "#16302f",
+      lift: 10,
+      pivot: [-15 + i * 330, 1130],
+      jmp: 0.3,
+      flow: true,
+      anim: (t) => ({ r: 10 + 9 * Math.sin(t * 2.6 + i) }),
+    });
+  // --- l'accroche : l'éclair qui coupe l'écran en deux, puis le « BOUM » ---
+  const HB = eclairPts(1010, -80, 880, 1170, { n: 9, w: 150, seed: 3, zig: 0.3 });
+  P({
+    layer: "fixed",
+    pts: HB.pts,
+    fill: "#fffdf0",
+    lift: 14,
+    jmp: 0,
+    flow: true,
+    res: 1,
+    show: (t) => t >= tF0 + 0.033 && t < tB0 + 0.1,
+    anim: (t) => ({ sx: [1, 1.25, 0.9, 1.1, 1][Math.min(4, Math.floor((t - tF0) * 30) % 5)], x: t > tB0 ? (t - tB0) * 900 : 0 }),
+  });
+  P({
+    layer: "fixed",
+    pts: eclairPts(1010, -80, 880, 1170, { n: 9, w: 60, seed: 3, zig: 0.3 }).pts,
+    fill: "#ffe14d",
+    lift: 0,
+    jmp: 0,
+    flow: true,
+    res: 1,
+    show: (t) => t >= tF0 + 0.033 && t < tB0 + 0.1 && Math.floor((t - tF0) * 30) % 4 !== 3,
+  });
+  onomato("BOUM !", tB0, 960 - lettersW("BOUM !", 230) / 2, 380, {
+    size: 230,
+    dur: 1.0,
+    k: 1,
+    halo: 2.3,
+    fill: "#ffe14d",
+    n: 18,
+    inner: 0.7,
+    from: [0, 180, 24],
+    to: [0, 140, -12],
+  });
+  // --- étiquettes ---
+  label(1100, 800, "l'éclair !", { tin: tEcl, tout: tCinq - 0.4, fs: 64, fill: "#fff3a0" });
+  label(1110, 820, "30 000 degrés !", { tin: tTrente + 0.2, tout: tGros - 0.1, fs: 62, rot: 2 });
+  label(1100, 760, "large comme un pouce", { tin: tPouce, tout: tLong - 0.1, fs: 54 });
+  label(1050, 800, "plusieurs kilomètres de long", { tin: tLong + 0.3, tout: F0 - 0.1, fs: 52, rot: -3 });
+  label(1130, 810, "le tonnerre", { tin: tTonn, tout: F3 - 0.05, fs: 64, rot: 2 });
+  label(540, 900, "La prochaine fois : le pop-corn !", { tin: tProch + 0.4, fs: 58, rot: -1.5, from: [0, 90, -4] });
+}
+
+      // ===== jour.js =====
+/* eslint-disable no-unused-vars -- fragment assemblé par papier/scripts/build.mjs */
+// Décor J : la même campagne, un après-midi d'été. L'air chaud monte, un nuage naît, puis il grandit jusqu'à
+// dix kilomètres de haut (la caméra le suit, puis recule pour le comparer à l'Everest).
+{
+  const S = set("J", [
+    ["board", 0.85],
+    ["far", 0.92],
+    ["world", 1],
+    ["front", 1.12, 2.6],
+  ]);
+  const B0 = T("b"),
+    tChaleur = cue("b-1", "chaleur"),
+    tEau = cue("b-1", "l'eau"),
+    tAir = cue("b-1", "l'air"),
+    tSoleil = cue("b-2", "soleil"),
+    tSol = cue("b-2", "sol"),
+    tLeger = cue("b-2", "léger"),
+    tEnvole = cue("b-2", "s'envole"),
+    tMont = cue("b-3", "montgolfière"),
+    tFroid = cue("b-4", "froid"),
+    tVapeur = cue("b-4", "vapeur"),
+    tGoutt = cue("b-4", "gouttelettes"),
+    tNe = cue("b-4", "né"),
+    C0 = T("c"),
+    tPousse = cue("c-1", "pousse"),
+    tGrandit = cue("c-1", "grandit"),
+    tDix = cue("c-1", "dix"),
+    tEverest = cue("c-2", "Everest"),
+    tBien = cue("c-3", "Bien"),
+    tCumulo = cue("c-3", "cumulonimbus"),
+    tRoi = cue("c-3", "roi"),
+    tPlate = cue("c-4", "plate"),
+    CEND = scn("c").end;
+  const Y = (km) => SOL - km * KM; // hauteur (en km) → position dans l'image
+  const TOP = Y(10.6);
+  S.ones = (t) => (t > tNe - 0.2 && t < tNe + 0.6) || (t > tRoi - 0.3 && t < tRoi + 0.5);
+  S.jump = jumpAt([[tRoi, 0.4]]);
+  S.cam = camKeys([
+    [B0, { x: 960, y: 540, z: 1.0 }],
+    [tChaleur - 0.3, { x: 950, y: 530, z: 1.04 }, "lin"],
+    [tChaleur + 0.4, { x: 620, y: 360, z: 1.4 }],
+    [tEau - 0.3, { x: 615, y: 365, z: 1.44 }, "lin"],
+    [tEau + 0.4, { x: 640, y: 740, z: 1.5 }],
+    [tAir - 0.3, { x: 645, y: 735, z: 1.54 }, "lin"],
+    [tAir + 0.5, { x: 900, y: 520, z: 1.06 }],
+    [tSoleil, { x: 900, y: 515, z: 1.1 }, "lin"],
+    [tSol + 0.3, { x: 860, y: 620, z: 1.3 }],
+    [tLeger, { x: 860, y: 615, z: 1.34 }, "lin"],
+    [tEnvole + 0.8, { x: 900, y: 420, z: 1.12 }],
+    [tMont, { x: 960, y: 400, z: 1.14 }, "lin"],
+    [tFroid - 0.2, { x: 1000, y: 340, z: 1.16 }, "lin"],
+    [tFroid + 0.6, { x: 930, y: 250, z: 1.22 }],
+    [tVapeur, { x: 925, y: 250, z: 1.25 }, "lin"],
+    [tGoutt, { x: 900, y: 330, z: 1.7 }],
+    [tNe - 0.2, { x: 900, y: 335, z: 1.76 }, "lin"],
+    [tNe + 0.5, { x: 900, y: 380, z: 1.26 }, "out"],
+    [tPousse, { x: 900, y: 400, z: 1.22 }, "lin"],
+    [tGrandit, { x: 910, y: 300, z: 1.12 }],
+    [tDix + 0.5, { x: 940, y: TOP + 260, z: 1.0 }],
+    [tEverest - 0.4, { x: 940, y: TOP + 240, z: 1.04 }, "lin"],
+    [tEverest + 0.5, { x: 1160, y: -150, z: 0.62 }],
+    [tBien + 0.3, { x: 1150, y: -160, z: 0.64 }, "lin"],
+    [tCumulo + 0.3, { x: 1000, y: -260, z: 0.76 }],
+    [tRoi - 0.5, { x: 1000, y: -270, z: 0.78 }, "lin"],
+    [tRoi + 0.1, { x: 960, y: TOP + 40, z: 1.3 }],
+    [tPlate - 0.6, { x: 960, y: TOP + 50, z: 1.34 }, "lin"],
+    [tPlate, { x: 960, y: TOP + 80, z: 0.95 }],
+    [CEND, { x: 960, y: TOP + 90, z: 0.98 }, "lin"],
+  ]);
+  // --- le ciel : plus on monte, plus il est bleu foncé ---
+  P({
+    layer: "board",
+    pts: rect(-1100, -2500, 4120, 4000),
+    fill: PAL.jour.sky,
+    stock: "sugar",
+    lift: 0,
+    pad: 0,
+    jmp: 0,
+    res: 0.5,
+    extra: (w, h) =>
+      `<defs><linearGradient id="skyg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f79c4"/><stop offset="0.45" stop-color="#7db6e6"/><stop offset="0.8" stop-color="#cfeaf7"/></linearGradient></defs><rect width="${w}" height="${h}" fill="url(#skyg)"/>`,
+  });
+  // le soleil et ses rayons
+  group(
+    { pivot: [330, 170], flow: true, anim: (t) => ({ r: (t - B0) * 6, s: 1 + 0.08 * wob(t, tChaleur, 2.5, 3) + 0.06 * wob(t, tSoleil, 2.5, 3) }) },
+    () => {
+      P({ layer: "far", pts: starPts(330, 170, 190, 120, 14, 0), fill: "#ffd23f", stock: "sugar", lift: 4, jmp: 0 });
+    },
+  );
+  P({ layer: "far", pts: oval(330, 170, 104, 104, 30), smooth: true, fill: "#ff8a1f", stock: "sugar", lift: 6, jmp: 0 });
+  // deux petits nuages de beau temps
+  cloud(1500, 150, 120, { layer: "far", seed: 4, drift: 9, wrap: 900, jmp: 0 });
+  cloud(-100, 300, 90, { layer: "far", seed: 14, drift: 6, wrap: 900, torn: 1, jmp: 0 });
+  // l'Everest, pour comparer : 8 849 m
+  const EV = [2100, Y(8.849)];
+  group(
+    {
+      pivot: [EV[0], 700],
+      anim: (t) => {
+        if (t < tEverest - 0.5) return { o: 0 };
+        const u = EASES.out(lin(t, tEverest - 0.5, tEverest + 0.3));
+        return { y: 1500 * (1 - u), sy: 1 + 0.03 * wob(t, tEverest + 0.3, 3, 4) };
+      },
+    },
+    () => {
+      P({
+        layer: "far",
+        pts: [
+          [EV[0] - 640, 720],
+          [EV[0] - 260, EV[1] + 560],
+          [EV[0] - 170, EV[1] + 620],
+          [EV[0], EV[1]],
+          [EV[0] + 200, EV[1] + 480],
+          [EV[0] + 300, EV[1] + 430],
+          [EV[0] + 700, 720],
+        ],
+        fill: "#9aa6b2",
+        stock: "sugar",
+        lift: 8,
+        res: 1,
+        jmp: 0,
+        extra: (w, h) =>
+          `<path d="M${w * 0.48} 0L${w * 0.2} ${h}L${w * 0.48} ${h}Z" fill="#7d8996" opacity=".7"/>`,
+      });
+      P({
+        layer: "far",
+        pts: [
+          [EV[0], EV[1]],
+          [EV[0] + 120, EV[1] + 290],
+          [EV[0] + 50, EV[1] + 250],
+          [EV[0] + 10, EV[1] + 330],
+          [EV[0] - 50, EV[1] + 240],
+          [EV[0] - 110, EV[1] + 300],
+        ],
+        fill: "#ffffff",
+        stock: "sugar",
+        lift: 3,
+        res: 1,
+        jmp: 0,
+      });
+    },
+  );
+  // --- la règle des altitudes ---
+  P({
+    pts: rect(170, TOP - 120, 130, SOL - TOP + 150, 3, 3),
+    fill: "#fdf6d8",
+    lift: 8,
+    res: 1.25,
+    jmp: 0,
+    tin: tGrandit - 0.6,
+    from: [-260, 0, -4],
+    snd: "whoosh",
+    over: (w, h) => {
+      let s = "";
+      for (let km = 0; km <= 10; km++) {
+        const y = h - 30 - km * KM;
+        s += `<rect x="0" y="${y - 3}" width="${km % 2 ? 34 : 54}" height="6" fill="${INK}"/>`;
+        if (km && km % 2 === 0)
+          s += `<text x="${w - 6}" y="${y + 13}" text-anchor="end" font-family="Fredoka" font-weight="700" font-size="${km === 10 ? 40 : 34}" fill="${km === 10 ? "#d9482f" : INK}">${km} km</text>`;
+      }
+      return s;
+    },
+  });
+  const land = terrain(false);
+  // --- les rayons du soleil qui chauffent le sol ---
+  for (let i = 0; i < 5; i++)
+    P({
+      pts: [
+        [400 + i * 24, 250 + i * 10],
+        [430 + i * 24, 240 + i * 10],
+        [640 + i * 200, 700],
+        [560 + i * 200, 700],
+      ],
+      fill: "#ffe98a",
+      alpha: 0.38,
+      lift: 0,
+      jmp: 0,
+      tin: tSoleil - 0.1 + i * 0.1,
+      tout: tEnvole + 0.6 + i * 0.05,
+      from: [-60, -120, 0],
+      to: [0, 0, 0],
+      snd: false,
+    });
+  // la chaleur qui tremble au-dessus du champ (trois formes de rechange)
+  [0, 1, 2].forEach((k) =>
+    [0, 1, 2, 3].forEach((i) =>
+      P({
+        pts: strip(
+          curve(
+            [
+              [620 + i * 210, 650],
+              [640 + i * 210 + (k - 1) * 14, 610],
+              [612 + i * 210 - (k - 1) * 12, 570],
+              [636 + i * 210, 530],
+            ],
+            6,
+          ),
+          12,
+          4,
+        ),
+        fill: "#ff8a1f",
+        alpha: 0.7,
+        lift: 0,
+        jmp: 0,
+        show: (t, st) => t > tSol - 0.2 && t < tFroid && Math.floor(st / 3) % 3 === k,
+      }),
+    ),
+  );
+  // --- les bulles d'air chaud et humide : orange près du sol, bleu clair quand il fait froid là-haut ---
+  const parcels = [
+    [560, 0, 54],
+    [760, 0.9, 62],
+    [980, 0.4, 50],
+    [660, 1.7, 46],
+    [880, 2.4, 58],
+    [1040, 1.2, 44],
+  ];
+  const rise = (i, t) => {
+    const [x, d] = parcels[i];
+    const u = (((t - tLeger - d) / 5.2) % 1) + (t - tLeger - d < 0 ? -1 : 0);
+    return u; // 0 = au sol, 1 = à la hauteur du nuage
+  };
+  parcels.forEach(([x, d, r], i) => {
+    const pos = (t) => {
+      const u = rise(i, t);
+      if (u < 0 || t > tGrandit + 3 + d) return null;
+      const y = lerp(700, 400, ease(u));
+      return { x: x + 40 * Math.sin(u * 5 + i) + (900 - x) * u * u * 0.8, y, u };
+    };
+    for (const warm of [true, false])
+      P({
+        pts: blob(0, 0, r, r * 0.9, 12, i * 3 + 1, 0.12),
+        smooth: true,
+        fill: warm ? "#ff8a1f" : "#8fd3ff",
+        alpha: 0.6,
+        lift: 3,
+        pivot: [0, 0],
+        jmp: 0,
+        flow: true,
+        anim: (t) => {
+          const q = pos(t);
+          if (!q) return { o: 0 };
+          const cold = lin(q.u, 0.55, 0.85);
+          return { x: q.x, y: q.y, s: 0.5 + 0.7 * Math.min(1, q.u * 4) - 0.25 * lin(q.u, 0.85, 1), a: warm ? 1 - cold : cold };
+        },
+      });
+    // les gouttes d'eau invisibles (la vapeur) emportées par l'air
+    for (let k = 0; k < 3; k++)
+      P({
+        pts: oval(0, 0, 8, 10, 8),
+        smooth: true,
+        fill: "#ffffff",
+        lift: 1,
+        pivot: [0, 0],
+        jmp: 0,
+        flow: true,
+        anim: (t) => {
+          const q = pos(t);
+          if (!q) return { o: 0 };
+          const a = k * 2.1 + t * 1.5 + i;
+          return { x: q.x + Math.cos(a) * r * 0.45, y: q.y + Math.sin(a) * r * 0.4, s: 0.8 + 0.8 * lin(q.u, 0.6, 1) };
+        },
+      });
+  });
+  // les flèches de l'air qui monte
+  for (let i = 0; i < 5; i++)
+    P({
+      pts: arrowPts(0, 40, 90, -90, 30),
+      fill: "#ff8a1f",
+      stock: "sugar",
+      lift: 5,
+      pivot: [0, 0],
+      jmp: 0,
+      flow: true,
+      anim: (t) => {
+        if (t < tAir - 0.1 || t > tDix + 1) return { o: 0 };
+        const u = ((((t - tAir) * 0.42 + i / 5) % 1) + 1) % 1;
+        return { x: 520 + i * 150 + (900 - (520 + i * 150)) * u * 0.6, y: lerp(690, 440, u), s: 0.7 + 0.4 * Math.sin(Math.PI * u), a: Math.sin(Math.PI * u) };
+      },
+    });
+  sfx(tAir, "souffle", 0.3);
+  // --- la montgolfière de Zoé ---
+  group(
+    {
+      pivot: [1260, 380],
+      flow: true,
+      anim: (t) => {
+        if (t < tMont - 0.7) return { o: 0 };
+        const u = (t - (tMont - 0.7)) / 9;
+        return { x: -60 * u, y: 420 - 900 * u, r: 4 * Math.sin(t * 1.4) };
+      },
+    },
+    () => {
+      for (const dx of [-34, 34]) P({ pts: rect(1260 + dx - 2, 430, 4, 90), fill: "#5a3a26", lift: 0, jmp: 0 });
+      P({ pts: rrect(1226, 510, 68, 50, 8), fill: "#b98a55", stock: "kraft", lift: 4, jmp: 0 });
+      P({
+        pts: [
+          [1260, 250],
+          [1340, 270],
+          [1380, 340],
+          [1350, 410],
+          [1290, 450],
+          [1230, 450],
+          [1170, 410],
+          [1140, 340],
+          [1180, 270],
+        ],
+        smooth: true,
+        fill: "#e4572e",
+        stock: "sugar",
+        lift: 7,
+        jmp: 0,
+        extra: (w, h) =>
+          `<rect x="${w * 0.2}" y="0" width="${w * 0.2}" height="${h}" fill="#f2b134"/><rect x="${w * 0.6}" y="0" width="${w * 0.2}" height="${h}" fill="#2f6f8f"/>`,
+      });
+    },
+  );
+  // --- le nuage naît : les gouttelettes se rassemblent, puis un petit cumulus apparaît ---
+  for (let i = 0; i < 14; i++)
+    P({
+      pts: oval(0, 0, 7, 7, 8),
+      smooth: true,
+      fill: "#ffffff",
+      lift: 1,
+      pivot: [0, 0],
+      jmp: 0,
+      flow: true,
+      anim: (t) => {
+        const u = lin(t, tGoutt - 0.5 + (i % 5) * 0.1, tNe);
+        if (u <= 0 || t > tNe + 0.1) return { o: 0 };
+        const a = i * 2.4,
+          rr = 200 * (1 - ease(u)) + 30;
+        return { x: 900 + Math.cos(a + u * 2) * rr * 1.3, y: 380 + Math.sin(a + u * 2) * rr * 0.6 };
+      },
+    });
+  // --- le cumulonimbus : des paquets de nuage qui s'empilent, du bas vers le haut ---
+  // [x, y, rx, ry, couleur, ordre d'arrivée]
+  const W = "#ffffff",
+    G1 = "#e3e9f4",
+    G2 = "#b8c4da",
+    G3 = "#8f9bb5";
+  const puffs = [
+    [900, 400, 150, 70, W, 0],
+    [780, 420, 130, 60, G1, 0.3],
+    [1040, 420, 140, 62, G1, 0.5],
+    [900, 440, 250, 44, G2, 1.4],
+    [880, 330, 170, 90, W, 1.2],
+    [1010, 250, 160, 100, G1, 1.7],
+    [860, 160, 180, 110, W, 2.2],
+    [1000, 50, 170, 110, G1, 2.7],
+    [880, -60, 190, 110, W, 3.2],
+    [1010, -170, 180, 110, G1, 3.7],
+    [880, -290, 200, 115, W, 4.2],
+    [1020, -400, 190, 110, G1, 4.7],
+    [890, -520, 210, 120, W, 5.2],
+    [1010, -640, 210, 115, G1, 5.7],
+    [900, -760, 240, 120, W, 6.2],
+    [980, TOP + 60, 300, 110, W, 6.8],
+  ];
+  const growT = (o) => (o < 1 ? tNe - 0.05 + o * 0.5 : lerp(tGrandit - 0.2, tDix + 0.3, (o - 1) / 5.8));
+  puffs.forEach(([x, y, rx, ry, fill, o], i) =>
+    P({
+      pts: blob(x, y, rx, ry, 14, i * 5 + 2, 0.16),
+      smooth: true,
+      fill,
+      stock: "sugar",
+      torn: i % 2 ? 1 : 2,
+      deckle: false,
+      lift: 6 + (i % 3) * 2,
+      jmp: 0.5,
+      tin: growT(o),
+      from: [0, 110, i % 2 ? 8 : -8],
+      snd: i % 3 === 0 ? "pop" : false,
+      flow: true,
+      pivot: [x, y + ry],
+      anim: (t) => ({ sx: 1 + 0.025 * Math.sin(t * 1.1 + i), sy: 1 + 0.035 * Math.sin(t * 0.9 + i * 2) }),
+    }),
+  );
+  // l'enclume : la tête toute plate, qui s'étale
+  for (const d of [-1, 1])
+    P({
+      pts: blob(960 + d * 330, TOP + 30, 380, 62, 16, d + 7, 0.12),
+      smooth: true,
+      fill: d < 0 ? W : G1,
+      stock: "sugar",
+      torn: 2,
+      deckle: false,
+      lift: 9,
+      jmp: 0.5,
+      flow: true,
+      pivot: [960, TOP + 30],
+      anim: (t) => {
+        const u = EASES.out(lin(t, tDix + 0.2, tDix + 1.2)),
+          v = EASES.out(lin(t, tPlate - 0.3, tPlate + 0.4));
+        if (u <= 0) return { o: 0 };
+        return { sx: 0.3 + 0.5 * u + 0.45 * v, x: -d * 150 * (1 - u) + d * 90 * v, sy: 1 + 0.03 * Math.sin(t * 1.2 + d) };
+      },
+    });
+  // la couronne du roi des nuages
+  group(
+    {
+      pivot: [960, TOP - 40],
+      anim: (t) => {
+        if (t < tRoi - 0.25) return { o: 0 };
+        const u = lin(t, tRoi - 0.25, tRoi);
+        return {
+          y: -700 * (1 - u) * (1 - u),
+          r: 8 * wob(t, tRoi, 3, 4) + 6 * wob(t, tPlate, 3, 4),
+          sy: 1 - 0.12 * Math.max(0, wob(t, tRoi, 5, 8)),
+        };
+      },
+    },
+    () => {
+      P({
+        pts: [
+          [860, TOP - 40],
+          [840, TOP - 170],
+          [900, TOP - 110],
+          [960, TOP - 200],
+          [1020, TOP - 110],
+          [1080, TOP - 170],
+          [1060, TOP - 40],
+        ],
+        fill: "#f2b134",
+        stock: "sugar",
+        lift: 10,
+        jmp: 0.6,
+      });
+      P({ pts: rect(858, TOP - 66, 204, 30, 2, 2), fill: "#d9482f", lift: 2, jmp: 0.6 });
+      for (const [dx, c] of [
+        [-60, "#2f6f8f"],
+        [0, "#fff6e0"],
+        [60, "#3a9d6e"],
+      ])
+        P({ pts: oval(960 + dx, TOP - 51, 11, 11, 10), smooth: true, fill: c, lift: 1, jmp: 0.6 });
+    },
+  );
+  sfx(tRoi, "chime", 0.35);
+  // un avion, tout petit, qui passe à dix kilomètres
+  group(
+    {
+      pivot: [0, 0],
+      flow: true,
+      anim: (t) => {
+        const u = lin(t, tEverest, CEND);
+        return u <= 0 ? { o: 0 } : { x: -500 + 1500 * u, y: Y(10.9) };
+      },
+    },
+    () => {
+      P({ layer: "far", pts: rrect(-60, -12, 130, 24, 12), fill: "#fbf8f0", lift: 3, jmp: 0 });
+      P({
+        layer: "far",
+        pts: [
+          [-10, 0],
+          [30, 0],
+          [-20, 44],
+          [-40, 44],
+        ],
+        fill: "#d9482f",
+        lift: 2,
+        jmp: 0,
+      });
+      P({
+        layer: "far",
+        pts: [
+          [-60, -10],
+          [-36, -10],
+          [-66, -44],
+          [-76, -44],
+        ],
+        fill: "#d9482f",
+        lift: 2,
+        jmp: 0,
+      });
+    },
+  );
+  // devant, flou : des herbes et des coquelicots
+  for (let i = 0; i < 8; i++)
+    P({
+      layer: "front",
+      pts: [
+        [-60 + i * 290, 1130],
+        [-30 + i * 290, 950 - (i % 3) * 30],
+        [20 + i * 290, 1130],
+      ],
+      fill: i % 3 === 1 ? "#e4572e" : "#4f9a5a",
+      lift: 10,
+      pivot: [-20 + i * 290, 1130],
+      jmp: 0,
+      flow: true,
+      anim: (t) => ({ r: 4 * Math.sin(t * 1.3 + i) }),
+    });
+  // --- étiquettes ---
+  label(1080, 790, "1. de la chaleur", { tin: tChaleur, tout: tEau - 0.3, fs: 58, fill: "#ffe9b8" });
+  label(1100, 250, "2. de l'eau", { tin: tEau, tout: tAir - 0.3, fs: 58, rot: 2, fill: "#d8efff" });
+  label(1000, 800, "3. de l'air qui monte", { tin: tAir + 0.05, tout: tSoleil - 0.2, fs: 56, rot: -3 });
+  label(1140, 760, "l'air chaud est léger", { tin: tLeger, tout: tMont - 0.1, fs: 52 });
+  label(1130, 790, "là-haut, il fait froid", { tin: tFroid, tout: tGoutt - 0.2, fs: 52, rot: 2, fill: "#d8efff" });
+  label(1150, 800, "un nuage est né !", { tin: tNe + 0.05, tout: tPousse + 0.3, fs: 58, rot: -2 });
+  label(1140, 180, "plus de 10 km de haut", { tin: tDix, tout: tEverest - 0.3, fs: 54, rot: 2 });
+  label(1040, 860, "l'Everest : 8 849 m", { tin: tEverest + 0.4, tout: tCumulo - 0.3, fs: 54, rot: -2 });
+  label(250, 860, "le cumulonimbus", { tin: tCumulo, tout: tPlate - 0.4, fs: 64, fill: "#fff3a0" });
+}
+
+      // ===== nuage.js =====
+/* eslint-disable no-unused-vars -- fragment assemblé par papier/scripts/build.mjs */
+// Décor I : l'intérieur du nuage d'orage, sur deux hauteurs d'écran. Les petits glaçons et les gros grêlons se cognent,
+// se chargent d'électricité, puis se séparent : les « plus » en haut, les « moins » en bas. Le nuage devient une pile.
+{
+  const S = set("I", [
+    ["board", 0.9],
+    ["back", 0.95],
+    ["world", 1],
+    ["front", 1.12, 3],
+  ]);
+  const D0 = T("d"),
+    tSecoue = cue("d-1", "secoue"),
+    tGlacons = cue("d-1", "glaçons"),
+    tGrelons = cue("d-1", "grêlons"),
+    tCognent = cue("d-1", "cognent"),
+    tFrottent = cue("d-1", "frottent"),
+    tBallon = cue("d-2", "ballon"),
+    tCheveux = cue("d-2", "cheveux"),
+    tPareil = cue("d-3", "Pareil"),
+    tElec = cue("d-3", "l'électricité"),
+    tMontent = cue("d-3", "montent"),
+    tPlus = cue("d-3", "plus"),
+    tBas = cue("d-3", "bas"),
+    tMoins = cue("d-3", "moins"),
+    D4 = cue("d-4", "Le"),
+    tPile = cue("d-4", "pile"),
+    DEND = scn("d").end;
+  const TOPY = -520,
+    BOTY = 640; // le haut (les « plus ») et le bas (les « moins ») du nuage
+  S.ones = (t) => (t > tCognent - 0.3 && t < tCognent + 0.5) || (t > tFrottent - 0.1 && t < tFrottent + 1);
+  S.jump = jumpAt([[tCognent, 0.35]]);
+  sfx(D0, "vent", 0.3);
+  sfx(tMontent, "vent", 0.25);
+  sfx(tCognent, "pop", 0.45);
+  sfx(tCognent + 0.03, "zap", 0.3);
+  sfx(tFrottent + 0.2, "zap", 0.22);
+  sfx(tFrottent + 0.6, "zap", 0.22);
+  sfx(tElec, "zap", 0.35);
+  S.cam = camKeys([
+    [D0, { x: 960, y: 540, z: 1.0 }],
+    [tGlacons, { x: 960, y: 530, z: 1.06 }, "lin"],
+    [tCognent - 0.6, { x: 960, y: 535, z: 1.2 }],
+    [tCognent - 0.05, { x: 965, y: 545, z: 1.75 }, "in"],
+    [tFrottent + 1.2, { x: 990, y: 550, z: 1.85 }, "lin"],
+    [tBallon - 0.5, { x: 560, y: 540, z: 1.3 }],
+    [tPareil, { x: 555, y: 540, z: 1.36 }, "lin"],
+    [tElec, { x: 960, y: 520, z: 1.05 }],
+    [tMontent, { x: 960, y: 500, z: 1.0 }, "lin"],
+    [tMontent + 1.5, { x: 960, y: TOPY + 60, z: 1.0 }],
+    [tBas - 0.6, { x: 960, y: TOPY + 40, z: 1.05 }, "lin"],
+    [tBas + 0.8, { x: 960, y: BOTY - 80, z: 1.0 }],
+    [D4, { x: 960, y: BOTY - 90, z: 1.05 }, "lin"],
+    [tPile - 0.1, { x: 1120, y: 60, z: 0.56 }],
+    [DEND, { x: 1130, y: 60, z: 0.6 }, "lin"],
+  ]);
+  // --- le fond : on est dans le nuage ---
+  P({
+    layer: "board",
+    pts: rect(-1300, -1900, 4520, 3900),
+    fill: "#3d4a66",
+    stock: "sugar",
+    lift: 0,
+    pad: 0,
+    jmp: 0,
+    res: 0.5,
+    extra: (w, h) =>
+      `<defs><linearGradient id="clg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6f84a6"/><stop offset="0.5" stop-color="#4a5876"/><stop offset="1" stop-color="#2c3650"/></linearGradient></defs><rect width="${w}" height="${h}" fill="url(#clg)"/>`,
+  });
+  // les parois cotonneuses du nuage
+  [
+    [-520, -700, 620, 420, "#8fa0bf", 3],
+    [-560, 100, 600, 460, "#7488aa", 8],
+    [-480, 900, 640, 420, "#5a6c8e", 13],
+    [2440, -760, 620, 420, "#8fa0bf", 18],
+    [2500, 60, 600, 460, "#7488aa", 23],
+    [2420, 900, 640, 420, "#5a6c8e", 28],
+    [960, -1500, 1500, 420, "#a9b8d2", 33],
+    [960, 1560, 1500, 400, "#4a5876", 38],
+  ].forEach(([x, y, rx, ry, fill, seed], i) =>
+    P({
+      layer: "back",
+      pts: blob(x, y, rx, ry, 16, seed, 0.14),
+      smooth: true,
+      fill,
+      stock: "sugar",
+      torn: 2,
+      deckle: false,
+      lift: 8,
+      res: 1,
+      jmp: 0.2,
+      flow: true,
+      anim: (t) => ({ x: 14 * Math.sin(t * 0.4 + i), y: 10 * Math.sin(t * 0.3 + i * 2) }),
+    }),
+  );
+  // le courant d'air qui monte, au milieu
+  for (let i = 0; i < 6; i++)
+    P({
+      layer: "back",
+      pts: arrowPts(0, 130, 260, -90, 90),
+      fill: "#dbe6f7",
+      alpha: 0.3,
+      lift: 0,
+      pivot: [0, 0],
+      jmp: 0,
+      flow: true,
+      anim: (t) => {
+        const u = ((((t - D0) * 0.16 + i / 6) % 1) + 1) % 1;
+        return { x: 760 + (i % 3) * 200, y: 1300 - u * 2700 };
+      },
+    });
+  // --- les petits glaçons (ils montent) et les gros grêlons (ils retombent) ---
+  const sepUp = (t) => E(t, tMontent - 0.2, tMontent + 1.6),
+    sepDn = (t) => E(t, tMontent + 0.4, tBas + 0.6);
+  const badgeT = (i) => tElec - 0.1 + (i % 9) * 0.07;
+  const flake = (r) => starPts(0, 0, r, r * 0.42, 6, 0.2);
+  for (let i = 0; i < 24; i++) {
+    const x0 = 180 + ((i * 197) % 1560),
+      r = 17 + (i % 4) * 4,
+      sp = 150 + (i % 5) * 34,
+      top = [TOPY - 330 + ((i * 137) % 560), 300 + ((i * 211) % 1320)];
+    group(
+      {
+        pivot: [0, 0],
+        flow: true,
+        anim: (t) => {
+          const y = 1050 - (((((t - D0) * sp + i * 173) % 2100) + 2100) % 2100),
+            x = x0 + 60 * Math.sin(t * 1.1 + i),
+            u = sepUp(t);
+          return {
+            x: lerp(x, top[1], u) + 10 * Math.sin(t * 2 + i),
+            y: lerp(y, top[0], u) + 8 * Math.cos(t * 1.7 + i),
+            r: t * (40 + i * 3),
+          };
+        },
+      },
+      () => {
+        P({ pts: flake(r), fill: i % 3 ? "#ffffff" : "#e6f0ff", stock: "sugar", lift: 4, pivot: [0, 0], jmp: 0 });
+      },
+    );
+    // sa charge « plus » (elle ne tourne pas avec lui)
+    charge(0, 0, "+", {
+      r: 15,
+      lift: 2,
+      pivot: [0, 0],
+      jmp: 0,
+      flow: true,
+      show: (t) => t > badgeT(i),
+      anim: (t) => {
+        const y = 1050 - (((((t - D0) * sp + i * 173) % 2100) + 2100) % 2100),
+          x = x0 + 60 * Math.sin(t * 1.1 + i),
+          u = sepUp(t);
+        return {
+          x: lerp(x, top[1], u) + 10 * Math.sin(t * 2 + i) + r * 0.7,
+          y: lerp(y, top[0], u) + 8 * Math.cos(t * 1.7 + i) - r * 0.7,
+          s: 1 + 0.5 * Math.max(0, wob(t, badgeT(i), 4, 7)),
+        };
+      },
+    });
+  }
+  for (let i = 0; i < 12; i++) {
+    const x0 = 240 + ((i * 331) % 1440),
+      r = 40 + (i % 3) * 9,
+      bot = [BOTY - 200 + ((i * 157) % 520), 280 + ((i * 289) % 1360)];
+    const pos = (t) => {
+      const y = -1000 + (((((t - D0) * 70 + i * 260) % 2100) + 2100) % 2100),
+        x = x0 + 40 * Math.sin(t * 0.8 + i * 2),
+        u = sepDn(t);
+      return [lerp(x, bot[1], u) + 8 * Math.sin(t * 1.3 + i), lerp(y, bot[0], u) + 10 * Math.sin(t * 1.1 + i * 3)];
+    };
+    P({
+      pts: blob(0, 0, r, r * 0.9, 10, i * 3 + 5, 0.14),
+      smooth: true,
+      fill: i % 2 ? "#c9d6ea" : "#b4c4de",
+      stock: "sugar",
+      lift: 6,
+      pivot: [0, 0],
+      jmp: 0,
+      flow: true,
+      over: (w, h) =>
+        `<circle cx="${w * 0.36}" cy="${h * 0.38}" r="${r * 0.2}" fill="#fff" opacity=".7"/><circle cx="${w * 0.62}" cy="${h * 0.62}" r="${r * 0.14}" fill="#8fa0bf" opacity=".7"/>`,
+      anim: (t) => {
+        const [x, y] = pos(t);
+        return { x, y, r: 20 * Math.sin(t * 0.7 + i) };
+      },
+    });
+    charge(0, 0, "-", {
+      r: 17,
+      lift: 2,
+      pivot: [0, 0],
+      jmp: 0,
+      flow: true,
+      show: (t) => t > badgeT(i + 4),
+      anim: (t) => {
+        const [x, y] = pos(t);
+        return { x: x + r * 0.5, y: y - r * 0.55, s: 1 + 0.5 * Math.max(0, wob(t, badgeT(i + 4), 4, 7)) };
+      },
+    });
+  }
+  // --- le choc vu de près : un glaçon et un grêlon se cognent, puis se frottent ---
+  const HIT = [960, 545];
+  const hero = (t) => {
+    // renvoie [glaçon, grêlon] : { x, y, sx, sy, r }
+    const a = tCognent,
+      f = tFrottent;
+    let c, g;
+    if (t < a) {
+      const u = EASES.in(lin(t, a - 1.3, a));
+      c = { x: lerp(430, HIT[0] - 62, u), y: lerp(980, HIT[1] + 34, u), r: 300 * u };
+      g = { x: lerp(1340, HIT[0] + 46, u), y: lerp(60, HIT[1] - 26, u), r: -60 * u };
+    } else if (t < f) {
+      const k = (t - a) * 30,
+        u = EASES.out(lin(t, a, a + 0.45));
+      c = { x: HIT[0] - 62 - 150 * u, y: HIT[1] + 34 + 20 * u, r: 300 - 200 * u, sx: k < 2 ? 0.75 : 1, sy: k < 2 ? 1.2 : 1 };
+      g = { x: HIT[0] + 46 + 60 * u, y: HIT[1] - 26 + 16 * u, r: -60 + 30 * u, sx: k < 2 ? 0.86 : 1, sy: k < 2 ? 1.12 : 1 };
+      const back = E(t, a + 0.6, f);
+      c.x = lerp(c.x, HIT[0] - 96, back);
+      c.y = lerp(c.y, HIT[1] + 40, back);
+      g.x = lerp(g.x, HIT[0] + 46, back);
+    } else {
+      // le glaçon frotte le grêlon en tournant autour, puis s'envole vers le haut
+      const u = lin(t, f, f + 0.9),
+        ang = (200 + 150 * ease(u)) * (Math.PI / 180),
+        away = EASES.in(lin(t, f + 1.3, f + 2.6));
+      c = {
+        x: HIT[0] + 46 + Math.cos(ang) * 150 - 120 * away,
+        y: HIT[1] - 26 - Math.sin(ang) * -124 - 900 * away,
+        r: 100 + 500 * u,
+      };
+      g = { x: HIT[0] + 46 + 30 * away, y: HIT[1] - 26 + 5 * Math.sin(t * 40) * (u < 1 ? 1 : 0) + 700 * away, r: -30 + 40 * away };
+    }
+    return [c, g];
+  };
+  const heroOn = (t) => t > tCognent - 1.3 && t < tFrottent + 2.6;
+  P({
+    pts: blob(0, 0, 84, 76, 12, 4, 0.12),
+    smooth: true,
+    fill: "#c9d6ea",
+    stock: "sugar",
+    lift: 9,
+    pivot: [0, 0],
+    jmp: 0,
+    flow: true,
+    show: heroOn,
+    over: (w, h) =>
+      `<circle cx="${w * 0.36}" cy="${h * 0.36}" r="17" fill="#fff" opacity=".7"/><circle cx="${w * 0.64}" cy="${h * 0.62}" r="12" fill="#8fa0bf" opacity=".7"/><circle cx="${w * 0.4}" cy="${h * 0.7}" r="8" fill="#8fa0bf" opacity=".5"/>`,
+    anim: (t) => hero(t)[1],
+  });
+  P({ pts: flake(46), fill: "#ffffff", stock: "sugar", lift: 10, pivot: [0, 0], jmp: 0, flow: true, show: heroOn, anim: (t) => hero(t)[0] });
+  charge(0, 0, "+", {
+    r: 22,
+    lift: 3,
+    pivot: [0, 0],
+    jmp: 0,
+    flow: true,
+    show: (t) => heroOn(t) && t > tCognent + 0.06,
+    anim: (t) => {
+      const c = hero(t)[0];
+      return { x: c.x + 30, y: c.y - 34, s: 1 + 0.6 * Math.max(0, wob(t, tCognent + 0.06, 4, 7)) };
+    },
+  });
+  charge(0, 0, "-", {
+    r: 26,
+    lift: 3,
+    pivot: [0, 0],
+    jmp: 0,
+    flow: true,
+    show: (t) => heroOn(t) && t > tCognent + 0.06,
+    anim: (t) => {
+      const g = hero(t)[1];
+      return { x: g.x + 44, y: g.y - 50, s: 1 + 0.6 * Math.max(0, wob(t, tCognent + 0.06, 4, 7)) };
+    },
+  });
+  // les étincelles du choc et du frottement
+  [tCognent, tFrottent + 0.2, tFrottent + 0.45, tFrottent + 0.7].forEach((a, i) =>
+    P({
+      pts: starPts(0, 0, i ? 40 : 76, i ? 16 : 30, 7, i),
+      fill: "#fff3a0",
+      stock: "sugar",
+      lift: 12,
+      pivot: [0, 0],
+      jmp: 0,
+      flow: true,
+      show: (t) => t >= a && t < a + 0.2,
+      anim: (t) => {
+        const [c, g] = hero(t);
+        return { x: (c.x + g.x) / 2, y: (c.y + g.y) / 2, s: 0.6 + 3 * (t - a), r: (t - a) * 300 };
+      },
+    }),
+  );
+  // --- la fiche du ballon frotté sur les cheveux ---
+  {
+    const g = { tin: tBallon - 0.6, tout: tPareil + 0.5, from: [0, -620, -10], to: [-640, 0, -30], jmp: 0.3 };
+    const X = 300,
+      Yc = 280;
+    const bx = (t) => X + 260 + 70 * Math.sin((t - tBallon) * 7) * (t < tPareil ? 1 : 0);
+    group({ pivot: [X + 260, Yc], anim: (t) => ({ r: -3 + 5 * wob(t, tBallon - 0.3, 2.4, 3) }) }, () => {
+      P({ ...g, snd: "whoosh", pts: rect(X, Yc, 520, 540, 3, 4), fill: "#fdf6d8", lift: 20 });
+      // le haut de la tête et les cheveux, qui se dressent vers le ballon
+      const cx = X + 260,
+        cy = Yc + 534;
+      const half = (rx, ry) => {
+        const pts = [];
+        for (let i = 0; i <= 16; i++) pts.push([cx - Math.cos((Math.PI * i) / 16) * rx, cy - Math.sin((Math.PI * i) / 16) * ry]);
+        return pts;
+      };
+      P({ ...g, snd: false, pts: half(192, 150), fill: "#5a3a26", stock: "sugar", lift: 3 });
+      P({ ...g, snd: false, pts: half(150, 86), fill: "#f3c9a0", stock: "sugar", lift: 1 });
+      for (let i = 0; i < 11; i++) {
+        const hx = cx - 150 + i * 30,
+          hy = cy - 140 * Math.sin(Math.acos((hx - cx) / 192)) + 14;
+        P({
+          ...g,
+          snd: false,
+          pts: [
+            [hx - 8, hy],
+            [hx + 8, hy],
+            [hx + 2, hy - 110 - (i % 3) * 14],
+            [hx - 2, hy - 110 - (i % 3) * 14],
+          ],
+          fill: "#5a3a26",
+          lift: 2,
+          pivot: [hx, hy],
+          flow: true,
+          anim: (t) => {
+            const on = E(t, tBallon - 0.1, tBallon + 0.5);
+            return { r: on * clamp((bx(t) - hx) * 0.16, -38, 38) + (1 - on) * (i - 5) * 9, sy: 0.7 + 0.35 * on };
+          },
+        });
+      }
+      // le ballon
+      group({ pivot: [X + 260, Yc + 200], flow: true, anim: (t) => ({ x: bx(t) - (X + 260), y: 6 * Math.sin(t * 9), r: 6 * Math.sin((t - tBallon) * 7) }) }, () => {
+        P({ ...g, snd: false, pts: oval(X + 260, Yc + 150, 104, 118, 30), smooth: true, fill: "#e4572e", stock: "sugar", lift: 8 });
+        P({ ...g, snd: false, pts: oval(X + 224, Yc + 106, 22, 32, 12), smooth: true, fill: "#ffffff", alpha: 0.5, lift: 0, rot: 24 });
+        P({
+          ...g,
+          snd: false,
+          pts: [
+            [X + 260, Yc + 262],
+            [X + 276, Yc + 288],
+            [X + 244, Yc + 288],
+          ],
+          fill: "#c9401f",
+          lift: 2,
+        });
+      });
+      tapeG(X + 190, Yc - 18, 3, g);
+    });
+  }
+  // --- la pile géante, pour comparer ---
+  group(
+    {
+      pivot: [2060, 60],
+      anim: (t) => {
+        if (t < tPile - 0.35) return { o: 0 };
+        const u = EASES.out(lin(t, tPile - 0.35, tPile + 0.1));
+        return { x: 900 * (1 - u), r: 4 * wob(t, tPile + 0.1, 2.6, 3.5) };
+      },
+    },
+    () => {
+      P({ pts: rrect(1960, -700, 200, 90, 30), fill: "#d4a640", stock: "sugar", lift: 10, jmp: 0 });
+      P({ pts: rrect(1830, -640, 460, 720, 60), fill: "#ffe14d", stock: "sugar", lift: 16, jmp: 0 });
+      P({ pts: rrect(1830, 40, 460, 760, 60), fill: "#2f5bd3", stock: "sugar", lift: 16, jmp: 0 });
+      P({ pts: rect(1830, 0, 460, 100, 2, 2), fill: "#2b2b2b", lift: 3, jmp: 0 });
+      charge(2060, -300, "+", { r: 130, lift: 6, jmp: 0 });
+      charge(2060, 440, "-", { r: 130, lift: 6, jmp: 0 });
+    },
+  );
+  sfx(tPile - 0.35, "whoosh", 0.35);
+  // devant, flou : des flocons tout près
+  for (let i = 0; i < 5; i++)
+    P({
+      layer: "front",
+      pts: flake(70 + i * 12),
+      fill: "#eef4ff",
+      lift: 10,
+      pivot: [0, 0],
+      jmp: 0,
+      flow: true,
+      anim: (t) => ({
+        x: 100 + i * 460 + 60 * Math.sin(t * 0.6 + i),
+        y: 1300 - (((((t - D0) * (120 + i * 30) + i * 500) % 2900) + 2900) % 2900),
+        r: t * 30 * (i % 2 ? 1 : -1),
+      }),
+    });
+  // --- étiquettes ---
+  label(1080, 800, "des glaçons et des grêlons", { tin: tGlacons, tout: tCognent - 0.5, fs: 52 });
+  label(1130, 810, "de l'électricité !", { tin: tElec, tout: tMontent - 0.1, fs: 60, fill: "#fff3a0" });
+  label(1090, 830, "en haut : les « plus »", { tin: tPlus - 0.2, tout: tBas - 0.4, fs: 56, rot: 2, fill: "#fff3a0" });
+  label(1090, 160, "en bas : les « moins »", { tin: tMoins - 0.2, tout: D4 - 0.1, fs: 56, rot: -3, fill: "#d8e4ff" });
+  label(200, 860, "une pile géante !", { tin: tPile + 0.25, tout: DEND - 0.05, fs: 64, rot: -2 });
+}
+
+      // ===== film.js =====
+/* eslint-disable no-unused-vars -- fragment assemblé par papier/scripts/build.mjs */
+// Le générique, puis le montage : quel décor à quel moment, et comment on y arrive.
+generique("G", T("g"), T("b"));
+pastille(T("b") + 0.5);
+const SHOTS = [
+  { set: "N", at: 0 },
+  { set: "G", at: T("g"), tr: "whip" },
+  { set: "J", at: T("b"), tr: "whip" },
+  { set: "I", at: T("d"), tr: "up" },
+  { set: "N", at: T("e"), tr: "down" },
+];
+
+      // ===== @run.js =====
+// Dessin image par image : on place chaque papier et son ombre selon le temps du film.
+// L'épisode fournit SHOTS = [{ set: "A", at: début, tr: "cut" | "whip" | "whipL" | "up" | "down" }, …] (dans l'ordre du temps).
+{
+  const WHIP = 0.17; // demi-durée d'un passage filé
+  const sets = document.getElementById("sets");
+  const POP = [1, 0.42, -0.08, 0];
+  const OUT = [0.1, 0.45, 1];
+  const DIRS = { whip: [1, 0], whipL: [-1, 0], up: [0, -1], down: [0, 1] };
+  let frameJump = 0;
+  const gval = (g, t, st) => {
+    if (g._t !== t) {
+      g._t = t;
+      g._v = (g.anim && g.anim(t, st)) || null;
+      g._s = g.show ? g.show(t, st) : true;
+    }
+    return g._v;
+  };
+  const placePiece = (p, S, tf, t2, ones) => {
+    const t = ones || p.flow ? tf : t2,
+      st = Math.floor(t * 15 + 1e-4);
+    let x = 0,
+      y = 0,
+      r = p.rot,
+      sx = 1,
+      sy = 1,
+      o = true,
+      l = p.lift,
+      op = 1;
+    if (p.tin != null) {
+      const k = Math.floor((t - p.tin) * 15 + 1e-4);
+      if (k < 0) o = false;
+      else {
+        const f = POP[k] ?? 0;
+        x += p.from[0] * f;
+        y += p.from[1] * f;
+        r += p.from[2] * f;
+        l += 36 * Math.max(0, f);
+      }
+    }
+    if (o && p.tout != null && t >= p.tout) {
+      const k = Math.floor((t - p.tout) * 15 + 1e-4);
+      if (!p.to || k >= OUT.length) o = false;
+      else {
+        const f = OUT[k];
+        x += p.to[0] * f;
+        y += p.to[1] * f;
+        r += p.to[2] * f;
+        l += 40 * f;
+      }
+    }
+    if (o && p.show && !p.show(t, st)) o = false;
+    if (o && p.anim) {
+      const a = p.anim(t, st);
+      if (a) {
+        x += a.x || 0;
+        y += a.y || 0;
+        r += a.r || 0;
+        sx *= (a.s ?? 1) * (a.sx ?? 1);
+        sy *= (a.s ?? 1) * (a.sy ?? 1);
+        l += a.lift || 0;
+        if (a.a != null) op *= a.a;
+        if (a.o === 0) o = false;
+      }
+    }
+    // les groupes : le papier suit le mouvement de l'objet auquel il appartient
+    let chain = "";
+    if (o && p.groups.length) {
+      let px = p.pw[0] + x,
+        py = p.pw[1] + y;
+      for (const g of p.groups) {
+        const a = gval(g, t, st);
+        if (!g._s || (a && a.o === 0)) {
+          o = false;
+          break;
+        }
+        if (!a) continue;
+        const gsx = (a.s ?? 1) * (a.sx ?? 1),
+          gsy = (a.s ?? 1) * (a.sy ?? 1),
+          rad = ((a.r || 0) * Math.PI) / 180,
+          c = Math.cos(rad),
+          s = Math.sin(rad),
+          dx = (px - g.pivot[0]) * gsx,
+          dy = (py - g.pivot[1]) * gsy;
+        px = g.pivot[0] + dx * c - dy * s + (a.x || 0);
+        py = g.pivot[1] + dx * s + dy * c + (a.y || 0);
+        l += a.lift || 0;
+        if (a.a != null) op *= a.a;
+        if (a.r || gsx !== 1 || gsy !== 1)
+          chain =
+            `rotate(${(a.r || 0).toFixed(2)}deg) scale(${gsx.toFixed(3)},${gsy.toFixed(3)}) ` +
+            chain;
+      }
+      x = px - p.pw[0];
+      y = py - p.pw[1];
+    }
+    if (!o) {
+      if (p.last !== "h") p.el.style.visibility = "hidden";
+      p.last = "h";
+      return;
+    }
+    if (frameJump && p.jmp) {
+      const j = frameJump * p.jmp;
+      y -= j * 24 * (0.6 + 0.8 * rnd(p.seed));
+      l += Math.max(0, j) * 26;
+      r += j * 5 * (rnd(p.seed + 3) - 0.5) * 2;
+    }
+    if (p.boil) {
+      // frémissement, seulement sur les rares petits papiers qui le demandent (jamais par défaut)
+      const b = Math.floor(st / 3);
+      x += (rnd(p.seed + b * 3.1) - 0.5) * 2 * p.boil;
+      y += (rnd(p.seed + b * 5.3 + 1) - 0.5) * 2 * p.boil;
+    }
+    const up = 1 + (l - p.lift) * 0.0016;
+    const tr = `translate(${f1(x)}px,${f1(y)}px) ${chain}rotate(${r.toFixed(2)}deg) scale(${(sx * up).toFixed(3)},${(sy * up).toFixed(3)})`;
+    if (p.last === "h" || p.last === "") p.el.style.visibility = "inherit";
+    // transparence animée (anim → { a: 0…1 }) : pour un fondu entre deux papiers
+    const ops = op >= 0.995 ? "" : op.toFixed(2);
+    if (p.opS !== ops) p.el.style.opacity = p.opS = ops;
+    if (p.last !== tr) p.el.style.transform = tr;
+    p.last = tr;
+    if (p.sh) {
+      const ll = Math.max(0, l);
+      const st2 = `translate(${f1(LIGHT[0] * ll * 0.8)}px,${f1(LIGHT[1] * ll * 0.8)}px)`,
+        op = clamp(0.6 - (ll - 6) * 0.011, 0.2, 0.6).toFixed(2),
+        bl = ll > 14 ? `blur(${((ll - 14) * 0.09).toFixed(1)}px)` : "none";
+      if (p.shT !== st2) p.sh.style.transform = p.shT = st2;
+      if (p.shO !== op) p.sh.style.opacity = p.shO = op;
+      if (p.shB !== bl) p.sh.style.filter = p.shB = bl;
+    }
+  };
+  const placeSet = (S, tf, t2, ones, dx, dy) => {
+    S.root.style.visibility = "visible";
+    S.root.style.transform = dx || dy ? `translate(${f1(dx)}px,${f1(dy)}px)` : "none";
+    const c = S.cam(tf);
+    frameJump = S.jump ? S.jump(tf) : 0;
+    // la secousse de caméra reste courte et douce : quelques pixels vers le haut, sans à-coups de côté
+    const ky = -7 * frameJump;
+    for (const n in S.layers) {
+      const { el, k } = S.layers[n],
+        z = 1 + (c.z - 1) * k,
+        fx = 960 + (c.x - 960) * k,
+        fy = 540 + (c.y - 540) * k;
+      el.style.transform = `translate(${(960 - z * fx).toFixed(2)}px,${(540 - z * fy + ky * k).toFixed(2)}px) scale(${z.toFixed(4)})`;
+    }
+    const on = ones || frameJump !== 0 || (S.ones ? !!S.ones(tf) : false);
+    for (const p of S.pieces) placePiece(p, S, tf, t2, on);
+    frameJump = 0;
+    return on;
+  };
+  let lastVisible = [];
+  const draw = (time) => {
+    const fr = Math.floor(time * 30 + 1e-4),
+      tf = fr / 30,
+      t2 = Math.floor(fr / 2) / 15;
+    let i = 0;
+    while (i + 1 < SHOTS.length && tf >= SHOTS[i + 1].at) i++;
+    const S = SETS[SHOTS[i].set];
+    const visible = [S];
+    let blur = 0,
+      on = false;
+    const nxt = SHOTS[i + 1],
+      dn = nxt && DIRS[nxt.tr],
+      dc = DIRS[SHOTS[i].tr];
+    if (dn && tf > nxt.at - WHIP) {
+      // passage filé vers le décor suivant
+      const u = E(tf, nxt.at - WHIP, nxt.at + WHIP),
+        S2 = SETS[nxt.set];
+      for (const q of lastVisible) if (q !== S && q !== S2) q.root.style.visibility = "hidden";
+      placeSet(S, tf, t2, true, -1920 * u * dn[0], -1080 * u * dn[1]);
+      if (S2 !== S) {
+        placeSet(S2, tf, t2, true, 1920 * (1 - u) * dn[0], 1080 * (1 - u) * dn[1]);
+        visible.push(S2);
+      }
+      blur = 9 * Math.sin(Math.PI * u);
+      on = true;
+    } else if (dc && i > 0 && tf < SHOTS[i].at + WHIP) {
+      const u = E(tf, SHOTS[i].at - WHIP, SHOTS[i].at + WHIP),
+        S0 = SETS[SHOTS[i - 1].set];
+      for (const q of lastVisible) if (q !== S && q !== S0) q.root.style.visibility = "hidden";
+      if (S0 !== S) {
+        placeSet(S0, tf, t2, true, -1920 * u * dc[0], -1080 * u * dc[1]);
+        visible.push(S0);
+      }
+      placeSet(S, tf, t2, true, 1920 * (1 - u) * dc[0], 1080 * (1 - u) * dc[1]);
+      blur = 9 * Math.sin(Math.PI * u);
+      on = true;
+    } else {
+      for (const q of lastVisible) if (q !== S) q.root.style.visibility = "hidden";
+      on = placeSet(S, tf, t2, false, 0, 0);
+    }
+    lastVisible = visible;
+    sets.style.filter = blur > 0.5 ? `blur(${blur.toFixed(1)}px)` : "none";
+    for (const p of FIXED.pieces) placePiece(p, FIXED, tf, t2, on);
+  };
+  for (const n in SETS) SETS[n].root.style.visibility = "hidden";
+  const tl = gsap.timeline({ paused: true });
+  const tick = { v: 0 };
+  tl.fromTo(
+    tick,
+    { v: 0 },
+    { v: 1, duration: SCHED.total, ease: "none", onUpdate: () => draw(tl.time()) },
+    0,
+  );
+  window.__timelines = window.__timelines || {};
+  window.__timelines["main"] = tl;
+  window.__draw = draw;
+  tl.seek(0);
+  draw(0);
+}
+    </script>
+  </body>
+</html>

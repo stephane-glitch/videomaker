@@ -367,8 +367,13 @@
       pivot: [SC[0], SC[1] + 200],
       anim: (t) => ({
         y: stomY(t),
-        sx: 1 + 0.05 * wob(t, tGonfle + 0.75, 3, 3.5) + 0.02 * wob(t, tMange + 0.5, 5, 6),
-        sy: 1 - 0.05 * wob(t, tGonfle + 0.75, 3, 3.5),
+        // il gargouille tout le temps, tout doucement
+        sx:
+          1 +
+          0.05 * wob(t, tGonfle + 0.75, 3, 3.5) +
+          0.02 * wob(t, tMange + 0.5, 5, 6) +
+          0.014 * Math.sin((t - D0) * 3.1),
+        sy: 1 - 0.05 * wob(t, tGonfle + 0.75, 3, 3.5) - 0.014 * Math.sin((t - D0) * 3.1),
       }),
     },
     () => {
@@ -451,13 +456,19 @@
             if (u <= 0) return { o: 0 };
             if (u < 1) {
               const [x, y] = along(EP, 0.1 + 0.9 * u * u);
-              return { x: lerp(x, land[0], u * u * u), y: lerp(y, land[1], u * u * u), r: 500 * u };
+              return {
+                x: lerp(x, land[0], u * u * u),
+                y: lerp(y, land[1], u * u * u),
+                r: 500 * u,
+                s: 1.6,
+              };
             }
             const b = a + 0.5;
             return {
               x: land[0],
               y: land[1] - 16 * lvl(t) + 14 * wob(t, b, 3, 5) + 5 * Math.sin(t * 2 + i),
               r: 500 + 20 * Math.sin(t * 1.3 + i),
+              s: 1.6,
             };
           },
         });

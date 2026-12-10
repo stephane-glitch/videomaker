@@ -44,7 +44,7 @@
   ];
   HB.forEach((h, i) => sfx(h - 0.04, "hic-zoe", i >= 5 && i <= 7 ? 0.16 : 0.22));
   S.ones = (t) =>
-    HB.some((h) => t > h - 0.1 && t < h + 0.35) || (t > tOpen - 0.05 && t < tOpen + 0.7);
+    HB.some((h) => t > h - 0.1 && t < h + 0.35) || (t > tOpen - 0.05 && t < tOpen + 0.85);
   const WC = [1100, 580];
   S.cam = camKeys([
     [E0, { x: 430, y: 330, z: 1.5 }],
@@ -536,7 +536,7 @@
           `<rect x="0" y="${i * 78 - 8}" width="${w}" height="34" fill="#2f6f8f" opacity=".9"/>`,
       ).join(""),
     anim: (t) => {
-      const u = EASES.in(lin(t, tOpen, tOpen + 0.55));
+      const u = EASES.in(lin(t, tOpen, tOpen + 0.7));
       return u >= 1
         ? { o: 0 }
         : {

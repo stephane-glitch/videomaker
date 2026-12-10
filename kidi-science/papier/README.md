@@ -1,0 +1,77 @@
+# Le moteur « papier découpé » de Kidi-science
+
+Outil commun à tous les épisodes en papier découpé (style maison depuis l'épisode 31).
+Il vient de l'essai `ep31-hoquet/essai`, corrigé le 10/12/2026 : **l'image ne tremble plus**.
+
+## Ce qui a changé par rapport à l'essai
+
+- Plus de flottement de toute l'image à chaque pose, plus de lampe qui vacille, grain fixe et plus doux.
+- Plus de frémissement des papiers (`boil` vaut 0 par défaut ; à ne donner qu'à de rares petits papiers).
+- La caméra est calculée à chaque image (30/s) : ses mouvements sont fluides. Les papiers changent de pose
+  « sur deux » (15 poses/s) et passent « sur un » pendant les actions rapides (`S.ones`, sauts, passages filés).
+- Les sauts du décor (`jumpAt`) ont une anticipation et un rebond, et la secousse de caméra est courte et douce.
+- Correction d'un défaut : deux petits points noirs étaient incrustés dans chaque image de papier.
+
+## Fichiers
+
+| Fichier                                  | Rôle                                                                                                                                    |
+| ---------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| `js/paper.js`                            | Le moteur : formes, `P()` (un papier), groupes, étiquettes, lettres découpées, caméra, sauts                                            |
+| `js/pieces.js`                           | **La bibliothèque de pièces**, qui s'enrichit à chaque épisode (fenêtre, horloge, nuage, verre, bulles, compteur, générique, pastille…) |
+| `js/run.js`                              | Le dessin image par image et les passages entre décors                                                                                  |
+| `tpl/index.tpl.html`                     | Le gabarit HTML : grains de papier, déchirures, motifs                                                                                  |
+| `scripts/build.mjs`                      | Assemble `index.html` (calendrier d'après les voix, pistes audio, scripts)                                                              |
+| `scripts/bake.cjs`                       | Fabrique une image PNG par papier (et son ombre) dans `assets/pieces/`                                                                  |
+| `scripts/autosfx.cjs`                    | Relève les bruitages demandés par les décors (`sfx()`, apparitions)                                                                     |
+| `scripts/vues.cjs`                       | Contrôle rapide : image à un instant, planche-contact, bande d'images à 10/s                                                            |
+| `scripts/rendu.cjs`                      | Rendu rapide en MP4 (environ 10 min par épisode, au lieu d'une heure avec le rendu officiel)                                            |
+| `scripts/vo.mjs`, `checkvo.py`, `sfx.sh` | Voix (ElevenLabs), vérification du texte prononcé, bruitages                                                                            |
+| `assets/fonts`, `assets/sfx`             | Polices et bruitages communs (copiés dans `assets/commun/` de l'épisode à l'assemblage)                                                 |
+
+## Fabriquer un épisode
+
+Tout se lance depuis `epNN-sujet/video/` (avec `export NODE_PATH=$(npm root -g)` pour Playwright).
+
+```bash
+P=../../papier/scripts
+NODE_USE_ENV_PROXY=1 node $P/vo.mjs          # voix de src/dialogue.json (une réplique par fichier)
+python3 -I $P/checkvo.py                      # ce qui est réellement prononcé
+bash $P/sfx.sh nom 1.5 "description"          # un bruitage propre à l'épisode (assets/sfx/)
+node $P/build.mjs && node $P/bake.cjs         # index.html + images des papiers
+node $P/autosfx.cjs && node $P/build.mjs      # bruitages relevés dans les décors
+node $P/vues.cjs planche 6                    # une image toutes les 6 s
+node $P/vues.cjs bande 12.4 14.4 10           # le mouvement, à 10 images/s
+node $P/vues.cjs at 3.2,18                    # images pleine taille
+npx hyperframes check                         # doit passer sans erreur
+node $P/rendu.cjs renders/kidi-science-epNN-sujet-v1.mp4   # MP4 1080p 30 i/s, x264 crf 20, son à −14 LUFS
+python3 -I ../../qa.py renders/….mp4 qa       # durée, niveau sonore, texte entendu
+```
+
+Fichiers de l'épisode : `src/dialogue.json`, `src/config.json` (titre, scènes, pauses, liste des scripts :
+`"@paper", "@pieces", …décors…, "film", "@run"`), `src/sfx.json` (fond sonore, jingle, bruits de passage),
+`src/chapitres.json` (chapitres YouTube), `src/js/*.js` (un fichier par décor, plus `film.js` : générique,
+pastille et liste `SHOTS` des plans).
+
+## Écrire un décor
+
+```js
+const S = set("A", [["board", 0.9], ["world", 1], ["front", 1.1, 2.4]]); // calques : nom, parallaxe, flou
+S.cam = camKeys([[0, { x: 960, y: 540, z: 1 }], [3, { x: 1100, y: 600, z: 1.5 }, "out"]]); // cadrages
+S.jump = jumpAt([t1, [t2, 0.5]]); // le décor sursaute
+S.ones = (t) => t > a && t < b; // action rapide : une pose par image
+P({ pts: rect(…), fill: "#e4572e", stock: "sugar", lift: 6, anim: (t) => ({ r: 5 * wob(t, t1) }) });
+group({ pivot: [x, y], anim: (t) => ({ y: … }) }, () => { P(…); P(…); }); // un objet de plusieurs papiers
+label(1150, 830, "le diaphragme", { tin: t, tout: t + 3 }); // une seule étiquette à la fois (vérifié)
+```
+
+- `anim` renvoie `{ x, y, r, s, sx, sy, o, lift }` ; `show` cache ou montre (formes de rechange) ;
+  `tin` / `tout` / `from` / `to` font entrer et sortir un papier ; `flow: true` pour un mouvement lent et continu.
+- `kf()` (poses clés), `wob()` (rebond amorti), `E()` (départ et arrivée en douceur), `cue("réplique", "mot")`.
+- Les couleurs par fonction de la série restent valables : jaune = électricité, bleu clair = air, gris = déchets,
+  orange = chaleur.
+
+## Règles de qualité (consigne du jeudi)
+
+Au moins trois décors par épisode et plusieurs cadrages par décor ; pas d'image immobile plus d'une demi-seconde
+(la caméra avance toujours un peu, et chaque décor a ses petits mouvements : bulles, horloge, cœur qui bat) ;
+images clés regardées et critiquées avant d'animer ; bandes d'images autour de chaque moment fort.
