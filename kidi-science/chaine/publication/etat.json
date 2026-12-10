@@ -286,6 +286,16 @@
       "publique": true,
       "playlist": true,
       "sous_titres": true
+    },
+    "ep35": {
+      "id": "_8nnoeqRiIs",
+      "deja_en_ligne": true,
+      "a_publier": true,
+      "miniature": true,
+      "fiche": true,
+      "publique": true,
+      "playlist": true,
+      "sous_titres": true
     }
   },
   "playlist": "PLQWJCtYunQgs"
