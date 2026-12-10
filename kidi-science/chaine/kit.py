@@ -123,6 +123,9 @@ EPS = [
     ("ep40-doigts-fripes", "Pourquoi mes doigts fripent dans le bain ?", "Pourquoi mes doigts fripent dans le bain ?",
      "Après un long bain, les doigts de Zoé ressemblent à des pruneaux ! Longtemps, on a cru que la peau buvait l'eau comme une éponge. Mais non : le doigt fripé est plus fin, et un doigt dont le nerf est abîmé reste lisse. C'est le corps qui commande : les nerfs font se resserrer les tout petits tuyaux du sang, le bout du doigt dégonfle et la peau, devenue trop grande, fait des plis. À quoi ça sert ? Comme les rainures d'un pneu sous la pluie, les plis chasseraient l'eau pour mieux tenir les objets mouillés. Et il reste un mystère que les chercheurs n'ont pas encore résolu…",
      ["doigts fripés", "bain", "peau", "nerfs", "sang", "corps humain", "pourquoi"], ("a", 0.5)),
+    ("ep41-coupure", "Comment guérit une coupure ?", "Comment guérit une coupure ?",
+     "Aïe ! Une page de livre, et le doigt de Zoé saigne… puis ça s'arrête tout seul. Max nous emmène sous la peau : le petit tuyau coupé se resserre, les plaquettes accourent et bouchent le trou, de longs fils tissent un filet qui retient les globules rouges : c'est le caillot, puis la croûte, le pansement que le corps fabrique tout seul. Les globules blancs avalent les microbes, la peau neuve repousse sous la croûte, et une semaine plus tard, elle tombe toute seule. Et aussi : pourquoi il ne faut pas gratter, d'où viennent les cicatrices, et les bons gestes (de l'eau, du savon, un pansement).",
+     ["coupure", "cicatrisation", "sang", "plaquettes", "croûte", "globules blancs", "corps humain"], ("a", 0.25)),
 ]
 COMMON_TAGS = ["Kidi-science", "sciences pour enfants", "comment ça marche", "vulgarisation scientifique", "dessin animé éducatif", "école primaire"]
 ts = lambda s: f"{int(s // 60)}:{int(s % 60):02d}"

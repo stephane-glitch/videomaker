@@ -162,7 +162,7 @@ Chaque sujet vient avec son **accroche** (la première image, selon les règles 
 | Le corps     | ✅ Pourquoi on bâille ? (épisode 35)                       | Un bâillement qui contamine toute une classe                 |
 | Le corps     | ✅ Pourquoi j'ai la chair de poule ? (épisode 37)          | Un bras dont les poils se dressent d'un coup                 |
 | Le corps     | ✅ Pourquoi mes doigts fripent dans le bain ? (épisode 40) | Des doigts qui deviennent des pruneaux                       |
-| Le corps     | Comment guérit une coupure ?                               | Une armée minuscule qui répare un trou dans la peau          |
+| Le corps     | ✅ Comment guérit une coupure ? (épisode 41)               | Une armée minuscule qui répare un trou dans la peau          |
 | La Terre     | ✅ Comment se forme un orage ? (épisode 32)                | Un éclair qui coupe l'écran en deux, puis le « BOUM »        |
 | La Terre     | Pourquoi il y a des vagues ?                               | Une vague géante qui se dresse                               |
 | L'espace     | ✅ Comment vivent les astronautes ? (épisode 34)           | Une goutte d'eau qui flotte en boule devant un nez           |
@@ -229,6 +229,7 @@ sur YouTube.
 | 38      | Comment marche un frigo ?                  | 1 min 47 s |
 | 39      | Pourquoi la glace flotte ?                 | 2 min 50 s |
 | 40      | Pourquoi mes doigts fripent dans le bain ? | 2 min 00 s |
+| 41      | Comment guérit une coupure ?               | 1 min 47 s |
 
 Ce qui a été amélioré :
 
@@ -244,7 +245,7 @@ Ce qui a été amélioré :
   réellement prononcé, niveau sonore (−14 LUFS), aucune image figée plus d'une demi-seconde, bandes d'images autour des
   moments forts.
 - Fiches de publication prêtes (titre, description, chapitres, sous-titres, miniature) dans `chaine/publication/ep31` à
-  `ep40`. Cette production automatique n'a rien publié sur YouTube.
+  `ep41`. Cette production automatique n'a rien publié sur YouTube.
 
 Ce qui reste perfectible :
 
@@ -252,10 +253,10 @@ Ce qui reste perfectible :
 - Les « hic » de l'épisode 31 sont en partie des bruitages (la voix de synthèse les prononce mal).
 - Pic sonore un peu au-dessus de −1,5 dB sur les épisodes 31 et 32 (corrigé à partir du 33).
 - Les personnages sont vus de face seulement ; un profil et des mains plus expressives enrichiraient le jeu.
-- Les épisodes 32, 33, 36 à 38 et 40 sont plus courts que les autres (2 min ou moins pour les 37, 38 et 40) : le sujet était
+- Les épisodes 32, 33, 36 à 38, 40 et 41 sont plus courts que les autres (2 min ou moins pour les 37, 38, 40 et 41) : le sujet était
   traité, rien n'a été rallongé artificiellement.
 
-Épisode en cours au moment de cet enregistrement : aucun. Les épisodes 31 à 40 sont terminés, contrôlés et envoyés.
+Épisode en cours au moment de cet enregistrement : aucun. Les épisodes 31 à 41 sont terminés, contrôlés et envoyés.
 
-Sujets prévus pour le jeudi suivant, dans l'ordre : comment guérit une coupure (annoncé à la fin de l'épisode 40), puis
-les autres sujets validés du tableau ci-dessus (vagues, trou noir, écran tactile, poissons, chats, fourmis, savon).
+Sujets prévus pour le jeudi suivant, dans l'ordre : comment marche le savon (annoncé à la fin de l'épisode 41), puis les
+autres sujets validés du tableau ci-dessus (vagues, trou noir, écran tactile, poissons, chats, fourmis).
