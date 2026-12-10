@@ -246,6 +246,46 @@
       "sous_titres": true,
       "playlist": true,
       "publique": true
+    },
+    "ep34": {
+      "id": "y-2c6egR6Wc",
+      "deja_en_ligne": true,
+      "a_publier": true,
+      "miniature": true,
+      "fiche": true,
+      "publique": true,
+      "playlist": true,
+      "sous_titres": true
+    },
+    "ep31": {
+      "id": "QcH4l144TYA",
+      "deja_en_ligne": true,
+      "a_publier": true,
+      "miniature": true,
+      "fiche": true,
+      "publique": true,
+      "playlist": true,
+      "sous_titres": true
+    },
+    "ep32": {
+      "id": "fArRPBs9K-M",
+      "deja_en_ligne": true,
+      "a_publier": true,
+      "miniature": true,
+      "fiche": true,
+      "publique": true,
+      "playlist": true,
+      "sous_titres": true
+    },
+    "ep33": {
+      "id": "IyT-a8UErCI",
+      "deja_en_ligne": true,
+      "a_publier": true,
+      "miniature": true,
+      "fiche": true,
+      "publique": true,
+      "playlist": true,
+      "sous_titres": true
     }
   },
   "playlist": "PLQWJCtYunQgs"
