@@ -1,0 +1,53 @@
+{
+  "title": "Comment un bateau flotte ?",
+  "scenes": [
+    {
+      "id": "a",
+      "lead": 1.2,
+      "tail": 0.45
+    },
+    {
+      "id": "g",
+      "lead": 2.6,
+      "tail": 0
+    },
+    {
+      "id": "b",
+      "lead": 0.35,
+      "tail": 0.6
+    },
+    {
+      "id": "c",
+      "lead": 0.5,
+      "tail": 0.7
+    },
+    {
+      "id": "d",
+      "lead": 0.5,
+      "tail": 0.7
+    },
+    {
+      "id": "e",
+      "lead": 0.5,
+      "tail": 0.9
+    },
+    {
+      "id": "f",
+      "lead": 0.5,
+      "tail": 0.8
+    },
+    {
+      "id": "z",
+      "lead": 0.6,
+      "tail": 3.4
+    }
+  ],
+  "pre": {
+    "c-2": 0.6,
+    "d-3": 0.3,
+    "z-2": 0.4,
+    "z-4": 0.4
+  },
+  "gap": 0.22,
+  "js": ["@paper", "@pieces", "film", "@run"]
+}

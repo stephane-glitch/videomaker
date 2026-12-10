@@ -139,7 +139,7 @@
     [Z0, { x: 960, y: 540, z: 1.0 }, "hold"],
     [tCombien, { x: 960, y: 548, z: 1.05 }, "lin"],
     [Z2, { x: 1000, y: 560, z: 1.12 }],
-    [Z3, { x: 1300, y: 520, z: 1.3 }],
+    [Z3, { x: 940, y: 545, z: 1.08 }],
     [tNon + 0.5, { x: 960, y: 540, z: 1.0 }],
     [END, { x: 970, y: 536, z: 1.06 }, "lin"],
   ]);
@@ -484,7 +484,7 @@
     1470,
     78,
     2,
-    (t) => NB * EASES.out(lin(t, tCombien, Z2)) + Math.max(0, Math.floor((t - Z2) * 3)),
+    (t) => NB * EASES.out(lin(t, tCombien, Z2)) + Math.max(0, Math.floor((t - Z2) * 1.6)),
     { layer: "fixed", w: 96, h: 118, gap: 10, pad: false, g: { ...cg, res: 1, rot: 2 }, jmp: 0 },
   );
   label(120, 930, "1 personne sur 2 attrape le bâillement", {
@@ -492,10 +492,10 @@
     tout: F3 - 0.1,
     fs: 52,
   });
-  label(470, 940, "La prochaine fois : comment un bateau flotte ?", {
+  label(50, 36, "La prochaine fois : comment un bateau flotte ?", {
     tin: tNon + 0.7,
-    fs: 54,
+    fs: 48,
     rot: -1.5,
-    from: [0, 90, -4],
+    from: [0, -90, -4],
   });
 }

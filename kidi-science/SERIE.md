@@ -159,7 +159,7 @@ Chaque sujet vient avec son **accroche** (la première image, selon les règles 
 | Série        | Question de Zoé                                  | Accroche (première image)                                    |
 | ------------ | ------------------------------------------------ | ------------------------------------------------------------ |
 | Le corps     | ✅ D'où vient le hoquet ? (épisode 31)           | Un « HIC ! » qui fait sauter tout le décor                   |
-| Le corps     | Pourquoi on bâille ?                             | Un bâillement qui contamine toute une classe                 |
+| Le corps     | ✅ Pourquoi on bâille ? (épisode 35)             | Un bâillement qui contamine toute une classe                 |
 | Le corps     | Pourquoi j'ai la chair de poule ?                | Un bras dont les poils se dressent d'un coup                 |
 | Le corps     | Pourquoi mes doigts fripent dans le bain ?       | Des doigts qui deviennent des pruneaux                       |
 | Le corps     | Comment guérit une coupure ?                     | Une armée minuscule qui répare un trou dans la peau          |
@@ -223,6 +223,7 @@ sur YouTube.
 | 32      | Comment se forme un orage ?      | 2 min 50 s |
 | 33      | Pourquoi le pop-corn éclate ?    | 2 min 28 s |
 | 34      | Comment vivent les astronautes ? | 3 min 08 s |
+| 35      | Pourquoi on bâille ?             | 2 min 42 s |
 
 Ce qui a été amélioré :
 
@@ -230,14 +231,15 @@ Ce qui a été amélioré :
   douces. La caméra est calculée à chaque image, ses mouvements sont fluides.
 - **Un moteur commun**, `kidi-science/papier/` (mode d'emploi dans son `README.md`), avec une bibliothèque de pièces qui
   grossit à chaque épisode : fenêtre, horloge, nuage, maison, arbre, éclair, voiture, grain de maïs, pop-corn, flammes,
-  personnage articulé (astronaute), station spatiale, Terre, boule d'eau, intérieur de station, compteur, onomatopées…
+  personnage articulé (astronaute, élèves, maîtresse, chercheuse…), station spatiale, Terre, boule d'eau, intérieur de
+  station, compteur, onomatopées…
 - **Une vraie petite histoire par épisode** : une accroche avant le générique, une surprise au milieu, de l'humour, une fin
   qui boucle et annonce l'épisode suivant. Quatre à huit décors par épisode, plusieurs cadrages par décor.
 - **Un rendu rapide** (environ 10 minutes par épisode au lieu d'une heure) et des contrôles à chaque épisode : texte
   réellement prononcé, niveau sonore (−14 LUFS), aucune image figée plus d'une demi-seconde, bandes d'images autour des
   moments forts.
 - Fiches de publication prêtes (titre, description, chapitres, sous-titres, miniature) dans `chaine/publication/ep31` à
-  `ep34`. Rien n'a été publié sur YouTube.
+  `ep35`. Rien n'a été publié sur YouTube.
 
 Ce qui reste perfectible :
 
@@ -247,5 +249,10 @@ Ce qui reste perfectible :
 - Les personnages sont vus de face seulement ; un profil et des mains plus expressives enrichiraient le jeu.
 - Les épisodes 32 et 33 sont plus courts que les autres : le sujet était traité, rien n'a été rallongé artificiellement.
 
-Sujets prévus pour le jeudi suivant, dans l'ordre : pourquoi on bâille (annoncé à la fin de l'épisode 34), comment un bateau
-flotte, pourquoi j'ai la chair de poule, comment marche un frigo, puis les autres sujets validés du tableau ci-dessus.
+Épisode en cours : **épisode 36, « Comment un bateau flotte ? »** (`ep36-bateau/`). Le dialogue est écrit, les voix sont
+enregistrées et vérifiées (2 min 20), le premier décor (le port) est écrit mais pas encore regardé. Il reste six décors à
+faire (le bain et Archimède, l'expérience de la pâte à modeler, le paquebot en coupe, l'iceberg, le sous-marin), puis les
+contrôles et le rendu. Sa fin annonce « pourquoi j'ai la chair de poule ».
+
+Sujets prévus pour le jeudi suivant, dans l'ordre : finir l'épisode 36 (le bateau), puis pourquoi j'ai la chair de poule,
+comment marche un frigo, et les autres sujets validés du tableau ci-dessus.

@@ -105,6 +105,9 @@ EPS = [
     ("ep34-astronautes", "Comment vivent les astronautes ?", "Comment vivent les astronautes ?",
      "Une goutte d'eau qui flotte… Dans la station spatiale, à 400 km au-dessus de nos têtes, tout flotte : pourtant la gravité y est presque aussi forte qu'ici ! Zoé et Max expliquent pourquoi (la station tombe sans jamais atterrir), puis la vie à bord en papier découpé : dormir attaché, manger sans miettes, les toilettes-aspirateur, l'eau recyclée et deux heures de sport par jour.",
      ["astronautes", "station spatiale", "ISS", "espace", "apesanteur", "gravité", "orbite"], ("a", 0.62)),
+    ("ep35-bailler", "Pourquoi on bâille ?", "Pourquoi on bâille ?",
+     "Aaaah… Un élève bâille, et toute la classe y passe ! Zoé et Max regardent un bâillement au ralenti, démontent une vieille idée (non, on ne bâille pas pour faire le plein d'oxygène), suivent la piste du cerveau à rafraîchir, et découvrent pourquoi le bâillement est contagieux… même pour les chiens. Attention : tu vas sûrement bâiller en regardant.",
+     ["bâiller", "bâillement", "cerveau", "contagieux", "sommeil", "corps humain", "animaux"], ("a", 0.22)),
 ]
 COMMON_TAGS = ["Kidi-science", "sciences pour enfants", "comment ça marche", "vulgarisation scientifique", "dessin animé éducatif", "école primaire"]
 ts = lambda s: f"{int(s // 60)}:{int(s % 60):02d}"
