@@ -1,0 +1,204 @@
+[
+  {
+    "id": "a-1",
+    "scene": "a",
+    "who": "zoe",
+    "text": "Oh ! Une goutte d'eau… qui flotte ? Dis, Max, comment ils vivent, les astronautes ?",
+    "tag": "[petite fille de dix ans, émerveillée, curieuse, voix claire] "
+  },
+  {
+    "id": "b-1",
+    "scene": "b",
+    "who": "max",
+    "text": "Leur maison, c'est la station spatiale : à quatre cents kilomètres au-dessus de nos têtes. Et là-haut, surprise : la gravité est presque aussi forte qu'ici !"
+  },
+  {
+    "id": "b-2",
+    "scene": "b",
+    "who": "zoe",
+    "text": "Quoi ? Mais alors, pourquoi tout flotte ?"
+  },
+  {
+    "id": "b-3",
+    "scene": "b",
+    "who": "max",
+    "text": "Parce que la station tombe ! Elle tombe tout le temps… mais elle rate la Terre."
+  },
+  {
+    "id": "b-4",
+    "scene": "b",
+    "who": "zoe",
+    "text": "Elle rate la Terre ?!"
+  },
+  {
+    "id": "c-1",
+    "scene": "c",
+    "who": "max",
+    "text": "Imagine un canon, tout en haut d'une montagne. Un petit tir : le boulet retombe tout près. Plus fort : il retombe plus loin."
+  },
+  {
+    "id": "c-2",
+    "scene": "c",
+    "who": "max",
+    "text": "Et à vingt-huit mille kilomètres à l'heure… comme la Terre est ronde, le sol se dérobe aussi vite que le boulet tombe. Il fait le tour de la planète, sans jamais atterrir !"
+  },
+  {
+    "id": "c-3",
+    "scene": "c",
+    "who": "zoe",
+    "text": "Alors la station, c'est un boulet de canon géant ?"
+  },
+  {
+    "id": "c-4",
+    "scene": "c",
+    "who": "max",
+    "text": "Exactement ! Et les astronautes tombent avec elle. Comme toi, en l'air, pendant un saut de trampoline… sauf que là-haut, ça ne s'arrête jamais."
+  },
+  {
+    "id": "d-1",
+    "scene": "d",
+    "who": "max",
+    "text": "À cette vitesse, le tour de la Terre prend une heure et demie. Résultat : seize levers de soleil par jour !"
+  },
+  {
+    "id": "d-2",
+    "scene": "d",
+    "who": "zoe",
+    "text": "Seize matins ? Alors seize petits déjeuners !"
+  },
+  {
+    "id": "d-3",
+    "scene": "d",
+    "who": "max",
+    "text": "Bien essayé.",
+    "tag": "[adulte complice, amusé, pince-sans-rire] "
+  },
+  {
+    "id": "e-1",
+    "scene": "e",
+    "who": "zoe",
+    "text": "Et pour dormir, sans haut ni bas ?"
+  },
+  {
+    "id": "e-2",
+    "scene": "e",
+    "who": "max",
+    "text": "On s'attache ! Un sac de couchage accroché au mur, dans une cabine grande comme une armoire. Sinon, on se réveille à l'autre bout de la station."
+  },
+  {
+    "id": "e-3",
+    "scene": "e",
+    "who": "zoe",
+    "text": "Oh, ses bras flottent tout seuls ! On dirait un zombie.",
+    "tag": "[petite fille de dix ans, amusée, elle rit un peu] "
+  },
+  {
+    "id": "f-1",
+    "scene": "f",
+    "who": "max",
+    "text": "À table, pas de pain : les miettes s'envoleraient partout, jusque dans les yeux. On mange des galettes bien plates : des tortillas."
+  },
+  {
+    "id": "f-2",
+    "scene": "f",
+    "who": "zoe",
+    "text": "Donc pas de pop-corn non plus…",
+    "tag": "[petite fille de dix ans, déçue, boudeuse] "
+  },
+  {
+    "id": "f-3",
+    "scene": "f",
+    "who": "max",
+    "text": "Et l'eau se boit à la paille, dans un sachet. Sinon, elle part en boule !"
+  },
+  {
+    "id": "h-1",
+    "scene": "h",
+    "who": "zoe",
+    "text": "Et… pour faire pipi ?",
+    "tag": "[petite fille de dix ans, hésitante puis espiègle] "
+  },
+  {
+    "id": "h-2",
+    "scene": "h",
+    "who": "max",
+    "text": "Un aspirateur ! Un tuyau aspire tout, pour que rien ne flotte dans la station."
+  },
+  {
+    "id": "h-3",
+    "scene": "h",
+    "who": "max",
+    "text": "Mieux : une machine nettoie ce pipi, goutte après goutte, et le change en eau pure. De l'eau à boire !"
+  },
+  {
+    "id": "h-4",
+    "scene": "h",
+    "who": "zoe",
+    "text": "Beurk ! Ils boivent leur pipi ?!",
+    "tag": "[petite fille de dix ans, dégoûtée, outrée, elle crie presque] "
+  },
+  {
+    "id": "h-5",
+    "scene": "h",
+    "who": "max",
+    "text": "Les astronautes disent : le café d'hier, c'est le café de demain.",
+    "tag": "[adulte complice, amusé, pince-sans-rire] "
+  },
+  {
+    "id": "i-1",
+    "scene": "i",
+    "who": "max",
+    "text": "Dernier souci : quand on flotte, les muscles et les os ne travaillent plus. Ils fondent !"
+  },
+  {
+    "id": "i-2",
+    "scene": "i",
+    "who": "max",
+    "text": "Alors c'est deux heures de sport par jour, attaché au tapis de course par des élastiques."
+  },
+  {
+    "id": "i-3",
+    "scene": "i",
+    "who": "zoe",
+    "text": "Deux heures ? Même le dimanche ?"
+  },
+  {
+    "id": "i-4",
+    "scene": "i",
+    "who": "max",
+    "text": "Même le dimanche. Mais bonne nouvelle : là-haut, le dos s'étire, et on grandit de quelques centimètres."
+  },
+  {
+    "id": "i-5",
+    "scene": "i",
+    "who": "zoe",
+    "text": "Je pars tout de suite ! Je vais enfin dépasser mon grand frère."
+  },
+  {
+    "id": "i-6",
+    "scene": "i",
+    "who": "max",
+    "text": "Raté : au retour sur Terre, on rétrécit.",
+    "tag": "[adulte complice, taquin, amusé] "
+  },
+  {
+    "id": "z-1",
+    "scene": "z",
+    "who": "zoe",
+    "text": "Bon… dormir attachée, boire mon pipi, courir tous les jours… Je vais réfléchir.",
+    "tag": "[petite fille de dix ans, elle compte sur ses doigts, pas convaincue, drôle] "
+  },
+  {
+    "id": "z-2",
+    "scene": "z",
+    "who": "zoe",
+    "text": "Aaaaah… Oh, pardon.",
+    "tag": "[petite fille de dix ans, elle bâille longuement, fatiguée] [yawns] "
+  },
+  {
+    "id": "z-3",
+    "scene": "z",
+    "who": "max",
+    "text": "Tiens, tu bâilles ? Ça, c'est pour la prochaine fois."
+  }
+]

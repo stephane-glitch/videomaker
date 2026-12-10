@@ -758,7 +758,7 @@ function flammes(x, y, w, h, o = {}) {
 // --- Pièces de l'épisode 34 (les astronautes) ---
 // personnage en papier, vu de face, articulé : astronaute(x, y, { s, suit, pants, skin, hair, coiffe: "queue" | "court" | "boucles",
 //   anim (tout le corps), pose: (t) => ({ aL, aR (bras : 0 = le long du corps, 90 = à l'horizontale), lL, lR (jambes), head (tête penchée),
-//   mouth: 0 sourire | 1 « o » | 2 grand ouvert, eyes: 0 ouverts | 1 fermés | 2 écarquillés, look: [dx, dy] }), res, layer, into })
+//   kL, kR (jambe raccourcie : genou levé), mouth: 0 sourire | 1 « o » | 2 grand ouvert, eyes: 0 ouverts | 1 fermés | 2 écarquillés, look: [dx, dy] }), res, layer, into })
 function astronaute(x, y, o = {}) {
   const s = o.s ?? 1,
     pose = o.pose || (() => null),
@@ -782,7 +782,13 @@ function astronaute(x, y, o = {}) {
   return group({ pivot: [x, y], anim: o.anim, show: o.show, flow: o.flow ?? true }, () => {
     for (const d of [-1, 1])
       group(
-        { pivot: q(d * 30, 78), anim: (t) => ({ r: (d < 0 ? ps(t).lL : ps(t).lR) ?? -d * 5 }) },
+        {
+          pivot: q(d * 30, 78),
+          anim: (t) => ({
+            r: (d < 0 ? ps(t).lL : ps(t).lR) ?? -d * 5,
+            sy: (d < 0 ? ps(t).kL : ps(t).kR) ?? 1, // genou levé vers nous : la jambe raccourcit
+          }),
+        },
         () => {
           P({
             ...base,
@@ -1040,20 +1046,28 @@ function terre(x, y, r, o = {}) {
     lift: 0,
   });
   const land = [];
-  for (let i = 0; i < 7; i++) {
-    const a = (i / 7) * TAU + rnd(i + (o.seed ?? 0)) * 0.5,
-      d = r * (0.25 + 0.5 * rnd(i * 3 + 1 + (o.seed ?? 0)));
+  const sd = o.seed ?? 0;
+  [
+    [-0.4, -0.18, 0.27, 0.36, "#5fb36a"],
+    [0.36, -0.3, 0.34, 0.24, "#5fb36a"],
+    [0.3, 0.34, 0.17, 0.24, "#8cc56a"],
+    [-0.2, 0.62, 0.22, 0.1, "#8cc56a"],
+    [0, -0.98, 0.42, 0.13, "#f4f6fa"],
+    [0.05, 1.0, 0.36, 0.11, "#f4f6fa"],
+  ].forEach(([dx, dy, rx, ry, c], i) =>
     land.push(
-      `<path d="${smoothD(blob(x + Math.cos(a) * d, y + Math.sin(a) * d, r * (0.2 + 0.16 * rnd(i + 5)), r * (0.14 + 0.12 * rnd(i + 9)), 9, i + 2, 0.3))}" fill="${i % 3 ? "#5fb36a" : "#8cc56a"}"/>`,
-    );
-  }
-  for (let i = 0; i < 6; i++) {
-    const a = (i / 6) * TAU + 0.6,
-      d = r * (0.3 + 0.55 * rnd(i * 7 + 3));
+      `<path d="${smoothD(blob(x + dx * r, y + dy * r, rx * r, ry * r, 11, i + 2 + sd, 0.34))}" fill="${c}"/>`,
+    ),
+  );
+  [
+    [-0.1, -0.5, 0.3],
+    [0.45, 0.05, 0.24],
+    [-0.5, 0.3, 0.26],
+  ].forEach(([dx, dy, w], i) =>
     land.push(
-      `<path d="${smoothD(blob(x + Math.cos(a) * d, y + Math.sin(a) * d, r * 0.22, r * 0.05, 8, i + 20, 0.3))}" fill="#fff" opacity=".85"/>`,
-    );
-  }
+      `<path d="${smoothD(blob(x + dx * r, y + dy * r, w * r, 0.05 * r, 8, i + 20 + sd, 0.3))}" fill="#fff" opacity=".85"/>`,
+    ),
+  );
   return P({
     ...base,
     pts: oval(x, y, r, r, 48),
@@ -1255,4 +1269,17 @@ function moduleISS(o = {}) {
     });
   }
   return box;
+}
+// contour d'un croissant (les deux pointes vers le bas)
+function croissantPts(x, y, r) {
+  const p = [];
+  for (let i = 0; i <= 10; i++) {
+    const a = Math.PI + (i / 10) * Math.PI;
+    p.push([x + Math.cos(a) * r, y + Math.sin(a) * r * 0.9 + r * 0.45]);
+  }
+  for (let i = 10; i >= 0; i--) {
+    const a = Math.PI + (i / 10) * Math.PI;
+    p.push([x + Math.cos(a) * r * 0.5, y + Math.sin(a) * r * 0.28 + r * 0.6]);
+  }
+  return p;
 }

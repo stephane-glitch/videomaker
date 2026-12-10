@@ -1,0 +1,69 @@
+[
+  {
+    "file": "fond",
+    "at": 0,
+    "loop": 41.74,
+    "volume": 0.13
+  },
+  {
+    "file": "whoosh",
+    "at": ["@g", "start"],
+    "offset": -0.25,
+    "volume": 0.35
+  },
+  {
+    "file": "jingle",
+    "at": ["@g", "start"],
+    "offset": 0.05,
+    "volume": 0.42,
+    "dur": 2.6
+  },
+  {
+    "file": "whoosh",
+    "at": ["@b", "start"],
+    "offset": -0.25,
+    "volume": 0.3
+  },
+  {
+    "file": "whoosh",
+    "at": ["@e", "start"],
+    "offset": -0.25,
+    "volume": 0.3
+  },
+  {
+    "file": "whoosh",
+    "at": ["@f", "start"],
+    "offset": -0.25,
+    "volume": 0.3
+  },
+  {
+    "file": "whoosh",
+    "at": ["@h", "start"],
+    "offset": -0.25,
+    "volume": 0.3
+  },
+  {
+    "file": "whoosh",
+    "at": ["@i", "start"],
+    "offset": -0.25,
+    "volume": 0.3
+  },
+  {
+    "file": "whoosh",
+    "at": ["@z", "start"],
+    "offset": -0.25,
+    "volume": 0.3
+  },
+  {
+    "file": "whoosh",
+    "at": ["b-3", "mais"],
+    "offset": -0.5,
+    "volume": 0.3
+  },
+  {
+    "file": "whoosh",
+    "at": ["i-4", "Mais"],
+    "offset": -0.45,
+    "volume": 0.3
+  }
+]
