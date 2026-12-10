@@ -1304,3 +1304,148 @@ function croissantPts(x, y, r) {
 }
 // le même personnage sert pour tout le monde (élèves, maîtresse, volontaires…) : sans écusson par défaut
 const personnage = (x, y, o = {}) => astronaute(x, y, { plain: true, ...o });
+
+// --- Pièces de l'épisode 36 (le bateau) ---
+// paquebot vu de côté ; (x, y) = milieu de la ligne de flottaison ; o : s, anim, layer, fumee (faux : sans fumée)
+function paquebot(x, y, o = {}) {
+  const s = o.s ?? 1,
+    base = { layer: o.layer, into: o.into, res: o.res, jmp: o.jmp ?? 0 };
+  const q = (dx, dy) => [x + dx * s, y + dy * s];
+  const R = (dx, dy, w, h, r = 0) =>
+    r
+      ? rrect(x + dx * s, y + dy * s, w * s, h * s, r * s)
+      : rect(x + dx * s, y + dy * s, w * s, h * s);
+  return group({ pivot: [x, y], anim: o.anim, show: o.show, flow: true }, () => {
+    // la fumée des cheminées
+    if (o.fumee !== false)
+      for (let i = 0; i < 4; i++)
+        P({
+          ...base,
+          pts: blob(x + 60 * s, y - 330 * s, 46 * s, 34 * s, 8, i + 2, 0.2),
+          smooth: true,
+          fill: "#f4f1ea",
+          alpha: 0.9,
+          lift: 2,
+          flow: true,
+          anim: (t) => {
+            const u = (((t * 0.35 + i / 4) % 1) + 1) % 1;
+            return { x: (120 * u + (i % 2) * 150 - 40) * s, y: -150 * u * s, s: 0.5 + u, a: 1 - u };
+          },
+        });
+    for (const dx of [-40, 110])
+      P({
+        ...base,
+        pts: [q(dx, -230), q(dx + 14, -320), q(dx + 84, -320), q(dx + 98, -230)],
+        fill: "#d9482f",
+        stock: "sugar",
+        lift: 3,
+        extra: (w, h) => `<rect width="${w}" height="${h * 0.3}" fill="#2a2320"/>`,
+      });
+    // les ponts
+    P({
+      ...base,
+      pts: R(-250, -240, 520, 70, 16),
+      fill: "#fbfcfe",
+      stock: "sugar",
+      lift: 4,
+      extra: (w, h) => {
+        let c = "";
+        for (let i = 0; i < 9; i++)
+          c += `<rect x="${(26 + i * 54) * s}" y="${h * 0.28}" width="${30 * s}" height="${h * 0.4}" rx="${5 * s}" fill="#8fd3ff"/>`;
+        return c;
+      },
+    });
+    P({
+      ...base,
+      pts: R(-360, -180, 760, 80, 16),
+      fill: "#f4f6fa",
+      stock: "sugar",
+      lift: 5,
+      extra: (w, h) => {
+        let c = "";
+        for (let i = 0; i < 13; i++)
+          c += `<rect x="${(30 + i * 55) * s}" y="${h * 0.26}" width="${30 * s}" height="${h * 0.42}" rx="${5 * s}" fill="#8fd3ff"/>`;
+        return c;
+      },
+    });
+    // la coque : blanche, bande rouge, fond bleu marine ; elle descend sous la ligne de flottaison
+    P({
+      ...base,
+      pts: [q(-560, -110), q(600, -110), q(520, 110), q(-480, 110)],
+      smooth: false,
+      fill: "#fbfcfe",
+      stock: "sugar",
+      lift: 7,
+      extra: (w, h) => {
+        let c = `<rect x="0" y="${h * 0.5}" width="${w}" height="${h}" fill="#24345a"/><rect x="0" y="${h * 0.42}" width="${w}" height="${h * 0.09}" fill="#d9482f"/>`;
+        for (let i = 0; i < 16; i++)
+          c += `<circle cx="${(90 + i * 62) * s}" cy="${h * 0.22}" r="${11 * s}" fill="#8fd3ff" stroke="#8b95a6" stroke-width="${3 * s}"/>`;
+        return c;
+      },
+    });
+    P({
+      ...base,
+      pts: [q(430, -110), q(600, -110), q(566, -160)],
+      fill: "#f4f6fa",
+      stock: "sugar",
+      lift: 3,
+    });
+    P({ ...base, pts: R(300, -260, 8, 90), fill: "#8b95a6", lift: 2 });
+    P({
+      ...base,
+      pts: [q(308, -260), q(370, -244), q(308, -228)],
+      fill: "#f2b134",
+      lift: 2,
+      flow: true,
+      pivot: q(308, -244),
+      anim: (t) => ({ sx: 1 + 0.12 * Math.sin(t * 7) }),
+    });
+  });
+}
+// une bande de mer dont le bord ondule (deux poses qui glissent) : mer(layer, y, { fill, alpha, amp, speed, x0, x1, bas })
+function mer(y, o = {}) {
+  const x0 = o.x0 ?? -700,
+    x1 = o.x1 ?? 2620,
+    bas = o.bas ?? 1700;
+  const pts = [];
+  for (let x = x0 - 240; x <= x1 + 240; x += 60)
+    pts.push([x, y + (o.amp ?? 10) * Math.sin((x / 120) * Math.PI)]);
+  pts.push([x1 + 240, bas], [x0 - 240, bas]);
+  return P({
+    layer: o.layer,
+    pts,
+    smooth: false,
+    fill: o.fill || "#2f7fc4",
+    stock: "sugar",
+    alpha: o.alpha,
+    lift: o.lift ?? 3,
+    jmp: 0,
+    res: o.res ?? 1,
+    flow: true,
+    anim: (t) => ({
+      x: ((((t * (o.speed ?? 40)) % 240) + 240) % 240) - 120,
+      y: (o.houle ?? 4) * Math.sin(t * 1.3 + y),
+    }),
+  });
+}
+// flèche de force avec un rebond vivant : force(x, y, longueur, angle, couleur, { w, tin, tout, show, anim })
+function force(x, y, len, deg, fill, o = {}) {
+  return P({
+    layer: o.layer,
+    into: o.into,
+    pts: arrowPts(x, y, len, deg, o.w ?? 40),
+    fill,
+    stock: "sugar",
+    lift: o.lift ?? 8,
+    jmp: o.jmp ?? 0,
+    tin: o.tin,
+    tout: o.tout,
+    to: o.to || [0, 0, 0],
+    from: o.from || [0, deg > 0 ? -60 : 60, 0],
+    snd: o.snd ?? "pop",
+    show: o.show,
+    flow: true,
+    pivot: [x, y],
+    anim: o.anim || ((t) => ({ s: 1 + 0.04 * Math.sin(t * 5 + x) })),
+  });
+}

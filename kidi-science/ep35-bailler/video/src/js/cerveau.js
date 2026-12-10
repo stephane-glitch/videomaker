@@ -81,21 +81,6 @@
     jmp: 0,
     res: 0.6,
   });
-  // « une piste » : des traces de pas qui mènent au cerveau
-  for (let i = 0; i < 6; i++)
-    P({
-      layer: "board",
-      pts: oval(1500 - i * 110, 880 - i * 96 + (i % 2) * 30, 26, 16, 10),
-      smooth: true,
-      fill: "#fbf8f0",
-      alpha: 0.8,
-      lift: 0,
-      jmp: 0,
-      rot: -40,
-      tin: tPiste - 0.2 + i * 0.09,
-      tout: D2 + i * 0.03,
-      snd: i % 2 ? false : "tic",
-    });
   // --- la tête, vue de face, le crâne ouvert sur le cerveau ---
   const SKIN = "#f2c9a0",
     SKIN2 = "#e0a878";
@@ -285,7 +270,7 @@
   const loop = [];
   for (let k = 0; k <= 24; k++) {
     const a = (k / 24) * TAU;
-    loop.push([BR[0] + Math.cos(a) * 250, BR[1] + 40 + Math.sin(a) * 190]);
+    loop.push([BR[0] + Math.cos(a) * 240, BR[1] + Math.sin(a) * 158]);
   }
   for (let i = 0; i < 8; i++)
     P({
@@ -465,7 +450,7 @@
   });
   const bar = (x, hgt, fill, tin, face) => {
     P({
-      pts: rect(x, 860 - hgt, 130, hgt, x, 2),
+      pts: rect(x, 800 - hgt, 130, hgt, x, 2),
       fill,
       stock: "sugar",
       lift: 6,
@@ -474,11 +459,11 @@
       from: [0, 120, 0],
       snd: "pop",
       flow: true,
-      pivot: [x + 65, 860],
+      pivot: [x + 65, 800],
       anim: (t) => ({ sy: EASES.out(lin(t, tin, tin + 0.5)) }),
     });
     P({
-      pts: oval(x + 65, 920, 46, 46, 16),
+      pts: oval(x + 65, 862, 46, 46, 16),
       smooth: true,
       fill: "#fbf8f0",
       stock: "fine",
@@ -490,17 +475,17 @@
     });
   };
   P({
-    pts: rect(1300, 858, 500, 14, 2, 1),
+    pts: rect(1200, 798, 480, 14, 2, 1),
     fill: "#fbf8f0",
     lift: 2,
     jmp: 0,
     tin: tPoche - 0.3,
     snd: false,
   });
-  bar(1360, 520, HOT, tPoche - 0.2, `<ellipse rx="13" ry="18" fill="#6e2030"/>`);
+  bar(1250, 480, HOT, tPoche - 0.2, `<ellipse rx="13" ry="18" fill="#6e2030"/>`);
   bar(
-    1600,
-    150,
+    1480,
+    140,
     "#4aa8e8",
     tMoins - 0.5,
     `<path d="M0 -22V22M-19 -11L19 11M19 -11L-19 11" stroke="#4aa8e8" stroke-width="7" stroke-linecap="round"/>`,
@@ -512,7 +497,7 @@
     fs: 46,
     rot: -1.5,
   });
-  label(1180, 120, "avec du froid : moins de bâillements", {
+  label(930, 120, "avec du froid : moins de bâillements", {
     tin: tMoins - 0.2,
     tout: E0 - 0.15,
     fs: 44,

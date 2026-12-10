@@ -347,7 +347,7 @@
       pts: oval(v.x, VY - 122 * VS, 46, 40, 14),
       smooth: true,
       fill: "#bfe6ff",
-      alpha: 0.5,
+      alpha: 0.28,
       lift: 3,
       jmp: 0,
       tin: tRespirer + i * 0.5,
@@ -365,6 +365,8 @@
       lift: 5,
       jmp: 0,
       tin: tRes - 0.1 + i * 0.1,
+      tout: tPersonne - 0.1,
+      to: [0, -200, 10],
       snd: "pop",
       rot: i ? 2 : -2,
     });
@@ -373,7 +375,7 @@
       198,
       1,
       (t) => Math.floor(clamp((t - tRes + 0.6 - (i ? 0.38 : 0)) / 0.95, 0, 9)),
-      { layer: "board", w: 76, h: 112, jmp: 0, g: { tin: tRes + i * 0.1 } },
+      { layer: "board", w: 76, h: 112, jmp: 0, g: { tin: tRes + i * 0.1, tout: tPersonne - 0.12 } },
     );
   });
   // le signe « égal » entre les deux compteurs

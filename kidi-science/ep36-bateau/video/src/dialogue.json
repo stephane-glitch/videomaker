@@ -1,0 +1,139 @@
+[
+  {
+    "id": "a-1",
+    "scene": "a",
+    "who": "zoe",
+    "text": "Plouf ! Mon petit caillou coule… et ce paquebot géant, tout en acier, il flotte ?! Dis, Max, comment un bateau flotte ?",
+    "tag": "[petite fille de dix ans, étonnée, presque indignée, voix claire] "
+  },
+  {
+    "id": "b-1",
+    "scene": "b",
+    "who": "max",
+    "text": "Essaie d'enfoncer un ballon dans ton bain : tu sens ? L'eau le repousse vers le haut !"
+  },
+  {
+    "id": "b-2",
+    "scene": "b",
+    "who": "zoe",
+    "text": "Oh oui ! Et si je le lâche, il jaillit comme une fusée !"
+  },
+  {
+    "id": "b-3",
+    "scene": "b",
+    "who": "max",
+    "text": "Cette force, c'est la poussée d'Archimède. Archimède, un savant grec, l'a comprise il y a plus de deux mille ans… en prenant son bain."
+  },
+  {
+    "id": "b-4",
+    "scene": "b",
+    "who": "max",
+    "text": "Sa règle : plus un objet prend de place dans l'eau, plus l'eau le pousse fort."
+  },
+  {
+    "id": "c-1",
+    "scene": "c",
+    "who": "max",
+    "text": "Faisons l'expérience. Une boule de pâte à modeler : plouf, elle coule."
+  },
+  {
+    "id": "c-2",
+    "scene": "c",
+    "who": "max",
+    "text": "Maintenant, la même pâte, mais en forme de barque… Elle flotte !"
+  },
+  {
+    "id": "c-3",
+    "scene": "c",
+    "who": "zoe",
+    "text": "Mais c'est le même poids !"
+  },
+  {
+    "id": "c-4",
+    "scene": "c",
+    "who": "max",
+    "text": "Oui, mais la barque est creuse : elle prend beaucoup plus de place, donc elle écarte beaucoup plus d'eau. Et l'eau la pousse bien plus fort."
+  },
+  {
+    "id": "d-1",
+    "scene": "d",
+    "who": "max",
+    "text": "Un paquebot, c'est pareil : une énorme coque creuse, pleine d'air. Il pèse autant que vingt mille éléphants…"
+  },
+  {
+    "id": "d-2",
+    "scene": "d",
+    "who": "zoe",
+    "text": "Vingt mille éléphants ?!"
+  },
+  {
+    "id": "d-3",
+    "scene": "d",
+    "who": "max",
+    "text": "Mais il écarte tellement d'eau que la poussée d'Archimède est exactement aussi forte que son poids. Égalité : il flotte."
+  },
+  {
+    "id": "d-4",
+    "scene": "d",
+    "who": "max",
+    "text": "Et si on le charge, il s'enfonce un peu plus. Une ligne peinte sur la coque montre la limite à ne pas dépasser."
+  },
+  {
+    "id": "e-1",
+    "scene": "e",
+    "who": "zoe",
+    "text": "Alors pourquoi un bateau peut couler ?"
+  },
+  {
+    "id": "e-2",
+    "scene": "e",
+    "who": "max",
+    "text": "S'il y a un trou dans la coque, l'eau entre et chasse l'air. Le bateau devient trop lourd pour la poussée… et il coule."
+  },
+  {
+    "id": "e-3",
+    "scene": "e",
+    "who": "zoe",
+    "text": "Comme le Titanic, avec son iceberg."
+  },
+  {
+    "id": "f-1",
+    "scene": "f",
+    "who": "max",
+    "text": "Et il y a un bateau qui coule exprès : le sous-marin ! Pour plonger, il remplit ses réservoirs d'eau. Pour remonter, il la chasse avec de l'air."
+  },
+  {
+    "id": "f-2",
+    "scene": "f",
+    "who": "zoe",
+    "text": "Un bateau qui choisit de couler… Trop fort.",
+    "tag": "[petite fille de dix ans, admirative, amusée] "
+  },
+  {
+    "id": "z-1",
+    "scene": "z",
+    "who": "zoe",
+    "text": "Et mon caillou, alors ? Il ne flottera jamais ?"
+  },
+  {
+    "id": "z-2",
+    "scene": "z",
+    "who": "max",
+    "text": "Si : pose-le sur un bateau !",
+    "tag": "[adulte complice, malicieux] "
+  },
+  {
+    "id": "z-3",
+    "scene": "z",
+    "who": "zoe",
+    "text": "Ah ben oui… Brrr, il fait frais sur ce port. Regarde, j'ai la chair de poule !",
+    "tag": "[petite fille de dix ans, amusée puis elle frissonne] "
+  },
+  {
+    "id": "z-4",
+    "scene": "z",
+    "who": "max",
+    "text": "Ça, c'est pour la prochaine fois.",
+    "tag": "[adulte complice, souriant] "
+  }
+]
