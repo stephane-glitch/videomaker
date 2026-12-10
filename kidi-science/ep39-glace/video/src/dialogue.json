@@ -1,0 +1,161 @@
+[
+  {
+    "id": "a-1",
+    "scene": "a",
+    "who": "zoe",
+    "text": "J'enfonce mon glaçon… hop, il remonte ! Encore… hop ! Pourtant, il est dur comme un caillou ! Dis, Max, pourquoi la glace flotte ?",
+    "tag": "[petite fille de dix ans, joueuse puis étonnée, voix claire] "
+  },
+  {
+    "id": "b-1",
+    "scene": "b",
+    "who": "max",
+    "text": "Parce que l'eau est une rebelle. D'habitude, quand un liquide refroidit et durcit, il se serre : il prend moins de place, et il coule."
+  },
+  {
+    "id": "b-2",
+    "scene": "b",
+    "who": "max",
+    "text": "Regarde la bougie : un bout de cire dure tombe tout au fond de la cire fondue."
+  },
+  {
+    "id": "b-3",
+    "scene": "b",
+    "who": "zoe",
+    "text": "Et l'eau fait le contraire ?"
+  },
+  {
+    "id": "b-4",
+    "scene": "b",
+    "who": "max",
+    "text": "Tout le contraire : en gelant, elle gonfle ! Plongeons dans ton verre pour voir ça."
+  },
+  {
+    "id": "c-1",
+    "scene": "c",
+    "who": "max",
+    "text": "L'eau est faite de grains minuscules, les molécules. Dans l'eau liquide, elles se bousculent, serrées les unes contre les autres."
+  },
+  {
+    "id": "c-2",
+    "scene": "c",
+    "who": "max",
+    "text": "À zéro degré, elles se figent. Chacune s'accroche à ses voisines, à bout de bras, et elles forment des anneaux à six côtés… avec un trou au milieu."
+  },
+  {
+    "id": "c-3",
+    "scene": "c",
+    "who": "zoe",
+    "text": "Des trous ? Alors la glace, c'est de l'eau avec du vide dedans !",
+    "tag": "[petite fille de dix ans, stupéfaite, amusée, voix claire] "
+  },
+  {
+    "id": "c-4",
+    "scene": "c",
+    "who": "max",
+    "text": "Voilà ! Les mêmes molécules, mais plus écartées. Dix litres d'eau donnent presque onze litres de glace."
+  },
+  {
+    "id": "d-1",
+    "scene": "d",
+    "who": "zoe",
+    "text": "C'est pour ça que ma bouteille a craqué, au congélateur !",
+    "tag": "[petite fille de dix ans, elle vient de comprendre, vive] "
+  },
+  {
+    "id": "d-2",
+    "scene": "d",
+    "who": "max",
+    "text": "Eh oui, la glace a poussé de toutes ses forces. Et à taille égale, la glace est plus légère que l'eau. Alors l'eau la pousse vers le haut, comme un bateau."
+  },
+  {
+    "id": "d-3",
+    "scene": "d",
+    "who": "max",
+    "text": "Mais c'est tout juste : seul un dixième du glaçon dépasse de l'eau."
+  },
+  {
+    "id": "e-1",
+    "scene": "e",
+    "who": "zoe",
+    "text": "Et ça sert à quelque chose, que la glace flotte ?"
+  },
+  {
+    "id": "e-2",
+    "scene": "e",
+    "who": "max",
+    "text": "Ça sauve les poissons ! En hiver, le lac gèle par le dessus. La glace fait un couvercle, et dessous, l'eau reste liquide."
+  },
+  {
+    "id": "e-3",
+    "scene": "e",
+    "who": "max",
+    "text": "Tout au fond, il fait quatre degrés. Les poissons attendent le printemps, bien tranquilles."
+  },
+  {
+    "id": "e-4",
+    "scene": "e",
+    "who": "zoe",
+    "text": "Et si la glace coulait ?"
+  },
+  {
+    "id": "e-5",
+    "scene": "e",
+    "who": "max",
+    "text": "Elle s'entasserait au fond, couche après couche… et le lac deviendrait un glaçon géant. Avec les poissons dedans !"
+  },
+  {
+    "id": "e-6",
+    "scene": "e",
+    "who": "zoe",
+    "text": "Des poissons surgelés… Non merci !",
+    "tag": "[petite fille de dix ans, dégoûtée, drôle] "
+  },
+  {
+    "id": "f-1",
+    "scene": "f",
+    "who": "max",
+    "text": "Et les anneaux à six côtés, tu peux presque les voir. Regarde un flocon de neige : il a toujours six branches."
+  },
+  {
+    "id": "f-2",
+    "scene": "f",
+    "who": "zoe",
+    "text": "Six, comme les anneaux ! Les molécules ont laissé leur signature.",
+    "tag": "[petite fille de dix ans, émerveillée, voix claire] "
+  },
+  {
+    "id": "h-1",
+    "scene": "h",
+    "who": "max",
+    "text": "Allez, une devinette. Ton verre est plein à ras bord, et le glaçon dépasse. Quand il aura fondu… ça déborde ?",
+    "tag": "[adulte complice, malicieux, joueur] "
+  },
+  {
+    "id": "h-2",
+    "scene": "h",
+    "who": "zoe",
+    "text": "Euh… oui ?",
+    "tag": "[petite fille de dix ans, hésitante, pas sûre d'elle] "
+  },
+  {
+    "id": "h-3",
+    "scene": "h",
+    "who": "max",
+    "text": "Perdu ! En fondant, la glace se resserre : elle prend pile la place qu'elle occupait sous l'eau. Pas une goutte ne tombe."
+  },
+  {
+    "id": "z-1",
+    "scene": "z",
+    "who": "zoe",
+    "text": "Trop forte, cette eau. Oh ! À force de tremper dans le verre, mes doigts sont tout fripés ! Pourquoi ils font ça ?",
+    "tag": "[petite fille de dix ans, admirative, puis surprise, voix claire] "
+  },
+  {
+    "id": "z-2",
+    "scene": "z",
+    "who": "max",
+    "text": "Ça, c'est pour la prochaine fois.",
+    "tag": "[adulte complice, souriant] "
+  }
+]

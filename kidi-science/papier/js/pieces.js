@@ -1449,3 +1449,179 @@ function force(x, y, len, deg, fill, o = {}) {
     anim: o.anim || ((t) => ({ s: 1 + 0.04 * Math.sin(t * 5 + x) })),
   });
 }
+
+// éclaboussures : n gouttes qui giclent de (x, y) à l'instant t0, puis retombent
+// o : seed, spread (ouverture de la gerbe, en radians), v (vitesse), r (taille), fill, layer, into
+function eclabousse(t0, x, y, n, o = {}) {
+  for (let i = 0; i < n; i++) {
+    const a = -Math.PI / 2 + (rnd(i * 3 + (o.seed ?? 0)) - 0.5) * (o.spread ?? 1.8),
+      v = (o.v ?? 520) * (0.6 + 0.5 * rnd(i * 7 + 1 + (o.seed ?? 0))),
+      r = (o.r ?? 9) * (0.6 + 0.7 * rnd(i * 5 + 2));
+    P({
+      layer: o.layer,
+      into: o.into,
+      pts: oval(0, 0, r, r * 1.25, 10),
+      smooth: true,
+      fill: o.fill || "#8fd0f5",
+      lift: 3,
+      jmp: 0,
+      flow: true,
+      show: (t) => t >= t0 && t < t0 + 0.75,
+      anim: (t) => {
+        const u = t - t0;
+        return {
+          x: x + Math.cos(a) * v * u,
+          y: y + Math.sin(a) * v * u + 900 * u * u,
+          s: 1 - 0.5 * lin(u, 0.4, 0.75),
+        };
+      },
+    });
+  }
+}
+
+// molécule d'eau « en tête de souris » : un gros atome d'oxygène (rouge) et deux petits hydrogènes (blancs),
+// en un seul papier posé en (0, 0) : c'est `anim` qui la place. o : R (rayon), half (demi-angle entre les deux
+// hydrogènes), fill, ear, plus les options de P (anim, show, layer, into, res…)
+function moleculeEau(o = {}) {
+  const R = o.R ?? 30,
+    r = R * 0.5,
+    d = R * 1.15,
+    ha = ((o.half ?? 60) * Math.PI) / 180;
+  const ears = [-1, 1].map((k) => [k * d * Math.sin(ha), -d * Math.cos(ha)]);
+  const pts = [];
+  let x0 = 1e9,
+    y0 = 1e9;
+  for (let i = 0; i < 72; i++) {
+    const a = (i / 72) * TAU,
+      dx = Math.cos(a),
+      dy = Math.sin(a);
+    let rho = R;
+    for (const [ex, ey] of ears) {
+      const b = ex * dx + ey * dy,
+        disc = r * r - (ex * ex + ey * ey) + b * b;
+      if (disc > 0 && b > 0) rho = Math.max(rho, b + Math.sqrt(disc));
+    }
+    pts.push([dx * rho, dy * rho]);
+    x0 = Math.min(x0, dx * rho);
+    y0 = Math.min(y0, dy * rho);
+  }
+  return P({
+    stock: "sugar",
+    lift: 3,
+    jmp: 0,
+    flow: true,
+    pivot: [0, 0],
+    ...o,
+    pts,
+    fill: o.fill || "#e4572e",
+    extra: () =>
+      ears
+        .map(
+          ([ex, ey]) =>
+            `<circle cx="${f1(ex - x0)}" cy="${f1(ey - y0)}" r="${f1(r + 1)}" fill="${o.ear || "#fbf8f0"}"/>`,
+        )
+        .join(""),
+  });
+}
+
+// poisson vu de profil, tourné vers la droite ; (x, y) = milieu du corps.
+// o : s, fill, belly, anim (tout le poisson : renvoyer sx: -1 pour qu'il fasse demi-tour), wag(t) → angle de la queue
+// (une valeur qui ne change plus = poisson figé), big(t) → yeux écarquillés, more(base, s) → accessoires (écharpe…)
+function poisson(x, y, o = {}) {
+  const s = o.s ?? 1,
+    fill = o.fill || "#f2812e",
+    fin = o.fin || "#d9622a";
+  const base = { layer: o.layer, into: o.into, jmp: o.jmp ?? 0, res: o.res };
+  return group({ pivot: [x, y], anim: o.anim, show: o.show, flow: true }, () => {
+    P({
+      ...base,
+      pts: [
+        [x - 48 * s, y],
+        [x - 100 * s, y - 36 * s],
+        [x - 86 * s, y],
+        [x - 100 * s, y + 36 * s],
+      ],
+      fill: fin,
+      stock: "sugar",
+      lift: 2,
+      pivot: [x - 48 * s, y],
+      anim: (t) => ({ r: 22 * Math.sin(o.wag ? o.wag(t) : t * 7) }),
+    });
+    P({
+      ...base,
+      pts: [
+        [x - 24 * s, y - 24 * s],
+        [x + 2 * s, y - 60 * s],
+        [x + 26 * s, y - 24 * s],
+      ],
+      fill: fin,
+      stock: "sugar",
+      lift: 1,
+    });
+    P({
+      ...base,
+      pts: oval(x, y, 62 * s, 36 * s, 20),
+      smooth: true,
+      fill,
+      stock: "sugar",
+      lift: 3,
+      over: (w, h) =>
+        `<ellipse cx="${w * 0.48}" cy="${h * 0.8}" rx="${w * 0.36}" ry="${h * 0.2}" fill="${o.belly || "#fbe3c0"}"/><path d="M${w * 0.62} ${h * 0.3}q${-w * 0.08} ${h * 0.22} 0 ${h * 0.44}" stroke="${fin}" stroke-width="${4 * s}" fill="none" stroke-linecap="round"/>`,
+    });
+    P({
+      ...base,
+      pts: oval(x + 36 * s, y - 8 * s, 11 * s, 11 * s, 12),
+      smooth: true,
+      fill: "#fbf8f0",
+      lift: 1,
+      show: (t) => !(o.big && o.big(t)),
+      over: (w, h) => `<circle cx="${w / 2 + 3 * s}" cy="${h / 2}" r="${5.5 * s}" fill="${INK}"/>`,
+    });
+    P({
+      ...base,
+      pts: oval(x + 36 * s, y - 10 * s, 17 * s, 17 * s, 14),
+      smooth: true,
+      fill: "#fbf8f0",
+      lift: 1,
+      show: (t) => !!(o.big && o.big(t)),
+      over: (w, h) => `<circle cx="${w / 2}" cy="${h / 2}" r="${4.5 * s}" fill="${INK}"/>`,
+    });
+    if (o.more) o.more(base, s);
+  });
+}
+
+// sapin enneigé ; (x, y) = pied du tronc ; o : s, layer, fill
+function sapin(x, y, o = {}) {
+  const s = o.s ?? 1,
+    L = o.layer,
+    j = o.jmp ?? 0.4;
+  P({
+    layer: L,
+    pts: rect(x - 12 * s, y - 50 * s, 24 * s, 54 * s),
+    fill: "#6b4a34",
+    stock: "kraft",
+    lift: 2,
+    jmp: j,
+  });
+  [
+    [0, 120, 110],
+    [70, 96, 100],
+    [140, 70, 90],
+  ].forEach(([dy, w, h], i) => {
+    const y0 = y - 40 * s - dy * s;
+    P({
+      layer: L,
+      pts: [
+        [x - w * s, y0],
+        [x, y0 - h * s],
+        [x + w * s, y0],
+      ],
+      fill: o.fill || (i % 2 ? "#2f7a55" : "#256a48"),
+      stock: "sugar",
+      lift: 3 + i,
+      jmp: j,
+      over: (W, H) =>
+        `<path d="M${W / 2} 0L${W * 0.3} ${H * 0.42}q${W * 0.1} ${H * 0.12} ${W * 0.2} 0q${W * 0.1} ${H * 0.14} ${W * 0.2} 0z" fill="#fbfdff"/>`,
+    });
+  });
+}
