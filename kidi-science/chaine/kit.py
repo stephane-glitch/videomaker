@@ -132,6 +132,9 @@ EPS = [
     ("ep43-vagues", "Pourquoi il y a des vagues ?", "Pourquoi il y a des vagues ?",
      "Une vague qui monte, qui monte… et splash ! D'où viennent les vagues ? Du vent : il frotte la surface de la mer et la plisse. Plus il souffle fort, longtemps et sur une grande distance, plus les rides grossissent. Les vagues d'une tempête lointaine voyagent pendant des jours : c'est la houle. Mais attention, l'eau, elle, ne voyage presque pas : un canard en plastique monte, descend, fait un petit rond… et reste sur place, comme les spectateurs d'une ola dans un stade. Et pourquoi la vague se casse sur la plage ? Parce qu'elle se prend les pieds dans le sable !",
      ["vagues", "mer", "vent", "houle", "plage", "océan", "physique"], ("a", 0.52)),
+    ("ep44-poissons", "Comment respirent les poissons ?", "Comment respirent les poissons ?",
+     "Le poisson rouge ouvre la bouche, la ferme, l'ouvre, la ferme… Il boit toute la journée ? Non : il respire ! Dans l'eau, il y a un peu d'oxygène caché, dissous comme du sucre fondu dans un verre. L'eau entre par la bouche du poisson et ressort par les ouïes, sur les côtés de la tête. Entre les deux, elle traverse les branchies : des lames rouges pleines de sang, de vrais peignes à oxygène. Zoé et Max découvrent aussi pourquoi un poisson ne peut pas respirer hors de l'eau (ses branchies se collent comme les pages d'un livre mouillé), pourquoi nous ne pouvons pas respirer sous l'eau, et comment font les dauphins, qui ne sont pas des poissons.",
+     ["poissons", "respirer", "branchies", "oxygène", "ouïes", "dauphin", "animaux"], ("a", 0.35)),
 ]
 COMMON_TAGS = ["Kidi-science", "sciences pour enfants", "comment ça marche", "vulgarisation scientifique", "dessin animé éducatif", "école primaire"]
 ts = lambda s: f"{int(s // 60)}:{int(s % 60):02d}"
