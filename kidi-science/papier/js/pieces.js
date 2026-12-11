@@ -1748,3 +1748,310 @@ function savonMol(o = {}) {
     free: `<path d="M${f1(R - 2)} 0q${f1(L / 4)} ${f1(-R * 0.7)} ${f1(L / 2)} 0t${f1(L / 2)} 0" stroke="${o.tail || "#fbf3dc"}" stroke-width="${f1(R * 0.5)}" fill="none" stroke-linecap="round"/><circle cx="${f1(-R * 0.3)}" cy="${f1(-R * 0.3)}" r="${f1(R * 0.22)}" fill="#fff" opacity=".7"/>`,
   });
 }
+
+// --- Pièces de l'épisode 45 (les chats) ---
+// tête de félin vue de face ; (x, y) = milieu de la tête.
+// o : s, fill, muzzle (couleur du museau), iris, mane (couleur de la crinière), roundEars (oreilles rondes : lion, tigre, guépard),
+//     stripes (rayures du tigre), spots (taches et « larmes » du guépard), eyes(t) → 0 ouverts | 1 fermés (content) | 2 écarquillés,
+//     look: [dx, dy] (regard), mouth(t) → 0..1 : la gueule s'ouvre (rugissement), earsBack(t) → 0..1 (oreilles couchées : peur),
+//     anim, show, layer, into
+function teteFelin(x, y, o = {}) {
+  const s = o.s ?? 1,
+    fill = o.fill || "#5d6b80",
+    base = { layer: o.layer, into: o.into, jmp: 0 },
+    q = (dx, dy) => [x + dx * s, y + dy * s],
+    eyes = (t) => (o.eyes ? o.eyes(t) : 0),
+    roar = (t) => (o.mouth ? o.mouth(t) : 0),
+    look = o.look || [0, 0];
+  return group({ pivot: q(0, 100), anim: o.anim, show: o.show, flow: true }, () => {
+    if (o.mane)
+      P({
+        ...base,
+        pts: blob(x, y + 14 * s, 218 * s, 204 * s, 20, 3, 0.14),
+        smooth: true,
+        fill: o.mane,
+        stock: "sugar",
+        lift: 3,
+        pivot: q(0, 0),
+        flow: true,
+        anim: (t) => ({
+          s: 1 + 0.07 * roar(t) + 0.012 * Math.sin(t * 3),
+          r: 2 * Math.sin(t * 1.3),
+        }),
+      });
+    [-1, 1].forEach((d) =>
+      o.roundEars
+        ? P({
+            ...base,
+            pts: oval(x + d * 100 * s, y - 86 * s, 46 * s, 46 * s, 14),
+            smooth: true,
+            fill,
+            stock: "sugar",
+            lift: 4,
+            over: (w, h) =>
+              `<circle cx="${w / 2}" cy="${h / 2}" r="${w * 0.24}" fill="${INK}" opacity=".35"/>`,
+          })
+        : P({
+            ...base,
+            pts: [q(d * 74, -50), q(d * 112, -150), q(d * 20, -92)],
+            fill,
+            stock: "sugar",
+            lift: 4,
+            pivot: q(d * 66, -66),
+            flow: true,
+            anim: (t) => ({ r: d * 34 * (o.earsBack ? o.earsBack(t) : 0) }),
+          }),
+    );
+    P({
+      ...base,
+      pts: oval(x, y, 128 * s, 104 * s, 22),
+      smooth: true,
+      fill,
+      stock: "sugar",
+      lift: 6,
+      res: 1.5,
+      over: (w, h) =>
+        (o.stripes
+          ? [-1, 0, 1]
+              .map(
+                (k) =>
+                  `<path d="M${w * (0.5 + k * 0.1)} ${h * 0.04}l${-k * w * 0.02} ${h * 0.2}" stroke="${INK}" stroke-width="${10 * s}" stroke-linecap="round"/>`,
+              )
+              .join("") +
+            [-1, 1]
+              .map((d) =>
+                [0, 1]
+                  .map(
+                    (k) =>
+                      `<path d="M${w * (0.5 + d * 0.48)} ${h * (0.46 + k * 0.16)}l${-d * w * 0.14} ${h * 0.03}" stroke="${INK}" stroke-width="${10 * s}" stroke-linecap="round"/>`,
+                  )
+                  .join(""),
+              )
+              .join("")
+          : "") +
+        (o.spots
+          ? [
+              [0.3, 0.12],
+              [0.5, 0.08],
+              [0.7, 0.12],
+              [0.4, 0.2],
+              [0.6, 0.2],
+              [0.12, 0.42],
+              [0.88, 0.42],
+              [0.1, 0.6],
+              [0.9, 0.6],
+            ]
+              .map(([a, b]) => `<circle cx="${w * a}" cy="${h * b}" r="${6 * s}" fill="${INK}"/>`)
+              .join("") +
+            [-1, 1]
+              .map(
+                (d) =>
+                  `<path d="M${w * (0.5 + d * 0.12)} ${h * 0.5}q${d * w * 0.02} ${h * 0.2} ${d * w * 0.1} ${h * 0.3}" stroke="${INK}" stroke-width="${7 * s}" fill="none" stroke-linecap="round"/>`,
+              )
+              .join("")
+          : "") +
+        `<ellipse cx="${w / 2}" cy="${h * 0.72}" rx="${w * 0.2}" ry="${h * 0.17}" fill="${o.muzzle || "#ffffff"}" opacity="${o.muzzle ? 1 : 0.16}"/>` +
+        `<path d="M${w / 2 - 9 * s} ${h * 0.63}h${18 * s}l${-9 * s} ${11 * s}z" fill="${o.nose || "#f6a5c0"}"/>` +
+        `<path d="M${w / 2} ${h * 0.63 + 11 * s}v${8 * s}m${-14 * s} ${4 * s}q${7 * s} ${7 * s} ${14 * s} ${-4 * s}q${7 * s} ${11 * s} ${14 * s} ${4 * s}" stroke="${INK}" stroke-width="${3.5 * s}" fill="none" stroke-linecap="round"/>` +
+        [-1, 1]
+          .map((d) =>
+            [0, 1]
+              .map(
+                (k) =>
+                  `<path d="M${w * (0.5 + d * 0.24)} ${h * (0.7 + k * 0.06)}l${d * w * 0.3} ${(k ? 8 : -10) * s}" stroke="#fbf8f0" stroke-width="${3.5 * s}" stroke-linecap="round"/>`,
+              )
+              .join(""),
+          )
+          .join(""),
+    });
+    [-1, 1].forEach((d) => {
+      P({
+        ...base,
+        pts: oval(x + d * 46 * s, y - 8 * s, 23 * s, 25 * s, 14),
+        smooth: true,
+        fill: o.iris || "#ffd84a",
+        lift: 0,
+        pivot: q(d * 46, -8),
+        flow: true,
+        show: (t) => eyes(t) !== 1,
+        anim: (t) => ({ s: eyes(t) === 2 ? 1.3 : 1 }),
+        over: (w, h) =>
+          `<ellipse cx="${w / 2 + look[0] * s}" cy="${h / 2 + look[1] * s}" rx="${7 * s}" ry="${18 * s}" fill="${INK}"/>`,
+      });
+      P({
+        ...base,
+        pts: rect(x + (d * 46 - 30) * s, y - 20 * s, 60 * s, 30 * s),
+        fill,
+        lift: 0,
+        pad: 0,
+        show: (t) => eyes(t) === 1,
+        over: (w, h) =>
+          `<path d="M${w * 0.12} ${h * 0.3}q${w * 0.38} ${h * 0.8} ${w * 0.76} 0" stroke="${INK}" stroke-width="${6 * s}" fill="none" stroke-linecap="round"/>`,
+      });
+    });
+    // la gueule grande ouverte
+    P({
+      ...base,
+      pts: oval(x, y + 64 * s, 58 * s, 50 * s, 16),
+      smooth: true,
+      fill: "#7a1f1a",
+      lift: 1,
+      pivot: q(0, 40),
+      flow: true,
+      show: (t) => roar(t) > 0.05,
+      anim: (t) => ({ s: roar(t) }),
+      over: (w, h) =>
+        `<ellipse cx="${w / 2}" cy="${h * 0.8}" rx="${w * 0.26}" ry="${h * 0.16}" fill="#f08a9a"/>` +
+        [-1, 1]
+          .map(
+            (d) =>
+              `<path d="M${w * (0.5 + d * 0.3)} ${h * 0.12}l${d * w * 0.06} ${h * 0.3}l${-d * w * 0.14} ${-h * 0.26}z" fill="#fbf8f0"/>`,
+          )
+          .join("") +
+        [-1, 1]
+          .map(
+            (d) =>
+              `<path d="M${w * (0.5 + d * 0.26)} ${h * 0.9}l${d * w * 0.04} ${-h * 0.2}l${-d * w * 0.1} ${h * 0.16}z" fill="#fbf8f0"/>`,
+          )
+          .join(""),
+    });
+  });
+}
+// chat vu de face ; (x, y) = milieu du bas. o : s, fill, body (couleur du corps), dark (queue), pose: "assis" | "couche", tail(t) → angle de la queue,
+//   bodySpots (taches sur le corps), plus les options de teteFelin (eyes, look, earsBack, spots, muzzle…), anim, show, layer, into
+function chat(x, y, o = {}) {
+  const s = o.s ?? 1,
+    fill = o.fill || "#5d6b80",
+    dark = o.dark || "#3a4252",
+    base = { layer: o.layer, into: o.into, jmp: 0 },
+    q = (dx, dy) => [x + dx * s, y + dy * s],
+    couche = o.pose === "couche";
+  const taches = (w, h) =>
+    o.bodySpots
+      ? Array.from(
+          { length: 16 },
+          (_, i) =>
+            `<circle cx="${w * (0.12 + 0.76 * rnd(i * 3 + 1))}" cy="${h * (0.15 + 0.6 * rnd(i * 5 + 2))}" r="${7 * s}" fill="${INK}"/>`,
+        ).join("")
+      : "";
+  return group({ pivot: [x, y], anim: o.anim, show: o.show, flow: true }, () => {
+    const tx = couche ? 250 : 96;
+    P({
+      ...base,
+      pts: couche
+        ? curveStrip([q(tx, -40), q(tx + 110, -30), q(tx + 150, -120)], 34 * s)
+        : curveStrip([q(tx, -40), q(tx + 110, -100), q(tx + 100, -230)], 34 * s),
+      fill: dark,
+      stock: "sugar",
+      lift: 4,
+      pivot: q(tx, -40),
+      flow: true,
+      anim: (t) => ({ r: o.tail ? o.tail(t) : 10 * Math.sin(t * 2.2 + x) }),
+    });
+    if (couche) {
+      P({
+        ...base,
+        pts: oval(x + 60 * s, y - 104 * s, 236 * s, 108 * s, 22),
+        smooth: true,
+        fill: o.body || fill,
+        stock: "sugar",
+        lift: 6,
+        over: taches,
+      });
+      [-190, -90].forEach((dx) =>
+        P({
+          ...base,
+          pts: rrect(x + (dx - 40) * s, y - 44 * s, 96 * s, 50 * s, 24 * s),
+          fill: o.paw || fill,
+          stock: "sugar",
+          lift: 8,
+        }),
+      );
+    } else {
+      P({
+        ...base,
+        pts: [q(-124, 0), q(-106, -200), q(0, -256), q(106, -200), q(124, 0)],
+        smooth: true,
+        fill: o.body || fill,
+        stock: "sugar",
+        lift: 6,
+        over: taches,
+      });
+      [-62, 62].forEach((dx) =>
+        P({
+          ...base,
+          pts: rrect(x + (dx - 34) * s, y - 62 * s, 68 * s, 70 * s, 30 * s),
+          fill: o.paw || fill,
+          stock: "sugar",
+          lift: 8,
+        }),
+      );
+    }
+    teteFelin(couche ? x - 130 * s : x, couche ? y - 190 * s : y - 316 * s, {
+      ...o,
+      s,
+      fill,
+      anim: o.head,
+      show: undefined,
+    });
+  });
+}
+// ondes de vibration (ronron, téléphone, son) : n arcs qui partent de (x, y), grandissent et s'effacent, en boucle.
+// o : dir (direction en degrés, 0 = vers la droite), half (demi-ouverture en radians), r0, r1 (rayons de départ et d'arrivée),
+//     period, w (épaisseur), fill, amp(t) → 0..1 (force), at(t) → { x, y } (pour suivre une source qui bouge), show, layer, into
+function ondes(x, y, o = {}) {
+  const n = o.n ?? 3,
+    per = o.period ?? 0.9,
+    r0 = o.r0 ?? 40,
+    r1 = o.r1 ?? 160,
+    half = o.half ?? 0.6,
+    dir = ((o.dir ?? 0) * Math.PI) / 180;
+  const cl = [];
+  for (let k = 0; k <= 8; k++) {
+    const a = dir - half + (2 * half * k) / 8;
+    cl.push([x + 100 * Math.cos(a), y + 100 * Math.sin(a)]);
+  }
+  for (let i = 0; i < n; i++)
+    P({
+      layer: o.layer,
+      into: o.into,
+      pts: strip(cl, o.w ?? 10),
+      fill: o.fill || "#fbf8f0",
+      lift: 0,
+      jmp: 0,
+      pivot: [x, y],
+      flow: true,
+      show: o.show,
+      anim: (t) => {
+        const u = (((t / per + i / n) % 1) + 1) % 1;
+        return {
+          s: lerp(r0, r1, u) / 100,
+          a: Math.sin(u * Math.PI) * (o.amp ? o.amp(t) : 1),
+          ...(o.at ? o.at(t) : {}),
+        };
+      },
+    });
+}
+// fourmi vue de dessus, tournée vers la droite : un seul papier posé en (0, 0), c'est `anim` qui la place et la tourne.
+// o : k (taille), fill, plus les options de P (anim, show, layer, into…)
+function fourmi(o = {}) {
+  const k = o.k ?? 1,
+    c = o.fill || INK,
+    L = (x, dx, dy) =>
+      `M${f1(x * k)} 0l${f1(dx * k)} ${f1(dy * k)}M${f1(x * k)} 0l${f1(dx * k)} ${f1(-dy * k)}`;
+  return P({
+    lift: 1,
+    jmp: 0,
+    flow: true,
+    pivot: [0, 0],
+    res: 2.5,
+    ...o,
+    pad: 36 * k,
+    pts: oval(0, 0, 9 * k, 7 * k, 10),
+    smooth: true,
+    fill: c,
+    free:
+      `<path d="${L(-5, -9, 17)}${L(0, 0, 19)}${L(5, 10, 17)}M${f1(19 * k)} ${f1(-3 * k)}l${f1(11 * k)} ${f1(-9 * k)}M${f1(19 * k)} ${f1(3 * k)}l${f1(11 * k)} ${f1(9 * k)}" stroke="${c}" stroke-width="${f1(2.6 * k)}" fill="none" stroke-linecap="round"/>` +
+      `<circle cx="${f1(15 * k)}" cy="0" r="${f1(7.5 * k)}" fill="${c}"/><ellipse cx="${f1(-20 * k)}" cy="0" rx="${f1(13 * k)}" ry="${f1(9 * k)}" fill="${c}"/>`,
+  });
+}
