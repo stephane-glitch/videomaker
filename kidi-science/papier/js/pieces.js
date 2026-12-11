@@ -2761,3 +2761,202 @@ function elephant(x, y, o = {}) {
     P({ ...base, pts: [q(108, -112), q(132, -100), q(112, -100)], fill: "#fbf8f0", lift: 2 });
   });
 }
+// --- Pièces de l'épisode 52 (le caméléon) ---
+// un caméléon vu de profil, tourné vers la droite, agrippé à sa branche ; (x, y) = sous son ventre, au niveau de la branche.
+// o : s, teintes: [{ fill, dark, a(t) → 0..1 }, …] (la première est la couleur de base, les suivantes se posent par-dessus :
+//     c'est comme ça qu'il change de couleur), look(t) → [dx, dy] (son œil tourne), dort(t) → vrai : œil fermé,
+//     langue(t) → longueur de la langue en pixels (0 = rentrée), anim (renvoyer sx: -1 pour le retourner), show, layer, into
+function cameleon(x, y, o = {}) {
+  const s = o.s ?? 1,
+    q = (dx, dy) => [x + dx * s, y + dy * s],
+    base = { layer: o.layer, into: o.into, jmp: 0, stock: "sugar" },
+    teintes = o.teintes || [{ fill: "#5fb84a", dark: "#3a8d3e" }];
+  return group({ pivot: [x, y], anim: o.anim, show: o.show, flow: true }, () => {
+    // la langue (derrière la tête)
+    if (o.langue) {
+      P({
+        ...base,
+        pts: [q(270, -128), q(1270, -128), q(1270, -112), q(270, -112)],
+        fill: "#f08aa8",
+        lift: 1,
+        pivot: q(270, -120),
+        flow: true,
+        show: (t) => o.langue(t) > 4,
+        anim: (t) => ({ sx: o.langue(t) / (1000 * s) }),
+      });
+      P({
+        ...base,
+        pts: oval(x + 270 * s, y - 120 * s, 22 * s, 18 * s, 12),
+        smooth: true,
+        fill: "#e4577e",
+        lift: 2,
+        pivot: q(270, -120),
+        flow: true,
+        show: (t) => o.langue(t) > 4,
+        anim: (t) => ({ x: o.langue(t) }),
+      });
+    }
+    teintes.forEach((c, k) => {
+      const al =
+          k && c.a ? { flow: true, show: (t) => c.a(t) > 0.02, anim: (t) => ({ a: c.a(t) }) } : {},
+        bandes = (w, h) =>
+          [0.2, 0.36, 0.52, 0.68]
+            .map(
+              (u, i) =>
+                `<path d="M${w * u} ${h * 0.1}q${w * 0.06} ${h * 0.4} ${-w * 0.02} ${h * 0.8}" stroke="${c.dark}" stroke-width="${14 * s}" fill="none" stroke-linecap="round" opacity=".55"/>`,
+            )
+            .join("") +
+          [0.28, 0.44, 0.6, 0.78]
+            .map(
+              (u, i) =>
+                `<circle cx="${w * u}" cy="${h * (0.3 + (i % 2) * 0.3)}" r="${7 * s}" fill="${c.clair || "#ffffff"}" opacity=".5"/>`,
+            )
+            .join("");
+      // la queue en spirale
+      P({
+        ...base,
+        ...al,
+        pts: strip(
+          curve(
+            [
+              q(-140, -90),
+              q(-235, -105),
+              q(-290, -50),
+              q(-262, 14),
+              q(-200, 12),
+              q(-186, -34),
+              q(-222, -46),
+              q(-238, -22),
+            ],
+            8,
+          ),
+          40 * s,
+          10 * s,
+        ),
+        fill: c.fill,
+        lift: 3,
+      });
+      // les pattes
+      [
+        [-92, -50, -118, -2],
+        [78, -50, 104, -2],
+      ].forEach(([x0, y0, x1, y1]) => {
+        P({
+          ...base,
+          ...al,
+          pts: strip([q(x0, y0), q(x1, y1)], 30 * s, 22 * s),
+          fill: c.dark,
+          lift: 3,
+        });
+        P({
+          ...base,
+          ...al,
+          pts: oval(x + x1 * s, y + (y1 + 6) * s, 26 * s, 14 * s, 12),
+          smooth: true,
+          fill: c.dark,
+          lift: 3,
+        });
+      });
+      // le corps, puis la tête avec son casque
+      P({
+        ...base,
+        ...al,
+        pts: [
+          q(-176, -78),
+          q(-128, -172),
+          q(-24, -216),
+          q(88, -194),
+          q(150, -134),
+          q(138, -62),
+          q(58, -26),
+          q(-84, -24),
+        ],
+        smooth: true,
+        fill: c.fill,
+        lift: 5,
+        over: bandes,
+      });
+      P({
+        ...base,
+        ...al,
+        pts: [
+          q(104, -196),
+          q(150, -262),
+          q(196, -268),
+          q(236, -196),
+          q(296, -142),
+          q(284, -106),
+          q(196, -84),
+          q(118, -100),
+        ],
+        smooth: true,
+        fill: c.fill,
+        lift: 6,
+        over: (w, h) =>
+          `<path d="M${w * 0.62} ${h * 0.74}q${w * 0.2} ${h * 0.04} ${w * 0.34} ${-h * 0.08}" stroke="${c.dark}" stroke-width="${6 * s}" fill="none" stroke-linecap="round"/>`,
+      });
+      // la tourelle de l'œil
+      P({
+        ...base,
+        ...al,
+        pts: oval(x + 212 * s, y - 168 * s, 32 * s, 32 * s, 18),
+        smooth: true,
+        fill: c.dark,
+        lift: 2,
+      });
+    });
+    P({
+      ...base,
+      pts: oval(x + 212 * s, y - 168 * s, 12 * s, 12 * s, 12),
+      smooth: true,
+      fill: "#fbf8f0",
+      lift: 0,
+      pivot: q(212, -168),
+      flow: true,
+      show: (t) => !(o.dort && o.dort(t)),
+      anim: (t) => ({ x: (o.look ? o.look(t)[0] : 0) * s, y: (o.look ? o.look(t)[1] : 0) * s }),
+      over: (w, h) => `<circle cx="${w / 2}" cy="${h / 2}" r="${6 * s}" fill="${INK}"/>`,
+    });
+    P({
+      ...base,
+      pts: strip([q(194, -168), q(230, -168)], 6 * s),
+      fill: INK,
+      lift: 0,
+      show: (t) => !!(o.dort && o.dort(t)),
+    });
+  });
+}
+// des feuilles de jungle : un bouquet de n feuilles qui part de (x, y). o : s, fill, seed, layer, vent (0..1)
+function feuillage(x, y, n, o = {}) {
+  const s = o.s ?? 1;
+  for (let i = 0; i < n; i++) {
+    const a = -90 + (i - (n - 1) / 2) * (o.ouvert ?? 34) + (rnd(i * 3 + (o.seed ?? 0)) - 0.5) * 16,
+      L = (190 + rnd(i * 7 + (o.seed ?? 0)) * 90) * s,
+      w = L * 0.24,
+      r = (a * Math.PI) / 180,
+      c = Math.cos(r),
+      sn = Math.sin(r),
+      pt = (u, v) => [x + u * c - v * sn, y + u * sn + v * c];
+    P({
+      layer: o.layer,
+      into: o.into,
+      pts: [
+        pt(0, 0),
+        pt(L * 0.3, -w),
+        pt(L * 0.7, -w * 0.8),
+        pt(L, 0),
+        pt(L * 0.7, w * 0.8),
+        pt(L * 0.3, w),
+      ],
+      smooth: true,
+      fill: (o.fills || ["#3a9d6e", "#2e7d4f", "#4fb06a"])[i % 3],
+      stock: "sugar",
+      lift: 2 + (i % 3),
+      jmp: 0,
+      pivot: [x, y],
+      flow: true,
+      anim: (t) => ({ r: (o.vent ?? 1) * 3 * Math.sin(t * 1.3 + i * 1.7 + x) }),
+      over: (ww, hh) => "",
+    });
+  }
+}
