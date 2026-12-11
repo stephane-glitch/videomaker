@@ -258,7 +258,8 @@ Ce qui reste perfectible :
 - Les épisodes 32, 33, 36 à 38 et 40 à 43 sont plus courts que les autres (2 min ou moins pour les 37, 38 et 40 à 43) : le sujet était
   traité, rien n'a été rallongé artificiellement.
 
-Épisode en cours au moment de cet enregistrement : aucun. Les épisodes 31 à 43 sont terminés, contrôlés et envoyés.
+Épisode en cours au moment de cet enregistrement : l'épisode 44, « Comment respirent les poissons ? »
+(`ep44-poissons/`) : dialogue et voix faits, décors à écrire. Les épisodes 31 à 43 sont terminés, contrôlés et envoyés.
 
 Sujets prévus pour le jeudi suivant, dans l'ordre : comment respirent les poissons (annoncé à la fin de l'épisode 43),
 puis les autres sujets validés du tableau ci-dessus (trou noir, écran tactile, chats, fourmis). Il faudra ensuite valider

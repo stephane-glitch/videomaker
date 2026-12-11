@@ -1,0 +1,91 @@
+[
+  {
+    "id": "a-1",
+    "scene": "a",
+    "who": "zoe",
+    "text": "Regarde mon poisson, Max : il ouvre la bouche, il la ferme, il l'ouvre, il la ferme… Il boit toute la journée ! Dis, comment ils respirent, les poissons ?",
+    "tag": "[petite fille de dix ans, amusée, intriguée, voix claire] "
+  },
+  {
+    "id": "b-1",
+    "scene": "b",
+    "who": "max",
+    "text": "Il ne boit pas : il respire ! Comme toi, un poisson a besoin d'oxygène. Toi, tu le prends dans l'air, avec tes poumons."
+  },
+  {
+    "id": "b-2",
+    "scene": "b",
+    "who": "max",
+    "text": "Lui, il le prend dans l'eau. Car dans l'eau, il y a un peu d'oxygène caché, dissous, comme le sucre fondu dans un verre."
+  },
+  {
+    "id": "b-3",
+    "scene": "b",
+    "who": "zoe",
+    "text": "De l'oxygène invisible, dans l'eau ?",
+    "tag": "[petite fille de dix ans, étonnée] "
+  },
+  {
+    "id": "c-1",
+    "scene": "c",
+    "who": "max",
+    "text": "Eh oui ! Regarde bien : l'eau entre par la bouche… et elle ressort sur les côtés, derrière la tête, par les ouïes."
+  },
+  {
+    "id": "c-2",
+    "scene": "c",
+    "who": "max",
+    "text": "Juste là se cachent les branchies : des centaines de petites lames rouges, toutes fines, pleines de sang. Quand l'eau passe entre elles, l'oxygène saute dans le sang."
+  },
+  {
+    "id": "c-3",
+    "scene": "c",
+    "who": "zoe",
+    "text": "Des peignes à oxygène !",
+    "tag": "[petite fille de dix ans, ravie, drôle] "
+  },
+  {
+    "id": "d-1",
+    "scene": "d",
+    "who": "zoe",
+    "text": "Mais alors, pourquoi un poisson ne peut pas respirer hors de l'eau ? Il y a plein d'oxygène, dans l'air !"
+  },
+  {
+    "id": "d-2",
+    "scene": "d",
+    "who": "max",
+    "text": "Hors de l'eau, ses branchies s'écrasent et se collent, comme les pages d'un livre mouillé. Elles ne peuvent plus rien attraper."
+  },
+  {
+    "id": "d-3",
+    "scene": "d",
+    "who": "max",
+    "text": "Et toi, sous l'eau, c'est pareil, à l'envers : tes poumons ne savent pas trier l'oxygène de l'eau."
+  },
+  {
+    "id": "e-1",
+    "scene": "e",
+    "who": "zoe",
+    "text": "Et les dauphins, alors ?"
+  },
+  {
+    "id": "e-2",
+    "scene": "e",
+    "who": "max",
+    "text": "Ce ne sont pas des poissons ! Ils ont des poumons, comme nous. Alors ils remontent respirer à la surface, par un trou sur la tête : l'évent."
+  },
+  {
+    "id": "z-1",
+    "scene": "z",
+    "who": "zoe",
+    "text": "Chacun son truc ! Tiens, mon chat regarde le bocal… et il ronronne. Dis, Max, pourquoi ils ronronnent, les chats ?",
+    "tag": "[petite fille de dix ans, amusée, puis curieuse, voix claire] "
+  },
+  {
+    "id": "z-2",
+    "scene": "z",
+    "who": "max",
+    "text": "Ça, c'est pour la prochaine fois.",
+    "tag": "[adulte complice, souriant] "
+  }
+]
