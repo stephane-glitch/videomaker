@@ -217,26 +217,27 @@ sur YouTube.
 
 Épisodes terminés et envoyés (papier découpé, 1080p, 30 images/s) :
 
-| Épisode | Titre                                      | Durée      |
-| ------- | ------------------------------------------ | ---------- |
-| 31      | D'où vient le hoquet ?                     | 3 min 27 s |
-| 32      | Comment se forme un orage ?                | 2 min 50 s |
-| 33      | Pourquoi le pop-corn éclate ?              | 2 min 28 s |
-| 34      | Comment vivent les astronautes ?           | 3 min 08 s |
-| 35      | Pourquoi on bâille ?                       | 2 min 42 s |
-| 36      | Comment un bateau flotte ?                 | 2 min 20 s |
-| 37      | Pourquoi j'ai la chair de poule ?          | 1 min 53 s |
-| 38      | Comment marche un frigo ?                  | 1 min 47 s |
-| 39      | Pourquoi la glace flotte ?                 | 2 min 50 s |
-| 40      | Pourquoi mes doigts fripent dans le bain ? | 2 min 00 s |
-| 41      | Comment guérit une coupure ?               | 1 min 47 s |
-| 42      | Comment marche le savon ?                  | 1 min 50 s |
-| 43      | Pourquoi il y a des vagues ?               | 1 min 48 s |
-| 44      | Comment respirent les poissons ?           | 1 min 46 s |
-| 45      | Pourquoi les chats ronronnent ?            | 1 min 52 s |
-| 46      | Comment les fourmis trouvent leur chemin ? | 1 min 52 s |
-| 47      | C'est quoi, un trou noir ?                 | 1 min 53 s |
-| 48      | Comment marche un écran tactile ?          | 1 min 36 s |
+| Épisode | Titre                                       | Durée      |
+| ------- | ------------------------------------------- | ---------- |
+| 31      | D'où vient le hoquet ?                      | 3 min 27 s |
+| 32      | Comment se forme un orage ?                 | 2 min 50 s |
+| 33      | Pourquoi le pop-corn éclate ?               | 2 min 28 s |
+| 34      | Comment vivent les astronautes ?            | 3 min 08 s |
+| 35      | Pourquoi on bâille ?                        | 2 min 42 s |
+| 36      | Comment un bateau flotte ?                  | 2 min 20 s |
+| 37      | Pourquoi j'ai la chair de poule ?           | 1 min 53 s |
+| 38      | Comment marche un frigo ?                   | 1 min 47 s |
+| 39      | Pourquoi la glace flotte ?                  | 2 min 50 s |
+| 40      | Pourquoi mes doigts fripent dans le bain ?  | 2 min 00 s |
+| 41      | Comment guérit une coupure ?                | 1 min 47 s |
+| 42      | Comment marche le savon ?                   | 1 min 50 s |
+| 43      | Pourquoi il y a des vagues ?                | 1 min 48 s |
+| 44      | Comment respirent les poissons ?            | 1 min 46 s |
+| 45      | Pourquoi les chats ronronnent ?             | 1 min 52 s |
+| 46      | Comment les fourmis trouvent leur chemin ?  | 1 min 52 s |
+| 47      | C'est quoi, un trou noir ?                  | 1 min 53 s |
+| 48      | Comment marche un écran tactile ?           | 1 min 36 s |
+| 49      | Pourquoi on pleure en épluchant un oignon ? | 2 min 33 s |
 
 Ce qui a été amélioré :
 
@@ -254,7 +255,7 @@ Ce qui a été amélioré :
 - Le rendu sait aussi **refaire le son seul** (option `--son`) sans recalculer les images : une correction de
   bruitage prend quelques secondes au lieu de huit minutes.
 - Fiches de publication prêtes (titre, description, chapitres, sous-titres, miniature) dans `chaine/publication/ep31` à
-  `ep48`. Cette production automatique n'a rien publié sur YouTube.
+  `ep49`. Cette production automatique n'a rien publié sur YouTube.
 
 Ce qui reste perfectible :
 
@@ -265,8 +266,8 @@ Ce qui reste perfectible :
 - Les épisodes 32, 33, 36 à 38 et 40 à 48 sont plus courts que les autres (2 min ou moins pour les 37, 38 et 40 à 48) : le sujet était
   traité, rien n'a été rallongé artificiellement.
 
-Épisode en cours au moment de cet enregistrement : l'épisode 49, « Pourquoi on pleure en épluchant un oignon ? »
-(`ep49-oignon/`) : dialogue et voix faits, décors à écrire. Les épisodes 31 à 48 sont terminés, contrôlés et envoyés.
+Épisode en cours au moment de cet enregistrement : l'épisode 50, « Comment se forme la neige ? »
+(`ep50-neige/`) : dialogue et voix faits, décors à écrire. Les épisodes 31 à 49 sont terminés, contrôlés et envoyés.
 
 ### Suite de la production (nuit du 10 au 11/12/2026) : sujets choisis par la production automatique
 
@@ -274,14 +275,14 @@ Les dix-huit sujets validés le 27/11/2026 étant tous produits (épisodes 31 à
 sujets choisis par elle (« scientifiques et intéressants », comme le prévoit la section « Production automatique »),
 dans cet ordre. Consigne en plus : viser 2 min 30 à 4 min quand le sujet le permet, avec plus de mise en scène.
 
-| Série        | Question de Zoé                             | Épisode       |
-| ------------ | ------------------------------------------- | ------------- |
-| Le corps     | Pourquoi on pleure en épluchant un oignon ? | 49 (en cours) |
-| La Terre     | Comment se forme la neige ?                 | à faire       |
-| L'espace     | Comment décolle une fusée ?                 | à faire       |
-| La vie       | Pourquoi le caméléon change de couleur ?    | à faire       |
-| Les machines | Comment marche un micro-ondes ?             | à faire       |
-| Le corps     | Pourquoi les dents de lait tombent ?        | à faire       |
+| Série        | Question de Zoé                             | Épisode          |
+| ------------ | ------------------------------------------- | ---------------- |
+| Le corps     | Pourquoi on pleure en épluchant un oignon ? | ✅ 49 (2 min 33) |
+| La Terre     | Comment se forme la neige ?                 | 50 (en cours)    |
+| L'espace     | Comment décolle une fusée ?                 | à faire          |
+| La vie       | Pourquoi le caméléon change de couleur ?    | à faire          |
+| Les machines | Comment marche un micro-ondes ?             | à faire          |
+| Le corps     | Pourquoi les dents de lait tombent ?        | à faire          |
 
 Autres idées, pas encore programmées : d'où viennent les bleus ? pourquoi la Terre tremble ? y a-t-il de la vie sur
 Mars ? pourquoi un vélo tient debout ? pourquoi les oiseaux migrent ? comment l'araignée tisse sa toile ? pourquoi le
