@@ -166,7 +166,7 @@ Chaque sujet vient avec son **accroche** (la première image, selon les règles 
 | La Terre     | ✅ Comment se forme un orage ? (épisode 32)                | Un éclair qui coupe l'écran en deux, puis le « BOUM »        |
 | La Terre     | ✅ Pourquoi il y a des vagues ? (épisode 43)               | Une vague géante qui se dresse                               |
 | L'espace     | ✅ Comment vivent les astronautes ? (épisode 34)           | Une goutte d'eau qui flotte en boule devant un nez           |
-| L'espace     | C'est quoi, un trou noir ?                                 | Une étoile aspirée comme des spaghettis                      |
+| L'espace     | ✅ C'est quoi, un trou noir ? (épisode 47)                 | Une étoile aspirée comme des spaghettis                      |
 | Les machines | ✅ Comment marche un frigo ? (épisode 38)                  | La porte s'ouvre : il fait froid, mais d'où vient le froid ? |
 | Les machines | ✅ Comment un bateau flotte ? (épisode 36)                 | Un énorme paquebot en acier… et un caillou qui coule         |
 | Les machines | Comment marche un écran tactile ?                          | Un doigt qui touche l'écran, plongée dans la vitre           |
@@ -235,6 +235,7 @@ sur YouTube.
 | 44      | Comment respirent les poissons ?           | 1 min 46 s |
 | 45      | Pourquoi les chats ronronnent ?            | 1 min 52 s |
 | 46      | Comment les fourmis trouvent leur chemin ? | 1 min 52 s |
+| 47      | C'est quoi, un trou noir ?                 | 1 min 53 s |
 
 Ce qui a été amélioré :
 
@@ -243,14 +244,14 @@ Ce qui a été amélioré :
 - **Un moteur commun**, `kidi-science/papier/` (mode d'emploi dans son `README.md`), avec une bibliothèque de pièces qui
   grossit à chaque épisode : fenêtre, horloge, nuage, maison, arbre, éclair, voiture, grain de maïs, pop-corn, flammes,
   personnage articulé (astronaute, élèves, maîtresse, chercheuse…), station spatiale, Terre, boule d'eau, intérieur de
-  station, paquebot, mer, molécule d'eau, poisson, gros poisson à branchies, dauphin, tête de félin (chat, lion, tigre, guépard), fourmi, ondes de vibration, sapin, éclaboussures, main aux doigts fripés, molécule de savon, compteur, onomatopées…
+  station, paquebot, mer, molécule d'eau, poisson, gros poisson à branchies, dauphin, tête de félin (chat, lion, tigre, guépard), fourmi, ondes de vibration, trou noir, fusée, sapin, éclaboussures, main aux doigts fripés, molécule de savon, compteur, onomatopées…
 - **Une vraie petite histoire par épisode** : une accroche avant le générique, une surprise au milieu, de l'humour, une fin
   qui boucle et annonce l'épisode suivant. Quatre à huit décors par épisode, plusieurs cadrages par décor.
 - **Un rendu rapide** (environ 10 minutes par épisode au lieu d'une heure) et des contrôles à chaque épisode : texte
   réellement prononcé, niveau sonore (−14 LUFS), aucune image figée plus d'une demi-seconde, bandes d'images autour des
   moments forts.
 - Fiches de publication prêtes (titre, description, chapitres, sous-titres, miniature) dans `chaine/publication/ep31` à
-  `ep46`. Cette production automatique n'a rien publié sur YouTube.
+  `ep47`. Cette production automatique n'a rien publié sur YouTube.
 
 Ce qui reste perfectible :
 
@@ -258,12 +259,10 @@ Ce qui reste perfectible :
 - Les « hic » de l'épisode 31 sont en partie des bruitages (la voix de synthèse les prononce mal).
 - Pic sonore un peu au-dessus de −1,5 dB sur les épisodes 31 et 32 (corrigé à partir du 33).
 - Les personnages sont vus de face seulement ; un profil et des mains plus expressives enrichiraient le jeu.
-- Les épisodes 32, 33, 36 à 38 et 40 à 46 sont plus courts que les autres (2 min ou moins pour les 37, 38 et 40 à 46) : le sujet était
+- Les épisodes 32, 33, 36 à 38 et 40 à 47 sont plus courts que les autres (2 min ou moins pour les 37, 38 et 40 à 47) : le sujet était
   traité, rien n'a été rallongé artificiellement.
 
-Épisode en cours au moment de cet enregistrement : l'épisode 47, « C'est quoi, un trou noir ? »
-(`ep47-trou-noir/`) : dialogue et voix faits, décors à écrire. Les épisodes 31 à 46 sont terminés, contrôlés et envoyés.
+Épisode en cours au moment de cet enregistrement : aucun. Les épisodes 31 à 47 sont terminés, contrôlés et envoyés.
 
-Sujets prévus pour le jeudi suivant, dans l'ordre : c'est quoi, un trou noir (annoncé à la fin de l'épisode 46), puis
-le dernier sujet validé du tableau ci-dessus (écran tactile). Il faudra ensuite valider
-de nouveaux sujets : la liste sera presque épuisée.
+Sujets prévus pour le jeudi suivant : comment marche un écran tactile (annoncé à la fin de l'épisode 47). C'est le
+dernier sujet validé du tableau ci-dessus : il faudra ensuite valider de nouveaux sujets.

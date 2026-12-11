@@ -2060,3 +2060,150 @@ function fourmi(o = {}) {
       `<circle cx="${f1(15 * k)}" cy="0" r="${f1(7.5 * k)}" fill="${c}"/><ellipse cx="${f1(-20 * k)}" cy="0" rx="${f1(13 * k)}" ry="${f1(9 * k)}" fill="${c}"/>`,
   });
 }
+
+// --- Pièces de l'épisode 47 (le trou noir) ---
+// le trou noir : un rond tout noir, entouré d'un anneau de gaz brûlant qui tourne. (x, y) = centre
+// o : s, anim, show, glow(t) → 0..1 (l'anneau s'allume), gaz (nombre de bouffées qui tournent)
+function trouNoir(x, y, o = {}) {
+  const s = o.s ?? 1,
+    glow = (t) => (o.glow ? o.glow(t) : 1),
+    n = o.gaz ?? 10,
+    TILT = (-14 * Math.PI) / 180;
+  const bouffee = (i, devant) =>
+    P({
+      layer: o.layer,
+      pts: blob(0, 0, 34 * s, 16 * s, 8, i, 0.2),
+      smooth: true,
+      fill: i % 3 ? "#ffb45a" : "#fff0b0",
+      lift: 0,
+      jmp: 0,
+      flow: true,
+      show: (t) => Math.sin(t * 2.2 + (i / n) * TAU) > 0 === devant && glow(t) > 0.05,
+      anim: (t) => {
+        const a = t * 2.2 + (i / n) * TAU,
+          ex = (250 - (i % 3) * 40) * s * Math.cos(a),
+          ey = (80 - (i % 3) * 13) * s * Math.sin(a);
+        return {
+          x: x + ex * Math.cos(TILT) - ey * Math.sin(TILT),
+          y: y + ex * Math.sin(TILT) + ey * Math.cos(TILT),
+          r: -14 + (Math.atan2(Math.cos(a) * 0.32, -Math.sin(a)) * 180) / Math.PI,
+          a: glow(t),
+        };
+      },
+    });
+  return group({ pivot: [x, y], anim: o.anim, show: o.show, flow: true }, () => {
+    P({
+      layer: o.layer,
+      pts: oval(x, y, 300 * s, 100 * s, 30),
+      smooth: true,
+      fill: "#f2812e",
+      stock: "sugar",
+      lift: 0,
+      jmp: 0,
+      rot: -14,
+      pivot: [x, y],
+      flow: true,
+      anim: (t) => ({ a: glow(t), sx: 1 + 0.03 * Math.sin(t * 5) }),
+    });
+    P({
+      layer: o.layer,
+      pts: oval(x, y, 215 * s, 64 * s, 30),
+      smooth: true,
+      fill: "#ffd84a",
+      stock: "sugar",
+      lift: 0,
+      jmp: 0,
+      rot: -14,
+      pivot: [x, y],
+      flow: true,
+      anim: (t) => ({ a: glow(t) }),
+    });
+    for (let i = 0; i < n; i++) bouffee(i, false);
+    P({
+      layer: o.layer,
+      pts: oval(x, y, 116 * s, 116 * s, 30),
+      smooth: true,
+      fill: "#ffe9a0",
+      lift: 0,
+      jmp: 0,
+      flow: true,
+      anim: (t) => ({ a: glow(t) }),
+    });
+    P({
+      layer: o.layer,
+      pts: oval(x, y, 106 * s, 106 * s, 30),
+      smooth: true,
+      fill: "#05060c",
+      lift: 0,
+      jmp: 0,
+    });
+    for (let i = 0; i < n; i++) bouffee(i, true);
+  });
+}
+// une spirale qui tombe dans le trou noir : part à la distance r0, fait `tours` tours, finit au centre
+const spirale = (cx, cy, r0, a0, tours, aplati = 0.75) => {
+  const pts = [];
+  for (let k = 0; k <= 140; k++) {
+    const u = k / 140,
+      a = a0 + u * tours * TAU,
+      r = r0 * (1 - u) ** 1.25;
+    pts.push([cx + r * Math.cos(a), cy + aplati * r * Math.sin(a)]);
+  }
+  return pts;
+};
+// une fusée (elle pointe vers le haut) ; (x, y) = son milieu. o : s, anim, show, feu(t) → 0..1 (la flamme)
+function fusee(x, y, o = {}) {
+  const s = o.s ?? 1,
+    q = (dx, dy) => [x + dx * s, y + dy * s];
+  return group({ pivot: [x, y], anim: o.anim, show: o.show, flow: true }, () => {
+    // la flamme
+    [
+      ["#f2812e", 1],
+      ["#ffd84a", 0.55],
+    ].forEach(([c, k], j) =>
+      P({
+        layer: o.layer,
+        pts: [q(-26 * k, 86), q(0, 86 + 150 * k), q(26 * k, 86)],
+        smooth: true,
+        fill: c,
+        lift: 0,
+        jmp: 0,
+        pivot: q(0, 86),
+        flow: true,
+        anim: (t) => ({
+          sy: (o.feu ? o.feu(t) : 1) * (0.8 + 0.3 * Math.sin(t * 31 + j)),
+          sx: 0.9 + 0.15 * Math.sin(t * 27 + j),
+        }),
+      }),
+    );
+    [-1, 1].forEach((d) =>
+      P({
+        layer: o.layer,
+        pts: [q(d * 30, 30), q(d * 66, 96), q(d * 30, 86)],
+        fill: "#d9482f",
+        stock: "sugar",
+        lift: 2,
+        jmp: 0,
+      }),
+    );
+    P({
+      layer: o.layer,
+      pts: [q(-36, -50), q(0, -130), q(36, -50)],
+      smooth: true,
+      fill: "#d9482f",
+      stock: "sugar",
+      lift: 3,
+      jmp: 0,
+    });
+    P({
+      layer: o.layer,
+      pts: rrect(x - 36 * s, y - 60 * s, 72 * s, 150 * s, 18 * s),
+      fill: "#fbf8f0",
+      stock: "sugar",
+      lift: 4,
+      jmp: 0,
+      over: (w, h) =>
+        `<circle cx="${w / 2}" cy="${h * 0.36}" r="${15 * s}" fill="#8fd3ff" stroke="#2f4a7a" stroke-width="${5 * s}"/>`,
+    });
+  });
+}

@@ -141,6 +141,9 @@ EPS = [
     ("ep46-fourmis", "Comment les fourmis trouvent leur chemin ?", "Comment les fourmis trouvent leur chemin ?",
      "Les fourmis marchent en file, pile sur la même ligne, jusqu'à la miette de gâteau. Elles ont un GPS, ou quoi ? Non : elles suivent une odeur ! Une éclaireuse part au hasard, trouve à manger et rentre en posant de petites gouttes de parfum, les phéromones. Les autres suivent la piste avec leurs antennes et rajoutent du parfum au retour. Zoé et Max testent : que se passe-t-il si on efface la piste avec le doigt ? Pourquoi le chemin le plus court finit-il toujours par gagner ? Et dans le désert, où le parfum s'évapore, les fourmis regardent le soleil et comptent leurs pas : des scientifiques l'ont montré en leur collant de minuscules échasses !",
      ["fourmis", "phéromones", "insectes", "odeur", "fourmilière", "désert", "animaux"], ("a", 0.45)),
+    ("ep47-trou-noir", "C'est quoi, un trou noir ?", "C'est quoi, un trou noir ?",
+     "Une étoile s'étire, s'étire… comme un spaghetti, et pouf, avalée ! C'est quoi, un trou noir ? Pas vraiment un trou : un endroit de l'espace où tout est écrasé, et qui attire si fort que rien ne peut s'en échapper, même pas la lumière, pourtant championne du monde de vitesse. Zoé et Max découvrent d'où il vient (une étoile géante qui explose, et dont le cœur s'effondre), pourquoi il faudrait écraser la Terre jusqu'à la taille d'une bille pour en faire un, comment les astronomes ont réussi à le photographier alors qu'il est noir dans le noir… et pourquoi il ne risque pas de nous aspirer.",
+     ["trou noir", "espace", "étoile", "gravité", "lumière", "astronomie", "univers"], ("a", 0.62)),
 ]
 COMMON_TAGS = ["Kidi-science", "sciences pour enfants", "comment ça marche", "vulgarisation scientifique", "dessin animé éducatif", "école primaire"]
 ts = lambda s: f"{int(s // 60)}:{int(s % 60):02d}"

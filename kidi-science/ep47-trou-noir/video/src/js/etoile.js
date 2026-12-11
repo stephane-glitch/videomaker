@@ -47,8 +47,8 @@
     [tExplose - 0.2, { x: EX, y: EY, z: 1.25 }, "lin"],
     [boum + 0.3, { x: EX, y: EY, z: 0.92 }, "out"],
     [tCoeur, { x: EX, y: EY, z: 1.0 }, "lin"],
-    [tLui, { x: EX, y: EY, z: 2.4 }],
-    [tMinuscule - 0.2, { x: EX, y: EY, z: 2.6 }, "lin"],
+    [tLui, { x: EX - 30, y: EY, z: 2.3 }],
+    [tMinuscule - 0.2, { x: EX + 40, y: EY - 10, z: 2.7 }, "lin"],
     [tTerrib, { x: 960, y: 640, z: 1.15 }],
     [P0, { x: 960, y: 644, z: 1.2 }, "lin"],
   ]);
@@ -217,6 +217,19 @@
       };
     },
   });
+  // autour de lui, l'espace semble encore tomber vers le centre
+  [0, 90, 180, 270].forEach((dir) =>
+    ondes(EX, EY, {
+      dir,
+      r0: 180,
+      r1: 36,
+      half: 0.5,
+      w: 6,
+      period: 0.7,
+      fill: "#bfe6ff",
+      show: (t) => t > tLui && t < tTerrib - 0.2,
+    }),
+  );
   // --- la balance : le minuscule trou noir d'un côté, trois soleils de l'autre ---
   group(
     {
