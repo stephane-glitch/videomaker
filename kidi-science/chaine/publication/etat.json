@@ -443,6 +443,19 @@
       "publique": true,
       "playlist": true,
       "sous_titres": true
+    },
+    "ep52": {
+      "id": "jRCVMmQJitY",
+      "deja_en_ligne": true,
+      "a_publier": true
+    },
+    "ep51": {
+      "id": "k9d9_2HD1I0",
+      "deja_en_ligne": true,
+      "a_publier": true,
+      "miniature": true,
+      "fiche": true,
+      "publique": true
     }
   },
   "playlist": "PLQWJCtYunQgs"
