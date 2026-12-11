@@ -2278,3 +2278,157 @@ function tablette(cx, cy, w, h, o = {}) {
   });
   return cb;
 }
+// --- Pièces de l'épisode 50 (la neige) ---
+// tourner des points autour de (cx, cy) ; hexagone régulier
+const tourne = (pts, cx, cy, deg) => {
+  const a = (deg * Math.PI) / 180,
+    c = Math.cos(a),
+    s = Math.sin(a);
+  return pts.map(([px, py]) => [
+    cx + (px - cx) * c - (py - cy) * s,
+    cy + (px - cx) * s + (py - cy) * c,
+  ]);
+};
+const hexa = (x, y, r, rot = 0) =>
+  Array.from({ length: 6 }, (_, k) => [
+    x + r * Math.cos(((k * 60 + rot) * Math.PI) / 180),
+    y + r * Math.sin(((k * 60 + rot) * Math.PI) / 180),
+  ]);
+// un grand flocon à six branches, en papier ; (x, y) = son centre.
+// o : s, style (0 étoile, 1 plaquettes au bout, 2 fougère, 3 petite plaque), brins: [[place sur la branche 0..1, longueur], …],
+//     n (nombre de branches : 6, bien sûr… sauf pour montrer un faux flocon), pousse(t) → 0..1 (les branches grandissent),
+//     anim, show, fill, coeur, layer, into, more(base, s)
+function flocon(x, y, o = {}) {
+  const s = o.s ?? 1,
+    st = o.style ?? 0,
+    g = (t) => (o.pousse ? o.pousse(t) : 1),
+    base = { layer: o.layer, into: o.into, jmp: 0, lift: 0, fill: o.fill || "#fbfdff" },
+    R = (st === 3 ? 70 : 110) * s,
+    N = o.n ?? 6,
+    brins =
+      o.brins ||
+      [
+        [
+          [0.45, 40],
+          [0.72, 28],
+        ],
+        [[0.55, 30]],
+        [
+          [0.3, 30],
+          [0.52, 36],
+          [0.74, 26],
+        ],
+        [[0.6, 20]],
+      ][st];
+  return group({ pivot: [x, y], anim: o.anim, show: o.show, flow: true }, () => {
+    for (let k = 0; k < N; k++) {
+      const deg = (k * 360) / N;
+      // la branche
+      P({
+        ...base,
+        pts: tourne(
+          [
+            [x - 8 * s, y],
+            [x + 8 * s, y],
+            [x + 4 * s, y - R],
+            [x - 4 * s, y - R],
+          ],
+          x,
+          y,
+          deg,
+        ),
+        pivot: [x, y],
+        flow: true,
+        anim: (t) => ({ s: 0.22 + 0.78 * g(t) }),
+      });
+      // ses petits brins, deux par deux
+      brins.forEach(([u, len], j) =>
+        [-1, 1].forEach((d) => {
+          const b = tourne([[x, y - R * u]], x, y, deg)[0],
+            t0 = 0.3 + (j / brins.length) * 0.5;
+          P({
+            ...base,
+            pts: tourne(
+              tourne(
+                [
+                  [x - 5 * s, y - R * u],
+                  [x + 5 * s, y - R * u],
+                  [x + 2 * s, y - R * u - len * s],
+                  [x - 2 * s, y - R * u - len * s],
+                ],
+                x,
+                y - R * u,
+                d * 58,
+              ),
+              x,
+              y,
+              deg,
+            ),
+            pivot: b,
+            flow: true,
+            anim: (t) => {
+              const gg = g(t),
+                c = [x, y];
+              // le brin suit sa branche qui grandit, et pousse à son tour
+              return {
+                x: (b[0] - c[0]) * (0.22 + 0.78 * gg - 1),
+                y: (b[1] - c[1]) * (0.22 + 0.78 * gg - 1),
+                s: clamp((gg - t0) * 5, 0, 1),
+              };
+            },
+          });
+        }),
+      );
+      // le bout : une petite plaquette (style 1)
+      if (st === 1) {
+        const b = tourne([[x, y - R]], x, y, deg)[0];
+        P({
+          ...base,
+          pts: hexa(b[0], b[1], 18 * s, deg),
+          pivot: b,
+          flow: true,
+          anim: (t) => ({
+            x: (b[0] - x) * (0.22 + 0.78 * g(t) - 1),
+            y: (b[1] - y) * (0.22 + 0.78 * g(t) - 1),
+            s: clamp((g(t) - 0.8) * 5, 0, 1),
+          }),
+        });
+      }
+    }
+    P({ ...base, pts: hexa(x, y, (st === 3 ? 44 : 24) * s, 30), fill: o.fill || "#fbfdff" });
+    P({ ...base, pts: hexa(x, y, (st === 3 ? 24 : 11) * s, 30), fill: o.coeur || "#cfe6fb" });
+    if (o.more) o.more(base, s);
+  });
+}
+// la neige qui tombe : n petits flocons (un seul papier chacun) dans la zone x0..x1, en boucle
+function neigeTombe(n, o = {}) {
+  const x0 = o.x0 ?? -200,
+    x1 = o.x1 ?? 2100,
+    y0 = o.y0 ?? -100,
+    y1 = o.y1 ?? 1150;
+  for (let i = 0; i < n; i++) {
+    const r = (o.r ?? 10) * (0.6 + rnd(i * 3 + (o.seed ?? 0)) * 0.9),
+      x = x0 + rnd(i * 7 + 1 + (o.seed ?? 0)) * (x1 - x0),
+      v = (o.v ?? 0.09) * (0.7 + rnd(i * 5 + 2) * 0.6);
+    P({
+      layer: o.layer,
+      into: o.into,
+      pts: starPts(0, 0, r, r * 0.26, 6, i),
+      fill: o.fill || "#fbfdff",
+      alpha: o.alpha,
+      lift: 0,
+      jmp: 0,
+      pivot: [0, 0],
+      flow: true,
+      show: o.show,
+      anim: (t) => {
+        const u = (((t * v + rnd(i * 11 + 3)) % 1) + 1) % 1;
+        return {
+          x: x + 40 * Math.sin(t * 0.9 + i),
+          y: lerp(y0, y1, u),
+          r: t * (20 + (i % 5) * 12),
+        };
+      },
+    });
+  }
+}
