@@ -2432,3 +2432,85 @@ function neigeTombe(n, o = {}) {
     });
   }
 }
+// un petit visage (deux yeux, une bouche) à dessiner sur un papier
+const frimousse = (w, h, k = 1, o = {}) =>
+  `<circle cx="${w * 0.36}" cy="${h * 0.42}" r="${6 * k}" fill="${INK}"/><circle cx="${w * 0.64}" cy="${h * 0.42}" r="${6 * k}" fill="${INK}"/>` +
+  (o.bouche === "o"
+    ? `<circle cx="${w * 0.5}" cy="${h * 0.66}" r="${5 * k}" fill="${INK}"/>`
+    : `<path d="M${w * 0.4} ${h * 0.62}q${w * 0.1} ${h * 0.1} ${w * 0.2} 0" stroke="${INK}" stroke-width="${4 * k}" fill="none" stroke-linecap="round"/>`);
+// un thermomètre ; (x, y) = le milieu du tube. niveau(t) → 0 (tout en bas) .. 1 (tout en haut) ; zero = place du zéro (0..1)
+function thermometre(x, y, o = {}) {
+  const h = o.h ?? 400,
+    zero = o.zero ?? 0.62,
+    L = o.layer,
+    g = o.g || {},
+    y0 = y + h / 2 - 20; // le bas de la colonne
+  P({
+    layer: L,
+    pts: rrect(x - 30, y - h / 2, 60, h, 28),
+    fill: "#fbf8f0",
+    stock: "sugar",
+    lift: 5,
+    jmp: 0,
+    ...g,
+    over: (w, hh) =>
+      Array.from(
+        { length: 9 },
+        (_, k) =>
+          `<path d="M${w - 22} ${30 + (k * (hh - 70)) / 8}h14" stroke="${INK}" stroke-width="3" opacity=".5"/>`,
+      ).join(""),
+  });
+  P({
+    layer: L,
+    pts: rect(x - 11, y0 - (h - 50), 22, h - 50),
+    fill: o.fill || "#2463b4",
+    lift: 1,
+    jmp: 0,
+    ...g,
+    pivot: [x, y0],
+    flow: true,
+    anim: (t) => ({ sy: 0.06 + 0.94 * o.niveau(t) }),
+  });
+  P({
+    layer: L,
+    pts: oval(x, y + h / 2 + 14, 46, 46, 20),
+    smooth: true,
+    fill: o.fill || "#2463b4",
+    stock: "sugar",
+    lift: 6,
+    jmp: 0,
+    ...g,
+  });
+  const yz = y0 - (h - 50) * zero;
+  P({
+    layer: L,
+    pts: rect(x + 24, yz - 24, 96, 48, 3, 3),
+    fill: "#ffd84a",
+    stock: "sugar",
+    lift: 7,
+    jmp: 0,
+    rot: 3,
+    ...g,
+    over: (w, hh) =>
+      `<text x="${w / 2}" y="${hh * 0.74}" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="34" fill="${INK}">0°</text>`,
+  });
+  P({ layer: L, pts: rect(x - 44, yz - 3, 80, 6), fill: "#d9482f", lift: 7, jmp: 0, ...g });
+  return yz;
+}
+// contour d'une goutte (pointe en haut), centrée sur (x, y)
+const gouttePts = (x, y, r) => [
+  [x, y - r * 1.7],
+  ...Array.from({ length: 11 }, (_, i) => [
+    x + r * Math.cos(((-40 + i * 26) * Math.PI) / 180),
+    y + r * Math.sin(((-40 + i * 26) * Math.PI) / 180),
+  ]),
+];
+// un anneau (cercle épais) autour de (x, y)
+const anneau = (x, y, r, w) =>
+  strip(
+    Array.from({ length: 33 }, (_, i) => [
+      x + r * Math.cos((i / 32) * TAU),
+      y + r * Math.sin((i / 32) * TAU),
+    ]),
+    w,
+  );

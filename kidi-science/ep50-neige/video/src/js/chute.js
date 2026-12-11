@@ -2,23 +2,6 @@
 // Décor F : la longue chute du flocon. Trois endroits :
 //   1) la descente à travers quatre couches d'air (froid, doux, sec, humide) : à chaque couche, les branches poussent ;
 //   2) trois flocons, trois chemins, trois dessins ; 3) deux flocons presque pareils, comparés à la loupe.
-// contour d'une goutte (pointe en haut), centrée sur (x, y)
-const gouttePts = (x, y, r) => [
-  [x, y - r * 1.7],
-  ...Array.from({ length: 11 }, (_, i) => [
-    x + r * Math.cos(((-40 + i * 26) * Math.PI) / 180),
-    y + r * Math.sin(((-40 + i * 26) * Math.PI) / 180),
-  ]),
-];
-// un anneau (cercle épais) autour de (x, y)
-const anneau = (x, y, r, w) =>
-  strip(
-    Array.from({ length: 33 }, (_, i) => [
-      x + r * Math.cos((i / 32) * TAU),
-      y + r * Math.sin((i / 32) * TAU),
-    ]),
-    w,
-  );
 {
   const S = set("F", [
     ["board", 0.9],

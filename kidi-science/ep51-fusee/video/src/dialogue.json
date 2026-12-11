@@ -1,0 +1,144 @@
+[
+  {
+    "id": "a-1",
+    "scene": "a",
+    "who": "zoe",
+    "text": "Trois, deux, un… décollage ! Tu as vu, Max ? Mon ballon file comme une fusée ! Mais au fait, comment elle décolle, une vraie fusée ?",
+    "tag": "[petite fille de dix ans, très excitée, qui fait le compte à rebours, voix claire] "
+  },
+  {
+    "id": "b-1",
+    "scene": "b",
+    "who": "max",
+    "text": "Ton ballon a déjà tout compris. Quand tu le lâches, il crache son air vers l'arrière… et l'air, en échange, le pousse vers l'avant."
+  },
+  {
+    "id": "b-2",
+    "scene": "b",
+    "who": "max",
+    "text": "C'est une règle de la nature : quand on pousse quelque chose d'un côté, on est poussé de l'autre. On appelle ça l'action et la réaction."
+  },
+  {
+    "id": "b-3",
+    "scene": "b",
+    "who": "zoe",
+    "text": "Comme sur mon skate ! Si je lance mon gros sac devant moi, je pars en arrière !",
+    "tag": "[petite fille de dix ans, qui vient de comprendre, enthousiaste] "
+  },
+  {
+    "id": "b-4",
+    "scene": "b",
+    "who": "max",
+    "text": "Exactement. Et plus tu lances fort, plus tu recules."
+  },
+  {
+    "id": "c-1",
+    "scene": "c",
+    "who": "max",
+    "text": "Une fusée fait pareil, en beaucoup plus fort. Dans son moteur, elle brûle du carburant. Ça fabrique des gaz brûlants, qui jaillissent tout en bas, par la tuyère, à environ dix mille kilomètres à l'heure."
+  },
+  {
+    "id": "c-2",
+    "scene": "c",
+    "who": "max",
+    "text": "Les gaz partent vers le bas : la fusée est poussée vers le haut."
+  },
+  {
+    "id": "c-3",
+    "scene": "c",
+    "who": "zoe",
+    "text": "Mais une fusée, c'est super lourd !",
+    "tag": "[petite fille de dix ans, étonnée] "
+  },
+  {
+    "id": "c-4",
+    "scene": "c",
+    "who": "max",
+    "text": "Oh oui ! La fusée Ariane 5 pesait autant que cent trente éléphants. Pour décoller, la poussée des moteurs doit être plus forte que son poids. Sinon, elle reste clouée au sol."
+  },
+  {
+    "id": "d-1",
+    "scene": "d",
+    "who": "zoe",
+    "text": "Elle pousse sur le sol pour monter, alors ?",
+    "tag": "[petite fille de dix ans, curieuse] "
+  },
+  {
+    "id": "d-2",
+    "scene": "d",
+    "who": "max",
+    "text": "Eh non ! Ni sur le sol, ni sur l'air. Elle pousse sur ses propres gaz. La preuve : dans l'espace, où il n'y a rien du tout, le moteur marche encore mieux."
+  },
+  {
+    "id": "d-3",
+    "scene": "d",
+    "who": "max",
+    "text": "Mais là-haut, il n'y a pas d'air, et sans oxygène, rien ne brûle. Alors la fusée emporte son oxygène avec elle, dans un réservoir géant."
+  },
+  {
+    "id": "d-4",
+    "scene": "d",
+    "who": "zoe",
+    "text": "C'est pour ça qu'elle est si grande ?",
+    "tag": "[petite fille de dix ans, curieuse] "
+  },
+  {
+    "id": "d-5",
+    "scene": "d",
+    "who": "max",
+    "text": "Oui : une fusée, c'est presque uniquement des réservoirs. Et quand un réservoir est vide, hop, elle le largue pour être plus légère. Ce sont les étages."
+  },
+  {
+    "id": "e-1",
+    "scene": "e",
+    "who": "zoe",
+    "text": "Et une fois là-haut, elle s'arrête ?",
+    "tag": "[petite fille de dix ans, curieuse] "
+  },
+  {
+    "id": "e-2",
+    "scene": "e",
+    "who": "max",
+    "text": "Surtout pas ! Si elle s'arrêtait, elle retomberait. Alors elle se penche, et elle fonce sur le côté, à vingt-huit mille kilomètres à l'heure."
+  },
+  {
+    "id": "e-3",
+    "scene": "e",
+    "who": "max",
+    "text": "À cette vitesse, elle tombe… mais en faisant le tour de la Terre, sans jamais la toucher. C'est ça, être en orbite."
+  },
+  {
+    "id": "e-4",
+    "scene": "e",
+    "who": "zoe",
+    "text": "Le tour de la Terre en une heure et demie ? Même pas le temps de finir un film !",
+    "tag": "[petite fille de dix ans, impressionnée puis amusée] "
+  },
+  {
+    "id": "z-1",
+    "scene": "z",
+    "who": "zoe",
+    "text": "Bon. J'ai une ficelle, une paille, du scotch, et mon ballon. Ma fusée va traverser tout le salon ! Trois, deux, un…",
+    "tag": "[petite fille de dix ans, malicieuse, qui prépare un coup] "
+  },
+  {
+    "id": "z-2",
+    "scene": "z",
+    "who": "max",
+    "text": "Attention au chat !",
+    "tag": "[adulte qui s'écrie, inquiet mais amusé] "
+  },
+  {
+    "id": "z-3",
+    "scene": "z",
+    "who": "zoe",
+    "text": "Oups. Pardon, le chat ! Il a eu tellement peur qu'il a changé de couleur. Comme un caméléon ! Dis, Max, pourquoi il change de couleur, le caméléon ?",
+    "tag": "[petite fille de dix ans, gênée puis curieuse] "
+  },
+  {
+    "id": "z-4",
+    "scene": "z",
+    "who": "max",
+    "text": "Ça, c'est pour la prochaine fois."
+  }
+]
