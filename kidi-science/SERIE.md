@@ -172,7 +172,7 @@ Chaque sujet vient avec son **accroche** (la première image, selon les règles 
 | Les machines | Comment marche un écran tactile ?                          | Un doigt qui touche l'écran, plongée dans la vitre           |
 | La vie       | ✅ Comment respirent les poissons ? (épisode 44)           | Un poisson qui « boit » l'eau en continu                     |
 | La vie       | ✅ Pourquoi les chats ronronnent ? (épisode 45)            | Un ronron qui fait trembler l'image                          |
-| La vie       | Comment les fourmis trouvent leur chemin ?                 | Une file de fourmis qui fait demi-tour pile au bon endroit   |
+| La vie       | ✅ Comment les fourmis trouvent leur chemin ? (épisode 46) | Une file de fourmis qui fait demi-tour pile au bon endroit   |
 | La matière   | ✅ Pourquoi la glace flotte ? (épisode 39)                 | Un glaçon qui remonte, alors que les cailloux coulent        |
 | La matière   | ✅ Comment marche le savon ? (épisode 42)                  | Une tache de gras qui s'enfuit devant une bulle              |
 | La matière   | ✅ Pourquoi le pop-corn éclate ? (épisode 33)              | Un grain de maïs qui explose au ralenti                      |
@@ -234,6 +234,7 @@ sur YouTube.
 | 43      | Pourquoi il y a des vagues ?               | 1 min 48 s |
 | 44      | Comment respirent les poissons ?           | 1 min 46 s |
 | 45      | Pourquoi les chats ronronnent ?            | 1 min 52 s |
+| 46      | Comment les fourmis trouvent leur chemin ? | 1 min 52 s |
 
 Ce qui a été amélioré :
 
@@ -249,7 +250,7 @@ Ce qui a été amélioré :
   réellement prononcé, niveau sonore (−14 LUFS), aucune image figée plus d'une demi-seconde, bandes d'images autour des
   moments forts.
 - Fiches de publication prêtes (titre, description, chapitres, sous-titres, miniature) dans `chaine/publication/ep31` à
-  `ep45`. Cette production automatique n'a rien publié sur YouTube.
+  `ep46`. Cette production automatique n'a rien publié sur YouTube.
 
 Ce qui reste perfectible :
 
@@ -257,12 +258,11 @@ Ce qui reste perfectible :
 - Les « hic » de l'épisode 31 sont en partie des bruitages (la voix de synthèse les prononce mal).
 - Pic sonore un peu au-dessus de −1,5 dB sur les épisodes 31 et 32 (corrigé à partir du 33).
 - Les personnages sont vus de face seulement ; un profil et des mains plus expressives enrichiraient le jeu.
-- Les épisodes 32, 33, 36 à 38 et 40 à 45 sont plus courts que les autres (2 min ou moins pour les 37, 38 et 40 à 45) : le sujet était
+- Les épisodes 32, 33, 36 à 38 et 40 à 46 sont plus courts que les autres (2 min ou moins pour les 37, 38 et 40 à 46) : le sujet était
   traité, rien n'a été rallongé artificiellement.
 
-Épisode en cours au moment de cet enregistrement : l'épisode 46, « Comment les fourmis trouvent leur chemin ? »
-(`ep46-fourmis/`) : dialogue et voix faits, décors à écrire. Les épisodes 31 à 45 sont terminés, contrôlés et envoyés.
+Épisode en cours au moment de cet enregistrement : aucun. Les épisodes 31 à 46 sont terminés, contrôlés et envoyés.
 
-Sujets prévus pour le jeudi suivant, dans l'ordre : comment les fourmis trouvent leur chemin (annoncé à la fin de
-l'épisode 45), puis les autres sujets validés du tableau ci-dessus (trou noir, écran tactile). Il faudra ensuite valider
+Sujets prévus pour le jeudi suivant, dans l'ordre : c'est quoi, un trou noir (annoncé à la fin de l'épisode 46), puis
+le dernier sujet validé du tableau ci-dessus (écran tactile). Il faudra ensuite valider
 de nouveaux sujets : la liste sera presque épuisée.

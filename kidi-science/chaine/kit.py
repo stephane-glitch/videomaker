@@ -138,6 +138,9 @@ EPS = [
     ("ep45-chats", "Pourquoi les chats ronronnent ?", "Pourquoi les chats ronronnent ?",
      "Chut, écoute… On dirait que le chat a avalé un petit moteur ! En vrai, son ronron vient de sa gorge : dans le larynx, des muscles ouvrent et ferment une petite porte au moins 25 fois par seconde, et l'air qui passe se met à vibrer, quand le chat inspire comme quand il souffle. Zoé et Max découvrent aussi qu'un chat ne ronronne pas seulement quand il est content : il ronronne quand il a mal ou peur, pour se calmer, et les chatons, qui naissent sourds et aveugles, retrouvent leur maman grâce à ses vibrations. Et les lions ? Ils rugissent, mais ne ronronnent pas comme un chat. Le guépard, lui, ronronne comme un énorme matou !",
      ["chats", "ronronner", "ronron", "chatons", "larynx", "guépard", "lion", "animaux"], ("a", 0.3)),
+    ("ep46-fourmis", "Comment les fourmis trouvent leur chemin ?", "Comment les fourmis trouvent leur chemin ?",
+     "Les fourmis marchent en file, pile sur la même ligne, jusqu'à la miette de gâteau. Elles ont un GPS, ou quoi ? Non : elles suivent une odeur ! Une éclaireuse part au hasard, trouve à manger et rentre en posant de petites gouttes de parfum, les phéromones. Les autres suivent la piste avec leurs antennes et rajoutent du parfum au retour. Zoé et Max testent : que se passe-t-il si on efface la piste avec le doigt ? Pourquoi le chemin le plus court finit-il toujours par gagner ? Et dans le désert, où le parfum s'évapore, les fourmis regardent le soleil et comptent leurs pas : des scientifiques l'ont montré en leur collant de minuscules échasses !",
+     ["fourmis", "phéromones", "insectes", "odeur", "fourmilière", "désert", "animaux"], ("a", 0.45)),
 ]
 COMMON_TAGS = ["Kidi-science", "sciences pour enfants", "comment ça marche", "vulgarisation scientifique", "dessin animé éducatif", "école primaire"]
 ts = lambda s: f"{int(s // 60)}:{int(s % 60):02d}"
