@@ -1,0 +1,91 @@
+[
+  {
+    "id": "a-1",
+    "scene": "a",
+    "who": "zoe",
+    "text": "Regarde, Max ! Du poivre sur l'eau… je touche avec un doigt plein de savon… Waouh ! Tout le poivre s'enfuit ! Dis, comment il marche, le savon ?",
+    "tag": "[petite fille de dix ans, concentrée, puis émerveillée, voix claire] "
+  },
+  {
+    "id": "b-1",
+    "scene": "b",
+    "who": "max",
+    "text": "D'abord, un problème : l'eau et le gras ne se mélangent pas. Verse de l'huile dans l'eau : elle reste en boules, bien à part."
+  },
+  {
+    "id": "b-2",
+    "scene": "b",
+    "who": "zoe",
+    "text": "C'est pour ça que mes mains pleines de beurre restent grasses, sous le robinet !",
+    "tag": "[petite fille de dix ans, elle vient de comprendre, vive] "
+  },
+  {
+    "id": "b-3",
+    "scene": "b",
+    "who": "max",
+    "text": "Exactement. L'eau glisse sur le gras, sans l'emporter. Et la saleté, elle, reste collée dedans."
+  },
+  {
+    "id": "c-1",
+    "scene": "c",
+    "who": "max",
+    "text": "Alors voici le savon. Chaque molécule de savon ressemble à un têtard : une tête qui adore l'eau, et une queue qui adore le gras."
+  },
+  {
+    "id": "c-2",
+    "scene": "c",
+    "who": "max",
+    "text": "Les queues se plantent dans la tache de gras. Les têtes, elles, restent dans l'eau. Elles entourent le gras, elles le soulèvent… et hop, le voilà emballé dans une petite boule !"
+  },
+  {
+    "id": "c-3",
+    "scene": "c",
+    "who": "zoe",
+    "text": "Le gras est fait prisonnier !",
+    "tag": "[petite fille de dix ans, ravie, drôle] "
+  },
+  {
+    "id": "c-4",
+    "scene": "c",
+    "who": "max",
+    "text": "Et quand tu rinces, l'eau emporte les boules, avec la saleté dedans."
+  },
+  {
+    "id": "d-1",
+    "scene": "d",
+    "who": "zoe",
+    "text": "Et les microbes ?"
+  },
+  {
+    "id": "d-2",
+    "scene": "d",
+    "who": "max",
+    "text": "Beaucoup sont enveloppés de gras. Le savon déchire leur enveloppe : ils sont fichus ! Mais il lui faut du temps. Alors frotte bien partout, pendant trente secondes."
+  },
+  {
+    "id": "e-1",
+    "scene": "e",
+    "who": "zoe",
+    "text": "Et mon poivre, pourquoi il s'est enfui ?"
+  },
+  {
+    "id": "e-2",
+    "scene": "e",
+    "who": "max",
+    "text": "À la surface, l'eau forme comme une peau tendue. Le savon casse cette peau : elle se déchire, elle recule vers les bords… et elle emporte le poivre avec elle."
+  },
+  {
+    "id": "z-1",
+    "scene": "z",
+    "who": "zoe",
+    "text": "Le savon, casseur de peau d'eau et attrapeur de gras ! Oh, une vague dans mon bol ! Dis, Max, pourquoi il y a des vagues, dans la mer ?",
+    "tag": "[petite fille de dix ans, fière, puis surprise, puis curieuse, voix claire] "
+  },
+  {
+    "id": "z-2",
+    "scene": "z",
+    "who": "max",
+    "text": "Ça, c'est pour la prochaine fois.",
+    "tag": "[adulte complice, souriant] "
+  }
+]

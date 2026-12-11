@@ -1726,3 +1726,25 @@ function mainOuverte(x, y, o = {}) {
     if (o.more) o.more(base, s, tips);
   });
 }
+
+// molécule de savon « en têtard » : une tête ronde (qui aime l'eau) et une queue ondulée (qui aime le gras).
+// Un seul papier posé en (0, 0), la queue part vers la droite : c'est `anim` qui la place et la tourne.
+// o : R (rayon de la tête), L (longueur de la queue), fill, tail, plus les options de P (anim, show, layer, into, res…)
+function savonMol(o = {}) {
+  const R = o.R ?? 14,
+    L = o.L ?? R * 3.6;
+  return P({
+    stock: "sugar",
+    lift: 3,
+    jmp: 0,
+    flow: true,
+    pivot: [0, 0],
+    res: 2.5,
+    ...o,
+    pad: L + R,
+    pts: oval(0, 0, R, R, 16),
+    smooth: true,
+    fill: o.fill || "#d9486e",
+    free: `<path d="M${f1(R - 2)} 0q${f1(L / 4)} ${f1(-R * 0.7)} ${f1(L / 2)} 0t${f1(L / 2)} 0" stroke="${o.tail || "#fbf3dc"}" stroke-width="${f1(R * 0.5)}" fill="none" stroke-linecap="round"/><circle cx="${f1(-R * 0.3)}" cy="${f1(-R * 0.3)}" r="${f1(R * 0.22)}" fill="#fff" opacity=".7"/>`,
+  });
+}
