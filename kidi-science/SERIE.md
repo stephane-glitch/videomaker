@@ -164,7 +164,7 @@ Chaque sujet vient avec son **accroche** (la première image, selon les règles 
 | Le corps     | ✅ Pourquoi mes doigts fripent dans le bain ? (épisode 40) | Des doigts qui deviennent des pruneaux                       |
 | Le corps     | ✅ Comment guérit une coupure ? (épisode 41)               | Une armée minuscule qui répare un trou dans la peau          |
 | La Terre     | ✅ Comment se forme un orage ? (épisode 32)                | Un éclair qui coupe l'écran en deux, puis le « BOUM »        |
-| La Terre     | Pourquoi il y a des vagues ?                               | Une vague géante qui se dresse                               |
+| La Terre     | ✅ Pourquoi il y a des vagues ? (épisode 43)               | Une vague géante qui se dresse                               |
 | L'espace     | ✅ Comment vivent les astronautes ? (épisode 34)           | Une goutte d'eau qui flotte en boule devant un nez           |
 | L'espace     | C'est quoi, un trou noir ?                                 | Une étoile aspirée comme des spaghettis                      |
 | Les machines | ✅ Comment marche un frigo ? (épisode 38)                  | La porte s'ouvre : il fait froid, mais d'où vient le froid ? |
@@ -231,6 +231,7 @@ sur YouTube.
 | 40      | Pourquoi mes doigts fripent dans le bain ? | 2 min 00 s |
 | 41      | Comment guérit une coupure ?               | 1 min 47 s |
 | 42      | Comment marche le savon ?                  | 1 min 50 s |
+| 43      | Pourquoi il y a des vagues ?               | 1 min 48 s |
 
 Ce qui a été amélioré :
 
@@ -246,7 +247,7 @@ Ce qui a été amélioré :
   réellement prononcé, niveau sonore (−14 LUFS), aucune image figée plus d'une demi-seconde, bandes d'images autour des
   moments forts.
 - Fiches de publication prêtes (titre, description, chapitres, sous-titres, miniature) dans `chaine/publication/ep31` à
-  `ep42`. Cette production automatique n'a rien publié sur YouTube.
+  `ep43`. Cette production automatique n'a rien publié sur YouTube.
 
 Ce qui reste perfectible :
 
@@ -254,12 +255,11 @@ Ce qui reste perfectible :
 - Les « hic » de l'épisode 31 sont en partie des bruitages (la voix de synthèse les prononce mal).
 - Pic sonore un peu au-dessus de −1,5 dB sur les épisodes 31 et 32 (corrigé à partir du 33).
 - Les personnages sont vus de face seulement ; un profil et des mains plus expressives enrichiraient le jeu.
-- Les épisodes 32, 33, 36 à 38 et 40 à 42 sont plus courts que les autres (2 min ou moins pour les 37, 38 et 40 à 42) : le sujet était
+- Les épisodes 32, 33, 36 à 38 et 40 à 43 sont plus courts que les autres (2 min ou moins pour les 37, 38 et 40 à 43) : le sujet était
   traité, rien n'a été rallongé artificiellement.
 
-Épisode en cours au moment de cet enregistrement : l'épisode 43, « Pourquoi il y a des vagues ? » (`ep43-vagues/`) :
-dialogue et voix faits, décors à écrire. Les épisodes 31 à 42 sont terminés, contrôlés et envoyés.
+Épisode en cours au moment de cet enregistrement : aucun. Les épisodes 31 à 43 sont terminés, contrôlés et envoyés.
 
-Sujets prévus pour le jeudi suivant, dans l'ordre : pourquoi il y a des vagues (annoncé à la fin de l'épisode 42), puis
-les autres sujets validés du tableau ci-dessus (trou noir, écran tactile, poissons, chats, fourmis). Il faudra ensuite
-valider de nouveaux sujets : la liste sera presque épuisée.
+Sujets prévus pour le jeudi suivant, dans l'ordre : comment respirent les poissons (annoncé à la fin de l'épisode 43),
+puis les autres sujets validés du tableau ci-dessus (trou noir, écran tactile, chats, fourmis). Il faudra ensuite valider
+de nouveaux sujets : la liste sera presque épuisée.

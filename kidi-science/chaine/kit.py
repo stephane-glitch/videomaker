@@ -129,6 +129,9 @@ EPS = [
     ("ep42-savon", "Comment marche le savon ?", "Comment marche le savon ?",
      "Du poivre sur l'eau, un doigt plein de savon… et tout le poivre s'enfuit ! Zoé et Max découvrent pourquoi l'eau seule ne lave pas (l'eau et le gras ne se mélangent pas), puis rencontrent la molécule de savon, un vrai têtard : une tête qui adore l'eau, une queue qui adore le gras. Les queues se plantent dans la tache, l'entourent et l'emballent dans une petite boule que l'eau emporte, avec la saleté. Et aussi : comment le savon vient à bout des microbes (en frottant 30 secondes), et le secret du poivre qui s'enfuit, la « peau » de l'eau. Une expérience à refaire à la maison !",
      ["savon", "eau", "gras", "molécules", "microbes", "se laver les mains", "expérience"], ("a", 0.6)),
+    ("ep43-vagues", "Pourquoi il y a des vagues ?", "Pourquoi il y a des vagues ?",
+     "Une vague qui monte, qui monte… et splash ! D'où viennent les vagues ? Du vent : il frotte la surface de la mer et la plisse. Plus il souffle fort, longtemps et sur une grande distance, plus les rides grossissent. Les vagues d'une tempête lointaine voyagent pendant des jours : c'est la houle. Mais attention, l'eau, elle, ne voyage presque pas : un canard en plastique monte, descend, fait un petit rond… et reste sur place, comme les spectateurs d'une ola dans un stade. Et pourquoi la vague se casse sur la plage ? Parce qu'elle se prend les pieds dans le sable !",
+     ["vagues", "mer", "vent", "houle", "plage", "océan", "physique"], ("a", 0.52)),
 ]
 COMMON_TAGS = ["Kidi-science", "sciences pour enfants", "comment ça marche", "vulgarisation scientifique", "dessin animé éducatif", "école primaire"]
 ts = lambda s: f"{int(s // 60)}:{int(s % 60):02d}"
