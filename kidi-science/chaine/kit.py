@@ -126,6 +126,9 @@ EPS = [
     ("ep41-coupure", "Comment guérit une coupure ?", "Comment guérit une coupure ?",
      "Aïe ! Une page de livre, et le doigt de Zoé saigne… puis ça s'arrête tout seul. Max nous emmène sous la peau : le petit tuyau coupé se resserre, les plaquettes accourent et bouchent le trou, de longs fils tissent un filet qui retient les globules rouges : c'est le caillot, puis la croûte, le pansement que le corps fabrique tout seul. Les globules blancs avalent les microbes, la peau neuve repousse sous la croûte, et une semaine plus tard, elle tombe toute seule. Et aussi : pourquoi il ne faut pas gratter, d'où viennent les cicatrices, et les bons gestes (de l'eau, du savon, un pansement).",
      ["coupure", "cicatrisation", "sang", "plaquettes", "croûte", "globules blancs", "corps humain"], ("a", 0.25)),
+    ("ep42-savon", "Comment marche le savon ?", "Comment marche le savon ?",
+     "Du poivre sur l'eau, un doigt plein de savon… et tout le poivre s'enfuit ! Zoé et Max découvrent pourquoi l'eau seule ne lave pas (l'eau et le gras ne se mélangent pas), puis rencontrent la molécule de savon, un vrai têtard : une tête qui adore l'eau, une queue qui adore le gras. Les queues se plantent dans la tache, l'entourent et l'emballent dans une petite boule que l'eau emporte, avec la saleté. Et aussi : comment le savon vient à bout des microbes (en frottant 30 secondes), et le secret du poivre qui s'enfuit, la « peau » de l'eau. Une expérience à refaire à la maison !",
+     ["savon", "eau", "gras", "molécules", "microbes", "se laver les mains", "expérience"], ("a", 0.6)),
 ]
 COMMON_TAGS = ["Kidi-science", "sciences pour enfants", "comment ça marche", "vulgarisation scientifique", "dessin animé éducatif", "école primaire"]
 ts = lambda s: f"{int(s // 60)}:{int(s % 60):02d}"
