@@ -259,7 +259,8 @@ Ce qui reste perfectible :
 - Les épisodes 32, 33, 36 à 38 et 40 à 44 sont plus courts que les autres (2 min ou moins pour les 37, 38 et 40 à 44) : le sujet était
   traité, rien n'a été rallongé artificiellement.
 
-Épisode en cours au moment de cet enregistrement : aucun. Les épisodes 31 à 44 sont terminés, contrôlés et envoyés.
+Épisode en cours au moment de cet enregistrement : l'épisode 45, « Pourquoi les chats ronronnent ? »
+(`ep45-chats/`) : dialogue et voix faits, décors à écrire. Les épisodes 31 à 44 sont terminés, contrôlés et envoyés.
 
 Sujets prévus pour le jeudi suivant, dans l'ordre : pourquoi les chats ronronnent (annoncé à la fin de l'épisode 44),
 puis les autres sujets validés du tableau ci-dessus (trou noir, écran tactile, fourmis). Il faudra ensuite valider

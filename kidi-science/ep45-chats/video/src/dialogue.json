@@ -1,0 +1,91 @@
+[
+  {
+    "id": "a-1",
+    "scene": "a",
+    "who": "zoe",
+    "text": "Chut, Max, écoute… On dirait que mon chat a avalé un petit moteur ! Dis, pourquoi ils ronronnent, les chats ?",
+    "tag": "[petite fille de dix ans, qui chuchote, amusée, intriguée, voix claire] "
+  },
+  {
+    "id": "b-1",
+    "scene": "b",
+    "who": "max",
+    "text": "Pas de moteur là-dedans ! Son ronron vient de sa gorge, du larynx : c'est la petite porte par où passe l'air quand il respire."
+  },
+  {
+    "id": "b-2",
+    "scene": "b",
+    "who": "max",
+    "text": "Des muscles ouvrent et ferment cette porte très, très vite : au moins vingt-cinq fois par seconde ! À chaque fois, l'air qui passe est secoué… et ça vibre."
+  },
+  {
+    "id": "b-3",
+    "scene": "b",
+    "who": "zoe",
+    "text": "Vingt-cinq fois par seconde ? Moi, je ne cligne même pas des yeux aussi vite !",
+    "tag": "[petite fille de dix ans, épatée, drôle] "
+  },
+  {
+    "id": "b-4",
+    "scene": "b",
+    "who": "max",
+    "text": "Et ça marche quand il inspire, et aussi quand il souffle. C'est pour ça qu'un chat peut ronronner sans jamais s'arrêter."
+  },
+  {
+    "id": "c-1",
+    "scene": "c",
+    "who": "zoe",
+    "text": "Et il ronronne parce qu'il est content ?"
+  },
+  {
+    "id": "c-2",
+    "scene": "c",
+    "who": "max",
+    "text": "Souvent, oui. Mais pas seulement ! Un chat ronronne aussi quand il a mal, ou quand il a peur, chez le vétérinaire par exemple. Son ronron le calme, un peu comme toi quand tu serres ton doudou."
+  },
+  {
+    "id": "c-3",
+    "scene": "c",
+    "who": "max",
+    "text": "Et tout commence à la naissance. Les chatons naissent sourds et aveugles. Mais ils sentent les vibrations de leur maman qui ronronne. Ça veut dire : par ici, le lait !"
+  },
+  {
+    "id": "c-4",
+    "scene": "c",
+    "who": "max",
+    "text": "Au bout de quelques jours, ils ronronnent à leur tour, pour lui répondre : tout va bien, maman."
+  },
+  {
+    "id": "c-5",
+    "scene": "c",
+    "who": "zoe",
+    "text": "C'est leur premier téléphone… en mode vibreur !",
+    "tag": "[petite fille de dix ans, ravie, drôle] "
+  },
+  {
+    "id": "d-1",
+    "scene": "d",
+    "who": "zoe",
+    "text": "Et les lions, ils ronronnent aussi ?"
+  },
+  {
+    "id": "d-2",
+    "scene": "d",
+    "who": "max",
+    "text": "Eh non ! Le lion et le tigre savent rugir, mais pas ronronner comme ton chat. Le guépard, lui, c'est le contraire : il ne rugit pas… mais il ronronne, comme un énorme matou."
+  },
+  {
+    "id": "z-1",
+    "scene": "z",
+    "who": "zoe",
+    "text": "Un guépard qui ronronne… Je veux le même ! Oh, regarde : mon chat surveille une file de fourmis. Dis, Max, comment elles trouvent leur chemin, les fourmis ?",
+    "tag": "[petite fille de dix ans, amusée, puis curieuse, voix claire] "
+  },
+  {
+    "id": "z-2",
+    "scene": "z",
+    "who": "max",
+    "text": "Ça, c'est pour la prochaine fois.",
+    "tag": "[adulte complice, souriant] "
+  }
+]
