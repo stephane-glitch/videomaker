@@ -1597,6 +1597,7 @@ function sapin(x, y, o = {}) {
     j = o.jmp ?? 0.4;
   P({
     layer: L,
+    into: o.into,
     pts: rect(x - 12 * s, y - 50 * s, 24 * s, 54 * s),
     fill: "#6b4a34",
     stock: "kraft",
@@ -1611,6 +1612,7 @@ function sapin(x, y, o = {}) {
     const y0 = y - 40 * s - dy * s;
     P({
       layer: L,
+      into: o.into,
       pts: [
         [x - w * s, y0],
         [x, y0 - h * s],
@@ -2033,12 +2035,12 @@ function ondes(x, y, o = {}) {
     });
 }
 // fourmi vue de dessus, tournée vers la droite : un seul papier posé en (0, 0), c'est `anim` qui la place et la tourne.
-// o : k (taille), fill, plus les options de P (anim, show, layer, into…)
+// o : k (taille), fill, echasses (vrai, ou une couleur : de petites échasses prolongent ses pattes), plus les options de P (anim, show, layer, into…)
 function fourmi(o = {}) {
   const k = o.k ?? 1,
     c = o.fill || INK,
-    L = (x, dx, dy) =>
-      `M${f1(x * k)} 0l${f1(dx * k)} ${f1(dy * k)}M${f1(x * k)} 0l${f1(dx * k)} ${f1(-dy * k)}`;
+    L = (x, dx, dy, m0 = 0, m1 = 1) =>
+      `M${f1((x + dx * m0) * k)} ${f1(dy * m0 * k)}L${f1((x + dx * m1) * k)} ${f1(dy * m1 * k)}M${f1((x + dx * m0) * k)} ${f1(-dy * m0 * k)}L${f1((x + dx * m1) * k)} ${f1(-dy * m1 * k)}`;
   return P({
     lift: 1,
     jmp: 0,
@@ -2046,11 +2048,14 @@ function fourmi(o = {}) {
     pivot: [0, 0],
     res: 2.5,
     ...o,
-    pad: 36 * k,
+    pad: (o.echasses ? 60 : 36) * k,
     pts: oval(0, 0, 9 * k, 7 * k, 10),
     smooth: true,
     fill: c,
     free:
+      (o.echasses
+        ? `<path d="${L(-5, -9, 17, 1, 1.9)}${L(0, 0, 19, 1, 1.9)}${L(5, 10, 17, 1, 1.9)}" stroke="${o.echasses === true ? "#f3e2b0" : o.echasses}" stroke-width="${f1(3 * k)}" fill="none" stroke-linecap="round"/>`
+        : "") +
       `<path d="${L(-5, -9, 17)}${L(0, 0, 19)}${L(5, 10, 17)}M${f1(19 * k)} ${f1(-3 * k)}l${f1(11 * k)} ${f1(-9 * k)}M${f1(19 * k)} ${f1(3 * k)}l${f1(11 * k)} ${f1(9 * k)}" stroke="${c}" stroke-width="${f1(2.6 * k)}" fill="none" stroke-linecap="round"/>` +
       `<circle cx="${f1(15 * k)}" cy="0" r="${f1(7.5 * k)}" fill="${c}"/><ellipse cx="${f1(-20 * k)}" cy="0" rx="${f1(13 * k)}" ry="${f1(9 * k)}" fill="${c}"/>`,
   });
