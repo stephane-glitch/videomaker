@@ -261,7 +261,8 @@ Ce qui reste perfectible :
 - Les épisodes 32, 33, 36 à 38 et 40 à 46 sont plus courts que les autres (2 min ou moins pour les 37, 38 et 40 à 46) : le sujet était
   traité, rien n'a été rallongé artificiellement.
 
-Épisode en cours au moment de cet enregistrement : aucun. Les épisodes 31 à 46 sont terminés, contrôlés et envoyés.
+Épisode en cours au moment de cet enregistrement : l'épisode 47, « C'est quoi, un trou noir ? »
+(`ep47-trou-noir/`) : dialogue et voix faits, décors à écrire. Les épisodes 31 à 46 sont terminés, contrôlés et envoyés.
 
 Sujets prévus pour le jeudi suivant, dans l'ordre : c'est quoi, un trou noir (annoncé à la fin de l'épisode 46), puis
 le dernier sujet validé du tableau ci-dessus (écran tactile). Il faudra ensuite valider

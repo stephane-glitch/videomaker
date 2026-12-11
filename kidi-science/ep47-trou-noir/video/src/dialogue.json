@@ -1,0 +1,91 @@
+[
+  {
+    "id": "a-1",
+    "scene": "a",
+    "who": "zoe",
+    "text": "Max, regarde cette étoile : elle s'étire, elle s'étire… comme un spaghetti ! Et pouf, avalée ! Dis, c'est quoi, un trou noir ?",
+    "tag": "[petite fille de dix ans, fascinée, puis amusée, voix claire] "
+  },
+  {
+    "id": "b-1",
+    "scene": "b",
+    "who": "max",
+    "text": "Un trou noir, ce n'est pas vraiment un trou. C'est un endroit de l'espace où tout est écrasé, serré, serré… et qui attire très fort tout ce qui passe trop près."
+  },
+  {
+    "id": "b-2",
+    "scene": "b",
+    "who": "max",
+    "text": "Tu sais, la Terre aussi t'attire : quand tu sautes, tu retombes. Pour lui échapper, une fusée doit foncer très, très vite."
+  },
+  {
+    "id": "b-3",
+    "scene": "b",
+    "who": "max",
+    "text": "Mais un trou noir attire tellement fort que rien n'est assez rapide pour s'échapper. Même pas la lumière ! C'est pour ça qu'il est tout noir."
+  },
+  {
+    "id": "b-4",
+    "scene": "b",
+    "who": "zoe",
+    "text": "Même la lumière ? Mais c'est la championne du monde de vitesse !",
+    "tag": "[petite fille de dix ans, épatée, drôle] "
+  },
+  {
+    "id": "c-1",
+    "scene": "c",
+    "who": "zoe",
+    "text": "Et ça vient d'où, un trou noir ?"
+  },
+  {
+    "id": "c-2",
+    "scene": "c",
+    "who": "max",
+    "text": "D'une étoile géante. À la fin de sa vie, elle explose… et son cœur s'effondre sur lui-même. Il devient minuscule, mais terriblement lourd."
+  },
+  {
+    "id": "c-3",
+    "scene": "c",
+    "who": "max",
+    "text": "Imagine : pour faire un trou noir avec la Terre, il faudrait l'écraser jusqu'à la taille d'une bille !"
+  },
+  {
+    "id": "d-1",
+    "scene": "d",
+    "who": "zoe",
+    "text": "Mais s'il est noir, dans le noir, comment on le voit ?"
+  },
+  {
+    "id": "d-2",
+    "scene": "d",
+    "who": "max",
+    "text": "On regarde autour de lui ! Le gaz qui tourne autour chauffe et brille, comme un anneau de feu. Des astronomes ont même réussi à le prendre en photo."
+  },
+  {
+    "id": "d-3",
+    "scene": "d",
+    "who": "zoe",
+    "text": "Et il va nous aspirer ?",
+    "tag": "[petite fille de dix ans, un peu inquiète] "
+  },
+  {
+    "id": "d-4",
+    "scene": "d",
+    "who": "max",
+    "text": "Aucun risque ! Un trou noir n'est pas un aspirateur : de loin, on tourne autour de lui, tranquillement. Et le plus proche est très, très loin de nous."
+  },
+  {
+    "id": "z-1",
+    "scene": "z",
+    "who": "zoe",
+    "text": "Ouf ! Je préfère le regarder sur ma tablette. Tiens, d'ailleurs… Dis, Max, comment elle sait où je pose mon doigt ?",
+    "tag": "[petite fille de dix ans, soulagée, puis curieuse, voix claire] "
+  },
+  {
+    "id": "z-2",
+    "scene": "z",
+    "who": "max",
+    "text": "Ça, c'est pour la prochaine fois.",
+    "tag": "[adulte complice, souriant] "
+  }
+]
