@@ -1,0 +1,118 @@
+[
+  {
+    "id": "a-1",
+    "scene": "a",
+    "who": "zoe",
+    "text": "Trente secondes, et ma pizza est brûlante ! Mais l'assiette, elle, est à peine tiède. Et il n'y a même pas de feu là-dedans ! Max, comment il chauffe, le micro-ondes ?",
+    "tag": "[petite fille de dix ans, étonnée, vive, voix claire] "
+  },
+  {
+    "id": "b-1",
+    "scene": "b",
+    "who": "max",
+    "text": "Dans la paroi du four se cache une petite machine : le magnétron. Elle fabrique des ondes, les micro-ondes. Ce sont des cousines de la lumière, mais invisibles.",
+    "tag": "[adulte amusé, complice] "
+  },
+  {
+    "id": "b-2",
+    "scene": "b",
+    "who": "max",
+    "text": "Elles filent dans le four et rebondissent sur les parois en métal, comme des balles dans une boîte."
+  },
+  {
+    "id": "b-3",
+    "scene": "b",
+    "who": "zoe",
+    "text": "Et elles tapent sur ma pizza pour la chauffer ?",
+    "tag": "[petite fille de dix ans, curieuse] "
+  },
+  {
+    "id": "c-1",
+    "scene": "c",
+    "who": "max",
+    "text": "Mieux que ça ! Ta pizza est pleine d'eau. Et chaque molécule d'eau a un côté plus et un côté moins, comme un tout petit aimant."
+  },
+  {
+    "id": "c-2",
+    "scene": "c",
+    "who": "max",
+    "text": "Les ondes les font pivoter : un coup à gauche, un coup à droite, plus de deux milliards de fois par seconde !"
+  },
+  {
+    "id": "c-3",
+    "scene": "c",
+    "who": "max",
+    "text": "En gigotant, les molécules se bousculent et se frottent. Et quand ça frotte, ça chauffe. Comme quand tu te frottes les mains."
+  },
+  {
+    "id": "c-4",
+    "scene": "c",
+    "who": "zoe",
+    "text": "Ma pizza se réchauffe en dansant ! Et l'assiette ?",
+    "tag": "[petite fille de dix ans, ravie, puis curieuse] "
+  },
+  {
+    "id": "c-5",
+    "scene": "c",
+    "who": "max",
+    "text": "L'assiette n'a pas d'eau : les ondes la traversent sans la faire danser. Elle tiédit juste parce que la pizza chaude est posée dessus."
+  },
+  {
+    "id": "d-1",
+    "scene": "d",
+    "who": "zoe",
+    "text": "Et pourquoi le plateau tourne ?",
+    "tag": "[petite fille de dix ans, curieuse] "
+  },
+  {
+    "id": "d-2",
+    "scene": "d",
+    "who": "max",
+    "text": "Parce que dans le four, les ondes font des coins très chauds et des coins presque froids. En tournant, toute la pizza passe par les coins chauds."
+  },
+  {
+    "id": "d-3",
+    "scene": "d",
+    "who": "max",
+    "text": "Et la grille sur la vitre ? Ses trous sont trop petits pour les micro-ondes, qui restent enfermées. Mais la lumière, toute fine, passe : tu peux regarder ta pizza tourner."
+  },
+  {
+    "id": "e-1",
+    "scene": "e",
+    "who": "max",
+    "text": "Tout a commencé par hasard, en 1945. Un ingénieur, Percy Spencer, travaillait sur des radars. Un jour, la barre de chocolat qu'il avait dans la poche a fondu !"
+  },
+  {
+    "id": "e-2",
+    "scene": "e",
+    "who": "max",
+    "text": "Alors il a essayé avec du maïs : pop, pop, pop… du pop-corn ! Puis avec un œuf, qui a explosé à la figure d'un collègue."
+  },
+  {
+    "id": "e-3",
+    "scene": "e",
+    "who": "zoe",
+    "text": "Donc jamais d'œuf entier au micro-ondes !",
+    "tag": "[petite fille de dix ans, qui rit] "
+  },
+  {
+    "id": "e-4",
+    "scene": "e",
+    "who": "max",
+    "text": "Jamais. Et jamais de métal non plus : ça fait des étincelles !"
+  },
+  {
+    "id": "z-1",
+    "scene": "z",
+    "who": "zoe",
+    "text": "Ding ! Ma pizza est prête. Aïe, c'est chaud ! Oh… Max, ma dent bouge ! Dis, pourquoi elles tombent, les dents de lait ?",
+    "tag": "[petite fille de dix ans, gourmande, puis surprise, voix claire] "
+  },
+  {
+    "id": "z-2",
+    "scene": "z",
+    "who": "max",
+    "text": "Ça, c'est pour la prochaine fois.",
+    "tag": "[adulte complice, souriant] "
+  }
+]

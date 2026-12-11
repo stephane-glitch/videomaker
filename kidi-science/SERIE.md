@@ -269,9 +269,9 @@ Ce qui reste perfectible :
 - Les épisodes 32, 33, 36 à 38 et 40 à 48 sont plus courts que les autres (2 min ou moins pour les 37, 38 et 40 à 48) : le sujet était
   traité, rien n'a été rallongé artificiellement.
 
-Arrêt de la production (11/12/2026 au matin) : aucun épisode en cours. Les épisodes 31 à 52 sont terminés, contrôlés et
-envoyés. Pour l'épisode suivant (le micro-ondes), un dialogue a été écrit pendant cette nuit mais il n'est pas enregistré
-dans le dépôt : il sera à refaire.
+Arrêt de la production (11/12/2026 au matin). Les épisodes 31 à 52 sont terminés, contrôlés et envoyés. Épisode
+en cours : le 53, « Comment marche un micro-ondes ? » (`ep53-micro-ondes/`) : dialogue et voix faits (2 min 18),
+décors et montage à écrire.
 
 ### Suite de la production (nuit du 10 au 11/12/2026) : sujets choisis par la production automatique
 
@@ -285,7 +285,7 @@ dans cet ordre. Consigne en plus : viser 2 min 30 à 4 min quand le sujet le per
 | La Terre     | Comment se forme la neige ?                 | ✅ 50 (2 min 42) |
 | L'espace     | Comment décolle une fusée ?                 | ✅ 51 (2 min 48) |
 | La vie       | Pourquoi le caméléon change de couleur ?    | ✅ 52 (2 min 26) |
-| Les machines | Comment marche un micro-ondes ?             | à faire          |
+| Les machines | Comment marche un micro-ondes ?             | 53 (en cours)    |
 | Le corps     | Pourquoi les dents de lait tombent ?        | à faire          |
 
 Autres idées, pas encore programmées : d'où viennent les bleus ? pourquoi la Terre tremble ? y a-t-il de la vie sur
