@@ -304,7 +304,8 @@
       "miniature": true,
       "fiche": true,
       "publique": true,
-      "playlist": true
+      "playlist": true,
+      "sous_titres": true
     },
     "ep49": {
       "id": "1sODyYm2W1Q",
@@ -313,7 +314,8 @@
       "miniature": true,
       "fiche": true,
       "publique": true,
-      "playlist": true
+      "playlist": true,
+      "sous_titres": true
     },
     "ep48": {
       "id": "7CEcSV9NSKA",
@@ -322,7 +324,8 @@
       "miniature": true,
       "fiche": true,
       "publique": true,
-      "playlist": true
+      "playlist": true,
+      "sous_titres": true
     },
     "ep47": {
       "id": "rnU3kz9JpSM",
@@ -447,7 +450,12 @@
     "ep52": {
       "id": "jRCVMmQJitY",
       "deja_en_ligne": true,
-      "a_publier": true
+      "a_publier": true,
+      "miniature": true,
+      "fiche": true,
+      "publique": true,
+      "playlist": true,
+      "sous_titres": true
     },
     "ep51": {
       "id": "k9d9_2HD1I0",
@@ -455,7 +463,9 @@
       "a_publier": true,
       "miniature": true,
       "fiche": true,
-      "publique": true
+      "publique": true,
+      "playlist": true,
+      "sous_titres": true
     }
   },
   "playlist": "PLQWJCtYunQgs"
