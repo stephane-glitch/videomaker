@@ -1,0 +1,92 @@
+[
+  {
+    "id": "a-1",
+    "scene": "a",
+    "who": "zoe",
+    "text": "Waouh, regarde cette vague ! Elle monte, elle monte… et splash ! Dis, Max, pourquoi il y a des vagues, dans la mer ?",
+    "tag": "[petite fille de dix ans, impressionnée, puis elle rit, voix claire] "
+  },
+  {
+    "id": "b-1",
+    "scene": "b",
+    "who": "max",
+    "text": "C'est le vent ! Souffle sur ton bol d'eau : tu vois les petites rides ? En mer, le vent frotte la surface de l'eau, et il la plisse."
+  },
+  {
+    "id": "b-2",
+    "scene": "b",
+    "who": "max",
+    "text": "Plus le vent souffle fort, longtemps, et sur une grande distance, plus les rides grossissent. Elles deviennent des vagues."
+  },
+  {
+    "id": "b-3",
+    "scene": "b",
+    "who": "zoe",
+    "text": "Alors les grosses vagues viennent de loin ?"
+  },
+  {
+    "id": "b-4",
+    "scene": "b",
+    "who": "max",
+    "text": "De très loin ! Une tempête, au milieu de l'océan, fabrique des vagues qui voyagent pendant des jours. On appelle ça la houle. Voilà pourquoi il y a des vagues sur la plage, même sans vent."
+  },
+  {
+    "id": "c-1",
+    "scene": "c",
+    "who": "zoe",
+    "text": "Donc l'eau de la tempête arrive jusqu'à mes pieds ?",
+    "tag": "[petite fille de dix ans, elle réfléchit, étonnée] "
+  },
+  {
+    "id": "c-2",
+    "scene": "c",
+    "who": "max",
+    "text": "Eh non, c'est le piège ! L'eau, elle, ne voyage presque pas. Regarde ce canard : la vague passe, il monte, il descend, il fait un petit rond… et il reste sur place."
+  },
+  {
+    "id": "c-3",
+    "scene": "c",
+    "who": "max",
+    "text": "C'est comme une ola dans un stade : les gens se lèvent et se rassoient, mais c'est la vague qui fait le tour."
+  },
+  {
+    "id": "c-4",
+    "scene": "c",
+    "who": "zoe",
+    "text": "La vague, c'est juste une bosse qui avance !",
+    "tag": "[petite fille de dix ans, elle vient de comprendre, ravie] "
+  },
+  {
+    "id": "d-1",
+    "scene": "d",
+    "who": "zoe",
+    "text": "Mais alors, pourquoi elle se casse, sur la plage ?"
+  },
+  {
+    "id": "d-2",
+    "scene": "d",
+    "who": "max",
+    "text": "Près du bord, l'eau n'est plus assez profonde. Le bas de la vague frotte sur le sable, et il ralentit. Le haut, lui, continue tout droit : il passe par-dessus… et la vague s'écroule."
+  },
+  {
+    "id": "d-3",
+    "scene": "d",
+    "who": "zoe",
+    "text": "Elle se prend les pieds dans le sable !",
+    "tag": "[petite fille de dix ans, amusée, drôle] "
+  },
+  {
+    "id": "z-1",
+    "scene": "z",
+    "who": "zoe",
+    "text": "Oh ! Un poisson, dans la vague ! Dis, Max, comment il fait pour respirer, sous l'eau ?",
+    "tag": "[petite fille de dix ans, surprise, puis curieuse, voix claire] "
+  },
+  {
+    "id": "z-2",
+    "scene": "z",
+    "who": "max",
+    "text": "Ça, c'est pour la prochaine fois.",
+    "tag": "[adulte complice, souriant] "
+  }
+]
