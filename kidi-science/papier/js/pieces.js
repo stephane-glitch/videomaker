@@ -2207,3 +2207,74 @@ function fusee(x, y, o = {}) {
     });
   });
 }
+
+// --- Pièces de l'épisode 48 (l'écran tactile) ---
+// un doigt qui pointe vers le haut ; (x, y) = le bout du doigt. o : anim, show, ongle (faux : vu de profil), layer
+function doigt(x, y, o = {}) {
+  return group({ pivot: [x, y], anim: o.anim, show: o.show, flow: true }, () => {
+    P({
+      layer: o.layer,
+      pts: rrect(x - 70, y - 16, 140, 1000, 70),
+      fill: o.fill || "#f2c9a0",
+      stock: "sugar",
+      lift: o.lift ?? 12,
+      jmp: 0,
+      res: 1,
+    });
+    if (o.ongle !== false)
+      P({
+        layer: o.layer,
+        pts: rrect(x - 44, y - 2, 88, 96, 40),
+        fill: "#fbe3d0",
+        stock: "sugar",
+        lift: 1,
+        jmp: 0,
+      });
+    P({ layer: o.layer, pts: rect(x - 50, y + 230, 100, 8), fill: "#e0a878", lift: 0, jmp: 0 });
+  });
+}
+// des ronds qui partent d'un point : l'écran a « senti » le toucher
+function ronds(x, y, t0, o = {}) {
+  [0, 1, 2].forEach((k) =>
+    P({
+      layer: o.layer,
+      into: o.into,
+      pts: oval(x, y, 60, 60, 24),
+      smooth: true,
+      fill: "none",
+      lift: 0,
+      jmp: 0,
+      pad: 12,
+      free: `<circle cx="${x}" cy="${y}" r="56" fill="none" stroke="${o.fill || "#2f6fd0"}" stroke-width="9"/>`,
+      pivot: [x, y],
+      flow: true,
+      show: (t) => t > t0 + k * 0.16 && t < t0 + 1.0 + k * 0.16,
+      anim: (t) => {
+        const u = lin(t, t0 + k * 0.16, t0 + 1.0 + k * 0.16);
+        return { s: 0.3 + (o.grand ?? 2) * u, a: 1 - u };
+      },
+    }),
+  );
+}
+// la tablette posée sur le bureau : renvoie la boîte de son écran
+function tablette(cx, cy, w, h, o = {}) {
+  P({
+    pts: rrect(cx - w / 2 - 50, cy - h / 2 - 50, w + 100, h + 100, 50),
+    fill: "#2a2f3a",
+    stock: "sugar",
+    lift: 10,
+    jmp: 0,
+    res: 1,
+  });
+  const cb = clipbox(cx - w / 2, cy - h / 2, w, h, "world", false);
+  P({
+    into: cb,
+    pts: rect(cx - w / 2, cy - h / 2, w, h),
+    fill: o.fill || "#fdf6e3",
+    lift: 0,
+    pad: 0,
+    jmp: 0,
+    res: 1,
+  });
+  return cb;
+}

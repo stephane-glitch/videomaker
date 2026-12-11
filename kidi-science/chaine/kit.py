@@ -144,6 +144,9 @@ EPS = [
     ("ep47-trou-noir", "C'est quoi, un trou noir ?", "C'est quoi, un trou noir ?",
      "Une étoile s'étire, s'étire… comme un spaghetti, et pouf, avalée ! C'est quoi, un trou noir ? Pas vraiment un trou : un endroit de l'espace où tout est écrasé, et qui attire si fort que rien ne peut s'en échapper, même pas la lumière, pourtant championne du monde de vitesse. Zoé et Max découvrent d'où il vient (une étoile géante qui explose, et dont le cœur s'effondre), pourquoi il faudrait écraser la Terre jusqu'à la taille d'une bille pour en faire un, comment les astronomes ont réussi à le photographier alors qu'il est noir dans le noir… et pourquoi il ne risque pas de nous aspirer.",
      ["trou noir", "espace", "étoile", "gravité", "lumière", "astronomie", "univers"], ("a", 0.62)),
+    ("ep48-ecran-tactile", "Comment marche un écran tactile ?", "Comment marche un écran tactile ?",
+     "Avec le doigt, ça marche. Avec un gant, ça ne marche plus. Et avec une saucisse… ça marche ! Comment la tablette sait-elle où l'on pose le doigt ? Plongeons dans la vitre : juste en dessous se cache une grille de fils minuscules, des lignes et des colonnes, où circule un tout petit peu d'électricité. Ton corps, plein d'eau salée, laisse passer l'électricité : quand ton doigt touche la vitre, il en attire un peu, juste à cet endroit. La tablette repère la ligne et la colonne qui ont changé, comme à la bataille navale, environ cent fois par seconde. Et aussi : pourquoi le gant ne marche pas, pourquoi la saucisse marche, et comment on agrandit une image avec deux doigts.",
+     ["écran tactile", "tablette", "électricité", "smartphone", "technologie", "comment ça marche", "expérience"], ("a", 0.66)),
 ]
 COMMON_TAGS = ["Kidi-science", "sciences pour enfants", "comment ça marche", "vulgarisation scientifique", "dessin animé éducatif", "école primaire"]
 ts = lambda s: f"{int(s // 60)}:{int(s % 60):02d}"

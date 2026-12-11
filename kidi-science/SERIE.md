@@ -169,7 +169,7 @@ Chaque sujet vient avec son **accroche** (la première image, selon les règles 
 | L'espace     | ✅ C'est quoi, un trou noir ? (épisode 47)                 | Une étoile aspirée comme des spaghettis                      |
 | Les machines | ✅ Comment marche un frigo ? (épisode 38)                  | La porte s'ouvre : il fait froid, mais d'où vient le froid ? |
 | Les machines | ✅ Comment un bateau flotte ? (épisode 36)                 | Un énorme paquebot en acier… et un caillou qui coule         |
-| Les machines | Comment marche un écran tactile ?                          | Un doigt qui touche l'écran, plongée dans la vitre           |
+| Les machines | ✅ Comment marche un écran tactile ? (épisode 48)          | Un doigt qui touche l'écran, plongée dans la vitre           |
 | La vie       | ✅ Comment respirent les poissons ? (épisode 44)           | Un poisson qui « boit » l'eau en continu                     |
 | La vie       | ✅ Pourquoi les chats ronronnent ? (épisode 45)            | Un ronron qui fait trembler l'image                          |
 | La vie       | ✅ Comment les fourmis trouvent leur chemin ? (épisode 46) | Une file de fourmis qui fait demi-tour pile au bon endroit   |
@@ -236,6 +236,7 @@ sur YouTube.
 | 45      | Pourquoi les chats ronronnent ?            | 1 min 52 s |
 | 46      | Comment les fourmis trouvent leur chemin ? | 1 min 52 s |
 | 47      | C'est quoi, un trou noir ?                 | 1 min 53 s |
+| 48      | Comment marche un écran tactile ?          | 1 min 36 s |
 
 Ce qui a été amélioré :
 
@@ -244,14 +245,16 @@ Ce qui a été amélioré :
 - **Un moteur commun**, `kidi-science/papier/` (mode d'emploi dans son `README.md`), avec une bibliothèque de pièces qui
   grossit à chaque épisode : fenêtre, horloge, nuage, maison, arbre, éclair, voiture, grain de maïs, pop-corn, flammes,
   personnage articulé (astronaute, élèves, maîtresse, chercheuse…), station spatiale, Terre, boule d'eau, intérieur de
-  station, paquebot, mer, molécule d'eau, poisson, gros poisson à branchies, dauphin, tête de félin (chat, lion, tigre, guépard), fourmi, ondes de vibration, trou noir, fusée, sapin, éclaboussures, main aux doigts fripés, molécule de savon, compteur, onomatopées…
+  station, paquebot, mer, molécule d'eau, poisson, gros poisson à branchies, dauphin, tête de félin (chat, lion, tigre, guépard), fourmi, ondes de vibration, trou noir, fusée, doigt, sapin, éclaboussures, main aux doigts fripés, molécule de savon, compteur, onomatopées…
 - **Une vraie petite histoire par épisode** : une accroche avant le générique, une surprise au milieu, de l'humour, une fin
   qui boucle et annonce l'épisode suivant. Quatre à huit décors par épisode, plusieurs cadrages par décor.
 - **Un rendu rapide** (environ 10 minutes par épisode au lieu d'une heure) et des contrôles à chaque épisode : texte
   réellement prononcé, niveau sonore (−14 LUFS), aucune image figée plus d'une demi-seconde, bandes d'images autour des
   moments forts.
+- Le rendu sait aussi **refaire le son seul** (option `--son`) sans recalculer les images : une correction de
+  bruitage prend quelques secondes au lieu de huit minutes.
 - Fiches de publication prêtes (titre, description, chapitres, sous-titres, miniature) dans `chaine/publication/ep31` à
-  `ep47`. Cette production automatique n'a rien publié sur YouTube.
+  `ep48`. Cette production automatique n'a rien publié sur YouTube.
 
 Ce qui reste perfectible :
 
@@ -259,11 +262,19 @@ Ce qui reste perfectible :
 - Les « hic » de l'épisode 31 sont en partie des bruitages (la voix de synthèse les prononce mal).
 - Pic sonore un peu au-dessus de −1,5 dB sur les épisodes 31 et 32 (corrigé à partir du 33).
 - Les personnages sont vus de face seulement ; un profil et des mains plus expressives enrichiraient le jeu.
-- Les épisodes 32, 33, 36 à 38 et 40 à 47 sont plus courts que les autres (2 min ou moins pour les 37, 38 et 40 à 47) : le sujet était
+- Les épisodes 32, 33, 36 à 38 et 40 à 48 sont plus courts que les autres (2 min ou moins pour les 37, 38 et 40 à 48) : le sujet était
   traité, rien n'a été rallongé artificiellement.
 
-Épisode en cours au moment de cet enregistrement : l'épisode 48, « Comment marche un écran tactile ? »
-(`ep48-ecran-tactile/`) : dialogue et voix faits, décors à écrire. Les épisodes 31 à 47 sont terminés, contrôlés et envoyés.
+Épisode en cours au moment de cet enregistrement : aucun. Les épisodes 31 à 48 sont terminés, contrôlés et envoyés.
 
-Sujets prévus pour le jeudi suivant : comment marche un écran tactile (annoncé à la fin de l'épisode 47). C'est le
-dernier sujet validé du tableau ci-dessus : il faudra ensuite valider de nouveaux sujets.
+Sujets prévus pour le jeudi suivant : **il n'en reste plus**. Les dix-huit sujets validés le 27/11/2026 sont tous
+produits (épisodes 31 à 48). L'épisode 48 se termine donc sans annoncer de sujet (« Et toi, c'est quoi, ta question ? »).
+Avant la prochaine production, il faut valider de nouveaux sujets. Quelques propositions, **non validées**, pour lancer
+la discussion :
+
+- Le corps : pourquoi on pleure en épluchant un oignon ? pourquoi les dents de lait tombent ? d'où viennent les bleus ?
+- La Terre : comment se forme la neige ? pourquoi la Terre tremble ?
+- L'espace : comment décolle une fusée ? y a-t-il de la vie sur Mars ?
+- Les machines : comment marche un micro-ondes ? pourquoi un vélo tient debout ?
+- La vie : pourquoi les oiseaux migrent ? comment l'araignée tisse sa toile ? pourquoi le caméléon change de couleur ?
+- La matière : pourquoi le fer rouille ? pourquoi les bulles de savon sont rondes ?

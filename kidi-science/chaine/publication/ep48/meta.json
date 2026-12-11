@@ -1,0 +1,26 @@
+{
+  "episode": 48,
+  "fichier": "../ep48-ecran-tactile/video/renders/kidi-science-ep48-ecran-tactile-v1.mp4",
+  "titre": "Comment marche un écran tactile ? | Kidi-science",
+  "titre_miniature": "Comment marche un écran tactile ?",
+  "description": "Avec le doigt, ça marche. Avec un gant, ça ne marche plus. Et avec une saucisse… ça marche ! Comment la tablette sait-elle où l'on pose le doigt ? Plongeons dans la vitre : juste en dessous se cache une grille de fils minuscules, des lignes et des colonnes, où circule un tout petit peu d'électricité. Ton corps, plein d'eau salée, laisse passer l'électricité : quand ton doigt touche la vitre, il en attire un peu, juste à cet endroit. La tablette repère la ligne et la colonne qui ont changé, comme à la bataille navale, environ cent fois par seconde. Et aussi : pourquoi le gant ne marche pas, pourquoi la saucisse marche, et comment on agrandit une image avec deux doigts.\n\nKidi-science : les sciences expliquées aux enfants, en moins de 5 minutes. Dans chaque épisode, Zoé pose une question et Max l'aide à trouver la réponse.\n\nAu programme :\n0:00 La question du jour\n0:18 Une grille de fils sous la vitre\n0:37 Ton doigt attire l'électricité\n1:04 Le gant, la saucisse, deux doigts",
+  "mots_cles": [
+    "écran tactile",
+    "tablette",
+    "électricité",
+    "smartphone",
+    "technologie",
+    "comment ça marche",
+    "expérience",
+    "Kidi-science",
+    "sciences pour enfants",
+    "comment ça marche",
+    "vulgarisation scientifique",
+    "dessin animé éducatif",
+    "école primaire"
+  ],
+  "playlist": "Kidi-science : tous les épisodes",
+  "langue": "fr",
+  "categorie": "27",
+  "pour_enfants": true
+}

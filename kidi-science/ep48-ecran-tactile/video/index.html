@@ -3035,53 +3035,29 @@ function fusee(x, y, o = {}) {
   });
 }
 
-      // ===== bureau.js =====
-/* eslint-disable no-unused-vars -- fragment assemblé par papier/scripts/build.mjs */
-// Décor A : le bureau, vu de dessus, et la tablette. L'expérience de l'accroche : avec le doigt ça marche, avec le gant
-//           ça ne marche plus, avec une saucisse… ça marche ! Et la fin : Zoé range sa saucisse.
-const PEAU = "#f2c9a0",
-  ROSE = "#e58f86",
-  LAINE = "#d9482f",
-  ELEC = "#ffd84a";
+// --- Pièces de l'épisode 48 (l'écran tactile) ---
 // un doigt qui pointe vers le haut ; (x, y) = le bout du doigt. o : anim, show, ongle (faux : vu de profil), layer
 function doigt(x, y, o = {}) {
   return group({ pivot: [x, y], anim: o.anim, show: o.show, flow: true }, () => {
-    P({ layer: o.layer, pts: rrect(x - 70, y - 16, 140, 1000, 70), fill: o.fill || PEAU, stock: "sugar", lift: o.lift ?? 12, jmp: 0, res: 1 });
-    if (o.ongle !== false) P({ layer: o.layer, pts: rrect(x - 44, y - 2, 88, 96, 40), fill: "#fbe3d0", stock: "sugar", lift: 1, jmp: 0 });
+    P({
+      layer: o.layer,
+      pts: rrect(x - 70, y - 16, 140, 1000, 70),
+      fill: o.fill || "#f2c9a0",
+      stock: "sugar",
+      lift: o.lift ?? 12,
+      jmp: 0,
+      res: 1,
+    });
+    if (o.ongle !== false)
+      P({
+        layer: o.layer,
+        pts: rrect(x - 44, y - 2, 88, 96, 40),
+        fill: "#fbe3d0",
+        stock: "sugar",
+        lift: 1,
+        jmp: 0,
+      });
     P({ layer: o.layer, pts: rect(x - 50, y + 230, 100, 8), fill: "#e0a878", lift: 0, jmp: 0 });
-  });
-}
-// une moufle en laine ; (x, y) = le bout
-function gant(x, y, o = {}) {
-  return group({ pivot: [x, y], anim: o.anim, show: o.show, flow: true }, () => {
-    P({ layer: o.layer, pts: oval(x + 122, y + 250, 52, 110, 16), smooth: true, fill: "#c23a24", stock: "sugar", lift: 10, jmp: 0, rot: -24, pivot: [x + 100, y + 330] });
-    P({
-      layer: o.layer,
-      pts: rrect(x - 110, y - 16, 220, 1000, 104),
-      fill: LAINE,
-      stock: "sugar",
-      lift: 12,
-      jmp: 0,
-      res: 1,
-      extra: (w, h) => Array.from({ length: 16 }, (_, k) => `<path d="M10 ${40 + k * 34}q${w / 4} 16 ${w / 2 - 10} 0t${w / 2 - 10} 0" stroke="#b8301c" stroke-width="5" fill="none" opacity=".7"/>`).join(""),
-    });
-    P({ layer: o.layer, pts: rrect(x - 124, y + 470, 248, 90, 20), fill: "#fbf8f0", stock: "sugar", lift: 2, jmp: 0, extra: (w, h) => Array.from({ length: 9 }, (_, k) => `<path d="M${14 + k * 28} 8v${h - 16}" stroke="#d9cdb8" stroke-width="6"/>`).join("") });
-  });
-}
-// une saucisse ; (x, y) = le bout
-function saucisse(x, y, o = {}) {
-  return group({ pivot: [x, y], anim: o.anim, show: o.show, flow: true }, () => {
-    P({
-      layer: o.layer,
-      pts: rrect(x - 62, y - 14, 124, o.long ?? 640, 62),
-      fill: ROSE,
-      stock: "sugar",
-      lift: 12,
-      jmp: 0,
-      res: 1,
-      over: (w, h) => `<path d="M${w * 0.26} ${h * 0.08}v${h * 0.7}" stroke="#f6b8b0" stroke-width="16" stroke-linecap="round"/>` + [0.2, 0.42, 0.64].map((k) => `<circle cx="${w * 0.66}" cy="${h * k}" r="6" fill="#c9605c" opacity=".6"/>`).join(""),
-    });
-    P({ layer: o.layer, pts: [[x - 16, y - 12], [x - 30, y - 44], [x + 30, y - 44], [x + 16, y - 12]], fill: "#c9605c", stock: "sugar", lift: 1, jmp: 0 });
   });
 }
 // des ronds qui partent d'un point : l'écran a « senti » le toucher
@@ -3109,10 +3085,110 @@ function ronds(x, y, t0, o = {}) {
 }
 // la tablette posée sur le bureau : renvoie la boîte de son écran
 function tablette(cx, cy, w, h, o = {}) {
-  P({ pts: rrect(cx - w / 2 - 50, cy - h / 2 - 50, w + 100, h + 100, 50), fill: "#2a2f3a", stock: "sugar", lift: 10, jmp: 0, res: 1 });
+  P({
+    pts: rrect(cx - w / 2 - 50, cy - h / 2 - 50, w + 100, h + 100, 50),
+    fill: "#2a2f3a",
+    stock: "sugar",
+    lift: 10,
+    jmp: 0,
+    res: 1,
+  });
   const cb = clipbox(cx - w / 2, cy - h / 2, w, h, "world", false);
-  P({ into: cb, pts: rect(cx - w / 2, cy - h / 2, w, h), fill: o.fill || "#fdf6e3", lift: 0, pad: 0, jmp: 0, res: 1 });
+  P({
+    into: cb,
+    pts: rect(cx - w / 2, cy - h / 2, w, h),
+    fill: o.fill || "#fdf6e3",
+    lift: 0,
+    pad: 0,
+    jmp: 0,
+    res: 1,
+  });
   return cb;
+}
+
+      // ===== bureau.js =====
+/* eslint-disable no-unused-vars -- fragment assemblé par papier/scripts/build.mjs */
+// Décor A : le bureau, vu de dessus, et la tablette. L'expérience de l'accroche : avec le doigt ça marche, avec le gant
+//           ça ne marche plus, avec une saucisse… ça marche ! Et la fin : Zoé range sa saucisse.
+const PEAU = "#f2c9a0",
+  ROSE = "#e58f86",
+  LAINE = "#d9482f",
+  ELEC = "#ffd84a";
+// une moufle en laine ; (x, y) = le bout
+function gant(x, y, o = {}) {
+  return group({ pivot: [x, y], anim: o.anim, show: o.show, flow: true }, () => {
+    P({
+      layer: o.layer,
+      pts: oval(x + 122, y + 250, 52, 110, 16),
+      smooth: true,
+      fill: "#c23a24",
+      stock: "sugar",
+      lift: 10,
+      jmp: 0,
+      rot: -24,
+      pivot: [x + 100, y + 330],
+    });
+    P({
+      layer: o.layer,
+      pts: rrect(x - 110, y - 16, 220, 1000, 104),
+      fill: LAINE,
+      stock: "sugar",
+      lift: 12,
+      jmp: 0,
+      res: 1,
+      extra: (w, h) =>
+        Array.from(
+          { length: 16 },
+          (_, k) =>
+            `<path d="M10 ${40 + k * 34}q${w / 4} 16 ${w / 2 - 10} 0t${w / 2 - 10} 0" stroke="#b8301c" stroke-width="5" fill="none" opacity=".7"/>`,
+        ).join(""),
+    });
+    P({
+      layer: o.layer,
+      pts: rrect(x - 124, y + 470, 248, 90, 20),
+      fill: "#fbf8f0",
+      stock: "sugar",
+      lift: 2,
+      jmp: 0,
+      extra: (w, h) =>
+        Array.from(
+          { length: 9 },
+          (_, k) => `<path d="M${14 + k * 28} 8v${h - 16}" stroke="#d9cdb8" stroke-width="6"/>`,
+        ).join(""),
+    });
+  });
+}
+// une saucisse ; (x, y) = le bout
+function saucisse(x, y, o = {}) {
+  return group({ pivot: [x, y], anim: o.anim, show: o.show, flow: true }, () => {
+    P({
+      layer: o.layer,
+      pts: rrect(x - 62, y - 14, 124, o.long ?? 640, 62),
+      fill: ROSE,
+      stock: "sugar",
+      lift: 12,
+      jmp: 0,
+      res: 1,
+      over: (w, h) =>
+        `<path d="M${w * 0.26} ${h * 0.08}v${h * 0.7}" stroke="#f6b8b0" stroke-width="16" stroke-linecap="round"/>` +
+        [0.2, 0.42, 0.64]
+          .map((k) => `<circle cx="${w * 0.66}" cy="${h * k}" r="6" fill="#c9605c" opacity=".6"/>`)
+          .join(""),
+    });
+    P({
+      layer: o.layer,
+      pts: [
+        [x - 16, y - 12],
+        [x - 30, y - 44],
+        [x + 30, y - 44],
+        [x + 16, y - 12],
+      ],
+      fill: "#c9605c",
+      stock: "sugar",
+      lift: 1,
+      jmp: 0,
+    });
+  });
 }
 {
   const S = set("A", [
@@ -3187,13 +3263,46 @@ function tablette(cx, cy, w, h, o = {}) {
     [END, { x: 960, y: 534, z: 1.18 }, "lin"],
   ]);
   // --- le bureau ---
-  P({ layer: "board", pts: rect(-600, -500, 3200, 2100), fill: "#b3572c", stock: "kraft", lift: 0, pad: 0, jmp: 0, res: 1 });
-  P({ layer: "board", pts: rect(60, 120, 250, 330, 3, 3), fill: "#fbf8f0", stock: "fine", lift: 3, jmp: 0, rot: -8, over: (w, h) => Array.from({ length: 6 }, (_, k) => `<path d="M30 ${50 + k * 44}h${w - 60 - (k % 3) * 40}" stroke="#bfc6d0" stroke-width="7" stroke-linecap="round"/>`).join("") });
+  P({
+    layer: "board",
+    pts: rect(-600, -500, 3200, 2100),
+    fill: "#b3572c",
+    stock: "kraft",
+    lift: 0,
+    pad: 0,
+    jmp: 0,
+    res: 1,
+  });
+  P({
+    layer: "board",
+    pts: rect(60, 120, 250, 330, 3, 3),
+    fill: "#fbf8f0",
+    stock: "fine",
+    lift: 3,
+    jmp: 0,
+    rot: -8,
+    over: (w, h) =>
+      Array.from(
+        { length: 6 },
+        (_, k) =>
+          `<path d="M30 ${50 + k * 44}h${w - 60 - (k % 3) * 40}" stroke="#bfc6d0" stroke-width="7" stroke-linecap="round"/>`,
+      ).join(""),
+  });
   [
     ["#d9486e", 1740, 200, 20],
     ["#3a9d6e", 1790, 230, 32],
     ["#f2b134", 1700, 250, 8],
-  ].forEach(([c, x, y, r]) => P({ layer: "board", pts: rrect(x, y, 40, 300, 16), fill: c, stock: "sugar", lift: 4, jmp: 0, rot: r }));
+  ].forEach(([c, x, y, r]) =>
+    P({
+      layer: "board",
+      pts: rrect(x, y, 40, 300, 16),
+      fill: c,
+      stock: "sugar",
+      lift: 4,
+      jmp: 0,
+      rot: r,
+    }),
+  );
   // la boîte à goûter (pour ranger la saucisse à la fin)
   P({ pts: rrect(1560, 700, 340, 300, 40), fill: "#3f8f8a", stock: "sugar", lift: 5, jmp: 0 });
   P({ pts: rrect(1590, 730, 280, 240, 26), fill: "#2f6a66", stock: "sugar", lift: 0, jmp: 0 });
@@ -3209,7 +3318,11 @@ function tablette(cx, cy, w, h, o = {}) {
     res: 1,
     free:
       `<circle cx="${CX - 400}" cy="${CY - 220}" r="60" fill="#ffd84a"/>` +
-      Array.from({ length: 8 }, (_, k) => `<path d="M${CX - 400 + 80 * Math.cos((k * TAU) / 8)} ${CY - 220 + 80 * Math.sin((k * TAU) / 8)}l${22 * Math.cos((k * TAU) / 8)} ${22 * Math.sin((k * TAU) / 8)}" stroke="#f2b134" stroke-width="10" stroke-linecap="round"/>`).join("") +
+      Array.from(
+        { length: 8 },
+        (_, k) =>
+          `<path d="M${CX - 400 + 80 * Math.cos((k * TAU) / 8)} ${CY - 220 + 80 * Math.sin((k * TAU) / 8)}l${22 * Math.cos((k * TAU) / 8)} ${22 * Math.sin((k * TAU) / 8)}" stroke="#f2b134" stroke-width="10" stroke-linecap="round"/>`,
+      ).join("") +
       `<path d="M${CX - 550} ${CY + 250}q200 -90 400 -20t420 -40t280 30" stroke="#6aa84a" stroke-width="16" fill="none" stroke-linecap="round"/>` +
       `<path d="M${CX + 300} ${CY + 200}v-130l80 -70l80 70v130z" fill="none" stroke="#d9486e" stroke-width="12" stroke-linejoin="round"/>`,
   });
@@ -3219,34 +3332,93 @@ function tablette(cx, cy, w, h, o = {}) {
     [PS, ts, "#d9486e"],
     [P4, t4, "#3a9d6e"],
   ].forEach(([p, tt, c], k) => {
-    P({ into: cb, pts: starPts(p[0], p[1], 64, 28, 5, -0.3), fill: c, stock: "sugar", lift: 2, jmp: 0, pivot: p, flow: true, show: (t) => t > tt && t < Z0 - 1, anim: (t) => ({ s: EASES.back(lin(t, tt, tt + 0.25)), r: 20 * Math.max(0, wob(t, tt, 3, 5)) }) });
+    P({
+      into: cb,
+      pts: starPts(p[0], p[1], 64, 28, 5, -0.3),
+      fill: c,
+      stock: "sugar",
+      lift: 2,
+      jmp: 0,
+      pivot: p,
+      flow: true,
+      show: (t) => t > tt && t < Z0 - 1,
+      anim: (t) => ({
+        s: EASES.back(lin(t, tt, tt + 0.25)),
+        r: 20 * Math.max(0, wob(t, tt, 3, 5)),
+      }),
+    });
     ronds(p[0], p[1], tt, { into: cb, fill: c });
   });
   // le gant : il tapote trois fois… rien
-  verdict(PG[0] + 190, PG[1] - 150, false, { r: 64, tin: tPlus - 0.1, tout: tSaucisse - 0.7, jmp: 0 });
+  verdict(PG[0] + 190, PG[1] - 150, false, {
+    r: 64,
+    tin: tPlus - 0.1,
+    tout: tSaucisse - 0.7,
+    jmp: 0,
+  });
   // --- les trois « outils » : le doigt, le gant, la saucisse ---
   const arrive = (t, a, b, c) => EASES.out(lin(t, a, b)) * (1 - EASES.in(lin(t, c, c + 0.5)));
-  doigt(P1[0], P1[1], { show: (t) => t < tGant, anim: (t) => ({ y: 760 * (1 - arrive(t, tDoigt - 0.7, t1, t1 + 0.7)), r: -8 }) });
+  doigt(P1[0], P1[1], {
+    show: (t) => t < tGant,
+    anim: (t) => ({ y: 760 * (1 - arrive(t, tDoigt - 0.7, t1, t1 + 0.7)), r: -8 }),
+  });
   gant(PG[0], PG[1], {
     show: (t) => t > tGant - 1 && t < tSaucisse,
-    anim: (t) => ({ y: 760 * (1 - arrive(t, tGant - 0.8, tg, tPlus + 0.4)) + (t > tg && t < tPlus ? 60 * Math.abs(Math.sin((t - tg) * 7.85)) : 0), r: 10 }),
+    anim: (t) => ({
+      y:
+        760 * (1 - arrive(t, tGant - 0.8, tg, tPlus + 0.4)) +
+        (t > tg && t < tPlus ? 60 * Math.abs(Math.sin((t - tg) * 7.85)) : 0),
+      r: 10,
+    }),
   });
   saucisse(PS[0], PS[1], {
     show: (t) => t > tSaucisse - 1.2 && t < tDis + 1.2,
-    anim: (t) => ({ y: 900 * (1 - arrive(t, tSaucisse - 0.9, ts, tDis + 0.2)), r: -6 + 4 * Math.sin(t * 6) }),
+    anim: (t) => ({
+      y: 900 * (1 - arrive(t, tSaucisse - 0.9, ts, tDis + 0.2)),
+      r: -6 + 4 * Math.sin(t * 6),
+    }),
   });
-  doigt(P4[0], P4[1], { show: (t) => t > tComment - 0.5 && t < G0 + 0.5, anim: (t) => ({ y: 760 * (1 - EASES.out(lin(t, tComment - 0.4, t4))), r: -8 }) });
-  doigt(CX, CY + 60, { show: (t) => t > B0 - 0.3 && t < Z0 - 1, anim: (t) => ({ y: 760 * (1 - EASES.out(lin(t, B0, B0 + 0.4))), r: 0 }) });
-  letters("?", 1500, 150, { size: 150, tin: tPose + 0.2, tout: G0 + 0.2, shift: 2, jmp: 0, snd: false, layer: "fixed" });
+  doigt(P4[0], P4[1], {
+    show: (t) => t > tComment - 0.5 && t < G0 + 0.5,
+    anim: (t) => ({ y: 760 * (1 - EASES.out(lin(t, tComment - 0.4, t4))), r: -8 }),
+  });
+  doigt(CX, CY + 60, {
+    show: (t) => t > B0 - 0.3 && t < Z0 - 1,
+    anim: (t) => ({ y: 760 * (1 - EASES.out(lin(t, B0, B0 + 0.4))), r: 0 }),
+  });
+  letters("?", 1500, 150, {
+    size: 150,
+    tin: tPose + 0.2,
+    tout: G0 + 0.2,
+    shift: 2,
+    jmp: 0,
+    snd: false,
+    layer: "fixed",
+  });
   // --- z : la saucisse posée sur le bureau, que Zoé range dans sa boîte ---
   const range = (t) => EASES.io(lin(t, tRanger - 0.1, tRanger + 0.7));
   saucisse(0, 0, {
     long: 250,
     show: (t) => t > Z0 - 1,
-    anim: (t) => ({ x: lerp(1640, 1730, range(t)), y: lerp(470, 760, range(t)) - 120 * Math.sin(range(t) * Math.PI), r: lerp(80, 8, range(t)) + 3 * Math.sin(t * 3) }),
+    anim: (t) => ({
+      x: lerp(1640, 1730, range(t)),
+      y: lerp(470, 760, range(t)) - 120 * Math.sin(range(t) * Math.PI),
+      r: lerp(80, 8, range(t)) + 3 * Math.sin(t * 3),
+    }),
   });
   // le couvercle de la boîte
-  P({ pts: rrect(1560, 700, 340, 300, 40), fill: "#58b0a8", stock: "sugar", lift: 8, jmp: 0, flow: true, show: (t) => t > tRanger + 0.5, anim: (t) => ({ x: 420 * (1 - EASES.back(lin(t, tRanger + 0.5, tRanger + 0.9))) }), over: (w, h) => `<rect x="${w * 0.36}" y="${h * 0.44}" width="${w * 0.28}" height="${h * 0.12}" rx="14" fill="#2f6a66"/>` });
+  P({
+    pts: rrect(1560, 700, 340, 300, 40),
+    fill: "#58b0a8",
+    stock: "sugar",
+    lift: 8,
+    jmp: 0,
+    flow: true,
+    show: (t) => t > tRanger + 0.5,
+    anim: (t) => ({ x: 420 * (1 - EASES.back(lin(t, tRanger + 0.5, tRanger + 0.9))) }),
+    over: (w, h) =>
+      `<rect x="${w * 0.36}" y="${h * 0.44}" width="${w * 0.28}" height="${h * 0.12}" rx="14" fill="#2f6a66"/>`,
+  });
   // sur l'écran : de gros points d'interrogation
   ["#2f6fd0", "#d9486e", "#3a9d6e"].forEach((c, k) =>
     P({
@@ -3259,11 +3431,21 @@ function tablette(cx, cy, w, h, o = {}) {
       flow: true,
       pivot: [CX - 250 + k * 250, CY],
       show: (t) => t > tToi - 0.2 + k * 0.15,
-      anim: (t) => ({ s: EASES.back(lin(t, tToi - 0.2 + k * 0.15, tToi + 0.15 + k * 0.15)), r: 8 * Math.sin(t * 2.5 + k * 2), y: 14 * Math.sin(t * 3 + k) }),
-      over: (w, h) => `<text x="${w / 2}" y="${h * 0.84}" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="300" fill="${c}">?</text>`,
+      anim: (t) => ({
+        s: EASES.back(lin(t, tToi - 0.2 + k * 0.15, tToi + 0.15 + k * 0.15)),
+        r: 8 * Math.sin(t * 2.5 + k * 2),
+        y: 14 * Math.sin(t * 3 + k),
+      }),
+      over: (w, h) =>
+        `<text x="${w / 2}" y="${h * 0.84}" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="300" fill="${c}">?</text>`,
     }),
   );
-  label(170, 930, "Et toi, c'est quoi, ta question ?", { tin: tQuoi - 0.2, fs: 60, rot: -1.5, from: [0, 90, 4] });
+  label(170, 930, "Et toi, c'est quoi, ta question ?", {
+    tin: tQuoi - 0.2,
+    fs: 60,
+    rot: -1.5,
+    from: [0, 90, 4],
+  });
 }
 
       // ===== grille.js =====
@@ -3299,7 +3481,11 @@ function grille(o = {}) {
       anim: (t) => {
         const h = hot(t).row === i,
           sc = scan(t).row === i;
-        return { sx: EASES.out(lin(t, t0, t0 + 0.5)), sy: h ? 2.6 + 0.6 * Math.sin(t * 9) : sc ? 2 : 1, a: h || sc ? 1 : force(t) };
+        return {
+          sx: EASES.out(lin(t, t0, t0 + 0.5)),
+          sy: h ? 2.6 + 0.6 * Math.sin(t * 9) : sc ? 2 : 1,
+          a: h || sc ? 1 : force(t),
+        };
       },
     });
     P({
@@ -3312,7 +3498,8 @@ function grille(o = {}) {
       flow: true,
       show: (t) => !!(o.reperes && o.reperes(t)),
       anim: (t) => ({ s: hot(t).row === i ? 1.35 + 0.08 * Math.sin(t * 9) : 1 }),
-      over: (w, h) => `<text x="${w / 2}" y="${h * 0.76}" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="68" fill="#2f6fd0">${"ABCDE"[i]}</text>`,
+      over: (w, h) =>
+        `<text x="${w / 2}" y="${h * 0.76}" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="68" fill="#2f6fd0">${"ABCDE"[i]}</text>`,
     });
   }
   for (let j = 0; j < GR.nc; j++) {
@@ -3330,7 +3517,11 @@ function grille(o = {}) {
       anim: (t) => {
         const h = hot(t).col === j,
           sc = scan(t).col === j;
-        return { sy: EASES.out(lin(t, t0, t0 + 0.5)), sx: h ? 2.6 + 0.6 * Math.sin(t * 9) : sc ? 2 : 1, a: h || sc ? 1 : force(t) };
+        return {
+          sy: EASES.out(lin(t, t0, t0 + 0.5)),
+          sx: h ? 2.6 + 0.6 * Math.sin(t * 9) : sc ? 2 : 1,
+          a: h || sc ? 1 : force(t),
+        };
       },
     });
     P({
@@ -3343,20 +3534,57 @@ function grille(o = {}) {
       flow: true,
       show: (t) => !!(o.reperes && o.reperes(t)),
       anim: (t) => ({ s: hot(t).col === j ? 1.35 + 0.08 * Math.sin(t * 9) : 1 }),
-      over: (w, h) => `<text x="${w / 2}" y="${h * 0.76}" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="68" fill="#c9762a">${j + 1}</text>`,
+      over: (w, h) =>
+        `<text x="${w / 2}" y="${h * 0.76}" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="68" fill="#c9762a">${j + 1}</text>`,
     });
   }
   // l'électricité : de petits grains jaunes qui courent dans les fils
   if (o.elec) {
     for (let i = 0; i < GR.nr; i++)
       for (let k = 0; k < 2; k++)
-        P({ pts: oval(0, 0, 11, 11, 10), smooth: true, fill: ELEC, lift: 0, jmp: 0, flow: true, show: o.elec, anim: (t) => ({ x: 160 + ((((t * 0.11 + k / 2 + i * 0.17) % 1) + 1) % 1) * 1600, y: gy(i), s: 0.8 + 0.3 * Math.sin(t * 8 + i + k) }) });
-    for (let j = 0; j < GR.nc; j++) P({ pts: oval(0, 0, 11, 11, 10), smooth: true, fill: ELEC, lift: 0, jmp: 0, flow: true, show: o.elec, anim: (t) => ({ x: gx(j), y: 110 + ((((t * 0.13 + j * 0.23) % 1) + 1) % 1) * 860, s: 0.8 + 0.3 * Math.sin(t * 8 + j) }) });
+        P({
+          pts: oval(0, 0, 11, 11, 10),
+          smooth: true,
+          fill: ELEC,
+          lift: 0,
+          jmp: 0,
+          flow: true,
+          show: o.elec,
+          anim: (t) => ({
+            x: 160 + ((((t * 0.11 + k / 2 + i * 0.17) % 1) + 1) % 1) * 1600,
+            y: gy(i),
+            s: 0.8 + 0.3 * Math.sin(t * 8 + i + k),
+          }),
+        });
+    for (let j = 0; j < GR.nc; j++)
+      P({
+        pts: oval(0, 0, 11, 11, 10),
+        smooth: true,
+        fill: ELEC,
+        lift: 0,
+        jmp: 0,
+        flow: true,
+        show: o.elec,
+        anim: (t) => ({
+          x: gx(j),
+          y: 110 + ((((t * 0.13 + j * 0.23) % 1) + 1) % 1) * 860,
+          s: 0.8 + 0.3 * Math.sin(t * 8 + j),
+        }),
+      });
   }
 }
 // le fond : l'intérieur de l'écran, avec le reflet de la vitre qui passe
 function sousLaVitre() {
-  P({ layer: "board", pts: rect(-600, -500, 3200, 2100), fill: FOND, stock: "sugar", lift: 0, pad: 0, jmp: 0, res: 1 });
+  P({
+    layer: "board",
+    pts: rect(-600, -500, 3200, 2100),
+    fill: FOND,
+    stock: "sugar",
+    lift: 0,
+    pad: 0,
+    jmp: 0,
+    res: 1,
+  });
   [0, 1].forEach((k) =>
     P({
       layer: "front",
@@ -3427,14 +3655,26 @@ function sousLaVitre() {
     tC: (j) => tDessous + 0.3 + j * 0.07,
     // « si fins qu'ils sont transparents » : ils s'effacent presque, puis on les rallume pour les regarder
     force: (t) => 0.75 - 0.6 * E(t, tFins, tTransp) * (1 - E(t, tTransp + 0.7, tLignes - 0.3)),
-    hot: (t) => ({ row: t > tLignes - 0.1 && t < tColonnes - 0.2 ? Math.floor((t - tLignes + 0.1) * 9) % GR.nr : -1, col: t > tColonnes - 0.1 && t < B2 ? Math.floor((t - tColonnes + 0.1) * 12) % GR.nc : -1 }),
+    hot: (t) => ({
+      row:
+        t > tLignes - 0.1 && t < tColonnes - 0.2 ? Math.floor((t - tLignes + 0.1) * 9) % GR.nr : -1,
+      col: t > tColonnes - 0.1 && t < B2 ? Math.floor((t - tColonnes + 0.1) * 12) % GR.nc : -1,
+    }),
     elec: (t) => t > tFils - 0.2,
   });
   // la plongée : on traverse la vitre
   ronds(960, 540, B1 - 0.05, { fill: "#bfe6ff", grand: 9 });
   ronds(960, 540, B1 + 0.25, { fill: "#bfe6ff", grand: 9 });
   // b-3 : le doigt de Zoé se pose bravement. Quelques étincelles… toutes petites
-  doigt(FP[0], FP[1], { show: (t) => t > B3 - 0.3, anim: (t) => ({ y: 800 * (1 - EASES.out(lin(t, B3, tSous))) + 40 * Math.abs(Math.sin((t - tMeme) * 7)) * (t > tMeme ? 1 : 0), r: -6 }) });
+  doigt(FP[0], FP[1], {
+    show: (t) => t > B3 - 0.3,
+    anim: (t) => ({
+      y:
+        800 * (1 - EASES.out(lin(t, B3, tSous))) +
+        40 * Math.abs(Math.sin((t - tMeme) * 7)) * (t > tMeme ? 1 : 0),
+      r: -6,
+    }),
+  });
   for (let i = 0; i < 6; i++)
     P({
       pts: starPts(0, 0, 20, 8, 4, i),
@@ -3447,14 +3687,34 @@ function sousLaVitre() {
       anim: (t) => {
         const u = ((((t - tSous) * 1.4 + i / 6) % 1) + 1) % 1,
           a = (i / 6) * TAU + 0.4;
-        return { x: FP[0] + Math.cos(a) * (60 + 70 * u), y: FP[1] + 10 + Math.sin(a) * (40 + 60 * u), s: 1 - u, r: t * 200 };
+        return {
+          x: FP[0] + Math.cos(a) * (60 + 70 * u),
+          y: FP[1] + 10 + Math.sin(a) * (40 + 60 * u),
+          s: 1 - u,
+          r: t * 200,
+        };
       },
     });
   ronds(FP[0], FP[1], tSous, { fill: LIGNE });
-  letters("MÊME PAS PEUR !", 420, 90, { size: 84, tin: tMeme, tout: C0 - 0.2, layer: "fixed", jmp: 0, snd: false });
-  label(110, 930, "sous la vitre : une grille de fils très fins", { tin: tMinus, tout: tLignes - 0.5, fs: 54 });
+  letters("MÊME PAS PEUR !", 420, 90, {
+    size: 84,
+    tin: tMeme,
+    tout: C0 - 0.2,
+    layer: "fixed",
+    jmp: 0,
+    snd: false,
+  });
+  label(110, 930, "sous la vitre : une grille de fils très fins", {
+    tin: tMinus,
+    tout: tLignes - 0.5,
+    fs: 54,
+  });
   label(110, 930, "des lignes… et des colonnes", { tin: tLignes + 0.2, tout: B2 + 0.2, fs: 56 });
-  label(110, 930, "un tout petit peu d'électricité : on ne sent rien", { tin: tElec + 0.3, tout: B3 - 0.1, fs: 52 });
+  label(110, 930, "un tout petit peu d'électricité : on ne sent rien", {
+    tin: tElec + 0.3,
+    tout: B3 - 0.1,
+    fs: 52,
+  });
 }
 {
   const S = set("T", [
@@ -3508,35 +3768,132 @@ function sousLaVitre() {
   ]);
   sousLaVitre();
   // la mer de la bataille navale (elle recouvre le fond à la fin)
-  P({ layer: "board", pts: rect(-600, -500, 3200, 2100), fill: "#2f7fc4", stock: "sugar", lift: 0, pad: 0, jmp: 0, res: 1, flow: true, show: (t) => t > C3, anim: (t) => ({ a: mer(t) }) });
+  P({
+    layer: "board",
+    pts: rect(-600, -500, 3200, 2100),
+    fill: "#2f7fc4",
+    stock: "sugar",
+    lift: 0,
+    pad: 0,
+    jmp: 0,
+    res: 1,
+    flow: true,
+    show: (t) => t > C3,
+    anim: (t) => ({ a: mer(t) }),
+  });
   for (let i = 0; i < 6; i++)
-    P({ layer: "board", pts: blob(200 + i * 320, 200 + ((i * 431) % 700), 240, 110, 10, i + 5, 0.2), smooth: true, fill: i % 2 ? "#5aa5de" : "#2a6fb0", lift: 0, jmp: 0, res: 1, flow: true, show: (t) => t > C3, anim: (t) => ({ x: 30 * Math.sin(t * 0.6 + i), a: 0.5 * mer(t) }) });
+    P({
+      layer: "board",
+      pts: blob(200 + i * 320, 200 + ((i * 431) % 700), 240, 110, 10, i + 5, 0.2),
+      smooth: true,
+      fill: i % 2 ? "#5aa5de" : "#2a6fb0",
+      lift: 0,
+      jmp: 0,
+      res: 1,
+      flow: true,
+      show: (t) => t > C3,
+      anim: (t) => ({ x: 30 * Math.sin(t * 0.6 + i), a: 0.5 * mer(t) }),
+    });
   grille({
     force: () => 0.7,
     reperes: () => true,
-    hot: (t) => ({ row: t > tLigne - 0.4 && t < tVerifie ? RI : t > tB && t < D0 ? RI : -1, col: t > tColonne - 0.4 && t < tVerifie ? CJ : t > tB + 0.2 && t < D0 ? CJ : -1 }),
+    hot: (t) => ({
+      row: t > tLigne - 0.4 && t < tVerifie ? RI : t > tB && t < D0 ? RI : -1,
+      col: t > tColonne - 0.4 && t < tVerifie ? CJ : t > tB + 0.2 && t < D0 ? CJ : -1,
+    }),
     // elle vérifie tout, très vite : les lignes puis les colonnes, sans arrêt
-    scan: (t) => (t > tVerifie && t < C3 ? { row: Math.floor((t - tVerifie) * 15) % GR.nr, col: Math.floor((t - tVerifie) * 24) % GR.nc } : { row: -1, col: -1 }),
+    scan: (t) =>
+      t > tVerifie && t < C3
+        ? {
+            row: Math.floor((t - tVerifie) * 15) % GR.nr,
+            col: Math.floor((t - tVerifie) * 24) % GR.nc,
+          }
+        : { row: -1, col: -1 },
     elec: (t) => t < C3,
   });
   // l'endroit touché : un point qui brille
   ronds(PT[0], PT[1], T0 + 0.3, { fill: ELEC });
   ronds(PT[0], PT[1], tColonne - 0.2, { fill: ELEC, grand: 2.6 });
-  P({ pts: oval(PT[0], PT[1], 30, 30, 16), smooth: true, fill: ELEC, lift: 2, jmp: 0, pivot: PT, flow: true, show: (t) => t > T0 + 0.3 && t < C3 + 0.3, anim: (t) => ({ s: EASES.back(lin(t, T0 + 0.3, T0 + 0.5)) * (1 + 0.2 * Math.sin(t * 8)) }) });
-  // le doigt : il touche, puis se retire pour qu'on voie la grille
-  doigt(PT[0], PT[1], { show: (t) => t < tChange + 0.3, anim: (t) => ({ y: 900 * EASES.in(lin(t, tRemarque + 0.2, tChange + 0.2)) + 30 * (1 - EASES.out(lin(t, T0, T0 + 0.3))), r: -4 }) });
-  // « elle sait exactement où tu es » : B4
-  letters("B4", PT[0] + 90, PT[1] - 190, { size: 120, tin: tSait + 0.3, tout: tVerifie + 0.2, jmp: 0, snd: false });
-  // --- la bataille navale : un petit bateau en B4 ---
-  group({ pivot: PT, flow: true, show: (t) => t > tBataille - 0.2, anim: (t) => ({ s: EASES.back(lin(t, tBataille - 0.2, tBataille + 0.15)), y: 6 * Math.sin(t * 3) + 60 * E(t, tTouche + 0.1, tTouche + 1.2), r: 4 * Math.sin(t * 2) + 28 * E(t, tTouche, tTouche + 0.8) }) }, () => {
-    P({ pts: [[PT[0] - 90, PT[1] + 10], [PT[0] + 90, PT[1] + 10], [PT[0] + 60, PT[1] + 56], [PT[0] - 60, PT[1] + 56]], fill: "#d9482f", stock: "sugar", lift: 4, jmp: 0 });
-    P({ pts: rect(PT[0] - 5, PT[1] - 96, 10, 110), fill: "#8a5a3a", lift: 1, jmp: 0 });
-    P({ pts: [[PT[0] + 8, PT[1] - 92], [PT[0] + 74, PT[1] - 8], [PT[0] + 8, PT[1] - 8]], fill: "#fbf8f0", stock: "sugar", lift: 3, jmp: 0 });
+  P({
+    pts: oval(PT[0], PT[1], 30, 30, 16),
+    smooth: true,
+    fill: ELEC,
+    lift: 2,
+    jmp: 0,
+    pivot: PT,
+    flow: true,
+    show: (t) => t > T0 + 0.3 && t < C3 + 0.3,
+    anim: (t) => ({ s: EASES.back(lin(t, T0 + 0.3, T0 + 0.5)) * (1 + 0.2 * Math.sin(t * 8)) }),
   });
+  // le doigt : il touche, puis se retire pour qu'on voie la grille
+  doigt(PT[0], PT[1], {
+    show: (t) => t < tChange + 0.3,
+    anim: (t) => ({
+      y:
+        900 * EASES.in(lin(t, tRemarque + 0.2, tChange + 0.2)) +
+        30 * (1 - EASES.out(lin(t, T0, T0 + 0.3))),
+      r: -4,
+    }),
+  });
+  // « elle sait exactement où tu es » : B4
+  letters("B4", PT[0] + 90, PT[1] - 190, {
+    size: 120,
+    tin: tSait + 0.3,
+    tout: tVerifie + 0.2,
+    jmp: 0,
+    snd: false,
+  });
+  // --- la bataille navale : un petit bateau en B4 ---
+  group(
+    {
+      pivot: PT,
+      flow: true,
+      show: (t) => t > tBataille - 0.2,
+      anim: (t) => ({
+        s: EASES.back(lin(t, tBataille - 0.2, tBataille + 0.15)),
+        y: 6 * Math.sin(t * 3) + 60 * E(t, tTouche + 0.1, tTouche + 1.2),
+        r: 4 * Math.sin(t * 2) + 28 * E(t, tTouche, tTouche + 0.8),
+      }),
+    },
+    () => {
+      P({
+        pts: [
+          [PT[0] - 90, PT[1] + 10],
+          [PT[0] + 90, PT[1] + 10],
+          [PT[0] + 60, PT[1] + 56],
+          [PT[0] - 60, PT[1] + 56],
+        ],
+        fill: "#d9482f",
+        stock: "sugar",
+        lift: 4,
+        jmp: 0,
+      });
+      P({ pts: rect(PT[0] - 5, PT[1] - 96, 10, 110), fill: "#8a5a3a", lift: 1, jmp: 0 });
+      P({
+        pts: [
+          [PT[0] + 8, PT[1] - 92],
+          [PT[0] + 74, PT[1] - 8],
+          [PT[0] + 8, PT[1] - 8],
+        ],
+        fill: "#fbf8f0",
+        stock: "sugar",
+        lift: 3,
+        jmp: 0,
+      });
+    },
+  );
   eclabousse(tTouche, PT[0], PT[1] + 20, 14, { seed: 3, v: 460, fill: "#e8f6ff" });
   onomato("TOUCHÉ !", tTouche + 0.05, 560, 90, { size: 150, dur: 1.2 });
-  label(110, 930, "ça a changé sur cette ligne… et sur cette colonne", { tin: tLigne - 0.2, tout: tSait + 0.2, fs: 50 });
-  label(110, 930, "elle vérifie environ 100 fois par seconde", { tin: tVerifie + 0.4, tout: C3 - 0.05, fs: 54 });
+  label(110, 930, "ça a changé sur cette ligne… et sur cette colonne", {
+    tin: tLigne - 0.2,
+    tout: tSait + 0.2,
+    fs: 50,
+  });
+  label(110, 930, "elle vérifie environ 100 fois par seconde", {
+    tin: tVerifie + 0.4,
+    tout: C3 - 0.05,
+    fs: 54,
+  });
 }
 
       // ===== doigt.js =====
@@ -3560,7 +3917,18 @@ function sousLaVitre() {
   const KX = 860,
     KY = 470,
     KS = 1.5;
-  const VOIE = curve([[KX - 330, KY + 20], [KX - 170, KY - 40], [KX - 60, KY - 90], [KX, KY - 30], [KX + 60, KY - 90], [KX + 170, KY - 40], [KX + 330, KY + 20]], 8);
+  const VOIE = curve(
+    [
+      [KX - 330, KY + 20],
+      [KX - 170, KY - 40],
+      [KX - 60, KY - 90],
+      [KX, KY - 30],
+      [KX + 60, KY - 90],
+      [KX + 170, KY - 40],
+      [KX + 330, KY + 20],
+    ],
+    8,
+  );
   sfx(C0 + 0.3, "pop", 0.4);
   sfx(tLaisse, "gresille", 0.2);
   sfx(tPlein, "goutte", 0.5);
@@ -3573,8 +3941,25 @@ function sousLaVitre() {
     [tPlein + 0.4, { x: 900, y: 440, z: 1.7 }],
     [X0, { x: 906, y: 436, z: 1.78 }, "lin"],
   ]);
-  P({ layer: "board", pts: rect(-600, -500, 3200, 2100), fill: "#cfe6dc", stock: "sugar", lift: 0, pad: 0, jmp: 0, res: 1, extra: dots("p-dots", 0.25) });
-  P({ pts: band(-600, 2700, 930, 1700, 4, 5, 200), fill: "#9fc4c0", stock: "sugar", lift: 2, jmp: 0, res: 1 });
+  P({
+    layer: "board",
+    pts: rect(-600, -500, 3200, 2100),
+    fill: "#cfe6dc",
+    stock: "sugar",
+    lift: 0,
+    pad: 0,
+    jmp: 0,
+    res: 1,
+    extra: dots("p-dots", 0.25),
+  });
+  P({
+    pts: band(-600, 2700, 930, 1700, 4, 5, 200),
+    fill: "#9fc4c0",
+    stock: "sugar",
+    lift: 2,
+    jmp: 0,
+    res: 1,
+  });
   personnage(KX, KY, {
     s: KS,
     suit: "#d9486e",
@@ -3582,7 +3967,12 @@ function sousLaVitre() {
     coiffe: "couettes",
     hair: "#5a3a26",
     anim: (t) => ({ y: 5 * Math.sin(t * 2.2) }),
-    pose: (t) => ({ aL: 72 + 6 * Math.sin(t * 3), aR: 72 - 6 * Math.sin(t * 3), mouth: t > tPlein ? 1 : 0, eyes: t > tPlein && t < tSalee + 0.6 ? 2 : 0 }),
+    pose: (t) => ({
+      aL: 72 + 6 * Math.sin(t * 3),
+      aR: 72 - 6 * Math.sin(t * 3),
+      mouth: t > tPlein ? 1 : 0,
+      eyes: t > tPlein && t < tSalee + 0.6 ? 2 : 0,
+    }),
   });
   // l'électricité qui traverse son corps, d'une main à l'autre
   for (let i = 0; i < 8; i++)
@@ -3597,7 +3987,11 @@ function sousLaVitre() {
       anim: (t) => {
         const u = ((((t - tLaisse) * 0.5 + i / 8) % 1) + 1) % 1,
           p = along(VOIE, u);
-        return { x: p[0], y: p[1] + 5 * Math.sin(t * 2.2), s: clamp(Math.min(u * 8, (1 - u) * 8), 0, 1) * (0.8 + 0.3 * Math.sin(t * 9 + i)) };
+        return {
+          x: p[0],
+          y: p[1] + 5 * Math.sin(t * 2.2),
+          s: clamp(Math.min(u * 8, (1 - u) * 8), 0, 1) * (0.8 + 0.3 * Math.sin(t * 9 + i)),
+        };
       },
     });
   // « plein d'eau salée » : des gouttes d'eau, et la salière
@@ -3626,13 +4020,45 @@ function sousLaVitre() {
       pivot: [KX + dx, KY + dy],
       flow: true,
       show: (t) => t > tPlein - 0.2 + k * 0.06,
-      anim: (t) => ({ s: EASES.back(lin(t, tPlein - 0.2 + k * 0.06, tPlein + 0.1 + k * 0.06)) * (1 + 0.1 * Math.sin(t * 5 + k)), y: 5 * Math.sin(t * 2.2) }),
+      anim: (t) => ({
+        s:
+          EASES.back(lin(t, tPlein - 0.2 + k * 0.06, tPlein + 0.1 + k * 0.06)) *
+          (1 + 0.1 * Math.sin(t * 5 + k)),
+        y: 5 * Math.sin(t * 2.2),
+      }),
     }),
   );
-  group({ pivot: [KX + 250, KY - 460], flow: true, show: (t) => t > tSalee - 0.6, anim: (t) => ({ y: -400 * (1 - EASES.back(lin(t, tSalee - 0.6, tSalee - 0.2))), r: -130 + 12 * Math.sin((t - tSalee) * 16) }) }, () => {
-    P({ pts: rrect(KX + 210, KY - 520, 80, 120, 16), fill: "#fbf8f0", stock: "sugar", lift: 6, jmp: 0 });
-    P({ pts: rrect(KX + 204, KY - 560, 92, 50, 20), fill: "#c9ccd2", stock: "sugar", lift: 7, jmp: 0, over: (w, h) => [0.3, 0.5, 0.7].map((a) => `<circle cx="${w * a}" cy="${h * 0.4}" r="4" fill="${INK}"/>`).join("") });
-  });
+  group(
+    {
+      pivot: [KX + 250, KY - 460],
+      flow: true,
+      show: (t) => t > tSalee - 0.6,
+      anim: (t) => ({
+        y: -400 * (1 - EASES.back(lin(t, tSalee - 0.6, tSalee - 0.2))),
+        r: -130 + 12 * Math.sin((t - tSalee) * 16),
+      }),
+    },
+    () => {
+      P({
+        pts: rrect(KX + 210, KY - 520, 80, 120, 16),
+        fill: "#fbf8f0",
+        stock: "sugar",
+        lift: 6,
+        jmp: 0,
+      });
+      P({
+        pts: rrect(KX + 204, KY - 560, 92, 50, 20),
+        fill: "#c9ccd2",
+        stock: "sugar",
+        lift: 7,
+        jmp: 0,
+        over: (w, h) =>
+          [0.3, 0.5, 0.7]
+            .map((a) => `<circle cx="${w * a}" cy="${h * 0.4}" r="4" fill="${INK}"/>`)
+            .join(""),
+      });
+    },
+  );
   for (let i = 0; i < 12; i++)
     P({
       pts: oval(0, 0, 5, 5, 8),
@@ -3647,7 +4073,11 @@ function sousLaVitre() {
         return { x: KX + 170 - 150 * u + (rnd(i) - 0.5) * 80, y: KY - 480 + 380 * u * u, a: 1 - u };
       },
     });
-  label(110, 930, "ton corps laisse passer l'électricité", { tin: tElec, tout: tPlein - 0.1, fs: 56 });
+  label(110, 930, "ton corps laisse passer l'électricité", {
+    tin: tElec,
+    tout: tPlein - 0.1,
+    fs: 56,
+  });
   label(110, 930, "il est plein d'eau salée", { tin: tPlein + 0.3, tout: X0 - 0.1, fs: 56 });
 }
 {
@@ -3676,7 +4106,11 @@ function sousLaVitre() {
     VH = 86,
     FY = VY + VH + 60; // la rangée de fils
   // quand l'électricité est-elle attirée sous la vitre ? (le doigt, puis la saucisse ; pas le gant)
-  const attire = (t) => Math.max(E(t, tAttire - 0.3, tElec + 0.2) * (1 - E(t, X1 - 0.2, X1 + 0.3)), E(t, tPleine - 0.4, tSalee + 0.2));
+  const attire = (t) =>
+    Math.max(
+      E(t, tAttire - 0.3, tElec + 0.2) * (1 - E(t, X1 - 0.2, X1 + 0.3)),
+      E(t, tPleine - 0.4, tSalee + 0.2),
+    );
   const pose = (t, a, b, c) => EASES.out(lin(t, a, b)) * (1 - EASES.in(lin(t, c, c + 0.5)));
   sfx(tTouche, "tic", 0.5);
   sfx(tAttire, "gresille", 0.25);
@@ -3703,13 +4137,40 @@ function sousLaVitre() {
     [P0, { x: 966, y: 624, z: 1.78 }, "lin"],
   ]);
   // au-dessus : l'air de la chambre ; en dessous : l'intérieur de l'écran
-  P({ layer: "board", pts: rect(-600, -600, 3200, VY + 600), fill: "#fdf0d8", stock: "sugar", lift: 0, pad: 0, jmp: 0, res: 1, extra: dots("p-dots", 0.2) });
-  P({ layer: "board", pts: rect(-600, VY, 3200, 1500), fill: FOND, stock: "sugar", lift: 0, pad: 0, jmp: 0, res: 1 });
+  P({
+    layer: "board",
+    pts: rect(-600, -600, 3200, VY + 600),
+    fill: "#fdf0d8",
+    stock: "sugar",
+    lift: 0,
+    pad: 0,
+    jmp: 0,
+    res: 1,
+    extra: dots("p-dots", 0.2),
+  });
+  P({
+    layer: "board",
+    pts: rect(-600, VY, 3200, 1500),
+    fill: FOND,
+    stock: "sugar",
+    lift: 0,
+    pad: 0,
+    jmp: 0,
+    res: 1,
+  });
   // les fils : une ligne (bleue, de profil) et les colonnes (orange, vues par le bout)
   P({ pts: rect(-600, FY + 66, 3200, 12), fill: LIGNE, lift: 0, jmp: 0, res: 1, alpha: 0.9 });
   const NW = 13,
     wx = (k) => TX + (k - 6) * 150;
-  for (let k = 0; k < NW; k++) P({ pts: oval(wx(k), FY, 17, 17, 14), smooth: true, fill: COLONNE, stock: "sugar", lift: 1, jmp: 0 });
+  for (let k = 0; k < NW; k++)
+    P({
+      pts: oval(wx(k), FY, 17, 17, 14),
+      smooth: true,
+      fill: COLONNE,
+      stock: "sugar",
+      lift: 1,
+      jmp: 0,
+    });
   // les grains d'électricité : deux par fil. Ceux qui sont près du point touché montent se serrer sous la vitre
   for (let k = 0; k < NW; k++)
     for (let m = 0; m < 2; m++) {
@@ -3728,18 +4189,56 @@ function sousLaVitre() {
             x0 = wx(k) + 34 * Math.cos(a),
             y0 = FY + 34 * Math.sin(a),
             u = proche ? attire(t) : 0;
-          return { x: lerp(x0, TX + (idx - 4.5) * 27, u), y: lerp(y0, VY + VH + 16 + 5 * Math.sin(t * 9 + idx), u), s: 1 + 0.3 * u };
+          return {
+            x: lerp(x0, TX + (idx - 4.5) * 27, u),
+            y: lerp(y0, VY + VH + 16 + 5 * Math.sin(t * 9 + idx), u),
+            s: 1 + 0.3 * u,
+          };
         },
       });
     }
   // la vitre
-  P({ pts: rect(-600, VY, 3200, VH), fill: "#bfe6ff", alpha: 0.75, stock: "sugar", lift: 4, jmp: 0, res: 1, extra: (w, h) => `<rect x="0" y="0" width="${w}" height="10" fill="#fff" opacity=".7"/>` });
+  P({
+    pts: rect(-600, VY, 3200, VH),
+    fill: "#bfe6ff",
+    alpha: 0.75,
+    stock: "sugar",
+    lift: 4,
+    jmp: 0,
+    res: 1,
+    extra: (w, h) => `<rect x="0" y="0" width="${w}" height="10" fill="#fff" opacity=".7"/>`,
+  });
   // la lueur sous le point touché
-  P({ pts: oval(TX, VY + VH + 14, 170, 40, 20), smooth: true, fill: ELEC, lift: 0, jmp: 0, pivot: [TX, VY + VH + 14], flow: true, anim: (t) => ({ a: 0.4 * attire(t), s: 0.6 + 0.4 * attire(t) + 0.05 * Math.sin(t * 8) }) });
+  P({
+    pts: oval(TX, VY + VH + 14, 170, 40, 20),
+    smooth: true,
+    fill: ELEC,
+    lift: 0,
+    jmp: 0,
+    pivot: [TX, VY + VH + 14],
+    flow: true,
+    anim: (t) => ({ a: 0.4 * attire(t), s: 0.6 + 0.4 * attire(t) + 0.05 * Math.sin(t * 8) }),
+  });
   // --- le doigt (c-1), le gant (d-1, d-2), la saucisse (d-2) : ils arrivent par le haut ---
-  doigt(TX, VY - 4, { ongle: false, show: (t) => t < D0 - 1, anim: (t) => ({ y: -900 * (1 - pose(t, tTouche - 0.5, tTouche, X1 + 0.6)), r: 180 }) });
-  gant(TX, VY - 4, { show: (t) => t > D0 - 0.5 && t < tSaucisse + 0.3, anim: (t) => ({ y: -1000 * (1 - pose(t, tGant - 0.3, tGant + 0.4, tSent + 0.5)), r: 180 + 2 * Math.sin(t * 3) }) });
-  saucisse(TX, VY - 4, { show: (t) => t > tSaucisse - 0.8, anim: (t) => ({ y: -900 * (1 - EASES.out(lin(t, tSaucisse - 0.6, tSaucisse + 0.3))), r: 180 + 2 * Math.sin(t * 4) }) });
+  doigt(TX, VY - 4, {
+    ongle: false,
+    show: (t) => t < D0 - 1,
+    anim: (t) => ({ y: -900 * (1 - pose(t, tTouche - 0.5, tTouche, X1 + 0.6)), r: 180 }),
+  });
+  gant(TX, VY - 4, {
+    show: (t) => t > D0 - 0.5 && t < tSaucisse + 0.3,
+    anim: (t) => ({
+      y: -1000 * (1 - pose(t, tGant - 0.3, tGant + 0.4, tSent + 0.5)),
+      r: 180 + 2 * Math.sin(t * 3),
+    }),
+  });
+  saucisse(TX, VY - 4, {
+    show: (t) => t > tSaucisse - 0.8,
+    anim: (t) => ({
+      y: -900 * (1 - EASES.out(lin(t, tSaucisse - 0.6, tSaucisse + 0.3))),
+      r: 180 + 2 * Math.sin(t * 4),
+    }),
+  });
   // les gouttes d'eau salée dans la saucisse
   [-150, -260, -370].forEach((dy, k) =>
     P({
@@ -3763,12 +4262,29 @@ function sousLaVitre() {
     }),
   );
   // la flèche « juste à cet endroit »
-  force(TX + 330, VY + VH + 150, 170, 205, "#fbf8f0", { w: 40, tin: tEndroit - 0.5, tout: X1, anim: (t) => ({ x: -10 * Math.sin(t * 7), y: -6 * Math.sin(t * 7) }) });
+  force(TX + 330, VY + VH + 150, 170, 205, "#fbf8f0", {
+    w: 40,
+    tin: tEndroit - 0.5,
+    tout: X1,
+    anim: (t) => ({ x: -10 * Math.sin(t * 7), y: -6 * Math.sin(t * 7) }),
+  });
   verdict(TX + 330, VY - 190, false, { r: 70, tin: tSent, tout: tSaucisse - 0.3, jmp: 0 });
   verdict(TX + 330, VY - 190, true, { r: 70, tin: tComme, tout: P0 - 0.2, jmp: 0 });
-  label(110, 930, "le doigt attire un peu d'électricité : l'écran le sent", { tin: tElec + 0.4, tout: X1 - 0.1, fs: 50 });
-  label(110, 930, "la laine ne laisse pas passer l'électricité", { tin: tPasser, tout: tSaucisse - 0.4, fs: 54 });
-  label(110, 930, "la saucisse : pleine d'eau salée, comme le doigt", { tin: tSalee, tout: P0 - 0.2, fs: 52 });
+  label(110, 930, "le doigt attire un peu d'électricité : l'écran le sent", {
+    tin: tElec + 0.4,
+    tout: X1 - 0.1,
+    fs: 50,
+  });
+  label(110, 930, "la laine ne laisse pas passer l'électricité", {
+    tin: tPasser,
+    tout: tSaucisse - 0.4,
+    fs: 54,
+  });
+  label(110, 930, "la saucisse : pleine d'eau salée, comme le doigt", {
+    tin: tSalee,
+    tout: P0 - 0.2,
+    fs: 52,
+  });
 }
 {
   const S = set("P", [
@@ -3803,25 +4319,108 @@ function sousLaVitre() {
     [tGrandit + 0.3, { x: 960, y: 540, z: 1.05 }],
     [Z0, { x: 960, y: 536, z: 1.1 }, "lin"],
   ]);
-  P({ layer: "board", pts: rect(-600, -500, 3200, 2100), fill: "#b3572c", stock: "kraft", lift: 0, pad: 0, jmp: 0, res: 1 });
+  P({
+    layer: "board",
+    pts: rect(-600, -500, 3200, 2100),
+    fill: "#b3572c",
+    stock: "kraft",
+    lift: 0,
+    pad: 0,
+    jmp: 0,
+    res: 1,
+  });
   const cb = tablette(CX, CY, 1500, 860, { fill: "#bfe6ff" });
   // l'image : le chat de l'épisode 45 (il grandit quand on écarte les doigts)
-  P({ into: cb, pts: oval(CX, CY + 60, 330, 300, 30), smooth: true, fill: "#fdf6e3", stock: "sugar", lift: 1, jmp: 0, pivot: [CX, CY], flow: true, anim: (t) => ({ s: 0.62 + 0.75 * ecart(t) }) });
-  teteFelin(CX, CY + 30, { into: cb, s: 1.3, eyes: (t) => (ecart(t) > 0.5 ? 2 : 0), anim: (t) => ({ s: 0.62 + 0.75 * ecart(t), r: 3 * Math.sin(t * 2) }) });
+  P({
+    into: cb,
+    pts: oval(CX, CY + 60, 330, 300, 30),
+    smooth: true,
+    fill: "#fdf6e3",
+    stock: "sugar",
+    lift: 1,
+    jmp: 0,
+    pivot: [CX, CY],
+    flow: true,
+    anim: (t) => ({ s: 0.62 + 0.75 * ecart(t) }),
+  });
+  teteFelin(CX, CY + 30, {
+    into: cb,
+    s: 1.3,
+    eyes: (t) => (ecart(t) > 0.5 ? 2 : 0),
+    anim: (t) => ({ s: 0.62 + 0.75 * ecart(t), r: 3 * Math.sin(t * 2) }),
+  });
   // les deux endroits repérés : une ligne et une colonne passent par chaque doigt
   [A, B].forEach((pt, k) => {
-    P({ into: cb, pts: rect(CX - 760, -4, 1520, 8), fill: LIGNE, lift: 0, jmp: 0, res: 1, flow: true, show: (t) => t > tRepere - 0.2 + k * 0.2, anim: (t) => ({ y: pt(t)[1], a: 0.9 }) });
-    P({ into: cb, pts: rect(-4, CY - 440, 8, 880), fill: COLONNE, lift: 0, jmp: 0, res: 1, flow: true, show: (t) => t > tRepere - 0.1 + k * 0.2, anim: (t) => ({ x: pt(t)[0], a: 0.9 }) });
-    P({ into: cb, pts: oval(0, 0, 34, 34, 16), smooth: true, fill: ELEC, lift: 1, jmp: 0, flow: true, show: (t) => t > tPose + k * 0.12, anim: (t) => ({ x: pt(t)[0], y: pt(t)[1], s: 1 + 0.2 * Math.sin(t * 8 + k) }) });
+    P({
+      into: cb,
+      pts: rect(CX - 760, -4, 1520, 8),
+      fill: LIGNE,
+      lift: 0,
+      jmp: 0,
+      res: 1,
+      flow: true,
+      show: (t) => t > tRepere - 0.2 + k * 0.2,
+      anim: (t) => ({ y: pt(t)[1], a: 0.9 }),
+    });
+    P({
+      into: cb,
+      pts: rect(-4, CY - 440, 8, 880),
+      fill: COLONNE,
+      lift: 0,
+      jmp: 0,
+      res: 1,
+      flow: true,
+      show: (t) => t > tRepere - 0.1 + k * 0.2,
+      anim: (t) => ({ x: pt(t)[0], a: 0.9 }),
+    });
+    P({
+      into: cb,
+      pts: oval(0, 0, 34, 34, 16),
+      smooth: true,
+      fill: ELEC,
+      lift: 1,
+      jmp: 0,
+      flow: true,
+      show: (t) => t > tPose + k * 0.12,
+      anim: (t) => ({ x: pt(t)[0], y: pt(t)[1], s: 1 + 0.2 * Math.sin(t * 8 + k) }),
+    });
   });
   ronds(CX - 110, CY + 55, tPose, { into: cb, fill: "#2f6fd0" });
   ronds(CX + 110, CY - 55, tPose + 0.12, { into: cb, fill: "#2f6fd0" });
   // les deux doigts
-  doigt(0, 0, { anim: (t) => ({ x: A(t)[0] - 400 * (1 - EASES.out(lin(t, P0, tPose))), y: A(t)[1] + 600 * (1 - EASES.out(lin(t, P0, tPose))), r: 35 }) });
-  doigt(0, 0, { anim: (t) => ({ x: B(t)[0] + 400 * (1 - EASES.out(lin(t, P0 + 0.1, tPose + 0.12))), y: B(t)[1] - 600 * (1 - EASES.out(lin(t, P0 + 0.1, tPose + 0.12))), r: 215 }) });
-  letters("2", 1560, 170, { size: 160, tin: tEndroits - 0.2, tout: tSi + 0.2, shift: 1, jmp: 0, snd: false, layer: "fixed" });
-  label(110, 930, "deux doigts : deux endroits repérés à la fois", { tin: tRepere, tout: tSi + 0.1, fs: 54 });
-  label(110, 930, "on les écarte : l'image grandit !", { tin: tEcartes + 0.2, tout: Z0 - 0.2, fs: 56 });
+  doigt(0, 0, {
+    anim: (t) => ({
+      x: A(t)[0] - 400 * (1 - EASES.out(lin(t, P0, tPose))),
+      y: A(t)[1] + 600 * (1 - EASES.out(lin(t, P0, tPose))),
+      r: 35,
+    }),
+  });
+  doigt(0, 0, {
+    anim: (t) => ({
+      x: B(t)[0] + 400 * (1 - EASES.out(lin(t, P0 + 0.1, tPose + 0.12))),
+      y: B(t)[1] - 600 * (1 - EASES.out(lin(t, P0 + 0.1, tPose + 0.12))),
+      r: 215,
+    }),
+  });
+  letters("2", 1560, 170, {
+    size: 160,
+    tin: tEndroits - 0.2,
+    tout: tSi + 0.2,
+    shift: 1,
+    jmp: 0,
+    snd: false,
+    layer: "fixed",
+  });
+  label(110, 930, "deux doigts : deux endroits repérés à la fois", {
+    tin: tRepere,
+    tout: tSi + 0.1,
+    fs: 54,
+  });
+  label(110, 930, "on les écarte : l'image grandit !", {
+    tin: tEcartes + 0.2,
+    tout: Z0 - 0.2,
+    fs: 56,
+  });
 }
 
       // ===== film.js =====
