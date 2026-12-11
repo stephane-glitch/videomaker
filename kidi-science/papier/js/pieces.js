@@ -2514,3 +2514,250 @@ const anneau = (x, y, r, w) =>
     ]),
     w,
   );
+// --- Pièces de l'épisode 51 (la fusée) ---
+// un grand lanceur à étages (genre Ariane 5) ; (x, y) = le bas de la tuyère, posé sur le sol.
+// o : s, anim, show, layer, feu(t) → 0..1 (moteur du bas et propulseurs), feu2(t) → 0..1 (moteur du haut),
+//     coupe(t) → 0..1 (vue en coupe : les réservoirs apparaissent), boosters(t) → 0..1 (les deux propulseurs se détachent),
+//     etage(t) → 0..1 (le premier étage se détache), coiffe(t) → 0..1 (la coiffe s'ouvre et s'en va)
+function lanceur(x, y, o = {}) {
+  const s = o.s ?? 1,
+    L = o.layer,
+    q = (dx, dy) => [x + dx * s, y + dy * s],
+    R = (dx, dy, w, h, r) =>
+      r
+        ? rrect(x + dx * s, y + dy * s, w * s, h * s, r * s)
+        : rect(x + dx * s, y + dy * s, w * s, h * s),
+    base = { layer: L, into: o.into, jmp: 0 },
+    f = (fn) => (t) => (fn ? fn(t) : 0),
+    feu = f(o.feu),
+    feu2 = f(o.feu2),
+    coupe = f(o.coupe),
+    bo = f(o.boosters),
+    et = f(o.etage),
+    co = f(o.coiffe);
+  // une flamme qui pointe vers le bas ; (dx, dy) = le haut de la flamme
+  const flamme = (dx, dy, w, h, force) =>
+    [
+      ["#f2812e", 1],
+      ["#ffd84a", 0.6],
+      ["#fffbe0", 0.3],
+    ].forEach(([c, k], j) =>
+      P({
+        ...base,
+        pts: [
+          q(dx - (w / 2) * k, dy),
+          q(dx - (w / 3) * k, dy + h * 0.5 * k),
+          q(dx, dy + h * k),
+          q(dx + (w / 3) * k, dy + h * 0.5 * k),
+          q(dx + (w / 2) * k, dy),
+        ],
+        smooth: true,
+        fill: c,
+        lift: 0,
+        pivot: q(dx, dy),
+        flow: true,
+        show: (t) => force(t) > 0.02,
+        anim: (t) => ({
+          sy: force(t) * (0.82 + 0.26 * Math.sin(t * 31 + j * 2 + dx)),
+          sx: 0.9 + 0.16 * Math.sin(t * 27 + j + dx),
+        }),
+      }),
+    );
+  const reservoir = (dx, dy, w, h, fill, extraShow) =>
+    P({
+      ...base,
+      pts: R(dx, dy, w, h, Math.min(w, h) * 0.3),
+      fill,
+      stock: "sugar",
+      lift: 1,
+      flow: true,
+      show: (t) => coupe(t) > 0.02 && (!extraShow || extraShow(t)),
+      anim: (t) => ({ a: coupe(t) }),
+    });
+  return group({ pivot: [x, y], anim: o.anim, show: o.show, flow: true }, () => {
+    // les deux propulseurs
+    [-1, 1].forEach((d) =>
+      group(
+        {
+          pivot: q(d * 90, -220),
+          flow: true,
+          show: (t) => bo(t) < 1,
+          anim: (t) => ({ x: d * 420 * s * bo(t), y: 500 * s * bo(t) * bo(t), r: d * 70 * bo(t) }),
+        },
+        () => {
+          flamme(d * 90, 0, 44, 250, (t) => feu(t) * (bo(t) > 0 ? 0 : 1));
+          P({
+            ...base,
+            pts: [q(d * 90 - 16, -22), q(d * 90 + 16, -22), q(d * 90 + 24, 2), q(d * 90 - 24, 2)],
+            fill: "#3a3a3a",
+            lift: 1,
+          });
+          P({
+            ...base,
+            pts: [q(d * 90 - 25, -420), q(d * 90, -480), q(d * 90 + 25, -420)],
+            smooth: true,
+            fill: "#d9d4c8",
+            stock: "sugar",
+            lift: 2,
+          });
+          P({
+            ...base,
+            pts: R(d * 90 - 25, -424, 50, 404),
+            fill: "#f1ece0",
+            stock: "sugar",
+            lift: 3,
+            extra: (w, h) =>
+              `<rect x="0" y="${h * 0.3}" width="${w}" height="${6 * s}" fill="#b9b3a4"/><rect x="0" y="${h * 0.62}" width="${w}" height="${6 * s}" fill="#b9b3a4"/>`,
+          });
+        },
+      ),
+    );
+    // le premier étage : le gros réservoir et son moteur
+    group(
+      {
+        pivot: q(0, -220),
+        flow: true,
+        show: (t) => et(t) < 1,
+        anim: (t) => ({ y: 620 * s * et(t) * et(t), r: -40 * et(t), x: -120 * s * et(t) }),
+      },
+      () => {
+        flamme(0, 0, 70, 330, (t) => feu(t) * (et(t) > 0 ? 0 : 1));
+        P({
+          ...base,
+          pts: [q(-24, -44), q(24, -44), q(40, 2), q(-40, 2)],
+          fill: "#3a3a3a",
+          stock: "sugar",
+          lift: 2,
+        });
+        P({
+          ...base,
+          pts: R(-60, -420, 120, 380),
+          fill: "#fbf8f0",
+          stock: "sugar",
+          lift: 4,
+          extra: (w, h) =>
+            `<rect x="0" y="${h * 0.04}" width="${w}" height="${12 * s}" fill="#e4572e"/><rect x="${w * 0.36}" y="${h * 0.16}" width="${w * 0.28}" height="${h * 0.1}" fill="#2f6f8f"/>`,
+        });
+        reservoir(-46, -408, 92, 120, "#7fb6ee"); // l'oxygène
+        reservoir(-46, -276, 92, 216, "#f2a05a"); // le carburant
+      },
+    );
+    // le deuxième étage, la coiffe et le satellite
+    flamme(0, -420, 36, 150, (t) => feu2(t));
+    P({
+      ...base,
+      pts: [q(-14, -440), q(14, -440), q(22, -416), q(-22, -416)],
+      fill: "#3a3a3a",
+      lift: 1,
+      show: (t) => et(t) > 0,
+    });
+    P({
+      ...base,
+      pts: R(-60, -560, 120, 140),
+      fill: "#f1ece0",
+      stock: "sugar",
+      lift: 4,
+      extra: (w, h) =>
+        `<rect x="0" y="${h - 14 * s}" width="${w}" height="${14 * s}" fill="#3a3a3a"/>`,
+    });
+    reservoir(-44, -550, 88, 46, "#7fb6ee");
+    reservoir(-44, -498, 88, 58, "#f2a05a");
+    // le satellite, bien à l'abri sous la coiffe
+    P({
+      ...base,
+      pts: R(-22, -640, 44, 60, 8),
+      fill: "#ffd84a",
+      stock: "sugar",
+      lift: 1,
+      show: (t) => coupe(t) > 0.02 || co(t) > 0,
+      flow: true,
+      anim: (t) => ({ a: Math.max(coupe(t), co(t) > 0 ? 1 : 0) }),
+    });
+    [-1, 1].forEach((d) =>
+      P({
+        ...base,
+        pts: R(d > 0 ? 24 : -52, -626, 28, 30),
+        fill: "#2f6f8f",
+        lift: 1,
+        show: (t) => coupe(t) > 0.02 || co(t) > 0,
+        flow: true,
+        anim: (t) => ({ a: Math.max(coupe(t), co(t) > 0 ? 1 : 0) }),
+      }),
+    );
+    [-1, 1].forEach((d) =>
+      P({
+        ...base,
+        pts:
+          d < 0
+            ? [q(0, -730), q(-34, -690), q(-60, -620), q(-60, -560), q(0, -560)]
+            : [q(0, -730), q(34, -690), q(60, -620), q(60, -560), q(0, -560)],
+        smooth: false,
+        fill: "#fbf8f0",
+        stock: "sugar",
+        lift: 5,
+        pivot: q(d * 60, -560),
+        flow: true,
+        show: (t) => co(t) < 1,
+        anim: (t) => ({
+          r: d * 70 * co(t),
+          x: d * 300 * s * co(t),
+          y: 300 * s * co(t) * co(t),
+          a: 1 - 0.75 * coupe(t),
+        }),
+      }),
+    );
+  });
+}
+// un éléphant vu de profil, tourné vers la droite ; (x, y) = milieu du bas des pattes. o : s, fill, anim, show, layer, into
+function elephant(x, y, o = {}) {
+  const s = o.s ?? 1,
+    fill = o.fill || "#9aa3b5",
+    dark = o.dark || "#7d8699",
+    q = (dx, dy) => [x + dx * s, y + dy * s],
+    base = { layer: o.layer, into: o.into, jmp: 0, stock: "sugar" };
+  return group({ pivot: [x, y], anim: o.anim, show: o.show, flow: true }, () => {
+    [-58, -22, 22, 58].forEach((dx, i) =>
+      P({
+        ...base,
+        pts: rrect(x + (dx - 15) * s, y - 70 * s, 30 * s, 70 * s, 8 * s),
+        fill: i % 2 ? fill : dark,
+        lift: 2,
+      }),
+    );
+    P({
+      ...base,
+      pts: curveStrip([q(-84, -120), q(-104, -90), q(-98, -60)], 8 * s),
+      fill: dark,
+      lift: 1,
+    });
+    P({ ...base, pts: oval(x, y - 110 * s, 90 * s, 60 * s, 22), smooth: true, fill, lift: 4 });
+    P({
+      ...base,
+      pts: curveStrip([q(112, -120), q(134, -80), q(124, -30), q(142, -14)], 24 * s, 3),
+      fill,
+      lift: 3,
+      pivot: q(112, -120),
+      flow: true,
+      anim: (t) => ({ r: 6 * Math.sin(t * 2.2 + x) }),
+    });
+    P({
+      ...base,
+      pts: oval(x + 86 * s, y - 138 * s, 50 * s, 46 * s, 20),
+      smooth: true,
+      fill,
+      lift: 5,
+      over: (w, h) => `<circle cx="${w * 0.66}" cy="${h * 0.42}" r="${5 * s}" fill="${INK}"/>`,
+    });
+    P({
+      ...base,
+      pts: oval(x + 58 * s, y - 140 * s, 30 * s, 42 * s, 18),
+      smooth: true,
+      fill: dark,
+      lift: 6,
+      pivot: q(66, -170),
+      flow: true,
+      anim: (t) => ({ r: 8 * Math.sin(t * 3 + x) }),
+    });
+    P({ ...base, pts: [q(108, -112), q(132, -100), q(112, -100)], fill: "#fbf8f0", lift: 2 });
+  });
+}

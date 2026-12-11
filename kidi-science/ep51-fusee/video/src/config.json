@@ -56,5 +56,5 @@
     "z-4": 0.4
   },
   "gap": 0.22,
-  "js": ["@paper", "@pieces", "salon", "film", "@run"]
+  "js": ["@paper", "@pieces", "salon", "action", "pas", "vol", "orbite", "film", "@run"]
 }

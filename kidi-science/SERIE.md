@@ -239,6 +239,7 @@ sur YouTube.
 | 48      | Comment marche un écran tactile ?           | 1 min 36 s |
 | 49      | Pourquoi on pleure en épluchant un oignon ? | 2 min 33 s |
 | 50      | Comment se forme la neige ?                 | 2 min 42 s |
+| 51      | Comment décolle une fusée ?                 | 2 min 48 s |
 
 Ce qui a été amélioré :
 
@@ -247,7 +248,7 @@ Ce qui a été amélioré :
 - **Un moteur commun**, `kidi-science/papier/` (mode d'emploi dans son `README.md`), avec une bibliothèque de pièces qui
   grossit à chaque épisode : fenêtre, horloge, nuage, maison, arbre, éclair, voiture, grain de maïs, pop-corn, flammes,
   personnage articulé (astronaute, élèves, maîtresse, chercheuse…), station spatiale, Terre, boule d'eau, intérieur de
-  station, paquebot, mer, molécule d'eau, poisson, gros poisson à branchies, dauphin, tête de félin (chat, lion, tigre, guépard), fourmi, ondes de vibration, trou noir, fusée, doigt, flocon à six branches, thermomètre, sapin, éclaboussures, main aux doigts fripés, molécule de savon, compteur, onomatopées…
+  station, paquebot, mer, molécule d'eau, poisson, gros poisson à branchies, dauphin, tête de félin (chat, lion, tigre, guépard), fourmi, ondes de vibration, trou noir, fusée, doigt, flocon à six branches, thermomètre, lanceur à étages (avec vue en coupe), éléphant, sapin, éclaboussures, main aux doigts fripés, molécule de savon, compteur, onomatopées…
 - **Une vraie petite histoire par épisode** : une accroche avant le générique, une surprise au milieu, de l'humour, une fin
   qui boucle et annonce l'épisode suivant. Quatre à huit décors par épisode, plusieurs cadrages par décor.
 - **Un rendu rapide** (environ 10 minutes par épisode au lieu d'une heure) et des contrôles à chaque épisode : texte
@@ -256,7 +257,7 @@ Ce qui a été amélioré :
 - Le rendu sait aussi **refaire le son seul** (option `--son`) sans recalculer les images : une correction de
   bruitage prend quelques secondes au lieu de huit minutes.
 - Fiches de publication prêtes (titre, description, chapitres, sous-titres, miniature) dans `chaine/publication/ep31` à
-  `ep50`. Cette production automatique n'a rien publié sur YouTube.
+  `ep51`. Cette production automatique n'a rien publié sur YouTube.
 
 Ce qui reste perfectible :
 
@@ -267,8 +268,8 @@ Ce qui reste perfectible :
 - Les épisodes 32, 33, 36 à 38 et 40 à 48 sont plus courts que les autres (2 min ou moins pour les 37, 38 et 40 à 48) : le sujet était
   traité, rien n'a été rallongé artificiellement.
 
-Épisode en cours au moment de cet enregistrement : l'épisode 51, « Comment décolle une fusée ? »
-(`ep51-fusee/`) : dialogue et voix faits (2 min 48), décors à écrire. Les épisodes 31 à 50 sont terminés, contrôlés et envoyés.
+Épisode en cours au moment de cet enregistrement : l'épisode 52, « Pourquoi le caméléon change de couleur ? »
+(`ep52-cameleon/`) : dialogue et voix faits (2 min 25), décors à écrire. Les épisodes 31 à 51 sont terminés, contrôlés et envoyés.
 
 ### Suite de la production (nuit du 10 au 11/12/2026) : sujets choisis par la production automatique
 
@@ -280,8 +281,8 @@ dans cet ordre. Consigne en plus : viser 2 min 30 à 4 min quand le sujet le per
 | ------------ | ------------------------------------------- | ---------------- |
 | Le corps     | Pourquoi on pleure en épluchant un oignon ? | ✅ 49 (2 min 33) |
 | La Terre     | Comment se forme la neige ?                 | ✅ 50 (2 min 42) |
-| L'espace     | Comment décolle une fusée ?                 | 51 (en cours)    |
-| La vie       | Pourquoi le caméléon change de couleur ?    | à faire          |
+| L'espace     | Comment décolle une fusée ?                 | ✅ 51 (2 min 48) |
+| La vie       | Pourquoi le caméléon change de couleur ?    | 52 (en cours)    |
 | Les machines | Comment marche un micro-ondes ?             | à faire          |
 | Le corps     | Pourquoi les dents de lait tombent ?        | à faire          |
 

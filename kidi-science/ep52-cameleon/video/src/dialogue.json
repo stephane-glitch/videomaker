@@ -1,0 +1,126 @@
+[
+  {
+    "id": "a-1",
+    "scene": "a",
+    "who": "zoe",
+    "text": "Max, le caméléon de ma cousine est en panne ! Je l'ai posé sur mon pull à carreaux : rien. Sur un coussin rose : rien ! Il reste vert. Pourquoi il ne change pas de couleur ?",
+    "tag": "[petite fille de dix ans, indignée et drôle, voix claire] "
+  },
+  {
+    "id": "b-1",
+    "scene": "b",
+    "who": "max",
+    "text": "Il n'est pas en panne ! Le caméléon qui copie le décor, c'est une légende. Vert ou brun, il est déjà bien caché dans les feuilles.",
+    "tag": "[adulte amusé, complice] "
+  },
+  {
+    "id": "b-2",
+    "scene": "b",
+    "who": "max",
+    "text": "S'il change de couleur, c'est surtout pour parler. Calme, il est vert. Mais si un rival approche, il s'énerve, et il s'allume : jaune, orange, rouge ! Ça veut dire : c'est mon arbre !"
+  },
+  {
+    "id": "b-3",
+    "scene": "b",
+    "who": "zoe",
+    "text": "Il parle en couleurs ! Et le perdant ?",
+    "tag": "[petite fille de dix ans, épatée, puis curieuse] "
+  },
+  {
+    "id": "b-4",
+    "scene": "b",
+    "who": "max",
+    "text": "Le perdant s'assombrit, tout terne. Ça veut dire : d'accord, tu as gagné."
+  },
+  {
+    "id": "c-1",
+    "scene": "c",
+    "who": "zoe",
+    "text": "Mais comment il fait ? Il a des pots de peinture sous la peau ?",
+    "tag": "[petite fille de dix ans, curieuse, amusée] "
+  },
+  {
+    "id": "c-2",
+    "scene": "c",
+    "who": "max",
+    "text": "Presque ! Regardons sa peau de très, très près. Tout en haut, il y a de petits sacs de couleur jaune."
+  },
+  {
+    "id": "c-3",
+    "scene": "c",
+    "who": "max",
+    "text": "Et juste en dessous, des cellules remplies de cristaux minuscules, bien rangés. Ces cristaux renvoient la lumière, comme de tout petits miroirs."
+  },
+  {
+    "id": "c-4",
+    "scene": "c",
+    "who": "max",
+    "text": "Quand le caméléon est calme, les cristaux sont serrés : ils renvoient du bleu. Et du bleu sous du jaune, ça donne… du vert !"
+  },
+  {
+    "id": "c-5",
+    "scene": "c",
+    "who": "zoe",
+    "text": "Comme en peinture !",
+    "tag": "[petite fille de dix ans, ravie] "
+  },
+  {
+    "id": "d-1",
+    "scene": "d",
+    "who": "max",
+    "text": "Quand il s'énerve, sa peau se tend. Les cristaux s'écartent, et ils se mettent à renvoyer du jaune, de l'orange, du rouge."
+  },
+  {
+    "id": "d-2",
+    "scene": "d",
+    "who": "zoe",
+    "text": "Donc il ne fabrique pas de nouvelle couleur : il écarte ses cristaux !",
+    "tag": "[petite fille de dix ans, qui vient de comprendre, enthousiaste] "
+  },
+  {
+    "id": "d-3",
+    "scene": "d",
+    "who": "max",
+    "text": "Exactement. Des chercheurs de Genève l'ont découvert en 2015, en regardant sa peau au microscope."
+  },
+  {
+    "id": "e-1",
+    "scene": "e",
+    "who": "max",
+    "text": "Et sa peau lui sert aussi de thermomètre. Le matin, quand il a froid, il devient sombre, pour mieux attraper la chaleur du soleil. À midi, quand il a trop chaud, il devient tout pâle."
+  },
+  {
+    "id": "e-2",
+    "scene": "e",
+    "who": "zoe",
+    "text": "Un pull noir le matin, un tee-shirt blanc à midi. Malin !",
+    "tag": "[petite fille de dix ans, amusée] "
+  },
+  {
+    "id": "e-3",
+    "scene": "e",
+    "who": "max",
+    "text": "Et la nuit, quand il dort, il pâlit aussi. Un coup de lampe, et on le repère tout de suite !"
+  },
+  {
+    "id": "z-1",
+    "scene": "z",
+    "who": "zoe",
+    "text": "Donc mon pull à carreaux, il s'en fiche. Oh ! Il a sorti sa langue ! Elle est plus longue que lui, et il a gobé une mouche à l'autre bout de la table !",
+    "tag": "[petite fille de dix ans, surprise, très amusée, voix claire] "
+  },
+  {
+    "id": "z-2",
+    "scene": "z",
+    "who": "zoe",
+    "text": "Moi aussi, j'ai faim. Je réchauffe ma part de pizza. Dis, Max, comment il chauffe, le micro-ondes ?",
+    "tag": "[petite fille de dix ans, gourmande puis curieuse] "
+  },
+  {
+    "id": "z-3",
+    "scene": "z",
+    "who": "max",
+    "text": "Ça, c'est pour la prochaine fois.",
+    "tag": "[adulte complice, souriant] "
+  }
+]
