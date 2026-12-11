@@ -1,0 +1,91 @@
+[
+  {
+    "id": "a-1",
+    "scene": "a",
+    "who": "zoe",
+    "text": "Regarde, Max : les fourmis marchent toutes en file, pile sur la même ligne, jusqu'à ma miette de gâteau. Elles ont un GPS, ou quoi ? Dis, comment elles trouvent leur chemin ?",
+    "tag": "[petite fille de dix ans, amusée, intriguée, voix claire] "
+  },
+  {
+    "id": "b-1",
+    "scene": "b",
+    "who": "max",
+    "text": "Pas de GPS : elles suivent une odeur ! Au début, une fourmi éclaireuse part toute seule, au hasard. Elle zigzague, elle cherche…"
+  },
+  {
+    "id": "b-2",
+    "scene": "b",
+    "who": "max",
+    "text": "Quand elle trouve à manger, elle rentre à la fourmilière en posant par terre de petites gouttes de parfum, avec le bout de son ventre : des phéromones."
+  },
+  {
+    "id": "b-3",
+    "scene": "b",
+    "who": "zoe",
+    "text": "Comme le Petit Poucet avec ses cailloux !",
+    "tag": "[petite fille de dix ans, ravie, drôle] "
+  },
+  {
+    "id": "b-4",
+    "scene": "b",
+    "who": "max",
+    "text": "Exactement ! Les autres fourmis sentent cette piste avec leurs antennes. Elles la suivent, et au retour, elles rajoutent du parfum. Plus il y a de fourmis, plus la piste sent fort."
+  },
+  {
+    "id": "c-1",
+    "scene": "c",
+    "who": "zoe",
+    "text": "Et si j'efface la piste avec mon doigt ?"
+  },
+  {
+    "id": "c-2",
+    "scene": "c",
+    "who": "max",
+    "text": "Essaie ! Tu vois ? Elles s'arrêtent, elles tournent en rond : elles ont perdu l'odeur. Puis une fourmi retrouve le chemin, et la file se reforme."
+  },
+  {
+    "id": "c-3",
+    "scene": "c",
+    "who": "max",
+    "text": "Et quand il y a deux chemins, c'est le plus court qui gagne. Les fourmis y font plus d'allers-retours, alors son parfum devient plus fort. Sans le savoir, elles trouvent le raccourci !"
+  },
+  {
+    "id": "d-1",
+    "scene": "d",
+    "who": "zoe",
+    "text": "Mais dans le désert, avec la chaleur, le parfum doit s'envoler !"
+  },
+  {
+    "id": "d-2",
+    "scene": "d",
+    "who": "max",
+    "text": "Bien vu ! Les fourmis du désert ont une autre astuce : elles regardent le soleil, et elles comptent leurs pas."
+  },
+  {
+    "id": "d-3",
+    "scene": "d",
+    "who": "max",
+    "text": "Des scientifiques leur ont même collé de minuscules échasses. Avec leurs grands pas, elles ont dépassé leur maison !"
+  },
+  {
+    "id": "d-4",
+    "scene": "d",
+    "who": "zoe",
+    "text": "Des fourmis sur des échasses !",
+    "tag": "[petite fille de dix ans, qui rit, étonnée] "
+  },
+  {
+    "id": "z-1",
+    "scene": "z",
+    "who": "zoe",
+    "text": "Oh, la nuit tombe… Elles rentrent toutes à la maison. Et là-haut, les étoiles s'allument. Dis, Max, c'est quoi, un trou noir ?",
+    "tag": "[petite fille de dix ans, rêveuse, puis curieuse, voix claire] "
+  },
+  {
+    "id": "z-2",
+    "scene": "z",
+    "who": "max",
+    "text": "Ça, c'est pour la prochaine fois.",
+    "tag": "[adulte complice, souriant] "
+  }
+]
