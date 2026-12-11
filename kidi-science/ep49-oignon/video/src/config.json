@@ -1,0 +1,58 @@
+{
+  "title": "Pourquoi on pleure en épluchant un oignon ?",
+  "scenes": [
+    {
+      "id": "a",
+      "lead": 0.9,
+      "tail": 0.5
+    },
+    {
+      "id": "g",
+      "lead": 2.6,
+      "tail": 0
+    },
+    {
+      "id": "b",
+      "lead": 0.35,
+      "tail": 0.6
+    },
+    {
+      "id": "c",
+      "lead": 0.5,
+      "tail": 0.7
+    },
+    {
+      "id": "d",
+      "lead": 0.5,
+      "tail": 0.7
+    },
+    {
+      "id": "e",
+      "lead": 0.5,
+      "tail": 0.8
+    },
+    {
+      "id": "z",
+      "lead": 0.6,
+      "tail": 3.4
+    }
+  ],
+  "pre": {
+    "b-2": 0.45,
+    "b-3": 0.45,
+    "b-4": 0.4,
+    "c-2": 0.45,
+    "c-3": 0.45,
+    "c-4": 0.4,
+    "d-2": 0.35,
+    "e-2": 0.3,
+    "e-3": 0.5,
+    "z-2": 0.4,
+    "c-5": 0.5,
+    "c-6": 0.4,
+    "e-4": 0.5,
+    "e-5": 0.3
+  },
+  "gap": 0.22,
+  "js": ["@paper", "@pieces", "cuisine", "cellules", "oeil", "terre", "film", "@run"]
+}

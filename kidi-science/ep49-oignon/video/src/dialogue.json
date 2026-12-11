@@ -1,0 +1,130 @@
+[
+  {
+    "id": "a-1",
+    "scene": "a",
+    "who": "zoe",
+    "text": "Max… je coupe un oignon pour la soupe… et je pleure ! Pourtant, je ne suis même pas triste ! Dis, pourquoi ça fait pleurer, les oignons ?",
+    "tag": "[petite fille de dix ans, qui renifle, faussement tragique, drôle, voix claire] "
+  },
+  {
+    "id": "b-1",
+    "scene": "b",
+    "who": "max",
+    "text": "Parce que l'oignon se défend ! Regarde-le de très près : il est fait de millions de petits sacs, les cellules."
+  },
+  {
+    "id": "b-2",
+    "scene": "b",
+    "who": "max",
+    "text": "Dans chaque sac, il range deux ingrédients, bien séparés. Tant qu'ils ne se touchent pas, il ne se passe rien."
+  },
+  {
+    "id": "b-3",
+    "scene": "b",
+    "who": "max",
+    "text": "Mais ton couteau déchire les sacs. Les deux ingrédients se mélangent… et pschitt ! Ils fabriquent un gaz qui pique."
+  },
+  {
+    "id": "b-4",
+    "scene": "b",
+    "who": "zoe",
+    "text": "Une bombe lacrymogène… en légume !",
+    "tag": "[petite fille de dix ans, épatée, drôle] "
+  },
+  {
+    "id": "c-1",
+    "scene": "c",
+    "who": "max",
+    "text": "Ce gaz s'envole, tout droit vers tes yeux. Or tes yeux sont toujours un peu mouillés. Au contact de cette eau, le gaz devient un tout petit peu d'acide. Et ça pique !"
+  },
+  {
+    "id": "c-2",
+    "scene": "c",
+    "who": "max",
+    "text": "Aussitôt, des nerfs préviennent ton cerveau : alerte, ça brûle ! Le cerveau ouvre alors les robinets : les glandes à larmes, cachées au-dessus de chaque œil."
+  },
+  {
+    "id": "c-3",
+    "scene": "c",
+    "who": "max",
+    "text": "Les larmes coulent, et elles rincent tout. Ce ne sont pas des larmes de tristesse : ce sont des larmes de nettoyage !"
+  },
+  {
+    "id": "c-4",
+    "scene": "c",
+    "who": "zoe",
+    "text": "Mes yeux ont leurs propres pompiers !",
+    "tag": "[petite fille de dix ans, amusée] "
+  },
+  {
+    "id": "c-5",
+    "scene": "c",
+    "who": "max",
+    "text": "Et si ton nez coule en même temps, c'est normal : un tout petit tuyau emmène le trop-plein de larmes, du coin de l'œil jusque dans le nez."
+  },
+  {
+    "id": "c-6",
+    "scene": "c",
+    "who": "zoe",
+    "text": "Alors quand je pleure, je mouche des larmes ? Beurk… et génial !",
+    "tag": "[petite fille de dix ans, dégoûtée puis ravie, drôle] "
+  },
+  {
+    "id": "d-1",
+    "scene": "d",
+    "who": "zoe",
+    "text": "Mais pourquoi il me fait ça, l'oignon ? Je ne lui ai rien fait… enfin, presque."
+  },
+  {
+    "id": "d-2",
+    "scene": "d",
+    "who": "max",
+    "text": "Sous la terre, il ne peut pas s'enfuir. Alors quand une bête le croque, il lui envoie son gaz dans le museau. Et la bête file sans demander son reste !"
+  },
+  {
+    "id": "e-1",
+    "scene": "e",
+    "who": "zoe",
+    "text": "Et il y a une astuce, pour ne plus pleurer ?"
+  },
+  {
+    "id": "e-2",
+    "scene": "e",
+    "who": "max",
+    "text": "Trois ! Mets l'oignon au frigo avant : le froid endort le gaz. Prends un couteau qui coupe très bien : il déchire moins de sacs. Ou alors… enfile tes lunettes de piscine !"
+  },
+  {
+    "id": "e-3",
+    "scene": "e",
+    "who": "zoe",
+    "text": "Ça marche ! Bon, je n'y vois plus rien… mais je ne pleure plus !",
+    "tag": "[petite fille de dix ans, triomphante, qui parle du nez] "
+  },
+  {
+    "id": "e-4",
+    "scene": "e",
+    "who": "zoe",
+    "text": "Et le morceau de pain dans la bouche, comme fait mamie ?"
+  },
+  {
+    "id": "e-5",
+    "scene": "e",
+    "who": "max",
+    "text": "Ça, ça ne marche pas : le gaz monte quand même jusqu'à tes yeux. Mais ne le dis pas à mamie !",
+    "tag": "[adulte amusé, complice] "
+  },
+  {
+    "id": "z-1",
+    "scene": "z",
+    "who": "zoe",
+    "text": "Je range l'oignon au froid… Oh ! Il y a de la neige dans le congélateur ! Dis, Max, comment elle se forme, la neige ?",
+    "tag": "[petite fille de dix ans, surprise, puis curieuse, voix claire] "
+  },
+  {
+    "id": "z-2",
+    "scene": "z",
+    "who": "max",
+    "text": "Ça, c'est pour la prochaine fois.",
+    "tag": "[adulte complice, souriant] "
+  }
+]

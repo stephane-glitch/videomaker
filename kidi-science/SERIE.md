@@ -265,16 +265,24 @@ Ce qui reste perfectible :
 - Les épisodes 32, 33, 36 à 38 et 40 à 48 sont plus courts que les autres (2 min ou moins pour les 37, 38 et 40 à 48) : le sujet était
   traité, rien n'a été rallongé artificiellement.
 
-Épisode en cours au moment de cet enregistrement : aucun. Les épisodes 31 à 48 sont terminés, contrôlés et envoyés.
+Épisode en cours au moment de cet enregistrement : l'épisode 49, « Pourquoi on pleure en épluchant un oignon ? »
+(`ep49-oignon/`) : dialogue et voix faits, décors à écrire. Les épisodes 31 à 48 sont terminés, contrôlés et envoyés.
 
-Sujets prévus pour le jeudi suivant : **il n'en reste plus**. Les dix-huit sujets validés le 27/11/2026 sont tous
-produits (épisodes 31 à 48). L'épisode 48 se termine donc sans annoncer de sujet (« Et toi, c'est quoi, ta question ? »).
-Avant la prochaine production, il faut valider de nouveaux sujets. Quelques propositions, **non validées**, pour lancer
-la discussion :
+### Suite de la production (nuit du 10 au 11/12/2026) : sujets choisis par la production automatique
 
-- Le corps : pourquoi on pleure en épluchant un oignon ? pourquoi les dents de lait tombent ? d'où viennent les bleus ?
-- La Terre : comment se forme la neige ? pourquoi la Terre tremble ?
-- L'espace : comment décolle une fusée ? y a-t-il de la vie sur Mars ?
-- Les machines : comment marche un micro-ondes ? pourquoi un vélo tient debout ?
-- La vie : pourquoi les oiseaux migrent ? comment l'araignée tisse sa toile ? pourquoi le caméléon change de couleur ?
-- La matière : pourquoi le fer rouille ? pourquoi les bulles de savon sont rondes ?
+Les dix-huit sujets validés le 27/11/2026 étant tous produits (épisodes 31 à 48), la production a continué avec des
+sujets choisis par elle (« scientifiques et intéressants », comme le prévoit la section « Production automatique »),
+dans cet ordre. Consigne en plus : viser 2 min 30 à 4 min quand le sujet le permet, avec plus de mise en scène.
+
+| Série        | Question de Zoé                             | Épisode       |
+| ------------ | ------------------------------------------- | ------------- |
+| Le corps     | Pourquoi on pleure en épluchant un oignon ? | 49 (en cours) |
+| La Terre     | Comment se forme la neige ?                 | à faire       |
+| L'espace     | Comment décolle une fusée ?                 | à faire       |
+| La vie       | Pourquoi le caméléon change de couleur ?    | à faire       |
+| Les machines | Comment marche un micro-ondes ?             | à faire       |
+| Le corps     | Pourquoi les dents de lait tombent ?        | à faire       |
+
+Autres idées, pas encore programmées : d'où viennent les bleus ? pourquoi la Terre tremble ? y a-t-il de la vie sur
+Mars ? pourquoi un vélo tient debout ? pourquoi les oiseaux migrent ? comment l'araignée tisse sa toile ? pourquoi le
+fer rouille ? pourquoi les bulles de savon sont rondes ?
