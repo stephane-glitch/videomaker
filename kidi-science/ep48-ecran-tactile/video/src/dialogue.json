@@ -1,0 +1,79 @@
+[
+  {
+    "id": "a-1",
+    "scene": "a",
+    "who": "zoe",
+    "text": "Avec mon doigt… ça marche. Avec mon gant… ça ne marche plus ! Et avec une saucisse… ça marche ! Dis, Max, comment ma tablette sait où je pose mon doigt ?",
+    "tag": "[petite fille de dix ans, amusée, intriguée, voix claire] "
+  },
+  {
+    "id": "b-1",
+    "scene": "b",
+    "who": "max",
+    "text": "Plongeons dans la vitre ! Juste en dessous, il y a une grille de fils minuscules, si fins qu'ils sont transparents. Des lignes, et des colonnes."
+  },
+  {
+    "id": "b-2",
+    "scene": "b",
+    "who": "max",
+    "text": "Dans ces fils, il y a toujours un tout petit peu d'électricité. Tellement peu que tu ne sens rien du tout."
+  },
+  {
+    "id": "b-3",
+    "scene": "b",
+    "who": "zoe",
+    "text": "De l'électricité sous mon doigt ? Même pas peur !",
+    "tag": "[petite fille de dix ans, bravache, drôle] "
+  },
+  {
+    "id": "c-1",
+    "scene": "c",
+    "who": "max",
+    "text": "Or ton corps aussi laisse passer l'électricité : il est plein d'eau salée. Quand ton doigt touche la vitre, il attire un peu de cette électricité, juste à cet endroit."
+  },
+  {
+    "id": "c-2",
+    "scene": "c",
+    "who": "max",
+    "text": "La tablette le remarque aussitôt : ça a changé sur cette ligne… et sur cette colonne. Elle sait exactement où tu es ! Et elle vérifie environ cent fois par seconde."
+  },
+  {
+    "id": "c-3",
+    "scene": "c",
+    "who": "zoe",
+    "text": "Comme à la bataille navale ! B quatre… touché !",
+    "tag": "[petite fille de dix ans, ravie, joueuse] "
+  },
+  {
+    "id": "d-1",
+    "scene": "d",
+    "who": "zoe",
+    "text": "Et mon gant, alors ?"
+  },
+  {
+    "id": "d-2",
+    "scene": "d",
+    "who": "max",
+    "text": "La laine ne laisse pas passer l'électricité : l'écran ne sent rien. La saucisse, elle, est pleine d'eau salée, comme ton doigt !"
+  },
+  {
+    "id": "d-3",
+    "scene": "d",
+    "who": "max",
+    "text": "Et avec deux doigts, l'écran repère deux endroits à la fois. Si tu les écartes, l'image grandit !"
+  },
+  {
+    "id": "z-1",
+    "scene": "z",
+    "who": "zoe",
+    "text": "Trop fort ! Bon, je vais quand même ranger ma saucisse. Et toi, qui nous regardes : c'est quoi, ta question ?",
+    "tag": "[petite fille de dix ans, enthousiaste, puis complice, voix claire] "
+  },
+  {
+    "id": "z-2",
+    "scene": "z",
+    "who": "max",
+    "text": "On y répondra peut-être la prochaine fois !",
+    "tag": "[adulte complice, souriant] "
+  }
+]
