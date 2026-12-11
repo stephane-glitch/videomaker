@@ -1,0 +1,121 @@
+[
+  {
+    "id": "a-1",
+    "scene": "a",
+    "who": "zoe",
+    "text": "Oh ! Un flocon s'est posé sur mon gant. Regarde, Max : c'est une étoile, avec six branches. Et celui-là aussi : six ! Toujours six ! Dis, comment elle se forme, la neige ?",
+    "tag": "[petite fille de dix ans, émerveillée, qui chuchote presque, voix claire] "
+  },
+  {
+    "id": "b-1",
+    "scene": "b",
+    "who": "max",
+    "text": "Grimpons tout là-haut, dans le nuage. Il y fait très froid, bien en dessous de zéro. Et l'air est plein d'eau invisible : de la vapeur."
+  },
+  {
+    "id": "b-2",
+    "scene": "b",
+    "who": "max",
+    "text": "Mais pour faire un flocon, il faut une graine. Une poussière minuscule, un grain de sable, un pollen qui passait par là."
+  },
+  {
+    "id": "b-3",
+    "scene": "b",
+    "who": "max",
+    "text": "La vapeur vient se coller dessus, et elle gèle aussitôt. Un tout petit cristal de glace est né."
+  },
+  {
+    "id": "b-4",
+    "scene": "b",
+    "who": "zoe",
+    "text": "Alors au cœur de chaque flocon, il y a une poussière ? La neige, c'est du ménage qui tombe du ciel !",
+    "tag": "[petite fille de dix ans, amusée, drôle] "
+  },
+  {
+    "id": "c-1",
+    "scene": "c",
+    "who": "zoe",
+    "text": "Mais pourquoi six branches ? Pas cinq, pas sept ?"
+  },
+  {
+    "id": "c-2",
+    "scene": "c",
+    "who": "max",
+    "text": "À cause des molécules d'eau. Quand elles gèlent, elles se donnent la main en formant des anneaux à six côtés. Toujours six."
+  },
+  {
+    "id": "c-3",
+    "scene": "c",
+    "who": "max",
+    "text": "Le petit cristal a donc six côtés, et six coins. Les coins dépassent : ils attrapent la vapeur en premier, et ils poussent plus vite. Voilà les six branches !"
+  },
+  {
+    "id": "d-1",
+    "scene": "d",
+    "who": "max",
+    "text": "Ensuite, le flocon tombe, pendant près d'une heure. Il traverse de l'air plus froid, plus doux, plus sec, plus humide. Et à chaque fois, ses branches poussent autrement."
+  },
+  {
+    "id": "d-2",
+    "scene": "d",
+    "who": "max",
+    "text": "Comme chaque flocon suit son propre chemin, chacun a son propre dessin. En trouver deux exactement pareils ? Presque impossible."
+  },
+  {
+    "id": "d-3",
+    "scene": "d",
+    "who": "zoe",
+    "text": "Chaque flocon raconte son voyage !",
+    "tag": "[petite fille de dix ans, épatée] "
+  },
+  {
+    "id": "d-4",
+    "scene": "d",
+    "who": "max",
+    "text": "Il y a plus de cent ans, un fermier passionné, Wilson Bentley, en a photographié plus de cinq mille au microscope. Jamais deux pareils !"
+  },
+  {
+    "id": "e-1",
+    "scene": "e",
+    "who": "zoe",
+    "text": "Mais la glace, c'est transparent. Alors pourquoi la neige est blanche ?"
+  },
+  {
+    "id": "e-2",
+    "scene": "e",
+    "who": "max",
+    "text": "Prends un glaçon : transparent. Écrase-le en mille morceaux : il devient blanc ! La lumière rebondit sur tous les petits bouts, dans tous les sens."
+  },
+  {
+    "id": "e-3",
+    "scene": "e",
+    "who": "max",
+    "text": "Un tas de neige, c'est pareil : des milliards de petits cristaux… et surtout de l'air. C'est pour ça que tout devient silencieux quand il neige : la neige étouffe les bruits."
+  },
+  {
+    "id": "e-4",
+    "scene": "e",
+    "who": "zoe",
+    "text": "Et si le flocon fond avant d'arriver ?"
+  },
+  {
+    "id": "e-5",
+    "scene": "e",
+    "who": "max",
+    "text": "Alors il finit en goutte. La pluie d'hiver, c'est très souvent de la neige qui a fondu en route !"
+  },
+  {
+    "id": "z-1",
+    "scene": "z",
+    "who": "zoe",
+    "text": "Chut… écoute ce silence. Mon bonhomme de neige regarde les étoiles. Je crois qu'il rêve de s'envoler. Dis, Max, comment elle décolle, une fusée ?",
+    "tag": "[petite fille de dix ans, rêveuse, puis curieuse, voix claire] "
+  },
+  {
+    "id": "z-2",
+    "scene": "z",
+    "who": "max",
+    "text": "Ça, c'est pour la prochaine fois.",
+    "tag": "[adulte complice, souriant] "
+  }
+]
