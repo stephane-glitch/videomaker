@@ -320,7 +320,7 @@
   sfx(tBien, "chime", 0.35);
   sfx(tTel - 0.25, "plouf", 0.25);
   sfx(tVibreur - 0.2, "vibreur", 0.5);
-  sfx(tVibreur + 0.9, "vibreur", 0.45);
+  sfx(tVibreur + 0.55, "vibreur", 0.3);
   const base = camKeys([
     [C3, { x: 900, y: 600, z: 1.0 }, "hold"],
     [tChatons - 0.2, { x: 890, y: 610, z: 1.06 }, "lin"],

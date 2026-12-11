@@ -27,8 +27,8 @@
       : EASES.back(lin(t, tRugir - 0.15, tRugir + 0.1)) * (1 - E(t, tRugir + 0.75, tRugir + 1.0));
   // ils essaient de ronronner : rien ne vient
   const essai = (t) => E(t, tRonronner - 0.2, tRonronner + 0.2);
-  sfx(D0 + 0.1, "vent", 0.2);
-  sfx(tLions, "pop-gros", 0.4);
+  sfx(D0 + 0.1, "vent", 0.1);
+  sfx(tLions - 0.32, "pop", 0.25);
   sfx(tTigre - 0.2, "pop-gros", 0.4);
   sfx(tRugir - 0.15, "rugit", 0.42);
   sfx(tRonronner + 0.3, "tic", 0.4);

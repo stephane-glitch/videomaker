@@ -135,6 +135,9 @@ EPS = [
     ("ep44-poissons", "Comment respirent les poissons ?", "Comment respirent les poissons ?",
      "Le poisson rouge ouvre la bouche, la ferme, l'ouvre, la ferme… Il boit toute la journée ? Non : il respire ! Dans l'eau, il y a un peu d'oxygène caché, dissous comme du sucre fondu dans un verre. L'eau entre par la bouche du poisson et ressort par les ouïes, sur les côtés de la tête. Entre les deux, elle traverse les branchies : des lames rouges pleines de sang, de vrais peignes à oxygène. Zoé et Max découvrent aussi pourquoi un poisson ne peut pas respirer hors de l'eau (ses branchies se collent comme les pages d'un livre mouillé), pourquoi nous ne pouvons pas respirer sous l'eau, et comment font les dauphins, qui ne sont pas des poissons.",
      ["poissons", "respirer", "branchies", "oxygène", "ouïes", "dauphin", "animaux"], ("a", 0.35)),
+    ("ep45-chats", "Pourquoi les chats ronronnent ?", "Pourquoi les chats ronronnent ?",
+     "Chut, écoute… On dirait que le chat a avalé un petit moteur ! En vrai, son ronron vient de sa gorge : dans le larynx, des muscles ouvrent et ferment une petite porte au moins 25 fois par seconde, et l'air qui passe se met à vibrer, quand le chat inspire comme quand il souffle. Zoé et Max découvrent aussi qu'un chat ne ronronne pas seulement quand il est content : il ronronne quand il a mal ou peur, pour se calmer, et les chatons, qui naissent sourds et aveugles, retrouvent leur maman grâce à ses vibrations. Et les lions ? Ils rugissent, mais ne ronronnent pas comme un chat. Le guépard, lui, ronronne comme un énorme matou !",
+     ["chats", "ronronner", "ronron", "chatons", "larynx", "guépard", "lion", "animaux"], ("a", 0.3)),
 ]
 COMMON_TAGS = ["Kidi-science", "sciences pour enfants", "comment ça marche", "vulgarisation scientifique", "dessin animé éducatif", "école primaire"]
 ts = lambda s: f"{int(s // 60)}:{int(s % 60):02d}"

@@ -171,7 +171,7 @@ Chaque sujet vient avec son **accroche** (la première image, selon les règles 
 | Les machines | ✅ Comment un bateau flotte ? (épisode 36)                 | Un énorme paquebot en acier… et un caillou qui coule         |
 | Les machines | Comment marche un écran tactile ?                          | Un doigt qui touche l'écran, plongée dans la vitre           |
 | La vie       | ✅ Comment respirent les poissons ? (épisode 44)           | Un poisson qui « boit » l'eau en continu                     |
-| La vie       | Pourquoi les chats ronronnent ?                            | Un ronron qui fait trembler l'image                          |
+| La vie       | ✅ Pourquoi les chats ronronnent ? (épisode 45)            | Un ronron qui fait trembler l'image                          |
 | La vie       | Comment les fourmis trouvent leur chemin ?                 | Une file de fourmis qui fait demi-tour pile au bon endroit   |
 | La matière   | ✅ Pourquoi la glace flotte ? (épisode 39)                 | Un glaçon qui remonte, alors que les cailloux coulent        |
 | La matière   | ✅ Comment marche le savon ? (épisode 42)                  | Une tache de gras qui s'enfuit devant une bulle              |
@@ -233,6 +233,7 @@ sur YouTube.
 | 42      | Comment marche le savon ?                  | 1 min 50 s |
 | 43      | Pourquoi il y a des vagues ?               | 1 min 48 s |
 | 44      | Comment respirent les poissons ?           | 1 min 46 s |
+| 45      | Pourquoi les chats ronronnent ?            | 1 min 52 s |
 
 Ce qui a été amélioré :
 
@@ -241,14 +242,14 @@ Ce qui a été amélioré :
 - **Un moteur commun**, `kidi-science/papier/` (mode d'emploi dans son `README.md`), avec une bibliothèque de pièces qui
   grossit à chaque épisode : fenêtre, horloge, nuage, maison, arbre, éclair, voiture, grain de maïs, pop-corn, flammes,
   personnage articulé (astronaute, élèves, maîtresse, chercheuse…), station spatiale, Terre, boule d'eau, intérieur de
-  station, paquebot, mer, molécule d'eau, poisson, gros poisson à branchies, dauphin, sapin, éclaboussures, main aux doigts fripés, molécule de savon, compteur, onomatopées…
+  station, paquebot, mer, molécule d'eau, poisson, gros poisson à branchies, dauphin, tête de félin (chat, lion, tigre, guépard), fourmi, ondes de vibration, sapin, éclaboussures, main aux doigts fripés, molécule de savon, compteur, onomatopées…
 - **Une vraie petite histoire par épisode** : une accroche avant le générique, une surprise au milieu, de l'humour, une fin
   qui boucle et annonce l'épisode suivant. Quatre à huit décors par épisode, plusieurs cadrages par décor.
 - **Un rendu rapide** (environ 10 minutes par épisode au lieu d'une heure) et des contrôles à chaque épisode : texte
   réellement prononcé, niveau sonore (−14 LUFS), aucune image figée plus d'une demi-seconde, bandes d'images autour des
   moments forts.
 - Fiches de publication prêtes (titre, description, chapitres, sous-titres, miniature) dans `chaine/publication/ep31` à
-  `ep44`. Cette production automatique n'a rien publié sur YouTube.
+  `ep45`. Cette production automatique n'a rien publié sur YouTube.
 
 Ce qui reste perfectible :
 
@@ -256,12 +257,11 @@ Ce qui reste perfectible :
 - Les « hic » de l'épisode 31 sont en partie des bruitages (la voix de synthèse les prononce mal).
 - Pic sonore un peu au-dessus de −1,5 dB sur les épisodes 31 et 32 (corrigé à partir du 33).
 - Les personnages sont vus de face seulement ; un profil et des mains plus expressives enrichiraient le jeu.
-- Les épisodes 32, 33, 36 à 38 et 40 à 44 sont plus courts que les autres (2 min ou moins pour les 37, 38 et 40 à 44) : le sujet était
+- Les épisodes 32, 33, 36 à 38 et 40 à 45 sont plus courts que les autres (2 min ou moins pour les 37, 38 et 40 à 45) : le sujet était
   traité, rien n'a été rallongé artificiellement.
 
-Épisode en cours au moment de cet enregistrement : l'épisode 45, « Pourquoi les chats ronronnent ? »
-(`ep45-chats/`) : dialogue et voix faits, décors à écrire. Les épisodes 31 à 44 sont terminés, contrôlés et envoyés.
+Épisode en cours au moment de cet enregistrement : aucun. Les épisodes 31 à 45 sont terminés, contrôlés et envoyés.
 
-Sujets prévus pour le jeudi suivant, dans l'ordre : pourquoi les chats ronronnent (annoncé à la fin de l'épisode 44),
-puis les autres sujets validés du tableau ci-dessus (trou noir, écran tactile, fourmis). Il faudra ensuite valider
+Sujets prévus pour le jeudi suivant, dans l'ordre : comment les fourmis trouvent leur chemin (annoncé à la fin de
+l'épisode 45), puis les autres sujets validés du tableau ci-dessus (trou noir, écran tactile). Il faudra ensuite valider
 de nouveaux sujets : la liste sera presque épuisée.

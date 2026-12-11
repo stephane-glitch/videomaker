@@ -2,8 +2,16 @@
 // Le rendu officiel (`npx hyperframes render`) reste possible, mais il met environ une heure pour un épisode
 // de 1 500 papiers ; celui-ci photographie les images dans plusieurs navigateurs à la fois (une dizaine de minutes).
 // Usage (depuis video/) : node ../../papier/scripts/rendu.cjs renders/episode.mp4 [début fin] [--crf 20] [--workers 4]
+// Avec --son : on garde les images du fichier déjà rendu et on ne refait que le son (quelques secondes).
 const { chromium } = require("playwright");
-const { mkdirSync, rmSync, readFileSync, writeFileSync, existsSync } = require("node:fs");
+const {
+  mkdirSync,
+  rmSync,
+  readFileSync,
+  writeFileSync,
+  existsSync,
+  renameSync,
+} = require("node:fs");
 const { execFileSync, spawnSync } = require("node:child_process");
 const { pathToFileURL } = require("node:url");
 const path = require("node:path");
@@ -17,6 +25,8 @@ const path = require("node:path");
     argv.splice(i, 2);
     return v;
   };
+  const sonSeul = argv.includes("--son");
+  if (sonSeul) argv.splice(argv.indexOf("--son"), 1);
   const crf = opt("crf", "20"),
     workers = Number(opt("workers", "4"));
   const out = argv[0] || "renders/episode.mp4";
@@ -46,10 +56,13 @@ const path = require("node:path");
     for (;;) {
       const f = next++;
       if (f >= f1) break;
-      await page.evaluate((t) => {
-        window.__timelines.main.seek(t);
-        window.__draw(t);
-      }, f / 30 + 1e-4);
+      await page.evaluate(
+        (t) => {
+          window.__timelines.main.seek(t);
+          window.__draw(t);
+        },
+        f / 30 + 1e-4,
+      );
       await page.screenshot({
         path: `${tmp}/f/${String(f - f0).padStart(6, "0")}.jpg`,
         type: "jpeg",
@@ -63,8 +76,8 @@ const path = require("node:path");
     }
     await browser.close();
   };
-  await Promise.all(Array.from({ length: workers }, work));
-  console.log(`images faites en ${((Date.now() - started) / 60000).toFixed(1)} min`);
+  if (!sonSeul) await Promise.all(Array.from({ length: workers }, work));
+  if (!sonSeul) console.log(`images faites en ${((Date.now() - started) / 60000).toFixed(1)} min`);
 
   // --- le son : chaque balise <audio> de index.html, placée à son instant, à son volume ---
   const html = readFileSync("index.html", "utf8");
@@ -112,13 +125,59 @@ const path = require("node:path");
   // niveau : on mesure, puis on applique un gain fixe pour viser −14 LUFS, avec un limiteur à −1,5 dB
   const meas = spawnSync(
     "ffmpeg",
-    ["-hide_banner", "-i", `${tmp}/mix.wav`, "-af", "loudnorm=print_format=json", "-f", "null", "-"],
+    [
+      "-hide_banner",
+      "-i",
+      `${tmp}/mix.wav`,
+      "-af",
+      "loudnorm=print_format=json",
+      "-f",
+      "null",
+      "-",
+    ],
     { encoding: "utf8" },
   ).stderr;
   const I = Number((meas.match(/"input_i"\s*:\s*"([-\d.]+)"/) || [])[1] ?? -14);
   const gain = Math.max(-12, Math.min(12, -14 - I));
   console.log(`son : ${clips.length} pistes, niveau mesuré ${I} LUFS, gain ${gain.toFixed(1)} dB`);
 
+  // --- le son seul : on recopie les images du fichier existant, on remplace sa piste son ---
+  if (sonSeul) {
+    const neuf = `${tmp}/son.mp4`;
+    execFileSync(
+      "ffmpeg",
+      [
+        "-loglevel",
+        "error",
+        "-y",
+        "-i",
+        out,
+        "-i",
+        `${tmp}/mix.wav`,
+        "-map",
+        "0:v",
+        "-map",
+        "1:a",
+        "-c:v",
+        "copy",
+        "-af",
+        `volume=${gain.toFixed(2)}dB,alimiter=limit=0.79:level=false`,
+        "-c:a",
+        "aac",
+        "-b:a",
+        "192k",
+        "-movflags",
+        "+faststart",
+        "-shortest",
+        neuf,
+      ],
+      { stdio: "inherit" },
+    );
+    renameSync(neuf, out);
+    rmSync(tmp, { recursive: true, force: true });
+    console.log(`${out} — son refait`);
+    return;
+  }
   // --- l'assemblage ---
   execFileSync(
     "ffmpeg",
