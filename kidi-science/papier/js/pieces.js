@@ -2960,3 +2960,321 @@ function feuillage(x, y, n, o = {}) {
     });
   }
 }
+
+// --- Pièces de l'épisode 53 (le micro-ondes) ---
+// lueur : tache de lumière douce (dégradé rond), sans grain ni ombre, fondue « en écran » sur ce qu'il y a dessous.
+// o : a (force au centre), mid (où la lumière tombe de moitié), blend ("screen" par défaut ; "multiply" avec une
+//     couleur sombre pour une pénombre ; "normal"), plus les options de P (layer, anim, show, tin…)
+function lueur(x, y, rx, ry, color, o = {}) {
+  const a = o.a ?? 0.8,
+    id = "lg" + hashStr(color + a + (o.mid ?? ""));
+  return P({
+    jmp: 0,
+    snd: false,
+    ...o,
+    pts: oval(x, y, rx, ry, 20),
+    smooth: true,
+    fill: `url(#${id})`,
+    defs: `<radialGradient id="${id}"><stop offset="0" stop-color="${color}" stop-opacity="${a}"/><stop offset="${o.mid ?? 0.5}" stop-color="${color}" stop-opacity="${a * 0.45}"/><stop offset="1" stop-color="${color}" stop-opacity="0"/></radialGradient>`,
+    stock: "none",
+    rim: false,
+    shade: 0,
+    lift: 0,
+    pad: 4,
+    blend: o.blend === "normal" ? undefined : o.blend || "screen",
+  });
+}
+// contour d'une onde : ruban en sinusoïde de longueur len, partant de (x, y) vers la droite.
+// env : vrai = l'amplitude s'éteint aux deux bouts (un « paquet » d'onde)
+const ondePts = (x, y, len, amp, lambda, w, ph = 0, env = false, step = 5) => {
+  const cl = [];
+  for (let d = 0; d <= len + 0.01; d += step)
+    cl.push([
+      x + d,
+      y + amp * (env ? Math.sin((Math.PI * d) / len) : 1) * Math.sin((d / lambda) * TAU + ph),
+    ]);
+  return strip(cl, w);
+};
+// un paquet d'onde posé en (0, 0), tourné vers la droite : c'est `anim` qui le place ({ x, y, r }).
+// o : len, amp, lambda, w, fill, plus les options de P
+const paquet = (o = {}) =>
+  P({
+    stock: "sugar",
+    lift: 4,
+    jmp: 0,
+    flow: true,
+    pivot: [0, 0],
+    smooth: false,
+    ...o,
+    pts: ondePts(
+      -(o.len ?? 150) / 2,
+      0,
+      o.len ?? 150,
+      o.amp ?? 22,
+      o.lambda ?? 50,
+      o.w ?? 11,
+      o.ph ?? 0,
+      true,
+    ),
+    fill: o.fill || "#d13ad6",
+  });
+// va-et-vient entre a et b (une balle qui rebondit entre deux murs) : renvoie [position, sens]
+const pingpong = (v, a, b) => {
+  const L = b - a,
+    p = (((v - a) % (2 * L)) + 2 * L) % (2 * L);
+  return p <= L ? [a + p, 1] : [a + 2 * L - p, -1];
+};
+// pizza vue de dessus ; (x, y) = centre, R = rayon. o : anim (tout tourne : { r }), layer, flow, cuite(t) → 0..1 (doré), part (une part manque)
+function pizzaDessus(x, y, R, o = {}) {
+  const L = o.layer,
+    b = { layer: L, jmp: 0, into: o.into, res: o.res };
+  return group({ pivot: [x, y], anim: o.anim, show: o.show, flow: o.flow ?? true }, () => {
+    P({
+      ...b,
+      pts: blob(x, y, R, R, 36, 5, 0.025),
+      smooth: true,
+      fill: "#dba24a",
+      stock: "sugar",
+      lift: 5,
+    });
+    P({
+      ...b,
+      pts: blob(x, y, R * 0.86, R * 0.86, 30, 9, 0.03),
+      smooth: true,
+      fill: "#c9432b",
+      lift: 1,
+    });
+    P({
+      ...b,
+      pts: blob(x, y, R * 0.8, R * 0.8, 26, 14, 0.07),
+      smooth: true,
+      fill: "#f6d466",
+      stock: "sugar",
+      lift: 1,
+      over: (w, h) =>
+        Array.from({ length: 9 }, (_, i) => {
+          const a = rnd(i * 3 + 1) * TAU,
+            r = rnd(i * 7 + 2) * R * 0.6;
+          return `<ellipse cx="${f1(w / 2 + Math.cos(a) * r)}" cy="${f1(h / 2 + Math.sin(a) * r)}" rx="${f1(R * 0.09)}" ry="${f1(R * 0.06)}" fill="#fff3b8" opacity=".75" transform="rotate(${f1(rnd(i) * 180)} ${f1(w / 2 + Math.cos(a) * r)} ${f1(h / 2 + Math.sin(a) * r)})"/>`;
+        }).join(""),
+    });
+    for (let i = 0; i < 7; i++) {
+      const a = (i / 7) * TAU + 0.3,
+        r = i === 6 ? 0 : R * 0.52,
+        cx = x + Math.cos(a) * r,
+        cy = y + Math.sin(a) * r;
+      P({
+        ...b,
+        pts: oval(cx, cy, R * 0.15, R * 0.15, 14),
+        smooth: true,
+        fill: "#b3301f",
+        stock: "sugar",
+        lift: 2,
+        over: (w, h) =>
+          `<circle cx="${w * 0.36}" cy="${h * 0.38}" r="${R * 0.03}" fill="#7d1c12" opacity=".7"/><circle cx="${w * 0.62}" cy="${h * 0.6}" r="${R * 0.025}" fill="#7d1c12" opacity=".7"/><circle cx="${w * 0.6}" cy="${h * 0.3}" r="${R * 0.02}" fill="#e8705a" opacity=".8"/>`,
+      });
+    }
+    for (let i = 0; i < 5; i++) {
+      const a = (i / 5) * TAU + 1.1,
+        r = R * (0.28 + 0.4 * (i % 2)),
+        cx = x + Math.cos(a) * r,
+        cy = y + Math.sin(a) * r;
+      P({
+        ...b,
+        pts: [
+          [cx - R * 0.1, cy],
+          [cx, cy - R * 0.055],
+          [cx + R * 0.1, cy],
+          [cx, cy + R * 0.055],
+        ],
+        smooth: true,
+        fill: "#3f9a4a",
+        lift: 2,
+        rot: i * 67,
+      });
+    }
+    if (o.cuite)
+      P({
+        ...b,
+        pts: blob(x, y, R * 0.82, R * 0.82, 26, 14, 0.06),
+        smooth: true,
+        fill: "#c9731a",
+        alpha: 0.5,
+        lift: 0,
+        rim: false,
+        flow: true,
+        anim: (t) => ({ a: o.cuite(t) }),
+        show: (t) => o.cuite(t) > 0.01,
+      });
+  });
+}
+// pizza sur son assiette, vue de face (un peu de haut) : ovales aplatis. (x, y) = centre de l'assiette, s = échelle.
+// o : anim (tout l'ensemble), tourne(t) → angle en radians (les garnitures glissent : le plateau tourne), layer, into
+function pizzaFace(x, y, o = {}) {
+  const s = o.s ?? 1,
+    b = { layer: o.layer, jmp: 0, into: o.into, res: o.res },
+    tourne = o.tourne || (() => 0);
+  const El = (dy, rx, ry, n = 22) => oval(x, y + dy * s, rx * s, ry * s, n);
+  return group({ pivot: [x, y], anim: o.anim, show: o.show, flow: true }, () => {
+    if (o.assiette !== false) {
+      P({ ...b, pts: El(6, 190, 34), smooth: true, fill: "#e9eef2", stock: "fine", lift: 4 });
+      P({ ...b, pts: El(2, 150, 24), smooth: true, fill: "#d5dde4", lift: 0, rim: false });
+    }
+    P({ ...b, pts: El(-6, 142, 27), smooth: true, fill: "#c88f3c", stock: "sugar", lift: 3 });
+    P({ ...b, pts: El(-13, 140, 25), smooth: true, fill: "#e2b057", stock: "sugar", lift: 0 });
+    P({ ...b, pts: El(-14, 122, 20), smooth: true, fill: "#c9432b", lift: 0, rim: false });
+    P({
+      ...b,
+      pts: El(-15, 114, 18),
+      smooth: true,
+      fill: "#f6d466",
+      stock: "sugar",
+      lift: 0,
+      rim: false,
+    });
+    for (let i = 0; i < 6; i++) {
+      const a0 = (i / 6) * TAU + 0.4,
+        rr = i % 2 ? 78 : 50;
+      P({
+        ...b,
+        pts: oval(x, y - 16 * s, 19 * s, 6.5 * s, 12),
+        smooth: true,
+        fill: i % 3 === 2 ? "#3f9a4a" : "#b3301f",
+        lift: 1,
+        rim: false,
+        flow: true,
+        anim: (t) => {
+          const a = a0 + tourne(t);
+          return { x: Math.cos(a) * rr * s, y: Math.sin(a) * rr * 0.15 * s };
+        },
+      });
+    }
+  });
+}
+// volutes de vapeur au-dessus de (x, y) : n rubans qui montent en boucle et s'effacent. o : on(t) → vrai/faux, h, fill, layer
+function vapeur(x, y, n, o = {}) {
+  const h = o.h ?? 190,
+    per = o.per ?? 1.7;
+  for (let i = 0; i < n; i++) {
+    const dx = (i - (n - 1) / 2) * (o.gap ?? 70),
+      cl = [];
+    for (let k = 0; k <= 14; k++)
+      cl.push([x + dx + 15 * Math.sin((k / 14) * TAU * 1.2 + i), y - (k / 14) * h * 0.55]);
+    P({
+      layer: o.layer,
+      pts: strip(cl, 5, 20),
+      smooth: true,
+      fill: o.fill || "#fffaf0",
+      alpha: 0.75,
+      lift: 0,
+      rim: false,
+      shade: 0,
+      jmp: 0,
+      flow: true,
+      show: (t) => (o.on ? o.on(t) : true),
+      anim: (t) => {
+        const u = (((t / per + i * 0.37) % 1) + 1) % 1;
+        return {
+          y: -u * h * 0.6,
+          x: 8 * Math.sin(u * 5 + i),
+          sx: 0.8 + 0.5 * u,
+          a: Math.sin(Math.PI * u) * (o.a ?? 0.9),
+        };
+      },
+    });
+  }
+}
+// panneau « interdit » : anneau rouge barré, à poser par-dessus un objet. o : tin, tout, layer, anim…
+function interdit(x, y, r, o = {}) {
+  const g = { from: [0, -90, -25], jmp: 0, ...o };
+  const d = r * 0.7071;
+  P({
+    ...g,
+    pts: anneau(x, y, r, r * 0.2),
+    fill: "#d9342b",
+    stock: "sugar",
+    lift: 12,
+    snd: o.snd ?? "pop",
+  });
+  P({
+    ...g,
+    snd: false,
+    pts: strip(
+      [
+        [x - d, y - d],
+        [x + d, y + d],
+      ],
+      r * 0.2,
+    ),
+    fill: "#d9342b",
+    stock: "sugar",
+    lift: 12,
+  });
+}
+// une dent de lait avec sa frimousse ; (x, y) = le bas des racines, s = échelle.
+// o : anim (toute la dent, pivot en bas), yeux(t) → 0 ouverts | 1 fermés | 2 écarquillés, layer, tin…
+function dentLait(x, y, o = {}) {
+  const s = o.s ?? 1,
+    q = (dx, dy) => [x + dx * s, y + dy * s],
+    yeux = o.yeux || (() => 0);
+  return group({ pivot: [x, y], anim: o.anim, show: o.show, flow: true }, () => {
+    const b = { layer: o.layer, jmp: 0, tin: o.tin, from: o.from || [0, 60, 0], snd: false };
+    P({
+      ...b,
+      snd: o.snd ?? "pop",
+      pts: [
+        q(-52, -150),
+        q(-30, -178),
+        q(0, -166),
+        q(30, -178),
+        q(52, -150),
+        q(58, -100),
+        q(46, -40),
+        q(36, 0),
+        q(22, -4),
+        q(10, -52),
+        q(-10, -52),
+        q(-22, -4),
+        q(-36, 0),
+        q(-46, -40),
+        q(-58, -100),
+      ],
+      smooth: true,
+      fill: "#fdfbf3",
+      stock: "fine",
+      lift: 7,
+      over: (w, h) =>
+        `<ellipse cx="${w * 0.3}" cy="${h * 0.2}" rx="${w * 0.1}" ry="${h * 0.07}" fill="#fff" opacity=".9"/><ellipse cx="${w * 0.22}" cy="${h * 0.5}" rx="${w * 0.1}" ry="${h * 0.045}" fill="#f6a5a0" opacity=".7"/><ellipse cx="${w * 0.78}" cy="${h * 0.5}" rx="${w * 0.1}" ry="${h * 0.045}" fill="#f6a5a0" opacity=".7"/><path d="M${w * 0.4} ${h * 0.52}Q${w * 0.5} ${h * 0.62} ${w * 0.6} ${h * 0.52}" fill="none" stroke="${INK}" stroke-width="${5 * s}" stroke-linecap="round"/>`,
+    });
+    for (const d of [-1, 1]) {
+      P({
+        ...b,
+        pts: oval(x + d * 22 * s, y - 112 * s, 9 * s, 11 * s, 12),
+        smooth: true,
+        fill: INK,
+        lift: 0,
+        rim: false,
+        show: (t) => yeux(t) === 0,
+      });
+      P({
+        ...b,
+        pts: rrect(x + d * 22 * s - 12 * s, y - 114 * s, 24 * s, 6 * s, 3 * s, 2),
+        fill: INK,
+        lift: 0,
+        rim: false,
+        show: (t) => yeux(t) === 1,
+      });
+      P({
+        ...b,
+        pts: oval(x + d * 22 * s, y - 114 * s, 15 * s, 17 * s, 14),
+        smooth: true,
+        fill: "#fff",
+        lift: 0,
+        rim: false,
+        show: (t) => yeux(t) === 2,
+        over: (w, h) =>
+          `<circle cx="${w / 2}" cy="${h / 2}" r="${15 * s}" fill="none" stroke="${INK}" stroke-width="${3 * s}"/><circle cx="${w / 2}" cy="${h / 2 + 2 * s}" r="${6 * s}" fill="${INK}"/>`,
+      });
+    }
+  });
+}

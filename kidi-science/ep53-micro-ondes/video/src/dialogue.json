@@ -71,6 +71,19 @@
     "text": "Parce que dans le four, les ondes font des coins très chauds et des coins presque froids. En tournant, toute la pizza passe par les coins chauds."
   },
   {
+    "id": "d-2b",
+    "scene": "d",
+    "who": "zoe",
+    "text": "Des coins chauds ? Ça se voit ?",
+    "tag": "[petite fille de dix ans, curieuse, un peu incrédule] "
+  },
+  {
+    "id": "d-2c",
+    "scene": "d",
+    "who": "max",
+    "text": "Oui ! Avec un adulte, enlève le plateau et pose une tablette de chocolat dans le four. En quelques secondes, il fond par petites taches, espacées d'environ six centimètres. Entre les taches, il reste dur !"
+  },
+  {
     "id": "d-3",
     "scene": "d",
     "who": "max",
@@ -80,7 +93,7 @@
     "id": "e-1",
     "scene": "e",
     "who": "max",
-    "text": "Tout a commencé par hasard, en 1945. Un ingénieur, Percy Spencer, travaillait sur des radars. Un jour, la barre de chocolat qu'il avait dans la poche a fondu !"
+    "text": "Et tu sais quoi ? Tout a commencé avec du chocolat ! En 1945, un ingénieur, Percy Spencer, travaillait sur des radars. Un jour, la barre de chocolat qu'il avait dans la poche a fondu !"
   },
   {
     "id": "e-2",

@@ -286,7 +286,10 @@ const dots = (id, op) => (w, h) =>
 // o : pts (contour), smooth, fill, stock, torn, deckle, extra(w,h), over(w,h), art (SVG en coordonnées du décor),
 //     alpha, pivot, rot, layer, lift (hauteur au-dessus du carton), jmp (sensibilité aux sauts du décor),
 //     tin/tout/from/to (entrée et sortie), anim(t, pose) → {x, y, r, s, sx, sy, o, a (transparence), lift}, show(t, pose) → vrai/faux,
-//     flow (vrai : bouge à chaque image, pour les mouvements lents et continus), res (finesse de l'image)
+//     flow (vrai : bouge à chaque image, pour les mouvements lents et continus), res (finesse de l'image),
+//     shade (force du dégradé de volume, 0 = aplat), rim (bord éclairé : épaisseur du papier), stock: "none" (sans grain),
+//     defs (dégradés SVG propres au papier), blend (mode de fusion : lueurs, pénombres)
+const lift0 = (o) => o.lift ?? 6;
 function P(o) {
   const pts = o.pts;
   let x0 = 1e9,
@@ -311,7 +314,14 @@ function P(o) {
   const size = Math.max(w, h);
   const res = o.res ?? (size > 2300 ? 1 : S.res);
   const tear = o.torn ? ` filter="url(#tear${o.torn})"` : "";
-  const stock = ` filter="url(#st-${o.stock || "fine"})"`;
+  const stock = o.stock === "none" ? "" : ` filter="url(#st-${o.stock || "fine"})"`;
+  // volume : un dégradé très léger (clair en haut à gauche, sombre en bas à droite) ; `shade: 0` pour un aplat
+  const shK = o.shade ?? (size > 1500 || lift0(o) === 0 ? 0 : 1);
+  const shade = shK
+    ? `<g clip-path="url(#cP)"><rect x="-2" y="-2" width="${f1(w + 4)}" height="${f1(h + 4)}" fill="url(#g-shade)" opacity="${shK}"/></g>`
+    : "";
+  // épaisseur du papier : le bord tourné vers la lampe s'éclaire, le bord opposé s'assombrit (`rim: false` pour l'éviter)
+  const rim = (o.rim ?? lift0(o) > 0) ? ` filter="url(#rim)"` : "";
   const extra = o.extra ? `<g clip-path="url(#cP)">${o.extra(w, h)}</g>` : "";
   const art = o.art
     ? `<g clip-path="url(#cP)"><g transform="translate(${f1(-x0)} ${f1(-y0)})">${o.art}</g></g>`
@@ -322,7 +332,7 @@ function P(o) {
     o.torn && o.deckle !== false
       ? `<path d="${d}" transform="translate(${dk[0]} ${dk[1]})" fill="#f6f0e2" stroke="#f6f0e2" stroke-width="${o.dw ?? 8}" stroke-linejoin="round" filter="url(#tearW)"/>`
       : "";
-  const body = `<defs><clipPath id="cP"><path d="${d}"/></clipPath></defs>${white}<g${tear}><g${stock}><path d="${d}" fill="${o.fill}"/>${extra}${o.over ? o.over(w, h) : ""}${art}</g></g>${free}`;
+  const body = `<defs><clipPath id="cP"><path d="${d}"/></clipPath>${o.defs || ""}</defs>${white}<g${rim}><g${tear}><g${stock}><path d="${d}" fill="${o.fill}"/>${extra}${o.over ? o.over(w, h) : ""}${art}${shade}</g></g></g>${free}`;
   const head = `<svg xmlns="http://www.w3.org/2000/svg" width="${Math.round(W * res)}" height="${Math.round(H * res)}" viewBox="${-pad} ${-pad} ${W} ${H}">`;
   const html = head + (o.alpha ? `<g opacity="${o.alpha}">${body}</g>` : body) + "</svg>";
   const key = hashStr(html);
@@ -348,6 +358,7 @@ function P(o) {
   el.style.height = H + "px";
   const pw = o.pivot ? o.pivot : [x0 + w / 2, y0 + h / 2]; // pivot, en coordonnées du décor
   el.style.transformOrigin = `${f1(pw[0] - x0 + pad)}px ${f1(pw[1] - y0 + pad)}px`;
+  if (o.blend) el.style.mixBlendMode = o.blend; // « screen » pour une lueur, « multiply » pour une pénombre
   el.innerHTML =
     (hasSh
       ? `<img class="sh" decoding="sync" src="assets/pieces/${key}s.png" width="${W}" height="${H}" alt="">`

@@ -193,6 +193,51 @@
           <pattern id="p-muscle" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(-70)">
             <rect width="5" height="16" fill="#8e2f22" opacity=".45" />
           </pattern>
+          <!-- Épaisseur du papier : le contour est éclairé comme un petit relief (lampe en haut à gauche) -->
+          <filter id="rim" x="-4%" y="-4%" width="108%" height="108%">
+            <feGaussianBlur in="SourceAlpha" stdDeviation="1.5" result="a" />
+            <feDiffuseLighting in="a" surfaceScale="2.6" diffuseConstant="1.22" lighting-color="#ffffff" result="l"><feDistantLight azimuth="225" elevation="55" /></feDiffuseLighting>
+            <feComposite in="SourceGraphic" in2="l" operator="arithmetic" k1="1" k2="0" k3="0" k4="0" result="b" />
+            <feComposite in="b" in2="SourceGraphic" operator="in" />
+          </filter>
+          <!-- Volume : dégradé très léger posé sur chaque papier -->
+          <linearGradient id="g-shade" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#fff" stop-opacity=".13" />
+            <stop offset=".45" stop-color="#fff" stop-opacity="0" />
+            <stop offset="1" stop-color="#1c0f04" stop-opacity=".17" />
+          </linearGradient>
+          <!-- Motifs neutres (clair ou sombre, à poser sur n'importe quelle couleur) : carrelage, rayures, planches, damier, grille, hachures -->
+          <pattern id="p-tiles" width="74" height="74" patternUnits="userSpaceOnUse">
+            <path d="M0 2H74M2 0V74" stroke="#fff8e6" stroke-width="5" opacity=".7" fill="none" />
+            <path d="M6 70H70V6" stroke="#0a1a1a" stroke-width="3" opacity=".1" fill="none" />
+            <path d="M8 10H40" stroke="#fff" stroke-width="3" opacity=".18" stroke-linecap="round" />
+          </pattern>
+          <pattern id="p-raies" width="92" height="40" patternUnits="userSpaceOnUse">
+            <rect width="30" height="40" fill="#fff" opacity=".16" />
+            <rect x="52" width="5" height="40" fill="#5a3a1a" opacity=".1" />
+          </pattern>
+          <pattern id="p-planches" width="520" height="150" patternUnits="userSpaceOnUse">
+            <path d="M0 2H520M0 77H520" stroke="#2a1608" stroke-width="4" opacity=".28" fill="none" />
+            <path d="M150 2V77M390 77V150M20 77V150" stroke="#2a1608" stroke-width="3" opacity=".22" fill="none" />
+            <path d="M30 30q80 -10 160 4M260 110q60 8 110 -4M300 40q70 10 190 -6" stroke="#2a1608" stroke-width="2" opacity=".14" fill="none" />
+          </pattern>
+          <pattern id="p-damier" width="180" height="180" patternUnits="userSpaceOnUse">
+            <rect width="90" height="90" fill="#1a1208" opacity=".2" />
+            <rect x="90" y="90" width="90" height="90" fill="#1a1208" opacity=".2" />
+          </pattern>
+          <pattern id="p-mesh" width="13" height="13" patternUnits="userSpaceOnUse">
+            <circle cx="6.5" cy="6.5" r="3.4" fill="#000" opacity=".55" />
+          </pattern>
+          <pattern id="p-hach" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="6" height="18" fill="#b9975a" opacity=".55" />
+          </pattern>
+          <pattern id="p-briques" width="120" height="64" patternUnits="userSpaceOnUse">
+            <path d="M0 2H120M0 34H120M30 2V34M90 34V64" stroke="#fff3da" stroke-width="5" opacity=".45" fill="none" />
+          </pattern>
+          <pattern id="p-pois" width="46" height="46" patternUnits="userSpaceOnUse" patternTransform="rotate(20)">
+            <circle cx="12" cy="12" r="5" fill="#fff" opacity=".28" />
+            <circle cx="35" cy="35" r="5" fill="#fff" opacity=".28" />
+          </pattern>
 {{DEFS}}
         </defs>
       </svg>

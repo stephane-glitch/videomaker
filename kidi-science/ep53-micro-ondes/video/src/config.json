@@ -49,8 +49,10 @@
     "e-2": 0.45,
     "e-3": 0.4,
     "e-4": 0.3,
-    "z-2": 0.4
+    "z-2": 0.4,
+    "d-2b": 0.35,
+    "d-2c": 0.3
   },
   "gap": 0.22,
-  "js": ["@paper", "@pieces", "cuisine", "film", "@run"]
+  "js": ["@paper", "@pieces", "cuisine", "coupe", "eau", "dessus", "film", "@run"]
 }

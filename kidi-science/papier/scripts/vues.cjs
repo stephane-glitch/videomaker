@@ -1,6 +1,7 @@
 // Contrôle rapide de l'image, sans passer par le rendu complet : ouvre index.html, se place à un instant, photographie.
 // Usage (depuis video/) :
 //   node ../../papier/scripts/vues.cjs at 1.5,8,14            → une image pleine taille par instant (.hyperframes/vues/at-*.jpg)
+//   node ../../papier/scripts/vues.cjs mur 1.5,8,14,20           → grandes vignettes (960 × 540), deux par rangée, six par fichier
 //   node ../../papier/scripts/vues.cjs planche 6 [début fin]   → planche-contact, une image toutes les 6 s
 //   node ../../papier/scripts/vues.cjs bande 12.4 14.4 [10]    → bande d'images à 10/s entre deux instants (contrôle du mouvement)
 // Les planches sont découpées en fichiers de 20 vignettes (5 × 4) horodatées.
@@ -20,6 +21,11 @@ const { pathToFileURL } = require("node:url");
   if (mode === "at") {
     times = a[0].split(",").map(Number);
     full = true;
+  } else if (mode === "mur") {
+    // grandes vignettes (960 × 540), deux par rangée : pour critiquer des images clés d'un coup d'œil
+    times = a[0].split(",").map(Number);
+    cols = 2;
+    name = `mur-${times[0]}`;
   } else if (mode === "planche") {
     const step = Number(a[0] ?? 6),
       t0 = Number(a[1] ?? 0.5),
@@ -60,18 +66,20 @@ const { pathToFileURL } = require("node:url");
     return;
   }
   // vignettes horodatées, 20 par planche
-  const per = cols * 4;
+  const tw = cols === 2 ? 960 : 480,
+    th = cols === 2 ? 540 : 270;
+  const per = cols === 2 ? 6 : cols * 4;
   for (let k = 0; k * per < files.length; k++) {
     const part = files.slice(k * per, (k + 1) * per);
     const inputs = part.flatMap((f) => ["-i", f]);
     const lab = part
       .map(
         (f, i) =>
-          `[${i}:v]scale=480:270,drawtext=text='${times[k * per + i].toFixed(2).replace(".", "\\.")}':x=6:y=6:fontsize=22:fontcolor=white:box=1:boxcolor=black@0.6[v${i}]`,
+          `[${i}:v]scale=${tw}:${th},drawtext=text='${times[k * per + i].toFixed(2).replace(".", "\\.")}':x=6:y=6:fontsize=22:fontcolor=white:box=1:boxcolor=black@0.6[v${i}]`,
       )
       .join(";");
     const rows = Math.ceil(part.length / cols);
-    const lay = part.map((_, i) => `${(i % cols) * 480}_${Math.floor(i / cols) * 270}`).join("|");
+    const lay = part.map((_, i) => `${(i % cols) * tw}_${Math.floor(i / cols) * th}`).join("|");
     const o = `${out}/${name}-${k}.jpg`;
     execFileSync("ffmpeg", [
       "-loglevel",
