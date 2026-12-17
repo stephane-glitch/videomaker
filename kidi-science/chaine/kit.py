@@ -167,7 +167,7 @@ EPS = [
      ["dents de lait", "dents", "corps humain", "mâchoire", "requin", "brossage des dents", "petite souris", "santé"], ("a", 0.42)),
     ("ep55-bleus", "D'où viennent les bleus ?", "D'où viennent les bleus ?",
      "Hier soir, le genou de Zoé était tout rouge. Ce matin, il est bleu ! D'où ça vient ? De son sang. Sous la peau, des milliers de tuyaux minuscules, les vaisseaux, transportent le sang sans jamais le laisser sortir. Mais quand on se cogne, quelques-uns de ces petits tuyaux craquent. Le sang s'échappe… et comme la peau ne s'est pas ouverte, il reste coincé dessous : un bleu, c'est une petite flaque de sang sous la peau. Ce sang perd son oxygène, devient très sombre et, vu à travers la peau, paraît bleu-violet. Ensuite, le corps fait le ménage : des globules blancs avalent le sang renversé et le transforment, en vert, puis en jaune. Voilà pourquoi un bleu change de couleur, avant de disparaître en deux semaines environ. Et aussi : pourquoi on met du froid dessus (dans un linge !), et pourquoi on a une bosse quand on se cogne le front.",
-     ["bleu", "ecchymose", "sang", "corps humain", "globules blancs", "vaisseaux sanguins", "bosse", "santé"], ("b", 0.76)),
+     ["bleu", "ecchymose", "sang", "corps humain", "globules blancs", "vaisseaux sanguins", "bosse", "santé"], ("a", 0.9)),
 ]
 COMMON_TAGS = ["Kidi-science", "sciences pour enfants", "comment ça marche", "vulgarisation scientifique", "dessin animé éducatif", "école primaire"]
 ts = lambda s: f"{int(s // 60)}:{int(s % 60):02d}"
