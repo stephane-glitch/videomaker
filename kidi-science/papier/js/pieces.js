@@ -3729,7 +3729,8 @@ function velo(x, y, o = {}) {
 
 // --- Pièces de l'épisode 56 (le vélo) ---
 // un nounours assis, vu de face ; (x, y) = là où il est assis, s = échelle.
-// o : anim (tout le nounours), bras(t) → angle des bras (0 = le long du corps, 150 = en l'air), peur(t) → vrai : yeux écarquillés, layer, show
+// o : anim (tout le nounours), bras(t, côté) → angle des bras (0 = le long du corps, 150 = en l'air), peur(t) → vrai : yeux écarquillés,
+//     dos (vrai : vu de dos, sans visage), layer, show
 function nounours(x, y, o = {}) {
   const s = o.s ?? 1,
     b = { layer: o.layer, jmp: 0, res: o.res },
@@ -3754,11 +3755,13 @@ function nounours(x, y, o = {}) {
       stock: "kraft",
       lift: 5,
       over: (w, h) =>
-        `<ellipse cx="${w / 2}" cy="${h * 0.56}" rx="${36 * s}" ry="${40 * s}" fill="#e9c99a"/>`,
+        o.dos
+          ? `<ellipse cx="${w / 2}" cy="${h * 0.86}" rx="${17 * s}" ry="${15 * s}" fill="#d9a86c"/>`
+          : `<ellipse cx="${w / 2}" cy="${h * 0.56}" rx="${36 * s}" ry="${40 * s}" fill="#e9c99a"/>`,
     });
     for (const d of [-1, 1])
       group(
-        { pivot: q(d * 56, -118), anim: (t) => ({ r: -d * (o.bras ? o.bras(t) : 10) }) },
+        { pivot: q(d * 56, -118), anim: (t) => ({ r: -d * (o.bras ? o.bras(t, d) : 10) }) },
         () => {
           P({
             ...b,
@@ -3780,7 +3783,9 @@ function nounours(x, y, o = {}) {
         lift: 4,
         over: (w, h) => `<circle cx="${w / 2}" cy="${h / 2}" r="${12 * s}" fill="#d9a86c"/>`,
       });
-    for (let k = 0; k < 2; k++)
+    if (o.dos)
+      P({ ...b, pts: O(0, -170, 66, 60, 20), smooth: true, fill: brun, stock: "kraft", lift: 7 });
+    for (let k = 0; k < (o.dos ? 0 : 2); k++)
       P({
         ...b,
         pts: O(0, -170, 66, 60, 20),
@@ -3878,7 +3883,7 @@ function veloDos(x, y, o = {}) {
   });
 }
 // le vélo vu de dessus, posé en (0, 0) et tourné vers la droite : c'est `anim` qui le place ({ x, y, r }).
-// o : guidon(t) → angle de la roue avant (négatif = vers le haut de l'image), s, fill, layer, show
+// o : guidon(t) → angle de la roue avant (négatif = vers le haut de l'image), more(base, s) → ce qui est posé sur la selle, s, fill, layer, show
 function veloHaut(o = {}) {
   const s = o.s ?? 1,
     b = { layer: o.layer, jmp: 0, res: o.res },
@@ -3934,6 +3939,58 @@ function veloHaut(o = {}) {
       fill: "#3d3a36",
       stock: "sugar",
       lift: 8,
+    });
+    if (o.more) o.more(b, s);
+  });
+}
+// un escargot vu de profil, qui avance vers la gauche ; (x, y) = le sol sous son milieu. o : s, anim, show, layer
+function escargot(x, y, o = {}) {
+  const s = o.s ?? 1,
+    b = { layer: o.layer, jmp: 0, res: o.res },
+    q = (dx, dy) => [x + dx * s, y + dy * s];
+  return group({ pivot: [x, y], anim: o.anim, show: o.show, flow: true }, () => {
+    for (const d of [0, 1])
+      P({
+        ...b,
+        pts: strip([q(-70 - d * 16, -34), q(-84 - d * 22, -84)], 7 * s),
+        fill: "#d8b06a",
+        lift: 2,
+        pivot: q(-70 - d * 16, -34),
+        flow: true,
+        anim: (t) => ({ r: 7 * Math.sin(t * 5 + d * 2) }),
+        free: `<circle cx="${x + (-84 - d * 22) * s}" cy="${y - 86 * s}" r="${7 * s}" fill="${INK}"/>`,
+      });
+    P({
+      ...b,
+      pts: [
+        q(-104, -4),
+        q(-98, -38),
+        q(-70, -48),
+        q(-20, -30),
+        q(70, -22),
+        q(112, -4),
+        q(96, 2),
+        q(-96, 2),
+      ],
+      smooth: true,
+      fill: "#e3bd77",
+      stock: "sugar",
+      lift: 3,
+      flow: true,
+      pivot: q(0, 0),
+      anim: (t) => ({ sx: 1 + 0.05 * Math.sin(t * 6) }),
+      over: (w, h) =>
+        `<circle cx="${w * 0.1}" cy="${h * 0.42}" r="${3 * s}" fill="${INK}"/><path d="M${w * 0.06} ${h * 0.66}q${8 * s} ${6 * s} ${16 * s} 0" stroke="${INK}" stroke-width="${2.5 * s}" fill="none" stroke-linecap="round"/>`,
+    });
+    P({
+      ...b,
+      pts: oval(x + 22 * s, y - 62 * s, 58 * s, 54 * s, 18),
+      smooth: true,
+      fill: "#c9703a",
+      stock: "kraft",
+      lift: 6,
+      over: (w, h) =>
+        `<path d="M${w * 0.5} ${h * 0.52}m${-30 * s} 0a${30 * s} ${30 * s} 0 1 1 ${30 * s} ${30 * s}a${20 * s} ${20 * s} 0 1 1 ${-18 * s} ${-22 * s}a${10 * s} ${10 * s} 0 1 1 ${10 * s} ${8 * s}" stroke="#8a4520" stroke-width="${6 * s}" fill="none" stroke-linecap="round"/>`,
     });
   });
 }

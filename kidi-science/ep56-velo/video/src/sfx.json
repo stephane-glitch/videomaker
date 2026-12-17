@@ -47,5 +47,89 @@
     "at": ["@z", "start"],
     "offset": -0.25,
     "volume": 0.3
+  },
+  {
+    "file": "roulement",
+    "at": 0.3,
+    "dur": 4.81,
+    "volume": 0.22
+  },
+  {
+    "file": "roulement",
+    "at": 23.69,
+    "dur": 5,
+    "volume": 0.2
+  },
+  {
+    "file": "roulement",
+    "at": 38.08,
+    "dur": 5,
+    "volume": 0.18
+  },
+  {
+    "file": "roulement",
+    "at": 43.08,
+    "dur": 5,
+    "volume": 0.18
+  },
+  {
+    "file": "roulement",
+    "at": 48.08,
+    "dur": 4.24,
+    "volume": 0.18
+  },
+  {
+    "file": "roulement",
+    "at": 60.23,
+    "dur": 5,
+    "volume": 0.22
+  },
+  {
+    "file": "roulement",
+    "at": 65.23,
+    "dur": 3.02,
+    "volume": 0.22
+  },
+  {
+    "file": "roulement",
+    "at": 70.96,
+    "dur": 2.08,
+    "volume": 0.12
+  },
+  {
+    "file": "roulement",
+    "at": 73.24,
+    "dur": 4.49,
+    "volume": 0.18
+  },
+  {
+    "file": "roulement",
+    "at": 77.73,
+    "dur": 3.8,
+    "volume": 0.26
+  },
+  {
+    "file": "roulement",
+    "at": 86.35,
+    "dur": 5,
+    "volume": 0.16
+  },
+  {
+    "file": "roulement",
+    "at": 91.92,
+    "dur": 3.8,
+    "volume": 0.2
+  },
+  {
+    "file": "roulement",
+    "at": 95.82,
+    "dur": 5.25,
+    "volume": 0.2
+  },
+  {
+    "file": "roulement",
+    "at": 101.27,
+    "dur": 3.68,
+    "volume": 0.24
   }
 ]
