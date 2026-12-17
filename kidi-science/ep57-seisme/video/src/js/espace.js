@@ -37,7 +37,7 @@
     TX = 1380, // la Terre
     TY = 520,
     R = 250,
-    NX = 2420, // le panneau de l'ongle
+    NX = 3000, // le panneau de l'ongle
     tard = (t) => t > COUPE.B2 - 1;
   const g = (u, v) => [TX + u * R, TY + v * R];
   S.ones = (t) =>
@@ -86,13 +86,13 @@
   // --- le fond : la nuit, les étoiles, une planète ---
   P({
     layer: "sky",
-    pts: rect(-700, -500, 4400, 2100),
+    pts: rect(-700, -500, 5300, 2100),
     fill: "#1b2550",
     stock: "sugar",
     lift: 0,
     pad: 0,
     jmp: 0,
-    res: 1,
+    res: 0.8,
     defs: `<radialGradient id="nuitB" cx=".45" cy=".4" r=".7"><stop offset="0" stop-color="#2c3a78"/><stop offset="1" stop-color="#141b3d"/></radialGradient>`,
     over: (w, h) =>
       `<rect width="${w}" height="${h}" fill="url(#nuitB)"/>` +
@@ -223,7 +223,7 @@
         g(-0.3, -0.12),
         g(-0.36, -0.5),
       ],
-      "#ffd84a",
+      "#9fe6ff",
     ],
     [
       [
@@ -237,7 +237,7 @@
       "#f08aa8",
     ],
     [[g(-1.1, 0.16), g(-0.44, 0.2), g(-0.22, 0.52), g(0.04, 0.82), g(-1.1, 0.84)], "#f29a2e"],
-    [[g(0.4, -0.84), g(1.1, -1.1), g(1.1, -0.04), g(0.58, 0.02), g(0.46, -0.3)], "#7fd08a"],
+    [[g(0.4, -0.84), g(1.1, -1.1), g(1.1, -0.04), g(0.58, 0.02), g(0.46, -0.3)], "#d8e86a"],
     [[g(0.3, 0.1), g(0.58, 0.02), g(0.62, 0.72), g(0.26, 0.62)], "#e4572e"],
     [[g(0.58, 0.02), g(1.1, -0.04), g(1.1, 0.84), g(0.62, 0.72)], "#b78fe0"],
     [
@@ -520,8 +520,11 @@
   );
   // --- le panneau de l'ongle : une règle, un doigt, une plaque ---
   {
-    const y0 = 760, // le zéro de la règle
-      pousse = (t) => E(t, tCenti, C1 + 2.6);
+    const y0 = 770, // le haut de la règle
+      X0 = NX - 400, // le zéro de la règle
+      CM = 65,
+      pousse = (t) => E(t, tCenti, C1 + 2.6),
+      front = (t) => 3.6 * CM * pousse(t); // 3,6 cm en douze mois
     P({
       pts: rrect(NX - 560, 150, 1120, 800, 30),
       fill: "#f7f0dc",
@@ -531,36 +534,35 @@
       extra: (w, h) => `<rect width="${w}" height="${h}" fill="url(#p-grid)" opacity=".4"/>`,
     });
     tapeG(NX, 138, -3, null, "world");
-    // la règle, couchée : 5 centimètres
+    // la règle : 13 centimètres
     P({
-      pts: rect(NX - 440, y0, 880, 90, 3, 2),
+      pts: rect(X0 - 40, y0, 940, 96, 3, 2),
       fill: "#f2b134",
       stock: "sugar",
       lift: 9,
       jmp: 0,
       over: (w, h) =>
         Array.from(
-          { length: 51 },
+          { length: 131 },
           (_, i) =>
-            `<rect x="${40 + i * 16 - 1.5}" width="3" height="${i % 10 === 0 ? 44 : i % 5 === 0 ? 32 : 20}" fill="${INK}"/>`,
+            `<rect x="${f1(40 + i * 6.5 - 1)}" width="2" height="${i % 10 === 0 ? 42 : i % 5 === 0 ? 30 : 18}" fill="${INK}"/>`,
         ).join("") +
         Array.from(
-          { length: 6 },
+          { length: 14 },
           (_, i) =>
-            `<text x="${40 + i * 160}" y="${h - 12}" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="34" fill="${INK}">${i}</text>`,
-        ).join("") +
-        `<text x="${w - 20}" y="${h - 12}" text-anchor="end" font-family="Fredoka" font-weight="700" font-size="30" fill="${INK}">cm</text>`,
+            `<text x="${40 + i * 65}" y="${h - 14}" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="30" fill="${INK}">${i}</text>`,
+        ).join(""),
     });
-    // le doigt, couché le long de la règle : l'ongle pousse vers la droite
+    // le doigt, couché : l'ongle pousse vers la droite
     P({
-      pts: rrect(NX - 760, y0 - 250, 520, 150, 70),
+      pts: rrect(X0 - 420, y0 - 440, 440, 150, 70),
       fill: "#f2c9a0",
       stock: "fine",
       lift: 10,
       jmp: 0,
     });
     P({
-      pts: rrect(NX - 400, y0 - 236, 150, 122, 44),
+      pts: rrect(X0 - 150, y0 - 428, 160, 126, 44),
       fill: "#fbe3d0",
       stock: "fine",
       lift: 3,
@@ -569,19 +571,19 @@
         `<path d="M${w * 0.2} ${h * 0.14}q-${w * 0.16} ${h * 0.36} 0 ${h * 0.72}" stroke="#eab98c" stroke-width="5" fill="none"/>`,
     });
     P({
-      pts: rrect(NX - 270, y0 - 232, 260, 114, 30),
+      pts: rrect(X0 - 26, y0 - 424, 260, 118, 30),
       fill: "#fdfcf6",
       stock: "fine",
       lift: 4,
       jmp: 0,
-      pivot: [NX - 270, y0 - 175],
+      pivot: [X0 - 26, y0 - 365],
       flow: true,
       anim: (t) => ({ sx: 0.1 + 0.9 * pousse(t) }),
     });
     // la plaque, avec sa maison : elle avance au même rythme
-    group({ pivot: [NX - 400, y0 - 20], flow: true, anim: (t) => ({ x: 234 * pousse(t) }) }, () => {
+    group({ pivot: [X0, y0 - 20], flow: true, anim: (t) => ({ x: front(t) }) }, () => {
       P({
-        pts: rrect(NX - 760, y0 - 78, 520, 70, 16),
+        pts: rrect(X0 - 440, y0 - 88, 440, 76, 16),
         fill: "#a8743f",
         stock: "kraft",
         lift: 8,
@@ -589,14 +591,14 @@
         extra: dots("p-hach", 0.5),
       });
       P({
-        pts: rrect(NX - 760, y0 - 92, 520, 26, 12),
+        pts: rrect(X0 - 440, y0 - 104, 440, 28, 12),
         fill: "#74b95a",
         stock: "sugar",
         lift: 9,
         jmp: 0,
       });
       P({
-        pts: rect(NX - 420, y0 - 150, 64, 60),
+        pts: rect(X0 - 150, y0 - 162, 64, 60),
         fill: "#fbf1dc",
         stock: "fine",
         lift: 10,
@@ -604,18 +606,31 @@
       });
       P({
         pts: [
-          [NX - 432, y0 - 148],
-          [NX - 388, y0 - 190],
-          [NX - 344, y0 - 148],
+          [X0 - 162, y0 - 160],
+          [X0 - 118, y0 - 202],
+          [X0 - 74, y0 - 160],
         ],
         fill: "#d9642f",
         stock: "sugar",
         lift: 11,
         jmp: 0,
       });
-      arbre(NX - 520, y0 - 90, { s: 0.36, jmp: 0 });
+      arbre(X0 - 300, y0 - 102, { s: 0.36, jmp: 0 });
     });
-    // l'année qui passe
+    // le trait rouge : l'ongle et la plaque avancent ensemble
+    P({
+      pts: rect(X0 - 4, y0 - 450, 8, 500),
+      fill: "none",
+      stock: "none",
+      lift: 0,
+      rim: false,
+      jmp: 0,
+      flow: true,
+      anim: (t) => ({ x: front(t) }),
+      over: (w, h) =>
+        `<path d="M${w / 2} 0V${h}" stroke="#e4342b" stroke-width="6" stroke-dasharray="18 12" stroke-linecap="round"/>`,
+    });
+    // les mois qui passent
     P({ pts: rrect(NX + 250, 210, 250, 200, 16), fill: "#fdfcf6", stock: "fine", lift: 8, jmp: 0 });
     P({
       pts: rrect(NX + 250, 210, 250, 60, 16),
@@ -628,11 +643,11 @@
     });
     compteur(NX + 296, 284, 2, (t) => 12 * pousse(t), { w: 72, h: 110, lift: 10, jmp: 0 });
     // l'escargot, qui les double tous les deux
-    escargot(NX - 700, y0 + 164, {
+    escargot(NX - 760, y0 + 168, {
       s: 0.8,
       res: 2,
       show: (t) => t > tSecoue - 1.4,
-      anim: (t) => ({ sx: -1, x: (t - (tSecoue - 1.4)) * 330 }),
+      anim: (t) => ({ sx: -1, x: (t - (tSecoue - 1.4)) * 360 }),
     });
   }
   // --- tout devant, flou ---
