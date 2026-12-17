@@ -158,7 +158,7 @@
     jmp: 0,
     extra: dots("p-tiles", 0.45),
   });
-  lueur(VX - 80, FY + 130, 420, 70, "#3a3530", { a: 0.4, blend: "multiply" });
+  lueur(VX, VY + 8, 260, 34, "#3a3530", { a: 0.45, blend: "multiply" });
   // --- l'armoire en métal, tout à gauche ---
   P({
     pts: rect(-470, 230, 330, 630, 4, 3),

@@ -1,0 +1,110 @@
+[
+  {
+    "id": "a-1",
+    "scene": "a",
+    "who": "zoe",
+    "text": "Regarde ma gelée à la fraise : elle tremble dès que je touche l'assiette. Normal, c'est tout mou ! Mais le sol, lui, c'est dur. Alors, Max, pourquoi la Terre tremble ?",
+    "tag": "[petite fille de dix ans, enjouée, puis étonnée, puis curieuse, voix claire] "
+  },
+  {
+    "id": "b-1",
+    "scene": "b",
+    "who": "max",
+    "text": "Parce que le sol, sous tes pieds, est cassé en morceaux ! Imagine un œuf dur dont la coquille est fêlée : la surface de la Terre, c'est pareil."
+  },
+  {
+    "id": "b-2",
+    "scene": "b",
+    "who": "zoe",
+    "text": "La Terre est fêlée ?!",
+    "tag": "[petite fille de dix ans, très surprise, incrédule] "
+  },
+  {
+    "id": "b-3",
+    "scene": "b",
+    "who": "max",
+    "text": "Oui ! En une douzaine de grands morceaux : les plaques. Et ces plaques bougent. De quelques centimètres par an, aussi lentement que tes ongles poussent."
+  },
+  {
+    "id": "c-1",
+    "scene": "c",
+    "who": "zoe",
+    "text": "Si lentement ? Alors pourquoi ça secoue si fort ?",
+    "tag": "[petite fille de dix ans, étonnée, qui proteste] "
+  },
+  {
+    "id": "c-2",
+    "scene": "c",
+    "who": "max",
+    "text": "Parce qu'elles se coincent. Fais claquer tes doigts : d'abord tu appuies, tes doigts sont coincés, rien ne bouge… et d'un coup, ça lâche. Clac !"
+  },
+  {
+    "id": "c-3",
+    "scene": "c",
+    "who": "max",
+    "text": "Sous la terre, deux plaques se poussent pendant des dizaines d'années. La roche se tord, se tord… et un jour, elle lâche d'un coup. C'est le tremblement de terre."
+  },
+  {
+    "id": "c-4",
+    "scene": "c",
+    "who": "zoe",
+    "text": "Elles poussent si fort que ça ?",
+    "tag": "[petite fille de dix ans, impressionnée] "
+  },
+  {
+    "id": "c-5",
+    "scene": "c",
+    "who": "max",
+    "text": "Si fort que le sol se plisse comme un tapis qu'on pousse. C'est comme ça que naissent les montagnes !"
+  },
+  {
+    "id": "d-1",
+    "scene": "d",
+    "who": "zoe",
+    "text": "Et pourquoi on sent la secousse même très loin ?"
+  },
+  {
+    "id": "d-2",
+    "scene": "d",
+    "who": "max",
+    "text": "Lance un caillou dans une mare : des ronds partent dans tous les sens. Dans le sol, la secousse fait pareil. Ce sont des ondes, et elles filent à plusieurs kilomètres par seconde."
+  },
+  {
+    "id": "d-3",
+    "scene": "d",
+    "who": "max",
+    "text": "Les savants les enregistrent avec un sismographe : un stylo qui dessine les secousses. Chaque année, il en compte des centaines de milliers ! Presque toutes sont trop petites pour qu'on les sente."
+  },
+  {
+    "id": "e-1",
+    "scene": "e",
+    "who": "zoe",
+    "text": "Et on peut savoir quand ça va trembler ?"
+  },
+  {
+    "id": "e-2",
+    "scene": "e",
+    "who": "max",
+    "text": "Le jour et l'heure, non. Mais on sait où : là où deux plaques se touchent, comme au Japon ou au Chili. Là-bas, on construit des immeubles qui se balancent sans casser."
+  },
+  {
+    "id": "e-3",
+    "scene": "e",
+    "who": "max",
+    "text": "Et si ça tremble, le bon réflexe : on se glisse sous une table solide, loin des fenêtres, et on attend que ça s'arrête."
+  },
+  {
+    "id": "z-1",
+    "scene": "z",
+    "who": "zoe",
+    "text": "Donc la Terre, c'est un gros œuf fêlé qui claque des doigts ! Oh… regarde sous la table : une araignée a fait sa toile. Max, comment l'araignée tisse sa toile ?",
+    "tag": "[petite fille de dix ans, fière d'avoir compris, puis intriguée, voix claire] "
+  },
+  {
+    "id": "z-2",
+    "scene": "z",
+    "who": "max",
+    "text": "Ça, c'est pour la prochaine fois.",
+    "tag": "[adulte complice, souriant] "
+  }
+]
