@@ -218,6 +218,60 @@ const SANG = "#d9342b",
     jmp: 0.4,
     extra: dots("p-raies", 0.9),
   });
+  // le nounours, calé contre la couverture
+  group(
+    {
+      pivot: [150, 600],
+      flow: true,
+      anim: (t) => ({ r: 2 * Math.sin(t * 1.1) + 6 * wob(t, tBleu, 2.5, 4) }),
+    },
+    () => {
+      for (const d of [-1, 1])
+        P({
+          pts: oval(150 + d * 74, 470, 34, 34, 14),
+          smooth: true,
+          fill: "#a8743f",
+          stock: "kraft",
+          lift: 4,
+          jmp: 0.5,
+          over: (w, h) => `<circle cx="${w / 2}" cy="${h / 2}" r="16" fill="#d9a86c"/>`,
+        });
+      P({
+        pts: oval(150, 610, 104, 96, 20),
+        smooth: true,
+        fill: "#b9814a",
+        stock: "kraft",
+        lift: 5,
+        jmp: 0.5,
+      });
+      P({
+        pts: oval(150, 530, 92, 84, 20),
+        smooth: true,
+        fill: "#b9814a",
+        stock: "kraft",
+        lift: 6,
+        jmp: 0.5,
+        over: (w, h) =>
+          `<ellipse cx="${w / 2}" cy="${h * 0.66}" rx="34" ry="26" fill="#e9c99a"/><circle cx="${w / 2 - 30}" cy="${h * 0.42}" r="8" fill="${INK}"/><circle cx="${w / 2 + 30}" cy="${h * 0.42}" r="8" fill="${INK}"/><ellipse cx="${w / 2}" cy="${h * 0.6}" rx="10" ry="7" fill="${INK}"/><path d="M${w / 2} ${h * 0.64}v10q-12 10 -22 0M${w / 2} ${h * 0.7 + 4}q12 10 22 0" stroke="${INK}" stroke-width="4" fill="none" stroke-linecap="round"/>`,
+      });
+    },
+  );
+  // la guirlande de fanions au mur
+  for (let i = 0; i < 9; i++)
+    P({
+      pts: [
+        [-40 + i * 150, 250 + 40 * Math.sin(i * 0.7)],
+        [60 + i * 150, 250 + 40 * Math.sin((i + 0.66) * 0.7)],
+        [10 + i * 150, 340 + 40 * Math.sin(i * 0.7)],
+      ],
+      fill: ["#e4572e", "#2f6f8f", "#f2b134", "#3a9d6e", "#d9486e"][i % 5],
+      stock: "sugar",
+      lift: 4,
+      jmp: 0.5,
+      pivot: [10 + i * 150, 250 + 40 * Math.sin(i * 0.7)],
+      flow: true,
+      anim: (t) => ({ r: 4 * Math.sin(t * 1.8 + i) }),
+    });
   // --- la jambe : la cuisse posée sur le lit, le genou, le mollet qui pend (et se balance) ---
   group(
     {
@@ -226,54 +280,102 @@ const SANG = "#d9342b",
       anim: (t) => ({ r: 5 * Math.sin(t * 2.2) + 10 * wob(t, tBleu, 3, 5) }),
     },
     () => {
+      // le mollet (plus rond derrière), la chaussette, la basket
       P({
-        pts: rrect(KX - 74, KY - 20, 138, 320, 62),
+        pts: [
+          [KX - 80, KY - 10],
+          [KX + 66, KY - 10],
+          [KX + 62, KY + 120],
+          [KX + 50, KY + 262],
+          [KX - 52, KY + 262],
+          [KX - 98, KY + 110],
+        ],
+        smooth: true,
         fill: "#f2c9a0",
         stock: "sugar",
         lift: 6,
         jmp: 0,
+        over: (w, h) =>
+          `<path d="M${w * 0.2} ${h * 0.3}q-10 ${h * 0.2} 6 ${h * 0.4}" stroke="#e0b088" stroke-width="6" fill="none" stroke-linecap="round" opacity=".7"/>`,
       });
       P({
-        pts: rrect(KX - 78, KY + 236, 146, 84, 22),
+        pts: rrect(KX - 66, KY + 226, 128, 70, 18),
         fill: "#fbf6ea",
         stock: "sugar",
         lift: 7,
         jmp: 0,
+        extra: dots("p-raies", 0.5),
         over: (w, h) =>
-          `<rect y="10" width="${w}" height="12" fill="#e4572e"/><rect y="32" width="${w}" height="8" fill="#2f6f8f"/>`,
+          `<rect y="8" width="${w}" height="11" fill="#e4572e"/><rect y="26" width="${w}" height="7" fill="#2f6f8f"/>`,
+      });
+      P({
+        pts: rrect(KX - 92, KY + 330, 264, 30, 14, 3),
+        fill: "#fbf6ea",
+        stock: "fine",
+        lift: 7,
+        jmp: 0,
       });
       P({
         pts: [
-          [KX - 150, KY + 356],
-          [KX - 60, KY + 296],
-          [KX + 72, KY + 300],
-          [KX + 80, KY + 356],
+          [KX - 88, KY + 338],
+          [KX - 84, KY + 280],
+          [KX + 30, KY + 274],
+          [KX + 96, KY + 300],
+          [KX + 160, KY + 316],
+          [KX + 168, KY + 340],
         ],
         smooth: true,
         fill: "#e4572e",
         stock: "sugar",
         lift: 8,
         jmp: 0,
-        over: (w, h) => `<rect x="0" y="${h - 14}" width="${w}" height="14" fill="#fbf6ea"/>`,
+        over: (w, h) =>
+          `<path d="M${w * 0.42} ${h * 0.34}l${w * 0.14} ${h * 0.22}M${w * 0.5} ${h * 0.26}l${w * 0.14} ${h * 0.22}M${w * 0.58} ${h * 0.2}l${w * 0.12} ${h * 0.2}" stroke="#fbf6ea" stroke-width="6" stroke-linecap="round"/><path d="M${w * 0.74} ${h * 0.5}q${w * 0.14} ${h * 0.06} ${w * 0.22} ${h * 0.34}" stroke="#fbf6ea" stroke-width="7" fill="none" opacity=".8"/>`,
       });
     },
   );
-  P({ pts: rrect(300, KY - 74, 660, 164, 80), fill: "#f2c9a0", stock: "sugar", lift: 7, jmp: 0 });
+  // la cuisse (plus large près du short), le short
   P({
-    pts: rrect(180, KY - 96, 400, 200, 60),
+    pts: [
+      [300, KY - 100],
+      [640, KY - 92],
+      [KX - 30, KY - 76],
+      [KX - 10, KY + 72],
+      [640, KY + 86],
+      [300, KY + 100],
+    ],
+    smooth: true,
+    fill: "#f2c9a0",
+    stock: "sugar",
+    lift: 7,
+    jmp: 0,
+  });
+  P({
+    pts: [
+      [150, KY - 116],
+      [560, KY - 112],
+      [590, KY - 20],
+      [572, KY + 108],
+      [150, KY + 116],
+    ],
+    smooth: true,
     fill: "#2f6f8f",
     stock: "sugar",
     lift: 9,
     jmp: 0,
-    over: (w, h) => `<rect x="${w - 30}" y="0" width="12" height="${h}" fill="#5f93ad"/>`,
+    over: (w, h) =>
+      `<path d="M${w - 34} 8V${h - 8}" stroke="#8fc3d9" stroke-width="10" stroke-linecap="round"/><path d="M${w * 0.34} ${h * 0.2}q${w * 0.16} ${h * 0.1} ${w * 0.2} ${h * 0.34}" stroke="#1f4f68" stroke-width="5" fill="none" stroke-dasharray="12 9"/>`,
   });
+  // le genou
   P({
-    pts: oval(KX, KY, 108, 104, 22),
+    pts: blob(KX, KY, 108, 104, 22, 0, 0),
     smooth: true,
     fill: "#f6d2ae",
     stock: "sugar",
     lift: 8,
     jmp: 0,
+    over: (w, h) =>
+      `<ellipse cx="${w * 0.36}" cy="${h * 0.3}" rx="30" ry="20" fill="#fff" opacity=".28" transform="rotate(-24 ${w * 0.36} ${h * 0.3})"/><path d="M${w * 0.16} ${h * 0.7}q${w * 0.1} ${h * 0.12} ${w * 0.26} ${h * 0.14}" stroke="#e0b088" stroke-width="5" fill="none" stroke-linecap="round" opacity=".7"/>`,
   });
   // le bleu : rouge, puis bleu, vert, jaune
   [SANG, BLEU, VERT, JAUNE].forEach((c, k) => {

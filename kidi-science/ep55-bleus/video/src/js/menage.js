@@ -349,6 +349,57 @@
     extra: dots("p-pois", 0.7),
   });
   lueur(960, 200, 1200, 520, "#ffffff", { layer: "board", a: 0.5 });
+  P({
+    layer: "board",
+    pts: rect(-700, -900, 3320, 1060),
+    fill: "#58b0a8",
+    stock: "fine",
+    lift: 2,
+    pad: 0,
+    jmp: 0,
+    extra: dots("p-tiles", 1),
+  });
+  // la frange : on est sur le front, juste sous les cheveux
+  P({
+    pts: [
+      [-700, SK + 6],
+      [-700, 40],
+      [60, 20],
+      [330, 120],
+      [470, 300],
+      [520, SK + 6],
+    ],
+    smooth: true,
+    fill: "#5a3a26",
+    stock: "sugar",
+    lift: 9,
+    jmp: 0.3,
+  });
+  for (let i = 0; i < 7; i++) {
+    const x = 120 + i * 62;
+    P({
+      pts: strip(
+        curve(
+          [
+            [x - 60, 150 + i * 30],
+            [x, 300 + i * 12],
+            [x + 40, SK + 4],
+          ],
+          6,
+        ),
+        20,
+        7,
+      ),
+      smooth: true,
+      fill: i % 2 ? "#6d4a30" : "#4a2e1c",
+      stock: "sugar",
+      lift: 10,
+      jmp: 0.5,
+      pivot: [x - 60, 150 + i * 30],
+      flow: true,
+      anim: (t) => ({ r: 1.5 * Math.sin(t * 1.4 + i) + 8 * Math.max(0, wob(t, tChoc, 3, 4)) }),
+    });
+  }
   // le cerveau, bien à l'abri sous l'os
   P({
     pts: rect(-700, 780, 3320, 900),
@@ -489,11 +540,10 @@
     {
       pivot: [960, SK],
       flow: true,
-      show: (t) => t < tChoc + 1.3,
       anim: (t) => {
         const down = EASES.in(lin(t, tChoc - 0.4, tChoc)),
           up = EASES.out(lin(t, tChoc + 0.15, tChoc + 1.1));
-        return { y: -700 * (1 - down) - 800 * up, r: 5 * (1 - down) };
+        return { y: -700 * (1 - down) - 330 * up, r: 5 * (1 - down) };
       },
     },
     () => {

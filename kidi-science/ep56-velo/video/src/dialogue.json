@@ -1,0 +1,106 @@
+[
+  {
+    "id": "a-1",
+    "scene": "a",
+    "who": "zoe",
+    "text": "Quand je roule, mon vélo tient debout tout seul. Mais dès que je m'arrête… patatras ! Max, pourquoi un vélo tient debout quand on roule ?",
+    "tag": "[petite fille de dix ans, enjouée, puis surprise, puis curieuse, voix claire] "
+  },
+  {
+    "id": "b-1",
+    "scene": "b",
+    "who": "max",
+    "text": "À l'arrêt, ton vélo ne touche le sol qu'en deux petits points, sous les roues. C'est comme un crayon posé sur sa pointe : au moindre penchant, il tombe.",
+    "tag": "[adulte amusé, complice] "
+  },
+  {
+    "id": "b-2",
+    "scene": "b",
+    "who": "zoe",
+    "text": "Et quand je roule, il ne penche plus ?",
+    "tag": "[petite fille de dix ans, curieuse, maligne] "
+  },
+  {
+    "id": "b-3",
+    "scene": "b",
+    "who": "max",
+    "text": "Si, il penche tout le temps ! Mais il se rattrape à chaque fois."
+  },
+  {
+    "id": "c-1",
+    "scene": "c",
+    "who": "max",
+    "text": "Essaie de tenir un balai debout sur ta main. S'il penche à gauche, tu déplaces vite ta main à gauche, pour la remettre juste en dessous."
+  },
+  {
+    "id": "c-2",
+    "scene": "c",
+    "who": "max",
+    "text": "Ton vélo fait pareil. S'il penche à gauche, la roue avant tourne à gauche. Le vélo part de ce côté, et ses roues reviennent sous toi."
+  },
+  {
+    "id": "c-3",
+    "scene": "c",
+    "who": "zoe",
+    "text": "Mais je ne tourne pas le guidon exprès !",
+    "tag": "[petite fille de dix ans, étonnée, qui proteste] "
+  },
+  {
+    "id": "c-4",
+    "scene": "c",
+    "who": "max",
+    "text": "Tes mains le font sans que tu y penses. Et le vélo aide : sa roue avant est fabriquée pour tourner toute seule du côté où il penche."
+  },
+  {
+    "id": "d-1",
+    "scene": "d",
+    "who": "max",
+    "text": "La preuve ? Lance un vélo tout seul, sans personne dessus, assez vite. Il roule tout droit, se redresse tout seul… et ne tombe qu'en ralentissant."
+  },
+  {
+    "id": "d-2",
+    "scene": "d",
+    "who": "zoe",
+    "text": "Un vélo fantôme ! Et pourquoi c'est si dur quand je roule tout doucement ?",
+    "tag": "[petite fille de dix ans, ravie, puis curieuse] "
+  },
+  {
+    "id": "d-3",
+    "scene": "d",
+    "who": "max",
+    "text": "Parce qu'à petite vitesse, les roues reviennent trop lentement sous toi. Plus tu vas vite, plus le vélo se rattrape vite."
+  },
+  {
+    "id": "e-1",
+    "scene": "e",
+    "who": "max",
+    "text": "Des savants ont cherché pendant plus de cent ans. En 2011, ils ont même construit un drôle de vélo, sans rien de ce qu'on croyait indispensable. Et il tenait debout quand même !"
+  },
+  {
+    "id": "e-2",
+    "scene": "e",
+    "who": "zoe",
+    "text": "Donc mon vélo passe son temps à tomber… et à se rattraper !",
+    "tag": "[petite fille de dix ans, qui résume, fière d'avoir compris] "
+  },
+  {
+    "id": "e-3",
+    "scene": "e",
+    "who": "max",
+    "text": "Exactement. Tenir en équilibre, c'est tomber un tout petit peu, tout le temps."
+  },
+  {
+    "id": "z-1",
+    "scene": "z",
+    "who": "zoe",
+    "text": "Alors je roule vite, comme ça je ne tombe pas ! Oh… attention, le sol vibre ! Max, pourquoi la Terre tremble ?",
+    "tag": "[petite fille de dix ans, enthousiaste, puis inquiète, voix claire] "
+  },
+  {
+    "id": "z-2",
+    "scene": "z",
+    "who": "max",
+    "text": "Ça, c'est pour la prochaine fois.",
+    "tag": "[adulte complice, souriant] "
+  }
+]

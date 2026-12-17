@@ -3726,3 +3726,214 @@ function velo(x, y, o = {}) {
     });
   });
 }
+
+// --- Pièces de l'épisode 56 (le vélo) ---
+// un nounours assis, vu de face ; (x, y) = là où il est assis, s = échelle.
+// o : anim (tout le nounours), bras(t) → angle des bras (0 = le long du corps, 150 = en l'air), peur(t) → vrai : yeux écarquillés, layer, show
+function nounours(x, y, o = {}) {
+  const s = o.s ?? 1,
+    b = { layer: o.layer, jmp: 0, res: o.res },
+    brun = o.fill || "#b9814a",
+    q = (dx, dy) => [x + dx * s, y + dy * s],
+    O = (dx, dy, rx, ry, n = 16) => oval(x + dx * s, y + dy * s, rx * s, ry * s, n);
+  return group({ pivot: [x, y], anim: o.anim, show: o.show, flow: true }, () => {
+    for (const d of [-1, 1])
+      P({
+        ...b,
+        pts: O(d * 46, -14, 34, 26),
+        smooth: true,
+        fill: "#a8743f",
+        stock: "kraft",
+        lift: 3,
+      });
+    P({
+      ...b,
+      pts: O(0, -76, 70, 78, 20),
+      smooth: true,
+      fill: brun,
+      stock: "kraft",
+      lift: 5,
+      over: (w, h) =>
+        `<ellipse cx="${w / 2}" cy="${h * 0.56}" rx="${36 * s}" ry="${40 * s}" fill="#e9c99a"/>`,
+    });
+    for (const d of [-1, 1])
+      group(
+        { pivot: q(d * 56, -118), anim: (t) => ({ r: -d * (o.bras ? o.bras(t) : 10) }) },
+        () => {
+          P({
+            ...b,
+            pts: O(d * 62, -78, 22, 50),
+            smooth: true,
+            fill: "#a8743f",
+            stock: "kraft",
+            lift: 6,
+          });
+        },
+      );
+    for (const d of [-1, 1])
+      P({
+        ...b,
+        pts: O(d * 52, -216, 26, 26, 14),
+        smooth: true,
+        fill: "#a8743f",
+        stock: "kraft",
+        lift: 4,
+        over: (w, h) => `<circle cx="${w / 2}" cy="${h / 2}" r="${12 * s}" fill="#d9a86c"/>`,
+      });
+    for (let k = 0; k < 2; k++)
+      P({
+        ...b,
+        pts: O(0, -170, 66, 60, 20),
+        smooth: true,
+        fill: brun,
+        stock: "kraft",
+        lift: 7,
+        show: (t) => (o.peur && o.peur(t) ? 1 : 0) === k,
+        over: (w, h) =>
+          `<ellipse cx="${w / 2}" cy="${h * 0.66}" rx="${25 * s}" ry="${19 * s}" fill="#e9c99a"/><ellipse cx="${w / 2}" cy="${h * 0.58}" rx="${8 * s}" ry="${6 * s}" fill="${INK}"/>` +
+          (k
+            ? `<circle cx="${w / 2 - 22 * s}" cy="${h * 0.4}" r="${11 * s}" fill="#fff"/><circle cx="${w / 2 + 22 * s}" cy="${h * 0.4}" r="${11 * s}" fill="#fff"/><circle cx="${w / 2 - 22 * s}" cy="${h * 0.42}" r="${5 * s}" fill="${INK}"/><circle cx="${w / 2 + 22 * s}" cy="${h * 0.42}" r="${5 * s}" fill="${INK}"/><ellipse cx="${w / 2}" cy="${h * 0.78}" rx="${7 * s}" ry="${8 * s}" fill="#7a1f2a"/>`
+            : `<circle cx="${w / 2 - 22 * s}" cy="${h * 0.4}" r="${6 * s}" fill="${INK}"/><circle cx="${w / 2 + 22 * s}" cy="${h * 0.4}" r="${6 * s}" fill="${INK}"/><path d="M${w / 2 - 12 * s} ${h * 0.72}q${12 * s} ${10 * s} ${24 * s} 0" stroke="${INK}" stroke-width="${3.5 * s}" fill="none" stroke-linecap="round"/>`),
+      });
+  });
+}
+// le vélo vu de dos ; (x, y) = le point où la roue touche le sol, s = échelle.
+// o : anim (tout le vélo, pivot au sol : { r } pour le faire pencher), guidon(t) → angle du guidon (la roue avant dépasse du côté où il tourne),
+//     more() → ce qui est posé sur la selle (dessiné devant le guidon), layer, show
+function veloDos(x, y, o = {}) {
+  const s = o.s ?? 1,
+    b = { layer: o.layer, jmp: 0, res: o.res },
+    q = (dx, dy) => [x + dx * s, y + dy * s],
+    R = (dx, dy, w, h, r) => rrect(x + dx * s, y + dy * s, w * s, h * s, r * s),
+    gd = o.guidon || (() => 0);
+  return group({ pivot: [x, y], anim: o.anim, show: o.show, flow: true }, () => {
+    // la roue avant, plus loin : elle dépasse quand le guidon tourne
+    P({
+      ...b,
+      pts: R(-17, -236, 34, 236, 16),
+      fill: "#55504a",
+      stock: "sugar",
+      lift: 2,
+      pivot: q(0, -118),
+      flow: true,
+      anim: (t) => ({ x: gd(t) * 1.6 * s, r: gd(t) * 0.5 }),
+    });
+    // la potence et le guidon
+    P({
+      ...b,
+      pts: strip([q(0, -330), q(0, -520)], 16 * s),
+      fill: "#c3cdd2",
+      stock: "fine",
+      lift: 3,
+    });
+    group(
+      {
+        pivot: q(0, -520),
+        flow: true,
+        anim: (t) => ({ sx: Math.cos((gd(t) * Math.PI) / 180), x: gd(t) * 0.5 * s }),
+      },
+      () => {
+        P({ ...b, pts: R(-180, -534, 360, 24, 12), fill: "#c3cdd2", stock: "fine", lift: 4 });
+        for (const d of [-1, 1])
+          P({
+            ...b,
+            pts: R(d * 150 - 34, -540, 68, 36, 16),
+            fill: "#2b2622",
+            stock: "sugar",
+            lift: 5,
+          });
+      },
+    );
+    // la roue arrière, le garde-boue, le cadre, la selle
+    P({
+      ...b,
+      pts: R(-25, -250, 50, 250, 22),
+      fill: "#2b2622",
+      stock: "sugar",
+      lift: 6,
+      over: (w, h) =>
+        Array.from(
+          { length: 9 },
+          (_, i) =>
+            `<path d="M${w * 0.2} ${14 + (i * (h - 20)) / 9}l${w * 0.3} ${8 * s}l${w * 0.3} ${-8 * s}" stroke="#55504a" stroke-width="${4 * s}" fill="none"/>`,
+        ).join(""),
+    });
+    P({
+      ...b,
+      pts: strip([q(0, -246), q(0, -410)], 22 * s),
+      fill: o.fill || "#e4572e",
+      stock: "sugar",
+      lift: 7,
+    });
+    P({
+      ...b,
+      pts: oval(x, y - 300 * s, 15 * s, 15 * s, 12),
+      smooth: true,
+      fill: "#d9342b",
+      lift: 8,
+      over: (w, h) => `<circle cx="${w * 0.4}" cy="${h * 0.4}" r="${4 * s}" fill="#ffb4a8"/>`,
+    });
+    P({ ...b, pts: R(-74, -448, 148, 46, 22), fill: "#2b2622", stock: "sugar", lift: 8 });
+    if (o.more) o.more(q, b);
+  });
+}
+// le vélo vu de dessus, posé en (0, 0) et tourné vers la droite : c'est `anim` qui le place ({ x, y, r }).
+// o : guidon(t) → angle de la roue avant (négatif = vers le haut de l'image), s, fill, layer, show
+function veloHaut(o = {}) {
+  const s = o.s ?? 1,
+    b = { layer: o.layer, jmp: 0, res: o.res },
+    gd = o.guidon || (() => 0);
+  return group({ pivot: [0, 0], anim: o.anim, show: o.show, flow: true }, () => {
+    P({
+      ...b,
+      pts: rrect(-176 * s, -13 * s, 130 * s, 26 * s, 12 * s),
+      fill: "#2b2622",
+      stock: "sugar",
+      lift: 4,
+    });
+    P({
+      ...b,
+      pts: strip(
+        [
+          [-110 * s, 0],
+          [112 * s, 0],
+        ],
+        16 * s,
+      ),
+      fill: o.fill || "#e4572e",
+      stock: "sugar",
+      lift: 6,
+    });
+    group({ pivot: [112 * s, 0], flow: true, anim: (t) => ({ r: gd(t) }) }, () => {
+      P({
+        ...b,
+        pts: rrect(48 * s, -13 * s, 130 * s, 26 * s, 12 * s),
+        fill: "#2b2622",
+        stock: "sugar",
+        lift: 4,
+      });
+      P({
+        ...b,
+        pts: rrect(102 * s, -78 * s, 20 * s, 156 * s, 9 * s),
+        fill: "#c3cdd2",
+        stock: "fine",
+        lift: 7,
+      });
+      for (const d of [-1, 1])
+        P({
+          ...b,
+          pts: rrect(100 * s, (d * 62 - 18) * s, 24 * s, 36 * s, 10 * s),
+          fill: "#2b2622",
+          lift: 8,
+        });
+    });
+    P({
+      ...b,
+      pts: oval(-58 * s, 0, 36 * s, 24 * s, 14),
+      smooth: true,
+      fill: "#3d3a36",
+      stock: "sugar",
+      lift: 8,
+    });
+  });
+}
