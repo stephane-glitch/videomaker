@@ -1,0 +1,113 @@
+[
+  {
+    "id": "a-1",
+    "scene": "a",
+    "who": "zoe",
+    "text": "Regarde, Max ! Hier soir, mon genou était tout rouge. Et ce matin, il est bleu ! D'où ça vient, les bleus ?",
+    "tag": "[petite fille de dix ans, étonnée, vive, voix claire] "
+  },
+  {
+    "id": "b-1",
+    "scene": "b",
+    "who": "max",
+    "text": "De ton sang ! Sous ta peau, il y a des milliers de tuyaux minuscules : les vaisseaux. Le sang y circule sans jamais en sortir.",
+    "tag": "[adulte amusé, complice] "
+  },
+  {
+    "id": "b-2",
+    "scene": "b",
+    "who": "max",
+    "text": "Mais quand tu te cognes, quelques-uns de ces petits tuyaux craquent. Et le sang s'échappe."
+  },
+  {
+    "id": "b-3",
+    "scene": "b",
+    "who": "zoe",
+    "text": "Pourtant, je n'ai pas saigné !",
+    "tag": "[petite fille de dix ans, qui objecte, maligne] "
+  },
+  {
+    "id": "b-4",
+    "scene": "b",
+    "who": "max",
+    "text": "Parce que ta peau ne s'est pas ouverte. Le sang est resté coincé dessous. Un bleu, c'est une petite flaque de sang sous la peau."
+  },
+  {
+    "id": "c-1",
+    "scene": "c",
+    "who": "zoe",
+    "text": "Mais le sang, c'est rouge ! Pourquoi mon bleu est bleu ?",
+    "tag": "[petite fille de dix ans, perplexe, amusée] "
+  },
+  {
+    "id": "c-2",
+    "scene": "c",
+    "who": "max",
+    "text": "Au début, il est rouge. Mais coincé là, le sang perd son oxygène et devient très sombre. Et vu à travers la peau, ce sang sombre paraît bleu-violet."
+  },
+  {
+    "id": "d-1",
+    "scene": "d",
+    "who": "max",
+    "text": "Ensuite, ton corps fait le ménage. Des globules blancs arrivent et avalent le sang renversé, petit à petit."
+  },
+  {
+    "id": "d-2",
+    "scene": "d",
+    "who": "max",
+    "text": "En le digérant, ils le transforment : il devient vert, puis jaune. Voilà pourquoi un bleu change de couleur !"
+  },
+  {
+    "id": "d-3",
+    "scene": "d",
+    "who": "zoe",
+    "text": "Bleu, vert, jaune… mon genou est un caméléon !",
+    "tag": "[petite fille de dix ans, ravie, qui rit] "
+  },
+  {
+    "id": "d-4",
+    "scene": "d",
+    "who": "max",
+    "text": "Presque ! Et en deux semaines environ, tout est nettoyé : plus de bleu."
+  },
+  {
+    "id": "e-1",
+    "scene": "e",
+    "who": "zoe",
+    "text": "Et pourquoi on met du froid dessus ?",
+    "tag": "[petite fille de dix ans, curieuse] "
+  },
+  {
+    "id": "e-2",
+    "scene": "e",
+    "who": "max",
+    "text": "Le froid resserre les petits tuyaux : il s'échappe moins de sang, et le bleu sera plus petit. Mais il faut faire vite, et envelopper le glaçon dans un linge."
+  },
+  {
+    "id": "e-3",
+    "scene": "e",
+    "who": "zoe",
+    "text": "Et une bosse sur le front, c'est pareil ?",
+    "tag": "[petite fille de dix ans, curieuse, vive] "
+  },
+  {
+    "id": "e-4",
+    "scene": "e",
+    "who": "max",
+    "text": "Oui ! Là, l'os est juste sous la peau. Le sang n'a pas la place de s'étaler, alors il gonfle vers l'extérieur. Ça fait une bosse !"
+  },
+  {
+    "id": "z-1",
+    "scene": "z",
+    "who": "zoe",
+    "text": "Donc mon bleu, c'est mon corps qui se répare tout seul. Trop fort ! J'en ai un autre au coude : je suis tombée de vélo. Dis, Max, pourquoi un vélo tient debout quand on roule ?",
+    "tag": "[petite fille de dix ans, fière, puis curieuse, voix claire] "
+  },
+  {
+    "id": "z-2",
+    "scene": "z",
+    "who": "max",
+    "text": "Ça, c'est pour la prochaine fois.",
+    "tag": "[adulte complice, souriant] "
+  }
+]
