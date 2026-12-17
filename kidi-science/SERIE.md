@@ -310,7 +310,7 @@ Ce qui a été amélioré :
 
 - **Le papier a une épaisseur.** Le bord de chaque papier tourné vers la lampe s'éclaire, le bord opposé s'assombrit, et un
   dégradé léger donne du volume. Le moteur sait aussi poser des lueurs (lampe du four, chaleur, radio, veilleuse).
-- **Des décors plus riches** : huit à neuf décors par épisode, avec des murs à motifs (carrelage, rayures, planches, damier),
+- **Des décors plus riches** : neuf décors dans le 53, huit dans le 54, cinq dans le 55, avec des murs à motifs (carrelage, rayures, planches, damier),
   des accessoires (étagère, ustensiles, fenêtre, tableau noir, rideaux) et un premier plan flou.
 - **Un vrai personnage articulé**, le « savant » (Percy Spencer et son collègue) : bras, tête penchée, sourcils, yeux, bouche,
   et des accessoires posés sur sa blouse (la poche, le chocolat qui fond).
@@ -331,6 +331,10 @@ Ce qui reste perfectible :
 - Dans le 55, la jambe de Zoé est faite de formes très simples (rectangles arrondis) et le décor de la bosse est assez nu.
 - Les fichiers vidéo restent lourds (plus de 100 Mo) et ne sont pas dans le dépôt.
 - Les voix n'ont toujours pas été écoutées par l'utilisateur avant production.
+
+Épisode en cours : aucun. La production s'est arrêtée après le 55 : le sujet suivant (le vélo) repose sur une physique
+délicate (le guidon qui tourne tout seul du côté où le vélo penche, plus que l'effet de toupie des roues), à vérifier à tête
+reposée, et les décors du 55 étaient déjà moins fournis que ceux du 53.
 
 Cette production n'a rien publié sur YouTube. Les fiches sont prêtes dans `chaine/publication/ep53` à `ep55`.
 
