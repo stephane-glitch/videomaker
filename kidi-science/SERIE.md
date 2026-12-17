@@ -292,3 +292,44 @@ dans cet ordre. Consigne en plus : viser 2 min 30 à 4 min quand le sujet le per
 Autres idées, pas encore programmées : d'où viennent les bleus ? pourquoi la Terre tremble ? y a-t-il de la vie sur
 Mars ? pourquoi un vélo tient debout ? pourquoi les oiseaux migrent ? comment l'araignée tisse sa toile ? pourquoi le
 fer rouille ? pourquoi les bulles de savon sont rondes ?
+
+## Bilan du jeudi 17/12/2026 (production automatique)
+
+Épisodes terminés et envoyés (papier découpé, 1080p, 30 images/s) :
+
+| Épisode | Titre                                | Durée      |
+| ------- | ------------------------------------ | ---------- |
+| 53      | Comment marche un micro-ondes ?      | 2 min 38 s |
+| 54      | Pourquoi les dents de lait tombent ? | 2 min 18 s |
+
+Deux épisodes seulement, au lieu des vingt-deux de la semaine précédente : l'effort est allé à l'image et à la mise en scène.
+
+Ce qui a été amélioré :
+
+- **Le papier a une épaisseur.** Le bord de chaque papier tourné vers la lampe s'éclaire, le bord opposé s'assombrit, et un
+  dégradé léger donne du volume. Le moteur sait aussi poser des lueurs (lampe du four, chaleur, radio, veilleuse).
+- **Des décors plus riches** : huit à neuf décors par épisode, avec des murs à motifs (carrelage, rayures, planches, damier),
+  des accessoires (étagère, ustensiles, fenêtre, tableau noir, rideaux) et un premier plan flou.
+- **Un vrai personnage articulé**, le « savant » (Percy Spencer et son collègue) : bras, tête penchée, sourcils, yeux, bouche,
+  et des accessoires posés sur sa blouse (la poche, le chocolat qui fond).
+- **L'écriture** : une expérience à refaire (la tablette de chocolat qui fond par taches tous les 6 cm), une anecdote vraie
+  (Percy Spencer, 1945), et dans le 54 la racine grignotée, la dent de six ans et les trente mille dents du requin.
+- **Nouvelles pièces** : onde et paquet d'onde, pizza (de face et de dessus), vapeur, panneau interdit, lueur, dent de lait
+  (avec ou sans racine), requin, savant. Huit motifs neutres dans le gabarit.
+- **Contrôle** : `vues.cjs mur` fait de grandes vignettes pour juger les images clés avant d'animer.
+
+Ce qui reste perfectible :
+
+- Les repères de voix se trompent quand un fragment est contenu dans un autre mot (« Et » trouve « assiette »). Quatre repères
+  étaient faux dans le 53 et ont été corrigés ; la règle est notée dans `papier/README.md`. Un contrôle automatique serait mieux.
+- Le collègue de Percy Spencer penche très fort vers l'œuf (27°) : drôle, mais peu naturel.
+- Dans le 54, la mâchoire vue de dessus reste un schéma assez nu (fond uni).
+- Les nombres dits par Max (« vingt », « trente-deux ») sont bien prononcés ; le contrôle automatique les signale seulement
+  parce que la transcription les écrit en chiffres.
+- Les fichiers vidéo restent lourds (128 et 185 Mo) et ne sont pas dans le dépôt.
+- Les voix n'ont toujours pas été écoutées par l'utilisateur avant production.
+
+Cette production n'a rien publié sur YouTube. Les fiches sont prêtes dans `chaine/publication/ep53` et `ep54`.
+
+Sujets prévus pour le jeudi suivant, dans cet ordre : « D'où viennent les bleus ? » (annoncé à la fin du 54), « Pourquoi un vélo
+tient debout ? », « Pourquoi la Terre tremble ? », « Comment l'araignée tisse sa toile ? », « Pourquoi le fer rouille ? ».
