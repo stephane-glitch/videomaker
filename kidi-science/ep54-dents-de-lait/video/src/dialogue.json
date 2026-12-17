@@ -1,0 +1,132 @@
+[
+  {
+    "id": "a-1",
+    "scene": "a",
+    "who": "zoe",
+    "text": "Elle bouge… elle bouge encore… Oh ! Elle est tombée ! Max, pourquoi elles tombent, les dents de lait ?",
+    "tag": "[petite fille de dix ans, concentrée, puis surprise et ravie, voix claire] "
+  },
+  {
+    "id": "b-1",
+    "scene": "b",
+    "who": "max",
+    "text": "Parce que tu grandis ! À trois ans, tu avais vingt petites dents, juste à la taille de ta petite bouche. On les appelle dents de lait, parce qu'elles sont blanches comme du lait.",
+    "tag": "[adulte amusé, complice] "
+  },
+  {
+    "id": "b-2",
+    "scene": "b",
+    "who": "max",
+    "text": "Mais une dent, une fois sortie, ne grandit plus. Ta mâchoire, si !"
+  },
+  {
+    "id": "b-3",
+    "scene": "b",
+    "who": "zoe",
+    "text": "Donc mes dents sont devenues trop petites pour ma bouche ?",
+    "tag": "[petite fille de dix ans, qui réfléchit, maligne] "
+  },
+  {
+    "id": "b-4",
+    "scene": "b",
+    "who": "max",
+    "text": "Voilà. Il t'en faut des plus grandes, et plus nombreuses : trente-deux, au lieu de vingt."
+  },
+  {
+    "id": "c-1",
+    "scene": "c",
+    "who": "max",
+    "text": "Et tu sais quoi ? Elles sont déjà là ! Cachées dans ta mâchoire, juste sous tes dents de lait. Elles se fabriquent depuis que tu es bébé."
+  },
+  {
+    "id": "c-2",
+    "scene": "c",
+    "who": "zoe",
+    "text": "J'ai deux rangées de dents ? Comme un requin ?",
+    "tag": "[petite fille de dix ans, stupéfaite, amusée] "
+  },
+  {
+    "id": "c-3",
+    "scene": "c",
+    "who": "max",
+    "text": "Presque ! Sur une radio de la bouche, on les voit très bien."
+  },
+  {
+    "id": "d-1",
+    "scene": "d",
+    "who": "max",
+    "text": "Quand la grande dent est prête, elle pousse. Alors de minuscules cellules viennent grignoter la racine de la dent de lait."
+  },
+  {
+    "id": "d-2",
+    "scene": "d",
+    "who": "max",
+    "text": "Sans racine, plus rien ne la tient : elle bouge, elle bouge… et elle tombe !"
+  },
+  {
+    "id": "d-3",
+    "scene": "d",
+    "who": "zoe",
+    "text": "C'est pour ça que ma dent n'a pas de racine !",
+    "tag": "[petite fille de dix ans, qui comprend tout à coup, ravie] "
+  },
+  {
+    "id": "d-4",
+    "scene": "d",
+    "who": "max",
+    "text": "Exactement. Et dans le trou, la nouvelle dent pointe déjà. De six ans à douze ans environ, tes vingt dents de lait tomberont, une par une."
+  },
+  {
+    "id": "d-5",
+    "scene": "d",
+    "who": "zoe",
+    "text": "Mais tout au fond, j'ai une grosse dent qui a poussé sans qu'aucune ne tombe !",
+    "tag": "[petite fille de dix ans, intriguée, vive] "
+  },
+  {
+    "id": "d-6",
+    "scene": "d",
+    "who": "max",
+    "text": "C'est ta dent de six ans : une dent d'adulte, arrivée derrière les autres, là où ta mâchoire a grandi."
+  },
+  {
+    "id": "e-1",
+    "scene": "e",
+    "who": "zoe",
+    "text": "Et si je perds une grande dent, il en repousse une autre ?",
+    "tag": "[petite fille de dix ans, curieuse, pleine d'espoir] "
+  },
+  {
+    "id": "e-2",
+    "scene": "e",
+    "who": "max",
+    "text": "Ah non ! Le requin, lui, change de dents toute sa vie. Certains en usent trente mille ! Nous, on n'a que deux jeux de dents. Et le deuxième doit durer… toute la vie."
+  },
+  {
+    "id": "e-3",
+    "scene": "e",
+    "who": "zoe",
+    "text": "Alors je les brosse. Deux fois par jour !",
+    "tag": "[petite fille de dix ans, décidée, enjouée] "
+  },
+  {
+    "id": "e-4",
+    "scene": "e",
+    "who": "max",
+    "text": "Bien vu ! Leur émail est la matière la plus dure de ton corps. Mais les microbes, nourris au sucre, arrivent quand même à le percer."
+  },
+  {
+    "id": "z-1",
+    "scene": "z",
+    "who": "zoe",
+    "text": "Bon, je glisse ma dent sous l'oreiller, pour la petite souris. Aïe ! Je me suis cogné le genou contre le lit ! Max, d'où ça vient, les bleus ?",
+    "tag": "[petite fille de dix ans, contente, puis qui se fait mal, puis curieuse, voix claire] "
+  },
+  {
+    "id": "z-2",
+    "scene": "z",
+    "who": "max",
+    "text": "Ça, c'est pour la prochaine fois.",
+    "tag": "[adulte complice, souriant] "
+  }
+]
