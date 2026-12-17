@@ -54,5 +54,5 @@
     "e-4": 0.3
   },
   "gap": 0.22,
-  "js": ["@paper", "@pieces", "film", "@run"]
+  "js": ["@paper", "@pieces", "bain", "machoire", "coupe", "mer", "film", "@run"]
 }

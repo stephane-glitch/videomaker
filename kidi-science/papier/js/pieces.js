@@ -3212,7 +3212,7 @@ function interdit(x, y, r, o = {}) {
   });
 }
 // une dent de lait avec sa frimousse ; (x, y) = le bas des racines, s = échelle.
-// o : anim (toute la dent, pivot en bas), yeux(t) → 0 ouverts | 1 fermés | 2 écarquillés, layer, tin…
+// o : anim (toute la dent, pivot en bas), yeux(t) → 0 ouverts | 1 fermés | 2 écarquillés, racine: false (dent tombée, sans racine), layer, tin…
 function dentLait(x, y, o = {}) {
   const s = o.s ?? 1,
     q = (dx, dy) => [x + dx * s, y + dy * s],
@@ -3222,29 +3222,45 @@ function dentLait(x, y, o = {}) {
     P({
       ...b,
       snd: o.snd ?? "pop",
-      pts: [
-        q(-52, -150),
-        q(-30, -178),
-        q(0, -166),
-        q(30, -178),
-        q(52, -150),
-        q(58, -100),
-        q(46, -40),
-        q(36, 0),
-        q(22, -4),
-        q(10, -52),
-        q(-10, -52),
-        q(-22, -4),
-        q(-36, 0),
-        q(-46, -40),
-        q(-58, -100),
-      ],
+      pts:
+        o.racine === false
+          ? [
+              q(-52, -150),
+              q(-30, -178),
+              q(0, -166),
+              q(30, -178),
+              q(52, -150),
+              q(58, -100),
+              q(50, -44),
+              q(28, -14),
+              q(0, -26),
+              q(-28, -14),
+              q(-50, -44),
+              q(-58, -100),
+            ]
+          : [
+              q(-52, -150),
+              q(-30, -178),
+              q(0, -166),
+              q(30, -178),
+              q(52, -150),
+              q(58, -100),
+              q(46, -40),
+              q(36, 0),
+              q(22, -4),
+              q(10, -52),
+              q(-10, -52),
+              q(-22, -4),
+              q(-36, 0),
+              q(-46, -40),
+              q(-58, -100),
+            ],
       smooth: true,
       fill: "#fdfbf3",
       stock: "fine",
       lift: 7,
       over: (w, h) =>
-        `<ellipse cx="${w * 0.3}" cy="${h * 0.2}" rx="${w * 0.1}" ry="${h * 0.07}" fill="#fff" opacity=".9"/><ellipse cx="${w * 0.22}" cy="${h * 0.5}" rx="${w * 0.1}" ry="${h * 0.045}" fill="#f6a5a0" opacity=".7"/><ellipse cx="${w * 0.78}" cy="${h * 0.5}" rx="${w * 0.1}" ry="${h * 0.045}" fill="#f6a5a0" opacity=".7"/><path d="M${w * 0.4} ${h * 0.52}Q${w * 0.5} ${h * 0.62} ${w * 0.6} ${h * 0.52}" fill="none" stroke="${INK}" stroke-width="${5 * s}" stroke-linecap="round"/>`,
+        `<ellipse cx="${w * 0.3}" cy="${36 * s}" rx="${w * 0.1}" ry="${12 * s}" fill="#fff" opacity=".9"/><ellipse cx="${w * 0.22}" cy="${89 * s}" rx="${w * 0.1}" ry="${8 * s}" fill="#f6a5a0" opacity=".7"/><ellipse cx="${w * 0.78}" cy="${89 * s}" rx="${w * 0.1}" ry="${8 * s}" fill="#f6a5a0" opacity=".7"/><path d="M${w * 0.4} ${93 * s}Q${w * 0.5} ${110 * s} ${w * 0.6} ${93 * s}" fill="none" stroke="${INK}" stroke-width="${5 * s}" stroke-linecap="round"/>`,
     });
     for (const d of [-1, 1]) {
       P({
@@ -3507,6 +3523,116 @@ function savant(x, y, o = {}) {
           `<rect x="0" y="0" width="${w}" height="${h}" fill="none" stroke="${INK}" stroke-width="${4 * s}" rx="${6 * s}"/><path d="M${w / 3} 0V${h}M${(2 * w) / 3} 0V${h}" stroke="${INK}" stroke-width="${3 * s}"/>`,
       });
       if (o.tete) o.tete(q, base);
+    });
+  });
+}
+
+// --- Pièces de l'épisode 54 (les dents de lait) ---
+// un requin vu de profil, tourné vers la gauche, gueule ouverte ; (x, y) = le coin de la gueule, s = échelle.
+// o : anim (tout le requin), queue(t) → angle de la queue, layer. Les dents sont posées à part (elles tombent et repoussent).
+function requin(x, y, o = {}) {
+  const s = o.s ?? 1,
+    b = { layer: o.layer, jmp: 0, res: o.res },
+    q = (dx, dy) => [x + dx * s, y + dy * s],
+    gris = o.fill || "#6f8fa8";
+  return group({ pivot: [x, y], anim: o.anim, show: o.show, flow: true }, () => {
+    // la queue
+    P({
+      ...b,
+      pts: [q(900, -20), q(1090, -210), q(1040, -10), q(1100, 150), q(900, 30)],
+      smooth: true,
+      fill: gris,
+      stock: "sugar",
+      lift: 4,
+      pivot: q(900, 0),
+      flow: true,
+      anim: (t) => ({ r: o.queue ? o.queue(t) : 9 * Math.sin(t * 3.2) }),
+    });
+    // l'aileron et la nageoire
+    P({
+      ...b,
+      pts: [q(380, -150), q(520, -360), q(600, -150)],
+      smooth: true,
+      fill: "#5b7890",
+      stock: "sugar",
+      lift: 4,
+    });
+    P({
+      ...b,
+      pts: [q(360, 90), q(470, 260), q(560, 80)],
+      smooth: true,
+      fill: "#5b7890",
+      stock: "sugar",
+      lift: 4,
+      pivot: q(450, 90),
+      flow: true,
+      anim: (t) => ({ r: 6 * Math.sin(t * 2.4) }),
+    });
+    // le corps (mâchoire du bas à part : elle s'ouvre)
+    P({
+      ...b,
+      pts: [q(-150, -20), q(60, 4), q(310, 50), q(140, 150), q(-70, 120)],
+      smooth: true,
+      fill: "#7a1f2a",
+      lift: 0,
+      rim: false,
+    });
+    P({
+      ...b,
+      pts: [q(-40, 30), q(120, 60), q(330, 70), q(300, 150), q(60, 150), q(-80, 96)],
+      smooth: true,
+      fill: "#e9eef2",
+      stock: "fine",
+      lift: 5,
+      pivot: q(300, 70),
+      flow: true,
+      anim: (t) => ({ r: o.machoire ? o.machoire(t) : 3 * Math.sin(t * 2) }),
+    });
+    P({
+      ...b,
+      pts: [
+        q(-190, -40),
+        q(-60, -150),
+        q(250, -200),
+        q(640, -150),
+        q(930, -10),
+        q(640, 120),
+        q(330, 150),
+        q(300, 40),
+        q(40, -4),
+      ],
+      smooth: true,
+      fill: gris,
+      stock: "sugar",
+      lift: 7,
+      over: (w, h) =>
+        `<path d="M${w * 0.56} ${h * 0.46}v${h * 0.22}M${w * 0.6} ${h * 0.45}v${h * 0.22}M${w * 0.64} ${h * 0.44}v${h * 0.22}" stroke="#4a657a" stroke-width="${6 * s}" stroke-linecap="round"/>`,
+    });
+    P({
+      ...b,
+      pts: [q(330, 150), q(640, 120), q(880, 20), q(620, 60), q(320, 70)],
+      smooth: true,
+      fill: "#e9eef2",
+      stock: "fine",
+      lift: 0,
+      rim: false,
+    });
+    // l'œil
+    P({
+      ...b,
+      pts: oval(x + 60 * s, y - 96 * s, 22 * s, 22 * s, 14),
+      smooth: true,
+      fill: "#fbf8f0",
+      lift: 1,
+      rim: false,
+    });
+    P({
+      ...b,
+      pts: oval(x + 54 * s, y - 94 * s, 11 * s, 11 * s, 12),
+      smooth: true,
+      fill: INK,
+      lift: 0,
+      rim: false,
     });
   });
 }

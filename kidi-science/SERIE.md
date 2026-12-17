@@ -279,14 +279,15 @@ Les dix-huit sujets validés le 27/11/2026 étant tous produits (épisodes 31 à
 sujets choisis par elle (« scientifiques et intéressants », comme le prévoit la section « Production automatique »),
 dans cet ordre. Consigne en plus : viser 2 min 30 à 4 min quand le sujet le permet, avec plus de mise en scène.
 
-| Série        | Question de Zoé                             | Épisode          |
-| ------------ | ------------------------------------------- | ---------------- |
-| Le corps     | Pourquoi on pleure en épluchant un oignon ? | ✅ 49 (2 min 33) |
-| La Terre     | Comment se forme la neige ?                 | ✅ 50 (2 min 42) |
-| L'espace     | Comment décolle une fusée ?                 | ✅ 51 (2 min 48) |
-| La vie       | Pourquoi le caméléon change de couleur ?    | ✅ 52 (2 min 26) |
-| Les machines | Comment marche un micro-ondes ?             | ✅ 53 (2 min 38) |
-| Le corps     | Pourquoi les dents de lait tombent ?        | à faire          |
+| Série        | Question de Zoé                             | Épisode                          |
+| ------------ | ------------------------------------------- | -------------------------------- |
+| Le corps     | Pourquoi on pleure en épluchant un oignon ? | ✅ 49 (2 min 33)                 |
+| La Terre     | Comment se forme la neige ?                 | ✅ 50 (2 min 42)                 |
+| L'espace     | Comment décolle une fusée ?                 | ✅ 51 (2 min 48)                 |
+| La vie       | Pourquoi le caméléon change de couleur ?    | ✅ 52 (2 min 26)                 |
+| Les machines | Comment marche un micro-ondes ?             | ✅ 53 (2 min 38)                 |
+| Le corps     | Pourquoi les dents de lait tombent ?        | ✅ 54 (2 min 17)                 |
+| Le corps     | D'où viennent les bleus ?                   | à faire (annoncé à la fin du 54) |
 
 Autres idées, pas encore programmées : d'où viennent les bleus ? pourquoi la Terre tremble ? y a-t-il de la vie sur
 Mars ? pourquoi un vélo tient debout ? pourquoi les oiseaux migrent ? comment l'araignée tisse sa toile ? pourquoi le
