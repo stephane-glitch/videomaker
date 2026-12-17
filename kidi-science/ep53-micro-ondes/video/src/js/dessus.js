@@ -41,7 +41,7 @@
   const CX = 960,
     CY = 540,
     PAS = 190, // 6 cm dans le four
-    tArrive = tPose + 0.25; // la tablette tombe dans le four
+    tArrive = tPose - 0.4; // la tablette tombe dans le four
   // la rotation du plateau : il tourne, s'arrête (on regarde les coins chauds), repart
   const ANG = [];
   {
@@ -204,7 +204,7 @@
       flow: true,
       show: (t) => t > tArrive - 0.05,
       anim: (t) => {
-        const u = EASES.in(lin(t, tArrive, tArrive + 0.33));
+        const u = EASES.in(lin(t, tArrive - 0.25, tArrive + 0.33));
         return {
           y: -900 * (1 - u),
           r: -8 * (1 - u),
@@ -494,7 +494,7 @@
     () => {
       for (let y = 90; y < 990; y += PER)
         P({
-          pts: rrect(GX - 13, y, 26, PER - TROU, 8, 2),
+          pts: rrect(GX - 18, y, 36, PER - TROU, 9, 2),
           fill: "#8f9ba3",
           stock: "sugar",
           lift: 6,
@@ -541,9 +541,9 @@
       t0 = tLumiere - 0.3 + k * 0.13;
     paquet({
       len: 300,
-      amp: 7,
-      lambda: 22,
-      w: 6,
+      amp: 9,
+      lambda: 24,
+      w: 8,
       fill: "#ffe14d",
       lift: 2,
       show: (t) => t > t0,

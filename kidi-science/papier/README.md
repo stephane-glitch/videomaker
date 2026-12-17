@@ -12,6 +12,21 @@ Il vient de l'essai `ep31-hoquet/essai`, corrigé le 10/12/2026 : **l'image ne t
 - Les sauts du décor (`jumpAt`) ont une anticipation et un rebond, et la secousse de caméra est courte et douce.
 - Correction d'un défaut : deux petits points noirs étaient incrustés dans chaque image de papier.
 
+## Améliorations du 17/12/2026 (épisode 53)
+
+- **Épaisseur du papier** : le bord de chaque papier tourné vers la lampe s'éclaire, le bord opposé s'assombrit
+  (`rim: false` pour l'éviter). Un dégradé très léger donne du volume (`shade: 0` pour un aplat).
+- **Lumière** : `lueur(x, y, rx, ry, couleur, { a, blend })` pose une tache de lumière douce (lampe, chaleur, halo).
+  `P({ blend: "screen" | "multiply" })`, `stock: "none"` (sans grain), `defs` (dégradés propres à un papier).
+- **Motifs neutres** dans le gabarit : `p-tiles` (carrelage), `p-raies`, `p-planches`, `p-damier`, `p-mesh`, `p-hach`,
+  `p-briques`, `p-pois`. Ils se posent sur n'importe quelle couleur : `extra: dots("p-tiles", 1)`.
+- **Nouvelles pièces** : `ondePts`, `paquet` (paquet d'onde), `pingpong`, `pizzaDessus`, `pizzaFace`, `vapeur`,
+  `interdit`, `dentLait`, `savant` (personnage en blouse : bras, tête, sourcils, yeux, bouche, accessoires).
+- **Contrôle** : `vues.cjs mur 1.5,8,14` fait de grandes vignettes (960 × 540) pour critiquer les images clés.
+- **Piège des repères de voix** : `cue("réplique", "mot")` prend le premier mot qui _contient_ le fragment
+  (« Et » trouve « assiette », « En » trouve « commencé », « Un » trouve « un »). Choisir un fragment sans
+  ambiguïté ou donner le rang : `cue("e-1", "Un", 1)`.
+
 ## Fichiers
 
 | Fichier                                  | Rôle                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |

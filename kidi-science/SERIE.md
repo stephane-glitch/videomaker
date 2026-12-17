@@ -285,7 +285,7 @@ dans cet ordre. Consigne en plus : viser 2 min 30 à 4 min quand le sujet le per
 | La Terre     | Comment se forme la neige ?                 | ✅ 50 (2 min 42) |
 | L'espace     | Comment décolle une fusée ?                 | ✅ 51 (2 min 48) |
 | La vie       | Pourquoi le caméléon change de couleur ?    | ✅ 52 (2 min 26) |
-| Les machines | Comment marche un micro-ondes ?             | 53 (en cours)    |
+| Les machines | Comment marche un micro-ondes ?             | ✅ 53 (2 min 38) |
 | Le corps     | Pourquoi les dents de lait tombent ?        | à faire          |
 
 Autres idées, pas encore programmées : d'où viennent les bleus ? pourquoi la Terre tremble ? y a-t-il de la vie sur

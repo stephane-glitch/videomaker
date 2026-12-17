@@ -6,6 +6,12 @@
     "volume": 0.13
   },
   {
+    "file": "microhum",
+    "at": 0,
+    "volume": 0.3,
+    "dur": 0.95
+  },
+  {
     "file": "whoosh",
     "at": ["@g", "start"],
     "offset": -0.25,
@@ -47,5 +53,11 @@
     "at": ["@z", "start"],
     "offset": -0.25,
     "volume": 0.3
+  },
+  {
+    "file": "microhum",
+    "at": ["@z", "start"],
+    "volume": 0.28,
+    "dur": 1.12
   }
 ]

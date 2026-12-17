@@ -34,7 +34,7 @@
     tOeuf = cue("e-3", "œuf"),
     tEntier = cue("e-3", "entier"),
     E4 = cue("e-4"),
-    tJamais2 = cue("e-4", "jamais"),
+    tJamais2 = cue("e-4", "jamais", 1),
     tMetal2 = cue("e-4", "métal"),
     tEtinc = cue("e-4", "étincelles"),
     Z0 = T("z");

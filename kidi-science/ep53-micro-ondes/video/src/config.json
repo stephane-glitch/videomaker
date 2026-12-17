@@ -54,5 +54,5 @@
     "d-2c": 0.3
   },
   "gap": 0.22,
-  "js": ["@paper", "@pieces", "cuisine", "coupe", "eau", "dessus", "film", "@run"]
+  "js": ["@paper", "@pieces", "cuisine", "coupe", "eau", "dessus", "labo", "film", "@run"]
 }

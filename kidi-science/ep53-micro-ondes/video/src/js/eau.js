@@ -30,7 +30,7 @@
     tGigot = cue("c-3", "gigotant"),
     tBousc = cue("c-3", "bousculent"),
     tFrottent = cue("c-3", "frottent"),
-    tFrotte = cue("c-3", "frotte,"),
+    tFrotte = cue("c-3", "frotte", 1),
     tChauffe = cue("c-3", "chauffe"),
     M0 = cue("c-3", "Comme") - 0.15,
     M1 = cue("c-4") - 0.12,

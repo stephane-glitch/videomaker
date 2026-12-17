@@ -3278,3 +3278,235 @@ function dentLait(x, y, o = {}) {
     }
   });
 }
+
+// un savant en blouse blanche, vu de face, articulé ; (x, y) = entre ses pieds, s = échelle (≈ 650 px de haut pour s = 1).
+// o : hair, tie, skin, pants, lunettes (vrai/faux), moustache (vrai/faux), anim (tout le corps, pivot aux pieds), show, layer,
+//     pose(t) → { aL, aR (bras : 0 = le long du corps, 90 = à l'horizontale), head (tête penchée, en degrés), brows (0..1 : sourcils levés),
+//     eyes: 0 ouverts | 1 fermés | 2 écarquillés, mouth: 0 sourire | 1 « o » | 2 grimace, look: [dx, dy] },
+//     more(q, base) → papiers en plus sur la blouse (poche, tache…) : q(dx, dy) donne un point du corps
+function savant(x, y, o = {}) {
+  const s = o.s ?? 1,
+    pose = o.pose || (() => null),
+    memo = { t: null, p: {} };
+  const ps = (t) => {
+    if (memo.t !== t) {
+      memo.t = t;
+      memo.p = pose(t) || {};
+    }
+    return memo.p;
+  };
+  const base = { layer: o.layer, jmp: o.jmp ?? 0, res: o.res },
+    skin = o.skin || "#f2c9a0",
+    hair = o.hair || "#5a3a26",
+    q = (dx, dy) => [x + dx * s, y + dy * s],
+    R = (dx, dy, w, h, r) => rrect(x + dx * s, y + dy * s, w * s, h * s, r * s),
+    O = (dx, dy, rx, ry, n = 16) => oval(x + dx * s, y + dy * s, rx * s, ry * s, n);
+  return group({ pivot: [x, y], anim: o.anim, show: o.show, flow: true }, () => {
+    for (const d of [-1, 1]) {
+      P({
+        ...base,
+        pts: R(d * 40 - 30, -236, 60, 226, 22),
+        fill: o.pants || "#3d4a5c",
+        stock: "sugar",
+        lift: 3,
+      });
+      P({ ...base, pts: O(d * 46, -8, 46, 18), smooth: true, fill: "#2b2622", lift: 4 });
+    }
+    // la blouse
+    P({
+      ...base,
+      pts: [q(-104, -486), q(104, -486), q(124, -420), q(132, -170), q(-132, -170), q(-124, -420)],
+      smooth: false,
+      fill: "#f7f3e8",
+      stock: "fine",
+      lift: 6,
+      over: (w, h) =>
+        `<path d="M${w / 2} ${h * 0.2}V${h}" stroke="#cfc8b4" stroke-width="${4 * s}"/><path d="M${w / 2 - 44 * s} 0L${w / 2} ${h * 0.24}L${w / 2 + 44 * s} 0" fill="#e9e3d2" stroke="#cfc8b4" stroke-width="${4 * s}"/>` +
+        [0.42, 0.6, 0.78]
+          .map((k) => `<circle cx="${w / 2 + 14 * s}" cy="${h * k}" r="${6 * s}" fill="#b9b19a"/>`)
+          .join(""),
+    });
+    P({
+      ...base,
+      pts: [q(-15, -486), q(15, -486), q(20, -430), q(0, -402), q(-20, -430)],
+      fill: o.tie || "#d9342b",
+      stock: "sugar",
+      lift: 2,
+    });
+    if (o.more) o.more(q, base);
+    // les bras
+    for (const d of [-1, 1])
+      group(
+        {
+          pivot: q(d * 106, -462),
+          anim: (t) => ({ r: -d * ((d < 0 ? ps(t).aL : ps(t).aR) ?? 6) }),
+        },
+        () => {
+          P({
+            ...base,
+            pts: O(d * 110, -224, 28, 30),
+            smooth: true,
+            fill: skin,
+            stock: "sugar",
+            lift: 5,
+          });
+          P({
+            ...base,
+            pts: R(d * 110 - 30, -486, 60, 250, 28),
+            fill: "#f7f3e8",
+            stock: "fine",
+            lift: 8,
+          });
+        },
+      );
+    // la tête
+    P({ ...base, pts: R(-22, -520, 44, 50, 12), fill: o.skin2 || "#e0a878", lift: 1 });
+    group({ pivot: q(0, -500), anim: (t) => ({ r: ps(t).head || 0 }) }, () => {
+      for (const d of [-1, 1])
+        P({
+          ...base,
+          pts: O(d * 84, -580, 16, 22, 10),
+          smooth: true,
+          fill: o.skin2 || "#e0a878",
+          lift: 2,
+        });
+      P({
+        ...base,
+        pts: O(0, -584, 86, 92, 26),
+        smooth: true,
+        fill: skin,
+        stock: "sugar",
+        lift: 6,
+        over: (w, h) =>
+          `<ellipse cx="${w * 0.24}" cy="${h * 0.62}" rx="${13 * s}" ry="${9 * s}" fill="#f29a8a" opacity=".55"/><ellipse cx="${w * 0.76}" cy="${h * 0.62}" rx="${13 * s}" ry="${9 * s}" fill="#f29a8a" opacity=".55"/><ellipse cx="${w / 2}" cy="${h * 0.56}" rx="${9 * s}" ry="${7 * s}" fill="#e0a878"/>`,
+      });
+      // les cheveux, avec la raie sur le côté
+      P({
+        ...base,
+        pts: [
+          q(-90, -592),
+          q(-86, -650),
+          q(-44, -688),
+          q(20, -692),
+          q(72, -664),
+          q(92, -600),
+          q(72, -628),
+          q(-10, -650),
+          q(-56, -632),
+          q(-76, -590),
+        ],
+        smooth: true,
+        fill: hair,
+        stock: "sugar",
+        lift: 4,
+      });
+      const look = (t) => ({ x: (ps(t).look?.[0] ?? 0) * s, y: (ps(t).look?.[1] ?? 0) * s });
+      for (const d of [-1, 1]) {
+        P({
+          ...base,
+          pts: O(d * 32, -590, 9, 11, 10),
+          smooth: true,
+          fill: INK,
+          lift: 0,
+          rim: false,
+          show: (t) => (ps(t).eyes ?? 0) === 0,
+          anim: look,
+        });
+        P({
+          ...base,
+          pts: R(d * 32 - 13, -592, 26, 7, 3),
+          fill: INK,
+          lift: 0,
+          rim: false,
+          show: (t) => ps(t).eyes === 1,
+        });
+        P({
+          ...base,
+          pts: O(d * 32, -590, 17, 19, 14),
+          smooth: true,
+          fill: "#fff",
+          lift: 0,
+          rim: false,
+          show: (t) => ps(t).eyes === 2,
+        });
+        P({
+          ...base,
+          pts: O(d * 32, -590, 7, 8, 10),
+          smooth: true,
+          fill: INK,
+          lift: 0,
+          rim: false,
+          show: (t) => ps(t).eyes === 2,
+          anim: look,
+        });
+        P({
+          ...base,
+          pts: R(d * 32 - 18, -624, 36, 8, 4),
+          fill: hair,
+          lift: 0,
+          rim: false,
+          anim: (t) => ({ y: -13 * s * (ps(t).brows ?? 0), r: d * -8 * (ps(t).brows ?? 0) }),
+        });
+        if (o.lunettes !== false)
+          P({
+            ...base,
+            pts: anneau(x + d * 32 * s, y - 590 * s, 26 * s, 5 * s),
+            fill: "#3d3a36",
+            lift: 2,
+          });
+      }
+      if (o.lunettes !== false)
+        P({ ...base, pts: R(-8, -594, 16, 5, 2), fill: "#3d3a36", lift: 1 });
+      if (o.moustache)
+        P({
+          ...base,
+          pts: [
+            q(-34, -548),
+            q(-12, -560),
+            q(0, -554),
+            q(12, -560),
+            q(34, -548),
+            q(14, -540),
+            q(0, -546),
+            q(-14, -540),
+          ],
+          smooth: true,
+          fill: hair,
+          lift: 2,
+        });
+      const my = o.moustache ? -524 : -536;
+      P({
+        ...base,
+        pts: R(-20, my - 4, 40, 9, 4),
+        fill: "none",
+        stock: "none",
+        lift: 0,
+        rim: false,
+        shade: 0,
+        show: (t) => (ps(t).mouth ?? 0) === 0,
+        over: (w, h) =>
+          `<path d="M${w / 2 - 20 * s} ${h / 2 - 4 * s}Q${w / 2} ${h / 2 + 16 * s} ${w / 2 + 20 * s} ${h / 2 - 4 * s}" fill="none" stroke="${INK}" stroke-width="${5 * s}" stroke-linecap="round"/>`,
+      });
+      P({
+        ...base,
+        pts: O(0, my + 2, 12, 15, 12),
+        smooth: true,
+        fill: "#5a1f1a",
+        lift: 0,
+        rim: false,
+        show: (t) => ps(t).mouth === 1,
+      });
+      P({
+        ...base,
+        pts: R(-22, my - 6, 44, 16, 6),
+        fill: "#fff",
+        lift: 0,
+        rim: false,
+        show: (t) => ps(t).mouth === 2,
+        over: (w, h) =>
+          `<rect x="0" y="0" width="${w}" height="${h}" fill="none" stroke="${INK}" stroke-width="${4 * s}" rx="${6 * s}"/><path d="M${w / 3} 0V${h}M${(2 * w) / 3} 0V${h}" stroke="${INK}" stroke-width="${3 * s}"/>`,
+      });
+      if (o.tete) o.tete(q, base);
+    });
+  });
+}

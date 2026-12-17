@@ -15,6 +15,7 @@ const SHOTS = [
   { set: "L", at: cue("c-5", "Elle") - 0.3, tr: "whip" },
   { set: "D", at: T("d"), tr: "whip" },
   { set: "V", at: cue("d-3") - 0.2, tr: "whip" },
-  { set: "B", at: cue("e-3") - 0.3, tr: "cut" },
+  { set: "E", at: T("e"), tr: "whip" },
+  { set: "B", at: cue("e-3") - 0.3, tr: "whip" },
   { set: "A", at: T("z"), tr: "whip" },
 ];

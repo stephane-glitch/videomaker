@@ -38,7 +38,7 @@ const cadre = (x, y, w, h, r, th) => {
   const tBrul = cue("a-1", "brûlante"),
     tMais = cue("a-1", "Mais"),
     tTiede = cue("a-1", "tiède"),
-    tEt = cue("a-1", "Et"),
+    tEt = cue("a-1", "n'y") - 0.17,
     tFeu = cue("a-1", "feu"),
     tMax = cue("a-1", "Max"),
     tComment = cue("a-1", "comment"),
@@ -83,8 +83,7 @@ const cadre = (x, y, w, h, r, th) => {
     [tClose + 0.3, 0.5],
     [QZ.ding, 0.35],
   ]);
-  sfx(0.05, "vibreur", 0.22);
-  sfx(QA.ding - 0.05, "chime", 0.5);
+  sfx(QA.ding - 0.05, "ding", 0.55);
   sfx(QA.open, "porte", 0.4);
   sfx(QA.out + 0.1, "whoosh", 0.3);
   sfx(QA.land, "tic", 0.5);
@@ -92,8 +91,7 @@ const cadre = (x, y, w, h, r, th) => {
   sfx(tFeu + 0.25, "pop", 0.45);
   sfx(tClose + 0.28, "porte", 0.45);
   sfx(tMicro - 0.1, "chime", 0.3);
-  sfx(Z0 + 0.1, "vibreur", 0.2);
-  sfx(QZ.ding - 0.05, "chime", 0.55);
+  sfx(QZ.ding - 0.05, "ding", 0.6);
   sfx(QZ.open, "porte", 0.4);
   sfx(QZ.out + 0.1, "whoosh", 0.3);
   sfx(QZ.land, "tic", 0.5);
@@ -119,11 +117,11 @@ const cadre = (x, y, w, h, r, th) => {
     [QZ.land + 0.2, { x: 1420, y: 590, z: 1.8 }],
     [tAie, { x: 1480, y: 560, z: 2.0 }],
     [tOh, { x: 1500, y: 556, z: 2.06 }, "lin"],
-    [tOh + 0.6, { x: 1690, y: 590, z: 2.1 }],
-    [tDis, { x: 1700, y: 590, z: 2.16 }, "lin"],
-    [tDis + 0.7, { x: 1770, y: 600, z: 2.75 }],
-    [Z2 - 0.2, { x: 1775, y: 602, z: 2.85 }, "lin"],
-    [Z2 + 0.7, { x: 1560, y: 590, z: 1.7 }],
+    [tOh + 0.6, { x: 1350, y: 590, z: 2.1 }],
+    [tDis, { x: 1340, y: 590, z: 2.16 }, "lin"],
+    [tDis + 0.7, { x: 1300, y: 600, z: 2.7 }],
+    [Z2 - 0.2, { x: 1296, y: 602, z: 2.8 }, "lin"],
+    [Z2 + 0.7, { x: 1420, y: 590, z: 1.7 }],
     [END, { x: 1300, y: 560, z: 1.3 }, "lin"],
   ]);
 
@@ -676,7 +674,7 @@ const cadre = (x, y, w, h, r, th) => {
   }
   vapeur(LAND[0], LAND[1] - 60, 3, { on: (t) => t > Q(t).land + 0.1, h: 240, gap: 76 });
   // la dent de lait qui bouge (fin)
-  dentLait(1790, 700, {
+  dentLait(1280, 702, {
     s: 0.8,
     tin: tOh + 0.15,
     yeux: (t) =>
@@ -694,7 +692,7 @@ const cadre = (x, y, w, h, r, th) => {
       return {
         r:
           (t < tTombent ? amp * Math.sin((t - tOh) * 11) : 0) +
-          88 * (fall - up) +
+          -88 * (fall - up) +
           9 * wob(t, tTombent + 0.38, 4, 7),
         y:
           -30 * Math.sin(Math.PI * lin(t, Z2 + 1.2, Z2 + 1.6)) -
@@ -702,12 +700,12 @@ const cadre = (x, y, w, h, r, th) => {
             Math.abs(Math.sin((t - Z2 - 1.7) * 6)) *
             E(t, Z2 + 1.7, Z2 + 1.9) *
             (1 - E(t, END - 1.2, END - 0.6)),
-        x: 30 * (fall - up),
+        x: -40 * (fall - up),
       };
     },
   });
-  letters("?", 1846, 420, {
-    size: 120,
+  letters("?", 1330, 440, {
+    size: 72,
     tin: tDis + 0.5,
     tout: Z2 + 0.3,
     to: [0, -70, 20],
@@ -719,6 +717,7 @@ const cadre = (x, y, w, h, r, th) => {
   letters("?", 1010, 80, {
     size: 170,
     tin: tMicro - 0.15,
+    tout: G0 + 0.5,
     jmp: 0,
     shift: 0,
     anim: (t) => ({ r: 5 * Math.sin(t * 4.5), y: -12 * Math.abs(Math.sin(t * 4.5)) }),
