@@ -23,6 +23,7 @@ Il vient de l'essai `ep31-hoquet/essai`, corrigé le 10/12/2026 : **l'image ne t
 - **Nouvelles pièces** : `ondePts`, `paquet` (paquet d'onde), `pingpong`, `pizzaDessus`, `pizzaFace`, `vapeur`,
   `interdit`, `dentLait`, `savant` (personnage en blouse : bras, tête, sourcils, yeux, bouche, accessoires).
 - Épisode 54 : `requin` (gueule qui s'ouvre, queue qui bat), `dentLait({ racine: false })` (dent tombée, sans racine).
+- Épisode 55 : `velo` (roues et pédalier qui tournent).
 - **Contrôle** : `vues.cjs mur 1.5,8,14` fait de grandes vignettes (960 × 540) pour critiquer les images clés.
 - **Piège des repères de voix** : `cue("réplique", "mot")` prend le premier mot qui _contient_ le fragment
   (« Et » trouve « assiette », « En » trouve « commencé », « Un » trouve « un »). Choisir un fragment sans

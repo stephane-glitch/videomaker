@@ -287,7 +287,8 @@ dans cet ordre. Consigne en plus : viser 2 min 30 à 4 min quand le sujet le per
 | La vie       | Pourquoi le caméléon change de couleur ?    | ✅ 52 (2 min 26)                 |
 | Les machines | Comment marche un micro-ondes ?             | ✅ 53 (2 min 38)                 |
 | Le corps     | Pourquoi les dents de lait tombent ?        | ✅ 54 (2 min 17)                 |
-| Le corps     | D'où viennent les bleus ?                   | à faire (annoncé à la fin du 54) |
+| Le corps     | D'où viennent les bleus ?                   | ✅ 55 (2 min 00)                 |
+| Les machines | Pourquoi un vélo tient debout ?             | à faire (annoncé à la fin du 55) |
 
 Autres idées, pas encore programmées : d'où viennent les bleus ? pourquoi la Terre tremble ? y a-t-il de la vie sur
 Mars ? pourquoi un vélo tient debout ? pourquoi les oiseaux migrent ? comment l'araignée tisse sa toile ? pourquoi le
@@ -301,8 +302,9 @@ fer rouille ? pourquoi les bulles de savon sont rondes ?
 | ------- | ------------------------------------ | ---------- |
 | 53      | Comment marche un micro-ondes ?      | 2 min 38 s |
 | 54      | Pourquoi les dents de lait tombent ? | 2 min 18 s |
+| 55      | D'où viennent les bleus ?            | 2 min 00 s |
 
-Deux épisodes seulement, au lieu des vingt-deux de la semaine précédente : l'effort est allé à l'image et à la mise en scène.
+Trois épisodes, au lieu des vingt-deux de la semaine précédente : l'effort est allé à l'image et à la mise en scène.
 
 Ce qui a été amélioré :
 
@@ -315,7 +317,7 @@ Ce qui a été amélioré :
 - **L'écriture** : une expérience à refaire (la tablette de chocolat qui fond par taches tous les 6 cm), une anecdote vraie
   (Percy Spencer, 1945), et dans le 54 la racine grignotée, la dent de six ans et les trente mille dents du requin.
 - **Nouvelles pièces** : onde et paquet d'onde, pizza (de face et de dessus), vapeur, panneau interdit, lueur, dent de lait
-  (avec ou sans racine), requin, savant. Huit motifs neutres dans le gabarit.
+  (avec ou sans racine), requin, savant, vélo. Huit motifs neutres dans le gabarit.
 - **Contrôle** : `vues.cjs mur` fait de grandes vignettes pour juger les images clés avant d'animer.
 
 Ce qui reste perfectible :
@@ -326,10 +328,11 @@ Ce qui reste perfectible :
 - Dans le 54, la mâchoire vue de dessus reste un schéma assez nu (fond uni).
 - Les nombres dits par Max (« vingt », « trente-deux ») sont bien prononcés ; le contrôle automatique les signale seulement
   parce que la transcription les écrit en chiffres.
-- Les fichiers vidéo restent lourds (128 et 185 Mo) et ne sont pas dans le dépôt.
+- Dans le 55, la jambe de Zoé est faite de formes très simples (rectangles arrondis) et le décor de la bosse est assez nu.
+- Les fichiers vidéo restent lourds (plus de 100 Mo) et ne sont pas dans le dépôt.
 - Les voix n'ont toujours pas été écoutées par l'utilisateur avant production.
 
-Cette production n'a rien publié sur YouTube. Les fiches sont prêtes dans `chaine/publication/ep53` et `ep54`.
+Cette production n'a rien publié sur YouTube. Les fiches sont prêtes dans `chaine/publication/ep53` à `ep55`.
 
-Sujets prévus pour le jeudi suivant, dans cet ordre : « D'où viennent les bleus ? » (annoncé à la fin du 54), « Pourquoi un vélo
-tient debout ? », « Pourquoi la Terre tremble ? », « Comment l'araignée tisse sa toile ? », « Pourquoi le fer rouille ? ».
+Sujets prévus pour le jeudi suivant, dans cet ordre : « Pourquoi un vélo tient debout ? » (annoncé à la fin du 55),
+« Pourquoi la Terre tremble ? », « Comment l'araignée tisse sa toile ? », « Pourquoi le fer rouille ? ».

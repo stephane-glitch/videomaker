@@ -3636,3 +3636,93 @@ function requin(x, y, o = {}) {
     });
   });
 }
+
+// --- Pièces de l'épisode 55 (les bleus) ---
+// un vélo d'enfant vu de profil, tourné vers la gauche ; (x, y) = le sol, entre les deux roues ; s = échelle.
+// o : anim (tout le vélo, pivot au sol), tourne(t) → angle des roues en degrés, fill (cadre), layer, show
+function velo(x, y, o = {}) {
+  const s = o.s ?? 1,
+    b = { layer: o.layer, jmp: 0, res: o.res },
+    q = (dx, dy) => [x + dx * s, y + dy * s],
+    R = 112 * s,
+    rouge = o.fill || "#e4572e",
+    tourne = o.tourne || (() => 0);
+  const barre = (a, c, w, fill) =>
+    P({
+      ...b,
+      pts: strip([q(...a), q(...c)], w * s),
+      fill: fill || rouge,
+      stock: "sugar",
+      lift: 6,
+    });
+  return group({ pivot: [x, y], anim: o.anim, show: o.show, flow: true }, () => {
+    for (const d of [-1, 1]) {
+      const [cx, cy] = q(d * 180, -112);
+      group({ pivot: [cx, cy], flow: true, anim: (t) => ({ r: tourne(t) }) }, () => {
+        P({ ...b, pts: anneau(cx, cy, R, 22 * s), fill: "#2b2622", stock: "sugar", lift: 5 });
+        P({ ...b, pts: anneau(cx, cy, R - 20 * s, 8 * s), fill: "#c3cdd2", lift: 0, rim: false });
+        for (let i = 0; i < 4; i++)
+          P({
+            ...b,
+            pts: strip(
+              [
+                [
+                  cx - (R - 22 * s) * Math.cos((i * Math.PI) / 4),
+                  cy - (R - 22 * s) * Math.sin((i * Math.PI) / 4),
+                ],
+                [
+                  cx + (R - 22 * s) * Math.cos((i * Math.PI) / 4),
+                  cy + (R - 22 * s) * Math.sin((i * Math.PI) / 4),
+                ],
+              ],
+              5 * s,
+            ),
+            fill: "#aebac0",
+            lift: 0,
+            rim: false,
+          });
+        P({ ...b, pts: oval(cx, cy, 16 * s, 16 * s, 12), smooth: true, fill: "#6c7a80", lift: 2 });
+      });
+    }
+    // le cadre, la fourche, la selle, le guidon
+    barre([180, -112], [40, -112], 16);
+    barre([40, -112], [-80, -300], 18);
+    barre([180, -112], [80, -310], 16);
+    barre([80, -310], [-80, -300], 18);
+    barre([40, -112], [80, -310], 16);
+    barre([-180, -112], [-96, -330], 16, "#c3cdd2");
+    barre([-96, -330], [-110, -372], 14, "#c3cdd2");
+    P({
+      ...b,
+      pts: rrect(x - 170 * s, y - 392 * s, 110 * s, 22 * s, 11 * s, 3),
+      fill: "#2b2622",
+      stock: "sugar",
+      lift: 7,
+    });
+    P({
+      ...b,
+      pts: rrect(x + 40 * s, y - 344 * s, 110 * s, 30 * s, 15 * s, 3),
+      fill: "#2b2622",
+      stock: "sugar",
+      lift: 7,
+    });
+    // le pédalier
+    group({ pivot: q(40, -112), flow: true, anim: (t) => ({ r: tourne(t) * 0.6 }) }, () => {
+      P({
+        ...b,
+        pts: oval(x + 40 * s, y - 112 * s, 30 * s, 30 * s, 16),
+        smooth: true,
+        fill: "#f2b134",
+        stock: "sugar",
+        lift: 7,
+      });
+      P({ ...b, pts: strip([q(40, -112), q(40, -40)], 12 * s), fill: "#6c7a80", lift: 6 });
+      P({
+        ...b,
+        pts: rrect(x + 14 * s, y - 46 * s, 56 * s, 16 * s, 6 * s, 2),
+        fill: "#2b2622",
+        lift: 7,
+      });
+    });
+  });
+}
