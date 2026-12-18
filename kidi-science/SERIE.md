@@ -360,7 +360,7 @@ faites et vérifiées (1 min 43). Deux décors sont écrits mais pas encore rega
 `src/js/atomes.js`). Restent à faire : l'expérience des trois clous, la tour Eiffel, Mars, le montage, les contrôles et
 le rendu.
 
-Cette production n'a rien publié sur YouTube. Les fiches sont prêtes dans `chaine/publication/ep53` à `ep58`.
+Les épisodes 53 à 58 ont été mis en ligne en public le 18/12/2026 avec `publier.py` (fiche, miniature, sous-titres, playlist).
 
 Sujets prévus pour le jeudi suivant, dans cet ordre : finir « Pourquoi le fer rouille ? » s'il ne l'est pas, puis
 « Y a-t-il de la vie sur Mars ? » (annoncé à la fin du 59), « Pourquoi les oiseaux migrent ? », « Pourquoi les bulles de
