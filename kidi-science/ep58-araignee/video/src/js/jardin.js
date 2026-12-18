@@ -6,6 +6,31 @@ const cadre = (x, y, w, h, r, th) => {
   const c = rrect(x, y, w, h, r, 5);
   return strip(c.concat([c[0], c[1]]), th);
 };
+// une toile ronde en un seul dessin (pour un papier `over`) : rayon R, nr rayons, nt tours ; trous = tours manquants
+const toileSVG =
+  (R, nr, nt, trous = []) =>
+  (w, h) => {
+    const cx = w / 2,
+      cy = h / 2,
+      p = (k, r) => [
+        cx + Math.cos((k / nr) * TAU + 0.2) * r,
+        cy + Math.sin((k / nr) * TAU + 0.2) * r,
+      ];
+    let d = "";
+    for (let k = 0; k < nr; k++) d += `M${f1(cx)} ${f1(cy)}L${p(k, R).map(f1).join(" ")}`;
+    let sp = "";
+    for (let n = 0; n < nr * nt; n++) {
+      if (trous.includes(n % 13) || trous.includes(100 + Math.floor(n / nr))) continue;
+      const r0 = R * 0.94 - (n / nr) * ((R * 0.76) / nt),
+        r1 = R * 0.94 - ((n + 1) / nr) * ((R * 0.76) / nt);
+      sp += `M${p(n % nr, r0)
+        .map(f1)
+        .join(" ")}L${p((n + 1) % nr, r1)
+        .map(f1)
+        .join(" ")}`;
+    }
+    return `<path d="${d}" stroke="#fdfcf6" stroke-width="3.4" fill="none"/><path d="${sp}" stroke="#fdfcf6" stroke-width="2.6" fill="none"/><circle cx="${f1(cx)}" cy="${f1(cy)}" r="9" fill="#fdfcf6"/>`;
+  };
 // les instants où l'on change de décor
 const COUPE = {
   B1: T("b"),
@@ -116,7 +141,7 @@ const COUPE = {
   // --- où est l'araignée ---
   const versH = (t, t0, d) => E(t, t0, t0 + d);
   const araPos = (t) => {
-    if (t < tPont) return { x: L[0] - 26, y: L[1] - 8, r: -90, m: t > tFlotter - 0.3 ? 0.25 : 0.1 };
+    if (t < tPont) return { x: L[0] - 6, y: L[1] - 4, r: -90, m: t > tFlotter - 0.3 ? 0.25 : 0.1 };
     if (t < C2 + 0.3) {
       const u = E(t, tPont, C2 + 0.3);
       return { x: lerp(L[0], M[0], u), y: lerp(L[1], M[1], u) - 6, r: 90, m: 1 };
@@ -290,6 +315,35 @@ const COUPE = {
       res: 1,
     });
   }
+  // le soir tombe : le ciel devient orangé, la haie s'assombrit (la toile, elle, reste bien blanche)
+  P({
+    layer: "sky",
+    pts: rect(-500, -400, 2920, 1900),
+    fill: "#f6a36a",
+    stock: "none",
+    lift: 0,
+    rim: false,
+    pad: 0,
+    jmp: 0,
+    res: 0.25,
+    flow: true,
+    show: (t) => soir(t) > 0.01,
+    anim: (t) => ({ a: 0.75 * soir(t) }),
+  });
+  P({
+    layer: "far",
+    pts: rect(-700, -600, 3320, 2300),
+    fill: "#2a1f4a",
+    stock: "none",
+    lift: 0,
+    rim: false,
+    pad: 0,
+    jmp: 0,
+    res: 0.25,
+    flow: true,
+    show: (t) => soir(t) > 0.01,
+    anim: (t) => ({ a: 0.42 * soir(t) }),
+  });
   // --- la toile : le pont, le cadre, les rayons, la spirale ---
   fil(L, R, 6, tFlotter, tAccroche - tFlotter, {
     anim: (t) => ({ r: 5 * Math.sin(t * 4.2) * (1 - E(t, tAccroche - 0.25, tAccroche + 0.08)) }),
@@ -492,7 +546,6 @@ const COUPE = {
     lift: 9,
     jmp: 0,
   });
-  feuillage(240, 270, 4, { s: 0.7, fill: "#5db57f", seed: 2, vent: 0.5 });
   feuillage(120, 140, 5, { s: 0.9, fill: "#3a9d6e", seed: 6, vent: 0.5 });
   // le rosier, à droite
   P({
@@ -590,22 +643,6 @@ const COUPE = {
       show: (t) => t > tFlotter - 0.5 && t < tAccroche + 0.2,
       anim: (t) => ({ x: boucle(i * 500 + t * 900, 2600) - 400 }),
     });
-  // le soir tombe
-  P({
-    layer: "front",
-    pts: rect(-700, -600, 3320, 2300),
-    fill: "#ff9a5c",
-    stock: "none",
-    lift: 0,
-    rim: false,
-    pad: 0,
-    jmp: 0,
-    res: 0.25,
-    blend: "multiply",
-    flow: true,
-    show: (t) => soir(t) > 0.01,
-    anim: (t) => ({ a: 0.42 * soir(t) }),
-  });
   P({
     layer: "front",
     pts: blob(1900, 1120, 330, 220, 12, 4, 0.16),
@@ -617,7 +654,7 @@ const COUPE = {
   });
   P({
     layer: "front",
-    pts: blob(-40, 40, 300, 200, 12, 9, 0.16),
+    pts: blob(-160, -80, 260, 170, 12, 9, 0.16),
     smooth: true,
     fill: "#3a9d6e",
     stock: "sugar",
