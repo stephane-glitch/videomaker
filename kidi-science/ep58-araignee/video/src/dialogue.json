@@ -1,0 +1,99 @@
+[
+  {
+    "id": "a-1",
+    "scene": "a",
+    "who": "zoe",
+    "text": "Hier soir, il n'y avait rien entre les pieds de la table. Ce matin : une toile toute ronde, parfaite ! Max, comment l'araignée tisse sa toile ?",
+    "tag": "[petite fille de dix ans, étonnée, admirative, puis curieuse, voix claire] "
+  },
+  {
+    "id": "b-1",
+    "scene": "b",
+    "who": "max",
+    "text": "Avec un fil qu'elle fabrique elle-même ! Au bout de son ventre, elle a de minuscules robinets : les filières. Il en sort un liquide… qui devient un fil solide dès qu'elle tire dessus."
+  },
+  {
+    "id": "b-2",
+    "scene": "b",
+    "who": "zoe",
+    "text": "Solide ? Il est tout fin !",
+    "tag": "[petite fille de dix ans, qui doute, moqueuse] "
+  },
+  {
+    "id": "b-3",
+    "scene": "b",
+    "who": "max",
+    "text": "Fin, mais costaud : à poids égal, il est plus solide que l'acier !"
+  },
+  {
+    "id": "c-1",
+    "scene": "c",
+    "who": "max",
+    "text": "Pour commencer, elle laisse flotter un fil dans le vent. Dès qu'il s'accroche en face, elle a son pont."
+  },
+  {
+    "id": "c-2",
+    "scene": "c",
+    "who": "max",
+    "text": "Ensuite, elle tend des rayons, comme ceux d'une roue de vélo. Puis elle tourne, tourne, et pose une longue spirale collante."
+  },
+  {
+    "id": "c-3",
+    "scene": "c",
+    "who": "zoe",
+    "text": "Mais pourquoi elle ne reste pas collée, elle ?",
+    "tag": "[petite fille de dix ans, maligne, curieuse] "
+  },
+  {
+    "id": "c-4",
+    "scene": "c",
+    "who": "max",
+    "text": "Non, parce que seule la spirale colle. Les rayons, eux, ne collent pas : c'est sur eux qu'elle marche."
+  },
+  {
+    "id": "d-1",
+    "scene": "d",
+    "who": "zoe",
+    "text": "Et après, elle attend, sans rien voir ?",
+    "tag": "[petite fille de dix ans, curieuse] "
+  },
+  {
+    "id": "d-2",
+    "scene": "d",
+    "who": "max",
+    "text": "Elle n'a pas besoin de voir. Ses pattes sont posées sur les fils : si une mouche se prend dans la toile, les fils vibrent, et l'araignée sait tout de suite où courir."
+  },
+  {
+    "id": "d-3",
+    "scene": "d",
+    "who": "max",
+    "text": "Il lui faut à peine une heure pour tout tisser. Et beaucoup d'araignées recommencent chaque nuit… après avoir mangé l'ancienne toile !"
+  },
+  {
+    "id": "e-1",
+    "scene": "e",
+    "who": "zoe",
+    "text": "Elle mange sa toile ?!",
+    "tag": "[petite fille de dix ans, stupéfaite, dégoûtée et amusée] "
+  },
+  {
+    "id": "e-2",
+    "scene": "e",
+    "who": "max",
+    "text": "Eh oui, elle recycle : son fil est trop précieux pour être gaspillé."
+  },
+  {
+    "id": "z-1",
+    "scene": "z",
+    "who": "zoe",
+    "text": "Alors je laisse cette toile tranquille : c'est une heure de travail ! Tiens… mon vieux vélo, dans le garage, est devenu tout orange. Max, pourquoi le fer rouille ?",
+    "tag": "[petite fille de dix ans, décidée, puis intriguée, voix claire] "
+  },
+  {
+    "id": "z-2",
+    "scene": "z",
+    "who": "max",
+    "text": "Ça, c'est pour la prochaine fois.",
+    "tag": "[adulte complice, souriant] "
+  }
+]

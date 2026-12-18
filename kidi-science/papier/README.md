@@ -24,6 +24,18 @@ Il vient de l'essai `ep31-hoquet/essai`, corrigé le 10/12/2026 : **l'image ne t
   `interdit`, `dentLait`, `savant` (personnage en blouse : bras, tête, sourcils, yeux, bouche, accessoires).
 - Épisode 54 : `requin` (gueule qui s'ouvre, queue qui bat), `dentLait({ racine: false })` (dent tombée, sans racine).
 - Épisode 55 : `velo` (roues et pédalier qui tournent).
+- Épisode 56 : `nounours` (de face ou de dos, bras, yeux écarquillés), `veloDos` (le vélo vu de dos : il penche, la
+  roue avant dépasse du côté où le guidon tourne), `veloHaut` (vu du dessus), `escargot`.
+- **Un paysage qui défile** (épisode 56, `parc.js`) : `parcours(vitesse, fin)` additionne la vitesse image par image ;
+  les longues bandes (collines, barrière, chemin) sont posées en deux moitiés qui se suivent, les objets isolés
+  (arbres, banc) reviennent en boucle. Vu de dos (`route.js`), les objets grossissent en venant vers nous.
+- **Une forme qui se plie** (épisode 57, `coupe.js`) : plusieurs formes de rechange du même papier, de plus en plus
+  tordues, montrées l'une après l'autre (`show`), avec le dessin intérieur dans `art` (découpé au contour).
+- **Taille maximale d'un papier** : `bake.cjs` fabrique les images dans une page de 4 300 × 3 200 px. Un papier plus
+  grand (largeur × `res`) est coupé puis étiré : ses bords se décalent. Pour un très grand fond, baisser `res`
+  (`res: 0.5`) ou le couper en deux.
+- `over` n'est pas découpé au contour du papier (un dégradé en rectangle dépasse d'une forme ronde) : utiliser `extra`
+  ou `art`, qui le sont.
 - **Contrôle** : `vues.cjs mur 1.5,8,14` fait de grandes vignettes (960 × 540) pour critiquer les images clés.
 - **Piège des repères de voix** : `cue("réplique", "mot")` prend le premier mot qui _contient_ le fragment
   (« Et » trouve « assiette », « En » trouve « commencé », « Un » trouve « un »). Choisir un fragment sans

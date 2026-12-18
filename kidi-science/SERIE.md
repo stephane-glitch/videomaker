@@ -289,7 +289,8 @@ dans cet ordre. Consigne en plus : viser 2 min 30 à 4 min quand le sujet le per
 | Le corps     | Pourquoi les dents de lait tombent ?        | ✅ 54 (2 min 17)                 |
 | Le corps     | D'où viennent les bleus ?                   | ✅ 55 (2 min 00)                 |
 | Les machines | Pourquoi un vélo tient debout ?             | ✅ 56 (1 min 55)                 |
-| La Terre     | Pourquoi la Terre tremble ?                 | à faire (annoncé à la fin du 56) |
+| La Terre     | Pourquoi la Terre tremble ?                 | ✅ 57 (2 min 22)                 |
+| La vie       | Comment l'araignée tisse sa toile ?         | à faire (annoncé à la fin du 57) |
 
 Autres idées, pas encore programmées : d'où viennent les bleus ? pourquoi la Terre tremble ? y a-t-il de la vie sur
 Mars ? pourquoi un vélo tient debout ? pourquoi les oiseaux migrent ? comment l'araignée tisse sa toile ? pourquoi le

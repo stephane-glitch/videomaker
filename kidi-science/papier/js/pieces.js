@@ -3994,3 +3994,105 @@ function escargot(x, y, o = {}) {
     });
   });
 }
+
+// --- Pièces de l'épisode 58 (la toile d'araignée) ---
+// une araignée de jardin vue de dessus, la tête vers le haut ; (x, y) = le milieu du corps, s = échelle (≈ 300 px d'envergure pour s = 1).
+// o : anim (toute l'araignée : { x, y, r }), marche(t) → 0…1 (les pattes s'agitent), yeux(t) → 0 normaux | 1 fermés | 2 écarquillés,
+//     more(q, base) → accessoires posés sur le dos, fill, layer, show, res
+function araignee(x, y, o = {}) {
+  const s = o.s ?? 1,
+    b = { layer: o.layer, jmp: 0, res: o.res },
+    q = (dx, dy) => [x + dx * s, y + dy * s],
+    O = (dx, dy, rx, ry, n = 16) => oval(x + dx * s, y + dy * s, rx * s, ry * s, n),
+    marche = o.marche || (() => 0),
+    brun = o.fill || "#b9763a";
+  return group({ pivot: [x, y], anim: o.anim, show: o.show, flow: true }, () => {
+    // les huit pattes : deux segments, pliées au genou
+    for (const d of [-1, 1])
+      [-62, -24, 18, 54].forEach((a, i) => {
+        const r = (a * Math.PI) / 180,
+          hip = q(d * 26, -30 + i * 14),
+          knee = [hip[0] + d * Math.cos(r) * 78 * s, hip[1] + Math.sin(r) * 78 * s - 26 * s],
+          foot = [knee[0] + d * Math.cos(r) * 64 * s, knee[1] + Math.sin(r) * 64 * s + 44 * s];
+        P({
+          ...b,
+          pts: strip([hip, knee, foot], 13 * s, 5 * s),
+          fill: i % 2 ? "#5a3d28" : "#6e4a30",
+          stock: "sugar",
+          lift: 3,
+          pivot: hip,
+          flow: true,
+          anim: (t) => ({ r: d * (i % 2 ? 1 : -1) * 13 * marche(t) * Math.sin(t * 17 + i * 1.6) }),
+        });
+      });
+    // les filières, au bout du ventre
+    for (const d of [-1, 1])
+      P({ ...b, pts: O(d * 9, 112, 8, 12, 8), smooth: true, fill: "#6e4a30", lift: 2 });
+    // le ventre, avec sa croix claire
+    P({
+      ...b,
+      pts: O(0, 42, 62, 72, 22),
+      smooth: true,
+      fill: brun,
+      stock: "sugar",
+      lift: 6,
+      over: (w, h) =>
+        `<path d="M${w / 2} ${h * 0.16}V${h * 0.7}M${w * 0.26} ${h * 0.4}H${w * 0.74}" stroke="#f6e3c8" stroke-width="${11 * s}" stroke-linecap="round" stroke-dasharray="${2 * s} ${18 * s}"/>` +
+        `<path d="M${w * 0.2} ${h * 0.7}q${w * 0.3} ${h * 0.16} ${w * 0.6} 0" stroke="#8a5a32" stroke-width="${6 * s}" fill="none" stroke-linecap="round"/>`,
+    });
+    // la tête
+    for (let k = 0; k < 3; k++)
+      P({
+        ...b,
+        pts: O(0, -44, 38, 34, 16),
+        smooth: true,
+        fill: "#8a5a32",
+        stock: "sugar",
+        lift: 7,
+        show: (t) => (o.yeux ? o.yeux(t) : 0) === k,
+        over: (w, h) =>
+          k === 1
+            ? `<path d="M${w / 2 - 22 * s} ${h * 0.4}q${9 * s} ${8 * s} ${18 * s} 0M${w / 2 + 4 * s} ${h * 0.4}q${9 * s} ${8 * s} ${18 * s} 0" stroke="${INK}" stroke-width="${4 * s}" fill="none" stroke-linecap="round"/>`
+            : `<circle cx="${w / 2 - 13 * s}" cy="${h * 0.38}" r="${(k ? 13 : 10) * s}" fill="#fff"/><circle cx="${w / 2 + 13 * s}" cy="${h * 0.38}" r="${(k ? 13 : 10) * s}" fill="#fff"/><circle cx="${w / 2 - 13 * s}" cy="${h * 0.34}" r="${5 * s}" fill="${INK}"/><circle cx="${w / 2 + 13 * s}" cy="${h * 0.34}" r="${5 * s}" fill="${INK}"/><circle cx="${w / 2 - 30 * s}" cy="${h * 0.56}" r="${3.5 * s}" fill="${INK}"/><circle cx="${w / 2 + 30 * s}" cy="${h * 0.56}" r="${3.5 * s}" fill="${INK}"/>`,
+      });
+    if (o.more) o.more(q, b);
+  });
+}
+// une mouche vue de dessus ; (x, y) = son milieu. o : s, anim, vol(t) → 0…1 (les ailes battent), layer, show
+function mouche(x, y, o = {}) {
+  const s = o.s ?? 1,
+    b = { layer: o.layer, jmp: 0, res: o.res };
+  return group({ pivot: [x, y], anim: o.anim, show: o.show, flow: true }, () => {
+    for (const d of [-1, 1])
+      P({
+        ...b,
+        pts: oval(x + d * 26 * s, y - 4 * s, 26 * s, 13 * s, 12),
+        smooth: true,
+        fill: "#dff1fa",
+        stock: "none",
+        alpha: 0.85,
+        lift: 5,
+        pivot: [x + d * 6 * s, y - 4 * s],
+        flow: true,
+        anim: (t) => ({ r: d * (-20 + 34 * (o.vol ? o.vol(t) : 1) * Math.abs(Math.sin(t * 44))) }),
+      });
+    P({
+      ...b,
+      pts: oval(x, y + 6 * s, 15 * s, 22 * s, 12),
+      smooth: true,
+      fill: "#3d3a36",
+      stock: "sugar",
+      lift: 4,
+    });
+    P({
+      ...b,
+      pts: oval(x, y - 18 * s, 13 * s, 11 * s, 12),
+      smooth: true,
+      fill: "#55504a",
+      stock: "sugar",
+      lift: 5,
+      over: (w, h) =>
+        `<circle cx="${w * 0.26}" cy="${h * 0.4}" r="${5.5 * s}" fill="#d9342b"/><circle cx="${w * 0.74}" cy="${h * 0.4}" r="${5.5 * s}" fill="#d9342b"/>`,
+    });
+  });
+}
