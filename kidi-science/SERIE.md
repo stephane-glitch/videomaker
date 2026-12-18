@@ -279,19 +279,19 @@ Les dix-huit sujets validés le 27/11/2026 étant tous produits (épisodes 31 à
 sujets choisis par elle (« scientifiques et intéressants », comme le prévoit la section « Production automatique »),
 dans cet ordre. Consigne en plus : viser 2 min 30 à 4 min quand le sujet le permet, avec plus de mise en scène.
 
-| Série        | Question de Zoé                             | Épisode                          |
-| ------------ | ------------------------------------------- | -------------------------------- |
-| Le corps     | Pourquoi on pleure en épluchant un oignon ? | ✅ 49 (2 min 33)                 |
-| La Terre     | Comment se forme la neige ?                 | ✅ 50 (2 min 42)                 |
-| L'espace     | Comment décolle une fusée ?                 | ✅ 51 (2 min 48)                 |
-| La vie       | Pourquoi le caméléon change de couleur ?    | ✅ 52 (2 min 26)                 |
-| Les machines | Comment marche un micro-ondes ?             | ✅ 53 (2 min 38)                 |
-| Le corps     | Pourquoi les dents de lait tombent ?        | ✅ 54 (2 min 17)                 |
-| Le corps     | D'où viennent les bleus ?                   | ✅ 55 (2 min 00)                 |
-| Les machines | Pourquoi un vélo tient debout ?             | ✅ 56 (1 min 55)                 |
-| La Terre     | Pourquoi la Terre tremble ?                 | ✅ 57 (2 min 22)                 |
-| La vie       | Comment l'araignée tisse sa toile ?         | ✅ 58 (1 min 46)                 |
-| La matière   | Pourquoi le fer rouille ?                   | à faire (annoncé à la fin du 58) |
+| Série        | Question de Zoé                             | Épisode          |
+| ------------ | ------------------------------------------- | ---------------- |
+| Le corps     | Pourquoi on pleure en épluchant un oignon ? | ✅ 49 (2 min 33) |
+| La Terre     | Comment se forme la neige ?                 | ✅ 50 (2 min 42) |
+| L'espace     | Comment décolle une fusée ?                 | ✅ 51 (2 min 48) |
+| La vie       | Pourquoi le caméléon change de couleur ?    | ✅ 52 (2 min 26) |
+| Les machines | Comment marche un micro-ondes ?             | ✅ 53 (2 min 38) |
+| Le corps     | Pourquoi les dents de lait tombent ?        | ✅ 54 (2 min 17) |
+| Le corps     | D'où viennent les bleus ?                   | ✅ 55 (2 min 00) |
+| Les machines | Pourquoi un vélo tient debout ?             | ✅ 56 (1 min 55) |
+| La Terre     | Pourquoi la Terre tremble ?                 | ✅ 57 (2 min 22) |
+| La vie       | Comment l'araignée tisse sa toile ?         | ✅ 58 (1 min 46) |
+| La matière   | Pourquoi le fer rouille ?                   | ✅ 59 (1 min 44) |
 
 Autres idées, pas encore programmées : y a-t-il de la vie sur Mars ? pourquoi les oiseaux migrent ? pourquoi le fer
 rouille ? pourquoi les bulles de savon sont rondes ?
@@ -308,8 +308,9 @@ rouille ? pourquoi les bulles de savon sont rondes ?
 | 56      | Pourquoi un vélo tient debout ?      | 1 min 55 s |
 | 57      | Pourquoi la Terre tremble ?          | 2 min 22 s |
 | 58      | Comment l'araignée tisse sa toile ?  | 1 min 46 s |
+| 59      | Pourquoi le fer rouille ?            | 1 min 44 s |
 
-Six épisodes, au lieu des vingt-deux de la semaine précédente : l'effort est allé à l'image et à la mise en scène.
+Sept épisodes, au lieu des vingt-deux de la semaine précédente : l'effort est allé à l'image et à la mise en scène.
 Le 55 a été rendu deux fois : la seconde version (jambe redessinée, décor de la bosse enrichi) remplace la première.
 
 Contrôles de chaque épisode : `npx hyperframes check` sans erreur, texte prononcé comparé au dialogue (de 0,967 à 1,000 ;
@@ -355,13 +356,14 @@ Ce qui reste perfectible :
 - Les fichiers vidéo restent lourds (de 94 à 185 Mo) et ne sont pas dans le dépôt.
 - Les voix n'ont toujours pas été écoutées par l'utilisateur avant production.
 
-Épisode en cours : **59, « Pourquoi le fer rouille ? »** (dossier `ep59-rouille`). Le dialogue est écrit, les voix sont
-faites et vérifiées (1 min 43). Deux décors sont écrits mais pas encore regardés image par image (`src/js/garage.js` et
-`src/js/atomes.js`). Restent à faire : l'expérience des trois clous, la tour Eiffel, Mars, le montage, les contrôles et
-le rendu.
+Épisode en cours : **60, « Y a-t-il de la vie sur Mars ? »** (dossier `ep60-mars`). Le dialogue est écrit, les voix
+sont faites et vérifiées (2 min 01). Aucun décor n'est écrit. Découpage prévu : la terrasse de nuit avec la lunette,
+Mars aujourd'hui (froid, presque pas d'air), Mars il y a trois milliards d'années (rivières et lacs), les microbes au
+microscope, le voyage de sept mois, le robot Perseverance dans l'ancien lac, puis le nounours déguisé devant la lunette.
 
-Les épisodes 53 à 58 ont été mis en ligne en public le 18/12/2026 avec `publier.py` (fiche, miniature, sous-titres, playlist).
+L'épisode 59 a été terminé le 18/12/2026 au matin, à la demande de l'utilisateur. Les épisodes 53 à 59 sont en ligne,
+en public, avec `publier.py` (fiche, miniature, sous-titres, playlist).
 
-Sujets prévus pour le jeudi suivant, dans cet ordre : finir « Pourquoi le fer rouille ? » s'il ne l'est pas, puis
-« Y a-t-il de la vie sur Mars ? » (annoncé à la fin du 59), « Pourquoi les oiseaux migrent ? », « Pourquoi les bulles de
+Sujets prévus pour le jeudi suivant, dans cet ordre : finir « Y a-t-il de la vie sur Mars ? »
+(annoncé à la fin du 59), puis « Pourquoi les oiseaux migrent ? », « Pourquoi les bulles de
 savon sont rondes ? ».
