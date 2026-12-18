@@ -96,8 +96,8 @@ const COUPE = {
     [tApres - 0.3, { x: VX + 46, y: 600, z: 1.3 }, "lin"],
     [tMaxZ + 0.4, { x: 330, y: 330, z: 1.9 }],
     [tProch - 0.2, { x: 336, y: 326, z: 2.0 }, "lin"],
-    [tProch + 0.5, { x: VX - 140, y: 560, z: 1.06 }],
-    [END, { x: VX - 140, y: 556, z: 1.12 }, "lin"],
+    [tProch + 0.5, { x: VX - 140, y: 606, z: 1.0 }],
+    [END, { x: VX - 140, y: 600, z: 1.05 }, "lin"],
   ]);
   // --- le mur, le sol ---
   P({
@@ -175,7 +175,7 @@ const COUPE = {
         ).join(""),
     });
     // Mars : un point rouge dans le ciel
-    lueur(fx + 200, fy + 190, 70, 70, "#ff8a5c", {
+    lueur(fx + 280, fy + 170, 70, 70, "#ff8a5c", {
       into: box,
       a: 0.9,
       flow: true,
@@ -184,7 +184,7 @@ const COUPE = {
     });
     P({
       into: box,
-      pts: oval(fx + 200, fy + 190, 17, 17, 14),
+      pts: oval(fx + 280, fy + 170, 17, 17, 14),
       smooth: true,
       fill: "#e4572e",
       stock: "sugar",
@@ -259,7 +259,7 @@ const COUPE = {
   // --- le vélo : rouillé, et, en souvenir, tout neuf ---
   lueur(VX, VY + 6, 330, 34, "#3a3530", { a: 0.4, blend: "multiply" });
   group({ pivot: [VX, VY], flow: true, anim: (t) => ({ r: 1.5 * wob(t, tEffrite, 3, 3) }) }, () => {
-    velo(VX, VY, { s: 1, res: 2, fill: "#b5651d" });
+    velo(VX, VY, { s: 1, res: 2, fill: "#b5651d", show: (t) => repeint(t) < 0.98 });
     // la rouille : des taches, partout
     for (const [dx, dy, r] of [
       [-150, -230, 22],
@@ -280,6 +280,7 @@ const COUPE = {
         stock: "kraft",
         lift: 3,
         jmp: 0,
+        show: (t) => repeint(t) < 0.6,
       });
     // le vélo repeint, par-dessus : il apparaît sous le pinceau
     group(
@@ -384,6 +385,67 @@ const COUPE = {
     }),
   });
   // --- l'établi : deux plaques de fer, la peinture et la graisse ---
+  // le panneau à outils, au-dessus de l'établi
+  P({
+    pts: rrect(EX - 380, 130, 760, 280, 14),
+    fill: "#e3c79a",
+    stock: "kraft",
+    lift: 3,
+    jmp: 0,
+    extra: dots("p-grid", 0.5),
+  });
+  {
+    const o = { lift: 5, jmp: 0 };
+    // le marteau
+    P({ pts: rect(EX - 300, 200, 22, 170), fill: "#c98a4a", stock: "kraft", rot: -8, ...o });
+    P({ pts: rrect(EX - 346, 176, 100, 44, 8), fill: "#6c7a80", stock: "fine", rot: -8, ...o });
+    // la clé
+    P({
+      pts: strip(
+        [
+          [EX - 150, 360],
+          [EX - 110, 220],
+        ],
+        22,
+      ),
+      fill: "#aebac0",
+      stock: "fine",
+      ...o,
+    });
+    P({
+      pts: oval(EX - 106, 204, 34, 34, 12),
+      smooth: true,
+      fill: "#aebac0",
+      stock: "fine",
+      ...o,
+      over: (w, h) => `<path d="M${w / 2} 0V${h * 0.5}" stroke="#e3c79a" stroke-width="18"/>`,
+    });
+    // le tournevis
+    P({ pts: rect(EX + 22, 250, 10, 120), fill: "#8b979c", stock: "fine", ...o });
+    P({ pts: rrect(EX + 6, 170, 42, 90, 14), fill: "#d9342b", stock: "sugar", ...o });
+    // la scie
+    P({
+      pts: [
+        [EX + 130, 220],
+        [EX + 340, 250],
+        [EX + 340, 290],
+        [EX + 130, 320],
+      ],
+      fill: "#c9d3d8",
+      stock: "fine",
+      ...o,
+      over: (w, h) =>
+        `<path d="M0 ${h}${Array.from({ length: 14 }, (_, k) => `l8 -10l7 ${10 - (30 / 210) * 15}`).join("")}" stroke="#8b979c" stroke-width="4" fill="none"/>`,
+    });
+    P({
+      pts: rrect(EX + 90, 200, 70, 140, 20),
+      fill: "#c98a4a",
+      stock: "kraft",
+      ...o,
+      over: (w, h) =>
+        `<rect x="${w * 0.3}" y="${h * 0.26}" width="${w * 0.4}" height="${h * 0.48}" rx="12" fill="#e3c79a"/>`,
+    });
+  }
   P({ pts: rect(EX - 420, 700, 40, 180), fill: "#6c7a80", stock: "fine", lift: 3, jmp: 0.2 });
   P({ pts: rect(EX + 380, 700, 40, 180), fill: "#6c7a80", stock: "fine", lift: 3, jmp: 0.2 });
   P({
@@ -396,22 +458,19 @@ const COUPE = {
   });
   // la plaque peinte
   P({ pts: rrect(EX - 300, 470, 260, 190, 12), fill: "#aebac0", stock: "fine", lift: 5, jmp: 0 });
-  {
-    const pl = clipbox(EX - 300, 470, 260, 190);
-    P({
-      into: pl,
-      pts: rrect(EX - 300, 470, 260, 190, 12),
-      fill: "#e4572e",
-      stock: "sugar",
-      lift: 0,
-      rim: false,
-      jmp: 0,
-      pivot: [EX - 300, 565],
-      flow: true,
-      show: (t) => t > tPeinture - 0.1,
-      anim: (t) => ({ sx: Math.max(0.01, E(t, tPeinture - 0.1, tPeinture + 0.8)) }),
-    });
-  }
+  P({
+    pts: rrect(EX - 300, 470, 260, 190, 12),
+    fill: "#e4572e",
+    stock: "sugar",
+    lift: 0,
+    rim: false,
+    pad: 0,
+    jmp: 0,
+    pivot: [EX - 300, 565],
+    flow: true,
+    show: (t) => t > tPeinture - 0.1,
+    anim: (t) => ({ sx: Math.max(0.01, E(t, tPeinture - 0.1, tPeinture + 0.8)) }),
+  });
   group(
     {
       pivot: [EX - 300, 560],

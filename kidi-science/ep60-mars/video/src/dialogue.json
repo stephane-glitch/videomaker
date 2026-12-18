@@ -1,0 +1,92 @@
+[
+  {
+    "id": "a-1",
+    "scene": "a",
+    "who": "zoe",
+    "text": "Max ! Je regarde Mars dans ma lunette depuis une heure… et je n'ai pas vu un seul petit bonhomme vert ! Est-ce qu'il y a de la vie sur Mars ?"
+  },
+  {
+    "id": "b-1",
+    "scene": "b",
+    "who": "max",
+    "text": "Des petits bonshommes verts, non, c'est sûr. Mars est un désert glacé : il y fait en moyenne moins soixante degrés. Et il y a plus de cent fois moins d'air que sur Terre : impossible de respirer !"
+  },
+  {
+    "id": "b-2",
+    "scene": "b",
+    "who": "zoe",
+    "text": "Et de l'eau, il y en a ?"
+  },
+  {
+    "id": "b-3",
+    "scene": "b",
+    "who": "max",
+    "text": "Seulement de la glace, aux pôles et sous le sol. De l'eau liquide, à la surface, il n'y en a plus."
+  },
+  {
+    "id": "b-4",
+    "scene": "b",
+    "who": "zoe",
+    "text": "Plus ? Ça veut dire qu'il y en a eu ?"
+  },
+  {
+    "id": "c-1",
+    "scene": "c",
+    "who": "max",
+    "text": "Oui ! C'est la grande surprise. Il y a plus de trois milliards d'années, Mars avait des rivières et des lacs. On voit encore leurs traces : des lits de rivières à sec, et des galets tout ronds, polis par l'eau."
+  },
+  {
+    "id": "c-2",
+    "scene": "c",
+    "who": "zoe",
+    "text": "Et là où il y a de l'eau, il peut y avoir de la vie !"
+  },
+  {
+    "id": "c-3",
+    "scene": "c",
+    "who": "max",
+    "text": "Exactement. Pas des bonshommes verts : des microbes. Des êtres vivants si petits qu'on ne les voit qu'au microscope."
+  },
+  {
+    "id": "d-1",
+    "scene": "d",
+    "who": "max",
+    "text": "Alors on a envoyé des robots. Sept mois de voyage ! L'un d'eux, Perseverance, s'est posé en 2021 au fond d'un ancien lac. Il perce les roches, et il range des échantillons dans des petits tubes."
+  },
+  {
+    "id": "d-2",
+    "scene": "d",
+    "who": "zoe",
+    "text": "Et il a trouvé quelque chose ?"
+  },
+  {
+    "id": "d-3",
+    "scene": "d",
+    "who": "max",
+    "text": "Des roches avec de drôles de taches, que les savants étudient de très près… Mais pour l'instant, aucune preuve de vie. Personne ne sait encore !"
+  },
+  {
+    "id": "e-1",
+    "scene": "e",
+    "who": "zoe",
+    "text": "Donc, pour l'instant, les seuls habitants de Mars… ce sont des robots !"
+  },
+  {
+    "id": "e-2",
+    "scene": "e",
+    "who": "max",
+    "text": "Eh oui ! Une planète entière habitée par des robots. Il y a même eu un petit hélicoptère !"
+  },
+  {
+    "id": "z-1",
+    "scene": "z",
+    "who": "zoe",
+    "text": "Attends… j'en vois un ! Tout vert, avec des antennes ! … Ah non. C'est mon nounours, devant la lunette. Tiens, des oiseaux qui passent ! Max, pourquoi les oiseaux partent en voyage ?"
+  },
+  {
+    "id": "z-2",
+    "scene": "z",
+    "who": "max",
+    "text": "Ça, c'est pour la prochaine fois."
+  }
+]
