@@ -290,7 +290,8 @@ dans cet ordre. Consigne en plus : viser 2 min 30 à 4 min quand le sujet le per
 | Le corps     | D'où viennent les bleus ?                   | ✅ 55 (2 min 00)                 |
 | Les machines | Pourquoi un vélo tient debout ?             | ✅ 56 (1 min 55)                 |
 | La Terre     | Pourquoi la Terre tremble ?                 | ✅ 57 (2 min 22)                 |
-| La vie       | Comment l'araignée tisse sa toile ?         | à faire (annoncé à la fin du 57) |
+| La vie       | Comment l'araignée tisse sa toile ?         | ✅ 58 (1 min 46)                 |
+| La matière   | Pourquoi le fer rouille ?                   | à faire (annoncé à la fin du 58) |
 
 Autres idées, pas encore programmées : y a-t-il de la vie sur Mars ? pourquoi les oiseaux migrent ? pourquoi le fer
 rouille ? pourquoi les bulles de savon sont rondes ?
@@ -306,8 +307,9 @@ rouille ? pourquoi les bulles de savon sont rondes ?
 | 55      | D'où viennent les bleus ?            | 2 min 00 s |
 | 56      | Pourquoi un vélo tient debout ?      | 1 min 55 s |
 | 57      | Pourquoi la Terre tremble ?          | 2 min 22 s |
+| 58      | Comment l'araignée tisse sa toile ?  | 1 min 46 s |
 
-Cinq épisodes, au lieu des vingt-deux de la semaine précédente : l'effort est allé à l'image et à la mise en scène.
+Six épisodes, au lieu des vingt-deux de la semaine précédente : l'effort est allé à l'image et à la mise en scène.
 Le 55 a été rendu deux fois : la seconde version (jambe redessinée, décor de la bosse enrichi) remplace la première.
 
 Contrôles de chaque épisode : `npx hyperframes check` sans erreur, texte prononcé comparé au dialogue (de 0,967 à 1,000 ;
@@ -324,6 +326,8 @@ Ce qui a été amélioré :
   à la vitesse du vélo. Vu de dos, les arbres et les piquets grossissent en venant vers nous.
 - **Une explication qui se voit** (56) : un fil à plomb rouge montre où est le poids du nounours ; quand le vélo penche,
   on voit les roues revenir dessous. Même dessin pour le balai tenu sur la main.
+- **Une toile qui se tisse à l'image** (58) : le pont flotte dans le vent, les rayons partent du centre un par un, la
+  spirale est posée fil par fil derrière l'araignée (144 petits fils, avec leur goutte de colle).
 - **Une roche qui se plie** (57) : la plaque a cinq formes de plus en plus tordues, puis lâche d'un coup ; les maisons
   suivent le sol, les ondes partent du foyer et font trembler la ville lointaine plus tard que le village.
 - **Un personnage qui remplace Zoé à l'image** : le nounours (Zoé et Max ne sont jamais montrés). Il roule à vélo, tombe,
@@ -351,14 +355,13 @@ Ce qui reste perfectible :
 - Les fichiers vidéo restent lourds (de 94 à 185 Mo) et ne sont pas dans le dépôt.
 - Les voix n'ont toujours pas été écoutées par l'utilisateur avant production.
 
-Épisode en cours : **58, « Comment l'araignée tisse sa toile ? »** (dossier `ep58-araignee`). Le dialogue est écrit, les
-voix sont faites et vérifiées (1 min 46). L'araignée et la mouche sont dans la bibliothèque. Un premier décor est écrit
-(`src/js/jardin.js` : le pont, les rayons, la spirale, la mouche) mais pas encore regardé image par image. Restent à faire :
-le gros plan des filières et le test de solidité, la nuit (elle mange sa toile), la salle à manger (accroche et fin), le
-montage, les contrôles et le rendu.
+Épisode en cours : **59, « Pourquoi le fer rouille ? »** (dossier `ep59-rouille`). Le dialogue est écrit, les voix sont
+faites et vérifiées (1 min 43). Deux décors sont écrits mais pas encore regardés image par image (`src/js/garage.js` et
+`src/js/atomes.js`). Restent à faire : l'expérience des trois clous, la tour Eiffel, Mars, le montage, les contrôles et
+le rendu.
 
-Cette production n'a rien publié sur YouTube. Les fiches sont prêtes dans `chaine/publication/ep53` à `ep57`.
+Cette production n'a rien publié sur YouTube. Les fiches sont prêtes dans `chaine/publication/ep53` à `ep58`.
 
-Sujets prévus pour le jeudi suivant, dans cet ordre : finir « Comment l'araignée tisse sa toile ? » si elle ne l'est pas,
-puis « Pourquoi le fer rouille ? » (annoncé à la fin du 58), « Pourquoi les oiseaux migrent ? », « Pourquoi les bulles de
-savon sont rondes ? », « Y a-t-il de la vie sur Mars ? ».
+Sujets prévus pour le jeudi suivant, dans cet ordre : finir « Pourquoi le fer rouille ? » s'il ne l'est pas, puis
+« Y a-t-il de la vie sur Mars ? » (annoncé à la fin du 59), « Pourquoi les oiseaux migrent ? », « Pourquoi les bulles de
+savon sont rondes ? ».

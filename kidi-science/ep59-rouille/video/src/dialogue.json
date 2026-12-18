@@ -1,0 +1,74 @@
+[
+  {
+    "id": "a-1",
+    "scene": "a",
+    "who": "zoe",
+    "text": "J'ai retrouvé mon vieux vélo au fond du garage. Avant, il était gris et brillant. Maintenant, il est tout orange, et il s'effrite ! Max, pourquoi le fer rouille ?",
+    "tag": "[petite fille de dix ans, déçue, étonnée, puis curieuse, voix claire] "
+  },
+  {
+    "id": "b-1",
+    "scene": "b",
+    "who": "max",
+    "text": "Parce que le fer adore l'oxygène, un gaz qu'il y a dans l'air. Dès qu'un peu d'eau vient les aider, ils s'accrochent l'un à l'autre… et fabriquent une nouvelle matière : la rouille."
+  },
+  {
+    "id": "b-2",
+    "scene": "b",
+    "who": "zoe",
+    "text": "Donc la rouille, ce n'est plus du fer ?",
+    "tag": "[petite fille de dix ans, qui réfléchit, curieuse] "
+  },
+  {
+    "id": "b-3",
+    "scene": "b",
+    "who": "max",
+    "text": "Non ! C'est du fer et de l'oxygène collés ensemble. Et c'est beaucoup moins solide : ça gonfle, ça s'écaille… et le fer du dessous rouille à son tour."
+  },
+  {
+    "id": "c-1",
+    "scene": "c",
+    "who": "max",
+    "text": "Fais l'expérience avec trois clous. Le premier, bien au sec : rien. Le deuxième, dans l'eau, sous une couche d'huile qui bloque l'air : presque rien. Le troisième, avec de l'eau et de l'air : en quelques jours, il est tout rouillé !"
+  },
+  {
+    "id": "c-2",
+    "scene": "c",
+    "who": "zoe",
+    "text": "Il faut les deux : de l'eau et de l'air !",
+    "tag": "[petite fille de dix ans, fière d'avoir compris] "
+  },
+  {
+    "id": "d-1",
+    "scene": "d",
+    "who": "zoe",
+    "text": "Alors, comment on protège le fer ?",
+    "tag": "[petite fille de dix ans, curieuse] "
+  },
+  {
+    "id": "d-2",
+    "scene": "d",
+    "who": "max",
+    "text": "On lui met un manteau ! De la peinture, de la graisse… La tour Eiffel, par exemple, est repeinte tous les sept ans, avec soixante tonnes de peinture !"
+  },
+  {
+    "id": "e-1",
+    "scene": "e",
+    "who": "max",
+    "text": "Et tu sais quoi ? Il existe une planète entière couverte de poussière de rouille : Mars. C'est pour ça qu'on l'appelle la planète rouge !"
+  },
+  {
+    "id": "z-1",
+    "scene": "z",
+    "who": "zoe",
+    "text": "Une planète rouillée ! Bon, moi, je repeins mon vélo. Et après… Max, est-ce qu'il y a de la vie sur Mars ?",
+    "tag": "[petite fille de dix ans, amusée, décidée, puis rêveuse, voix claire] "
+  },
+  {
+    "id": "z-2",
+    "scene": "z",
+    "who": "max",
+    "text": "Ça, c'est pour la prochaine fois.",
+    "tag": "[adulte complice, souriant] "
+  }
+]
