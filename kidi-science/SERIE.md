@@ -292,9 +292,8 @@ dans cet ordre. Consigne en plus : viser 2 min 30 à 4 min quand le sujet le per
 | La Terre     | Pourquoi la Terre tremble ?                 | ✅ 57 (2 min 22)                 |
 | La vie       | Comment l'araignée tisse sa toile ?         | à faire (annoncé à la fin du 57) |
 
-Autres idées, pas encore programmées : d'où viennent les bleus ? pourquoi la Terre tremble ? y a-t-il de la vie sur
-Mars ? pourquoi un vélo tient debout ? pourquoi les oiseaux migrent ? comment l'araignée tisse sa toile ? pourquoi le
-fer rouille ? pourquoi les bulles de savon sont rondes ?
+Autres idées, pas encore programmées : y a-t-il de la vie sur Mars ? pourquoi les oiseaux migrent ? pourquoi le fer
+rouille ? pourquoi les bulles de savon sont rondes ?
 
 ## Bilan du jeudi 17/12/2026 (production automatique)
 
@@ -305,40 +304,61 @@ fer rouille ? pourquoi les bulles de savon sont rondes ?
 | 53      | Comment marche un micro-ondes ?      | 2 min 38 s |
 | 54      | Pourquoi les dents de lait tombent ? | 2 min 18 s |
 | 55      | D'où viennent les bleus ?            | 2 min 00 s |
+| 56      | Pourquoi un vélo tient debout ?      | 1 min 55 s |
+| 57      | Pourquoi la Terre tremble ?          | 2 min 22 s |
 
-Trois épisodes, au lieu des vingt-deux de la semaine précédente : l'effort est allé à l'image et à la mise en scène.
+Cinq épisodes, au lieu des vingt-deux de la semaine précédente : l'effort est allé à l'image et à la mise en scène.
+Le 55 a été rendu deux fois : la seconde version (jambe redessinée, décor de la bosse enrichi) remplace la première.
+
+Contrôles de chaque épisode : `npx hyperframes check` sans erreur, texte prononcé comparé au dialogue (de 0,967 à 1,000 ;
+les écarts sont des nombres écrits en chiffres par la transcription et des homophones), niveau sonore de −14,1 à −14,2 LUFS,
+aucune image immobile de plus d'une demi-seconde.
 
 Ce qui a été amélioré :
 
 - **Le papier a une épaisseur.** Le bord de chaque papier tourné vers la lampe s'éclaire, le bord opposé s'assombrit, et un
   dégradé léger donne du volume. Le moteur sait aussi poser des lueurs (lampe du four, chaleur, radio, veilleuse).
-- **Des décors plus riches** : neuf décors dans le 53, huit dans le 54, cinq dans le 55, avec des murs à motifs (carrelage, rayures, planches, damier),
-  des accessoires (étagère, ustensiles, fenêtre, tableau noir, rideaux) et un premier plan flou.
-- **Un vrai personnage articulé**, le « savant » (Percy Spencer et son collègue) : bras, tête penchée, sourcils, yeux, bouche,
-  et des accessoires posés sur sa blouse (la poche, le chocolat qui fond).
-- **L'écriture** : une expérience à refaire (la tablette de chocolat qui fond par taches tous les 6 cm), une anecdote vraie
-  (Percy Spencer, 1945), et dans le 54 la racine grignotée, la dent de six ans et les trente mille dents du requin.
-- **Nouvelles pièces** : onde et paquet d'onde, pizza (de face et de dessus), vapeur, panneau interdit, lueur, dent de lait
-  (avec ou sans racine), requin, savant, vélo. Huit motifs neutres dans le gabarit.
+- **Des décors plus riches** : neuf décors dans le 53, huit dans le 54, cinq dans le 55, cinq dans le 56, sept dans le 57,
+  avec des murs à motifs, des accessoires et un premier plan flou.
+- **Un paysage qui défile** (56) : le vélo reste à l'image et c'est le parc qui passe (collines, barrière, arbres, banc),
+  à la vitesse du vélo. Vu de dos, les arbres et les piquets grossissent en venant vers nous.
+- **Une explication qui se voit** (56) : un fil à plomb rouge montre où est le poids du nounours ; quand le vélo penche,
+  on voit les roues revenir dessous. Même dessin pour le balai tenu sur la main.
+- **Une roche qui se plie** (57) : la plaque a cinq formes de plus en plus tordues, puis lâche d'un coup ; les maisons
+  suivent le sol, les ondes partent du foyer et font trembler la ville lointaine plus tard que le village.
+- **Un personnage qui remplace Zoé à l'image** : le nounours (Zoé et Max ne sont jamais montrés). Il roule à vélo, tombe,
+  pousse le tapis, se glisse sous la table.
+- **De vrais personnages articulés** : le savant (bras, tête, sourcils, yeux, bouche), le nounours (de face et de dos).
+- **L'écriture** : une comparaison simple par idée (le crayon sur sa pointe, le balai sur la main, l'œuf fêlé, les doigts
+  qui claquent, les ronds dans la mare), une anecdote vraie (Percy Spencer en 1945, le vélo sans effet de toupie de 2011),
+  un gag par épisode (le vélo fantôme, l'escargot qui double tout le monde, la taupe casquée).
+- **Nouvelles pièces** : onde, pizza, vapeur, panneau interdit, lueur, dent de lait, requin, savant, vélo (de profil, de dos,
+  de dessus), nounours, escargot, araignée, mouche. Huit motifs neutres dans le gabarit.
 - **Contrôle** : `vues.cjs mur` fait de grandes vignettes pour juger les images clés avant d'animer.
 
 Ce qui reste perfectible :
 
-- Les repères de voix se trompent quand un fragment est contenu dans un autre mot (« Et » trouve « assiette »). Quatre repères
-  étaient faux dans le 53 et ont été corrigés ; la règle est notée dans `papier/README.md`. Un contrôle automatique serait mieux.
-- Le collègue de Percy Spencer penche très fort vers l'œuf (27°) : drôle, mais peu naturel.
-- Dans le 54, la mâchoire vue de dessus reste un schéma assez nu (fond uni).
-- Les nombres dits par Max (« vingt », « trente-deux ») sont bien prononcés ; le contrôle automatique les signale seulement
-  parce que la transcription les écrit en chiffres.
-- Dans le 55, la jambe de Zoé est faite de formes très simples (rectangles arrondis) et le décor de la bosse est assez nu.
-- Les fichiers vidéo restent lourds (plus de 100 Mo) et ne sont pas dans le dépôt.
+- Les repères de voix se trompent quand un fragment est contenu dans un autre mot (« Et » trouve « assiette »). La règle est
+  notée dans `papier/README.md`. Un contrôle automatique serait mieux.
+- Une image de papier plus large que 4 300 px est coupée à la fabrication, sans message : dans le 57, un jour apparaissait
+  le long de la faille. Corrigé à la main (règle notée dans `papier/README.md`) ; `bake.cjs` devrait refuser ces images.
+- Dans le 56, vu de profil, on ne voit pas le vélo pencher : la chute est un simple aplatissement. Le nounours est assis de
+  face sur un vélo de profil.
+- Dans le 57, la main qui claque des doigts est faite de formes simples ; la carte des plaques est un schéma (sept plaques
+  visibles sur la douzaine, contours approximatifs).
+- Dans le 54, la mâchoire vue de dessus reste un schéma assez nu.
+- Trois chutes avec onomatopée dans le 56 (« PATATRAS », « BOUM », « PAF ») : c'est une de trop.
+- Les fichiers vidéo restent lourds (de 94 à 185 Mo) et ne sont pas dans le dépôt.
 - Les voix n'ont toujours pas été écoutées par l'utilisateur avant production.
 
-Épisode en cours : aucun. La production s'est arrêtée après le 55 : le sujet suivant (le vélo) repose sur une physique
-délicate (le guidon qui tourne tout seul du côté où le vélo penche, plus que l'effet de toupie des roues), à vérifier à tête
-reposée, et les décors du 55 étaient déjà moins fournis que ceux du 53.
+Épisode en cours : **58, « Comment l'araignée tisse sa toile ? »** (dossier `ep58-araignee`). Le dialogue est écrit, les
+voix sont faites et vérifiées (1 min 46). L'araignée et la mouche sont dans la bibliothèque. Un premier décor est écrit
+(`src/js/jardin.js` : le pont, les rayons, la spirale, la mouche) mais pas encore regardé image par image. Restent à faire :
+le gros plan des filières et le test de solidité, la nuit (elle mange sa toile), la salle à manger (accroche et fin), le
+montage, les contrôles et le rendu.
 
-Cette production n'a rien publié sur YouTube. Les fiches sont prêtes dans `chaine/publication/ep53` à `ep55`.
+Cette production n'a rien publié sur YouTube. Les fiches sont prêtes dans `chaine/publication/ep53` à `ep57`.
 
-Sujets prévus pour le jeudi suivant, dans cet ordre : « Pourquoi un vélo tient debout ? » (annoncé à la fin du 55),
-« Pourquoi la Terre tremble ? », « Comment l'araignée tisse sa toile ? », « Pourquoi le fer rouille ? ».
+Sujets prévus pour le jeudi suivant, dans cet ordre : finir « Comment l'araignée tisse sa toile ? » si elle ne l'est pas,
+puis « Pourquoi le fer rouille ? » (annoncé à la fin du 58), « Pourquoi les oiseaux migrent ? », « Pourquoi les bulles de
+savon sont rondes ? », « Y a-t-il de la vie sur Mars ? ».
