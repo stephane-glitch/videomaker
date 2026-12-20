@@ -1,6 +1,6 @@
 # Claude Video Prompt Library — prompts et méthode
 
-Source : « Claude Video Prompt Library » d'AI Samson (films et prompts libres d'usage comme point de départ). Ce fichier rassemble la méthode, un résumé en français de chaque film et le texte intégral (en anglais) des 105 prompts, à utiliser comme référence pour fabriquer des vidéos en code.
+Source : « Claude Video Prompt Library » d'AI Samson (https://claude.ai/artifact/MJLhJTG9fQmExVcdZVG4r2) (films et prompts libres d'usage comme point de départ). Ce fichier rassemble la méthode, un résumé en français de chaque film et le texte intégral (en anglais) des 105 prompts, à utiliser comme référence pour fabriquer des vidéos en code.
 
 ## Comment s'en servir
 
