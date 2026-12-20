@@ -37,7 +37,8 @@ confirmées.
 
 ## Branche
 
-Ce travail est sur `main` (fusionné le 19/11 depuis `claude/kind-bell-fnlopb`).
+Tout le travail se fait directement sur `main` (décision de l'utilisateur, 20/12/2026) : pas de branche, pas de pull request.
+L'ancienne branche `claude/kind-bell-fnlopb` a été entièrement ramenée sur `main` le 20/12/2026.
 
 ## Vidéo de l'épisode 1 (19/11/2026)
 
