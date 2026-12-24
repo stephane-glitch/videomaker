@@ -1,1 +1,54 @@
-[{ "file": "fond", "at": 0, "loop": 41.74, "volume": 0.12 }]
+[
+  {
+    "file": "fond",
+    "at": 0,
+    "loop": 41.74,
+    "volume": 0.12
+  },
+  {
+    "file": "hirondelles",
+    "at": 0.2,
+    "volume": 0.42,
+    "dur": 4.8
+  },
+  {
+    "file": "whoosh",
+    "at": ["@g", "start"],
+    "offset": -0.25,
+    "volume": 0.35
+  },
+  {
+    "file": "jingle",
+    "at": ["@g", "start"],
+    "offset": 0.05,
+    "volume": 0.42,
+    "dur": 2.6
+  },
+  {
+    "file": "oies",
+    "at": ["@d", "start"],
+    "offset": 0.5,
+    "volume": 0.36,
+    "dur": 3.8
+  },
+  {
+    "file": "oies",
+    "at": ["@d", "start"],
+    "offset": 8.6,
+    "volume": 0.26,
+    "dur": 3.8
+  },
+  {
+    "file": "mer",
+    "at": 112.67,
+    "volume": 0.4,
+    "dur": 5.9
+  },
+  {
+    "file": "hirondelles",
+    "at": ["@z", "start"],
+    "offset": 5.0,
+    "volume": 0.3,
+    "dur": 4.8
+  }
+]

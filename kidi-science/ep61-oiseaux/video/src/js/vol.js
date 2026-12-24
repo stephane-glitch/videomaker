@@ -406,10 +406,11 @@
     });
     P({
       layer: "mid",
-      pts: rect(-200, 700, 3400, 600),
+      pts: rect(-230, 700, 3460, 600),
       fill: "#f2c13a",
       stock: "coton",
       lift: 3,
+      rim: false,
       jmp: 0,
       res: 1,
       flow: true,
@@ -423,10 +424,11 @@
     });
     // la route et ses pointillés
     P({
-      pts: rect(-200, GY - 20, 3400, 400),
+      pts: rect(-230, GY - 20, 3460, 400),
       fill: "#6d7078",
       stock: "roche",
       lift: 4,
+      rim: false,
       jmp: 0,
       res: 1,
       flow: true,

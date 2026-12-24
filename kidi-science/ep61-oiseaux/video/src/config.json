@@ -59,5 +59,18 @@
     "z-2": 0.4
   },
   "gap": 0.22,
-  "js": ["@paper", "@pieces", "fil", "pre", "carte", "ciel", "vol", "film", "@run"]
+  "js": [
+    "@paper",
+    "@pieces",
+    "fil",
+    "pre",
+    "carte",
+    "ciel",
+    "vol",
+    "terre",
+    "balise",
+    "grange",
+    "film",
+    "@run"
+  ]
 }

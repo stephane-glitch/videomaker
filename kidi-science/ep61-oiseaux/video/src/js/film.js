@@ -11,7 +11,13 @@ const SHOTS = [
   { set: "K", at: COUPE.CIE1, tr: "up" },
   { set: "V", at: COUPE.V1, tr: "whip" },
   { set: "R", at: COUPE.TOUR1, tr: "whip" },
-  { set: "N", at: COUPE.SAV2, tr: "cut" },
+  { set: "T", at: COUPE.GLO1, tr: "up" },
+  { set: "B", at: COUPE.BAL1, tr: "whip" },
+  { set: "N", at: COUPE.SAV2, tr: "whip" },
   { set: "P", at: COUPE.PRE2, tr: "whipL" },
+  { set: "H", at: COUPE.GRA1, tr: "whip" },
   { set: "A", at: COUPE.FIL2, tr: "whip" },
 ];
+// un souffle à chaque passage filé
+for (const s of SHOTS)
+  if (s.tr && s.tr !== "cut" && s.set !== "G") sfx(s.at - 0.22, "whoosh", 0.26);

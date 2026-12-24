@@ -15,7 +15,7 @@ const COUPE = {
   SAV2: T("f"), // retour à la savane
   PRE2: cue("f-2", "printemps") - 0.4, // le pré au printemps
   GRA1: cue("f-2", "l'hirondelle") - 0.45, // la grange et le nid
-  FIL2: T("z") + 3.6, // le village, de nouveau
+  FIL2: cue("z-1", "Oh") - 0.3, // le village, de nouveau
 };
 let FILK;
 {
