@@ -5420,3 +5420,156 @@ const bulleGaz = (x, y, r, o = {}) =>
         ? `<circle cx="${w * 0.4}" cy="${h * 0.52}" r="${r * 0.07}" fill="${INK}"/><circle cx="${w * 0.62}" cy="${h * 0.52}" r="${r * 0.07}" fill="${INK}"/>`
         : ""),
   });
+
+// --- Pièces de l'épisode 65 (le fromage) ---
+// une bactérie : bâtonnet arrondi avec un visage de rechange et deux cils. (x, y) = le centre, s = échelle.
+// o : etat(t) → "eveil" | "miam" | "plein" | "rot" (les états utilisés sont à donner dans `etats`), fill, anim, show,
+//     layer, into
+function bacterie(x, y, o = {}) {
+  const s = o.s ?? 1,
+    b = { layer: o.layer, jmp: 0, res: o.res, into: o.into },
+    q = (dx, dy) => [x + dx * s, y + dy * s],
+    etats = o.etats || ["eveil"],
+    etat = o.etat || (() => etats[0]),
+    fill = o.fill || "#b79ae0",
+    oeil = (w, h, k) =>
+      `<circle cx="${w * 0.4}" cy="${h * 0.4}" r="${k * s}" fill="${INK}"/><circle cx="${w * 0.6}" cy="${h * 0.4}" r="${k * s}" fill="${INK}"/>`,
+    clos = (w, h) =>
+      [0.4, 0.6]
+        .map(
+          (u) =>
+            `<path d="M${w * u - 9 * s} ${h * 0.42}q${9 * s} ${-10 * s} ${18 * s} 0" stroke="${INK}" stroke-width="${4 * s}" fill="none" stroke-linecap="round"/>`,
+        )
+        .join(""),
+    joues = (w, h) =>
+      `<ellipse cx="${w * 0.29}" cy="${h * 0.6}" rx="${9 * s}" ry="${6 * s}" fill="#f0a38a" opacity=".8"/><ellipse cx="${w * 0.71}" cy="${h * 0.6}" rx="${9 * s}" ry="${6 * s}" fill="#f0a38a" opacity=".8"/>`,
+    faces = {
+      eveil: (w, h) =>
+        oeil(w, h, 6) +
+        `<path d="M${w * 0.5 - 12 * s} ${h * 0.6}q${12 * s} ${12 * s} ${24 * s} 0" stroke="${INK}" stroke-width="${4 * s}" fill="none" stroke-linecap="round"/>`,
+      miam: (w, h) =>
+        clos(w, h) +
+        joues(w, h) +
+        `<ellipse cx="${w * 0.5}" cy="${h * 0.66}" rx="${16 * s}" ry="${13 * s}" fill="#7a1f2a"/><ellipse cx="${w * 0.5}" cy="${h * 0.72}" rx="${9 * s}" ry="${5 * s}" fill="#e2687a"/>`,
+      plein: (w, h) =>
+        clos(w, h) +
+        joues(w, h) +
+        `<path d="M${w * 0.5 - 15 * s} ${h * 0.6}q${15 * s} ${15 * s} ${30 * s} 0" stroke="${INK}" stroke-width="${4 * s}" fill="none" stroke-linecap="round"/>`,
+      rot: (w, h) =>
+        [0.4, 0.6]
+          .map(
+            (u, i) =>
+              `<path d="M${w * u - (i ? -8 : 8) * s} ${h * 0.32}l${(i ? -16 : 16) * s} ${8 * s}l${(i ? 16 : -16) * s} ${8 * s}" stroke="${INK}" stroke-width="${4 * s}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,
+          )
+          .join("") +
+        `<ellipse cx="${w * 0.5}" cy="${h * 0.68}" rx="${11 * s}" ry="${13 * s}" fill="#7a1f2a"/>`,
+    };
+  return group({ pivot: [x, y], anim: o.anim, show: o.show, flow: true }, () => {
+    for (const d of [-1, 1])
+      P({
+        ...b,
+        pts: strip(
+          Array.from({ length: 8 }, (_, k) => q(-96 - k * 9, d * 14 + d * 8 * Math.sin(k * 1.1))),
+          7 * s,
+          2 * s,
+        ),
+        smooth: true,
+        fill: "#8f6fc4",
+        stock: "none",
+        lift: 1,
+        pivot: q(-96, d * 14),
+        flow: true,
+        anim: (t) => ({ r: 14 * Math.sin(t * 9 + d + x) }),
+      });
+    for (const e of etats)
+      P({
+        ...b,
+        pts: rrect(x - 104 * s, y - 50 * s, 208 * s, 100 * s, 50 * s, 6),
+        smooth: true,
+        fill,
+        stock: "coton",
+        lift: 5,
+        show: etats.length > 1 ? (t) => etat(t) === e : undefined,
+        extra: (w, h) =>
+          `<ellipse cx="${w * 0.5}" cy="${h * 0.34}" rx="${w * 0.4}" ry="${h * 0.2}" fill="#fff" opacity=".25"/><ellipse cx="${w * 0.2}" cy="${h * 0.66}" rx="${12 * s}" ry="${9 * s}" fill="#8f6fc4" opacity=".5"/><ellipse cx="${w * 0.84}" cy="${h * 0.4}" rx="${8 * s}" ry="${7 * s}" fill="#8f6fc4" opacity=".5"/>`,
+        over: faces[e],
+      });
+    if (o.more) o.more(q, b);
+  });
+}
+// une souris debout, vue de face ; (x, y) = entre ses pattes, s = échelle (≈ 230 px de haut).
+// o : bras(t, d) → angle des pattes (0 = le long du corps, 150 = levées), peur(t), anim, show, layer, into, more(q, b)
+function souris(x, y, o = {}) {
+  const s = o.s ?? 1,
+    b = { layer: o.layer, jmp: 0, res: o.res, into: o.into },
+    q = (dx, dy) => [x + dx * s, y + dy * s],
+    O = (dx, dy, rx, ry, n = 16) => oval(x + dx * s, y + dy * s, rx * s, ry * s, n);
+  return group({ pivot: [x, y], anim: o.anim, show: o.show, flow: true }, () => {
+    // la queue
+    P({
+      ...b,
+      pts: strip(
+        Array.from({ length: 10 }, (_, k) => q(40 + k * 12, -20 - 26 * Math.sin(k * 0.5))),
+        9 * s,
+        3 * s,
+      ),
+      smooth: true,
+      fill: "#f0b4c0",
+      stock: "none",
+      lift: 2,
+      pivot: q(40, -20),
+      flow: true,
+      anim: (t) => ({ r: 8 * Math.sin(t * 3 + x) }),
+    });
+    for (const d of [-1, 1])
+      P({ ...b, pts: O(d * 26, -8, 20, 12), smooth: true, fill: "#f0b4c0", lift: 3 });
+    P({
+      ...b,
+      pts: O(0, -74, 54, 70, 18),
+      smooth: true,
+      fill: "#b4b4c0",
+      stock: "coton",
+      lift: 4,
+      over: (w, h) =>
+        `<ellipse cx="${w / 2}" cy="${h * 0.62}" rx="${30 * s}" ry="${36 * s}" fill="#e6e6ee"/>`,
+    });
+    for (const d of [-1, 1])
+      P({
+        ...b,
+        pts: O(d * 50, -84, 13, 34, 12),
+        smooth: true,
+        fill: "#9a9aa6",
+        stock: "coton",
+        lift: 5,
+        pivot: q(d * 46, -112),
+        flow: true,
+        anim: (t) => ({ r: -d * (o.bras ? o.bras(t, d) : 14) }),
+      });
+    for (const d of [-1, 1])
+      P({
+        ...b,
+        pts: O(d * 46, -206, 32, 34, 14),
+        smooth: true,
+        fill: "#9a9aa6",
+        stock: "coton",
+        lift: 3,
+        over: (w, h) => `<circle cx="${w / 2}" cy="${h / 2}" r="${18 * s}" fill="#f0b4c0"/>`,
+      });
+    for (const k of [0, 1])
+      P({
+        ...b,
+        pts: O(0, -160, 58, 52, 18),
+        smooth: true,
+        fill: "#b4b4c0",
+        stock: "coton",
+        lift: 6,
+        show: (t) => (o.peur && o.peur(t) ? 1 : 0) === k,
+        over: (w, h) =>
+          (k
+            ? `<circle cx="${w * 0.34}" cy="${h * 0.4}" r="${11 * s}" fill="#fff"/><circle cx="${w * 0.66}" cy="${h * 0.4}" r="${11 * s}" fill="#fff"/><circle cx="${w * 0.34}" cy="${h * 0.42}" r="${5 * s}" fill="${INK}"/><circle cx="${w * 0.66}" cy="${h * 0.42}" r="${5 * s}" fill="${INK}"/><ellipse cx="${w * 0.5}" cy="${h * 0.84}" rx="${6 * s}" ry="${7 * s}" fill="#7a1f2a"/>`
+            : `<circle cx="${w * 0.34}" cy="${h * 0.42}" r="${6.5 * s}" fill="${INK}"/><circle cx="${w * 0.66}" cy="${h * 0.42}" r="${6.5 * s}" fill="${INK}"/><path d="M${w * 0.5 - 9 * s} ${h * 0.8}q${9 * s} ${8 * s} ${18 * s} 0" stroke="${INK}" stroke-width="${3 * s}" fill="none" stroke-linecap="round"/>`) +
+          `<ellipse cx="${w * 0.5}" cy="${h * 0.66}" rx="${9 * s}" ry="${7 * s}" fill="#e2687a"/><path d="M${w * 0.3} ${h * 0.7}h${-28 * s}M${w * 0.3} ${h * 0.76}l${-26 * s} ${9 * s}M${w * 0.7} ${h * 0.7}h${28 * s}M${w * 0.7} ${h * 0.76}l${26 * s} ${9 * s}" stroke="${INK}" stroke-width="${2.5 * s}" stroke-linecap="round"/>`,
+      });
+    if (o.more) o.more(q, b);
+  });
+}

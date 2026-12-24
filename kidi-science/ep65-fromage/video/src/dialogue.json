@@ -1,0 +1,98 @@
+[
+  {
+    "id": "a-1",
+    "scene": "a",
+    "who": "zoe",
+    "text": "Max ! Mon fromage est plein de trous ! C'est la souris qui l'a grignoté ?"
+  },
+  {
+    "id": "b-1",
+    "scene": "b",
+    "who": "max",
+    "text": "La souris est innocente. Ces trous-là, le fromage les a faits tout seul."
+  },
+  {
+    "id": "b-2",
+    "scene": "b",
+    "who": "zoe",
+    "text": "Tout seul ? Comment ça ?"
+  },
+  {
+    "id": "b-3",
+    "scene": "b",
+    "who": "max",
+    "text": "Au départ, le fromage, c'est du lait. On le fait cailler, on le presse, et on obtient une énorme roue : une meule. Une meule d'emmental pèse aussi lourd qu'un adulte ! Et à ce moment-là, elle est pleine, sans un seul trou."
+  },
+  {
+    "id": "b-4",
+    "scene": "b",
+    "who": "zoe",
+    "text": "Alors ils viennent d'où, les trous ?"
+  },
+  {
+    "id": "c-1",
+    "scene": "c",
+    "who": "max",
+    "text": "De l'intérieur ! Dans la pâte vivent des milliards de bactéries. On range la meule dans une cave bien chaude, pendant des semaines. Là, les bactéries se régalent… et elles rejettent un gaz."
+  },
+  {
+    "id": "c-2",
+    "scene": "c",
+    "who": "zoe",
+    "text": "Laisse-moi deviner : du gaz carbonique, comme les levures du pain !"
+  },
+  {
+    "id": "c-3",
+    "scene": "c",
+    "who": "max",
+    "text": "Gagné ! Mais le gaz est coincé : la pâte est serrée, et la croûte est épaisse. Alors il se rassemble en bulles, qui grossissent, grossissent… et la meule gonfle comme un coussin."
+  },
+  {
+    "id": "d-1",
+    "scene": "d",
+    "who": "zoe",
+    "text": "Mais pourquoi une bulle ici, et aucune juste à côté ?"
+  },
+  {
+    "id": "d-2",
+    "scene": "d",
+    "who": "max",
+    "text": "Des chercheurs suisses ont trouvé la réponse en 2015. Chaque bulle démarre sur une poussière de foin, minuscule, tombée dans le lait pendant la traite."
+  },
+  {
+    "id": "d-3",
+    "scene": "d",
+    "who": "zoe",
+    "text": "De la poussière de foin ? Dans mon fromage ?"
+  },
+  {
+    "id": "d-4",
+    "scene": "d",
+    "who": "max",
+    "text": "Quelques grains invisibles. Sans eux, presque pas de trous ! D'ailleurs, les fromagers appellent ces trous des yeux. Et un emmental sans trous, ils disent qu'il est aveugle."
+  },
+  {
+    "id": "e-1",
+    "scene": "e",
+    "who": "zoe",
+    "text": "Et comment ils savent s'il y a des yeux, sans couper la meule ?"
+  },
+  {
+    "id": "e-2",
+    "scene": "e",
+    "who": "max",
+    "text": "Ils tapent dessus avec un petit marteau, et ils écoutent. Si ça sonne creux, les trous sont là."
+  },
+  {
+    "id": "z-1",
+    "scene": "z",
+    "who": "zoe",
+    "text": "Trop fort ! Dis, et les bulles de mon soda, qui les fabrique ?"
+  },
+  {
+    "id": "z-2",
+    "scene": "z",
+    "who": "max",
+    "text": "Ça, c'est pour la prochaine fois."
+  }
+]
