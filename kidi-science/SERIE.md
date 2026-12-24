@@ -292,10 +292,11 @@ dans cet ordre. Consigne en plus : viser 2 min 30 à 4 min quand le sujet le per
 | La Terre     | Pourquoi la Terre tremble ?                 | ✅ 57 (2 min 22) |
 | La vie       | Comment l'araignée tisse sa toile ?         | ✅ 58 (1 min 46) |
 | La matière   | Pourquoi le fer rouille ?                   | ✅ 59 (1 min 44) |
+| L'espace     | Y a-t-il de la vie sur Mars ?               | ✅ 60 (2 min 16) |
+| La vie       | Pourquoi les oiseaux migrent ?              | ✅ 61 (2 min 27) |
+| La matière   | Pourquoi les bulles de savon sont rondes ?  | 62, en cours     |
 
-| L'espace | Y a-t-il de la vie sur Mars ? | ✅ 60 (2 min 16) |
-
-Autres idées : pourquoi les oiseaux migrent ? (épisode 61, en cours) pourquoi les bulles de savon sont rondes ?
+Autres idées : pourquoi les moustiques nous piquent ? (annoncé à la fin du 62) pourquoi le pain gonfle ?
 
 ## Bilan du jeudi 17/12/2026 (production automatique)
 
@@ -368,3 +369,59 @@ en public, avec `publier.py` (fiche, miniature, sous-titres, playlist).
 Sujets prévus pour le jeudi suivant, dans cet ordre : finir « Y a-t-il de la vie sur Mars ? »
 (annoncé à la fin du 59), puis « Pourquoi les oiseaux migrent ? », « Pourquoi les bulles de
 savon sont rondes ? ».
+
+## Bilan du jeudi 24/12/2026 (production automatique)
+
+Épisodes terminés, contrôlés et envoyés :
+
+- **60, « Y a-t-il de la vie sur Mars ? »** : 2 min 16. Neuf décors (la terrasse de nuit et la lunette, Mars vue de
+  l'espace, le sol d'aujourd'hui, le même sol il y a trois milliards d'années, les galets, sous l'eau et le microscope,
+  le voyage, le forage, le laboratoire ; l'atterrissage et la plaine des robots se passent sur le même sol).
+- **61, « Pourquoi les oiseaux migrent ? »** : 2 min 27. Dix décors (le village et son fil en automne puis au
+  printemps, le pré en été, en hiver et au printemps, la savane, la carte du voyage, le ciel de jour et de nuit, les
+  roseaux du coucou, le vol en V vu de dessus, les cyclistes, la Terre et la Lune, la cabane des chercheurs, l'océan,
+  la grange).
+
+Contrôles des deux épisodes : `hyperframes check` sans erreur, son à −14,1 LUFS, pic sous −1,5 dB, texte prononcé
+conforme au dialogue (seuls écarts : des nombres écrits en chiffres et des accords qu'on n'entend pas), aucune image
+figée plus d'une demi-seconde, aucun silence de plus de 0,7 s. Les fiches (titre, description, chapitres, sous-titres,
+miniature) sont dans `chaine/publication/ep60` et `ep61`. Rien n'a été publié sur YouTube.
+
+Ce qui a progressé par rapport aux épisodes 53 à 59 :
+
+- **Plus de décors et plus de cadrages** : neuf et dix décors (cinq dans le 59), plusieurs endroits et
+  plusieurs époques dans un même décor, caméra qui recule de très près à très loin dans le même plan (de la Terre
+  jusqu'à la Lune, de la carte entière jusqu'à l'hirondelle).
+- **Profondeur et lumière** : calques de parallaxe, deux nouveaux grains de papier (`coton`, `roche`), lueurs et
+  pénombres (la porte de la grange, la lanterne, le halo de Mars).
+- **Une histoire qui boucle** : le 60 part de la lunette et y revient (la « chose verte » est le nounours) ; le 61 part
+  du fil en automne et y revient au printemps. Chaque fin annonce la question suivante.
+- **Des faits vérifiés et montrés** : compteurs (6 000 km, 35 jours, 70 000 km, 11 jours), globe tracé en latitude et
+  longitude, balance qui compare la balise et le trombone.
+- **Outillage** (détail dans `papier/README.md`) : très grands papiers fabriqués à part, décor coupé à son cadre pendant
+  les passages filés, oiseau en vol à ailes de rechange, bruitages propres à chaque épisode.
+
+Ce qui reste perfectible :
+
+- Dans le 61, la balise « légère comme un trombone » vaut pour les sternes (environ 1,5 g). La barge rousse suivie
+  pendant onze jours portait une balise à satellite d'environ 5 g : la phrase de Max raccourcit un peu.
+- Dans le 61, la barge en vol ressemble peu à une vraie barge (ventre roux peu visible, corps trapu). Le vol en V
+  occupe 15 secondes sur le même fond de champs.
+- Dans le 61, les glaces des deux pôles sont agrandies sur le globe pour rester visibles.
+- Dans le 60, le bras du robot et l'hélicoptère sont des formes simples ; la roche tachetée est un schéma.
+- Les repères de voix (`cue`) prennent toujours le premier mot qui contient le fragment : six erreurs de ce type
+  corrigées à la main dans le 61. Un contrôle automatique reste à écrire.
+- Un nom de bruitage inconnu ne donne aucun message d'erreur.
+- Les fichiers vidéo restent lourds (75 et 99 Mo) et ne sont pas dans le dépôt.
+- Les voix n'ont toujours pas été écoutées par l'utilisateur avant production.
+
+Épisode en cours : **62, « Pourquoi les bulles de savon sont rondes ? »** (dossier `ep62-bulles`). Le dialogue est
+écrit (394 mots, 2 min 22) et les voix sont faites et vérifiées. Aucun décor n'est écrit. Découpage prévu : le jardin
+(le nounours souffle dans une baguette carrée, la bulle sort ronde), la surface de l'eau vue de très près (les
+molécules qui se tiennent, le gerris, la goutte de pluie), la peau de la bulle en coupe (savon, eau, savon), la boule
+et le cube comparés (un quart de peau en plus pour le cube), les couleurs (deux reflets sur une peau cent fois plus
+fine qu'un cheveu), la bulle qui se vide et éclate, puis le cube en pailles sur la table de la cuisine et sa bulle
+carrée. La fin annonce « Pourquoi les moustiques nous piquent ? ».
+
+Sujets prévus pour le jeudi suivant, dans cet ordre : finir « Pourquoi les bulles de savon sont rondes ? », puis
+« Pourquoi les moustiques nous piquent ? », « Pourquoi le pain gonfle ? ».

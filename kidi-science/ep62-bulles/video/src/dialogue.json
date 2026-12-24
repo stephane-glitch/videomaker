@@ -1,0 +1,122 @@
+[
+  {
+    "id": "a-1",
+    "scene": "a",
+    "who": "zoe",
+    "text": "Max ! J'ai fabriqué une baguette carrée. Attention : voici la toute première bulle carrée du monde ! … Hé ! Elle est ronde !"
+  },
+  {
+    "id": "b-1",
+    "scene": "b",
+    "who": "max",
+    "text": "Essaie avec une étoile, un triangle, un cœur : tu auras toujours une boule."
+  },
+  {
+    "id": "b-2",
+    "scene": "b",
+    "who": "zoe",
+    "text": "Mais pourquoi ? C'est la baguette qui décide, non ?"
+  },
+  {
+    "id": "b-3",
+    "scene": "b",
+    "who": "max",
+    "text": "Non, c'est l'eau qui décide. Les tout petits grains d'eau, les molécules, s'accrochent les uns aux autres. À la surface, ils se tiennent si fort que l'eau a comme une peau élastique."
+  },
+  {
+    "id": "b-4",
+    "scene": "b",
+    "who": "zoe",
+    "text": "Une peau ? Sur l'eau ?"
+  },
+  {
+    "id": "b-5",
+    "scene": "b",
+    "who": "max",
+    "text": "Oui ! Le gerris, un insecte des mares, marche dessus sans se mouiller les pattes. Et c'est cette peau qui met une goutte de pluie en boule."
+  },
+  {
+    "id": "c-1",
+    "scene": "c",
+    "who": "zoe",
+    "text": "Alors pourquoi il faut du savon ? De l'eau, ça suffit !"
+  },
+  {
+    "id": "c-2",
+    "scene": "c",
+    "who": "max",
+    "text": "Avec de l'eau toute seule, la peau tire trop fort : la bulle éclate tout de suite. Le savon la détend. Regarde de très près : une bulle, c'est un sandwich. Une couche de savon, une couche d'eau, une couche de savon. Et dedans, de l'air."
+  },
+  {
+    "id": "c-3",
+    "scene": "c",
+    "who": "zoe",
+    "text": "Un sandwich à l'eau ? Sans moi !"
+  },
+  {
+    "id": "d-1",
+    "scene": "d",
+    "who": "max",
+    "text": "Cette peau se resserre tant qu'elle peut, comme un ballon qu'on gonfle. Or la forme qui enferme l'air avec le moins de peau possible, c'est la boule."
+  },
+  {
+    "id": "d-2",
+    "scene": "d",
+    "who": "zoe",
+    "text": "Donc la bulle est ronde parce qu'elle est… radine ?"
+  },
+  {
+    "id": "d-3",
+    "scene": "d",
+    "who": "max",
+    "text": "Économe ! Pour le même air, un cube demanderait un quart de peau en plus."
+  },
+  {
+    "id": "e-1",
+    "scene": "e",
+    "who": "zoe",
+    "text": "Et ces couleurs ? Il y a de la peinture dans le savon ?"
+  },
+  {
+    "id": "e-2",
+    "scene": "e",
+    "who": "max",
+    "text": "Pas du tout. La peau de la bulle est cent fois plus fine qu'un cheveu. La lumière rebondit sur le dessus de cette peau, et aussi sur le dessous. Les deux reflets se mélangent, et selon l'épaisseur, on voit du rose, du vert ou du bleu."
+  },
+  {
+    "id": "e-3",
+    "scene": "e",
+    "who": "zoe",
+    "text": "Et pourquoi elle finit toujours par éclater ?"
+  },
+  {
+    "id": "e-4",
+    "scene": "e",
+    "who": "max",
+    "text": "Son eau coule vers le bas, et elle s'évapore. La peau devient trop fine, et pop ! Mais avec un doigt mouillé, tu peux la toucher sans la crever."
+  },
+  {
+    "id": "f-1",
+    "scene": "f",
+    "who": "zoe",
+    "text": "Bon. Alors une bulle carrée, ça n'existe pas."
+  },
+  {
+    "id": "f-2",
+    "scene": "f",
+    "who": "max",
+    "text": "Presque pas ! Fabrique un cube avec des pailles. Trempe-le dans l'eau savonneuse, puis souffle une petite bulle au milieu : coincée entre les parois de savon, elle devient un cube !"
+  },
+  {
+    "id": "z-1",
+    "scene": "z",
+    "who": "zoe",
+    "text": "Une bulle carrée ! J'ai réussi ! Aïe ! Un moustique ! Max, pourquoi les moustiques nous piquent ?"
+  },
+  {
+    "id": "z-2",
+    "scene": "z",
+    "who": "max",
+    "text": "Ça, c'est pour la prochaine fois."
+  }
+]

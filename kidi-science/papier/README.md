@@ -41,6 +41,27 @@ Il vient de l'essai `ep31-hoquet/essai`, corrigé le 10/12/2026 : **l'image ne t
   (« Et » trouve « assiette », « En » trouve « commencé », « Un » trouve « un »). Choisir un fragment sans
   ambiguïté ou donner le rang : `cue("e-1", "Un", 1)`.
 
+## Améliorations du 24/12/2026 (épisode 61, les oiseaux migrateurs)
+
+- **Un oiseau qui vole** : `oiseauVol()` a trois formes d'aile de rechange (levée, à plat, baissée) et se décline par
+  ses couleurs et ses options (hirondelle, oie avec `cou`, sterne avec `calotte`, barge avec `becLong`). `hirondelle()`
+  est l'oiseau posé (tête qui tourne, plumes gonflées, aile qui s'ouvre). On passe de l'un à l'autre au moment où
+  l'oiseau se pose (forme de rechange).
+- **Un globe juste** (`terre.js`) : les continents sont tracés en latitude et longitude, puis projetés sur le disque
+  (`pr(lat, lon)`). Une route se décrit avec les mêmes coordonnées et `along()` y promène un oiseau.
+- **Une saison par fonction du temps** (`hiver(t)`, `nuit(t)`) : le même pré passe de l'été à l'hiver, puis au
+  printemps ; le même ciel passe du jour à la nuit.
+- **Décor qui défile en boucle** (route, vagues, champs) : deux papiers bout à bout. Pour que le raccord ne se voie pas,
+  faire chevaucher les deux papiers de 30 à 45 px et mettre `rim: false`, `deckle: false`, `shade: 0`.
+- **Pièges notés** :
+  - le grain `"board"` ne convient qu'aux rectangles : sur une forme en biais, il remplit tout le rectangle englobant ;
+  - un calque de parallaxe autre que 1 décale ce qui est posé loin de l'origine : dans un endroit éloigné du même décor
+    (x = 9 000), tout poser sur `world` (ou sur un calque de parallaxe 0) ;
+  - des papiers qui défilent débordent de leur endroit : éloigner les endroits d'un même décor d'au moins 6 000 px ;
+  - `onomato()` pose un grand éclat : pour un simple « ? », un rond de papier avec le signe suffit ;
+  - un nom de bruitage qui n'existe pas (`ding`, `toc`) ne fait pas d'erreur : vérifier la liste de `assets/sfx`.
+- **Bruitages propres à l'épisode** : `hirondelles`, `oies`, `mer`, `bip` (dans `assets/sfx/` de l'épisode).
+
 ## Améliorations du 24/12/2026 (épisode 60, la vie sur Mars)
 
 - **Deux grains de papier en plus** : `stock: "coton"` (papier aquarelle, relief doux dans tous les sens : ciels, grands
