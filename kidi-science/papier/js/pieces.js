@@ -4096,3 +4096,515 @@ function mouche(x, y, o = {}) {
     });
   });
 }
+
+// --- Pièces de l'épisode 60 (la vie sur Mars) ---
+// reste d'une division, toujours positif (pour les mouvements en boucle)
+const modulo = (v, w) => ((v % w) + w) % w;
+// ombre de contact : une tache sombre et douce posée au sol sous un objet (le « pied » de l'ombre)
+const ombreSol = (x, y, rx, ry, o = {}) =>
+  lueur(x, y, rx, ry, o.color || "#3a1c0c", { a: o.a ?? 0.5, mid: 0.55, blend: "multiply", ...o });
+// papier troué d'un rond (oculaire, hublot, loupe) : grand rectangle dont on a découpé un disque de rayon r en (cx, cy)
+const trouRond = (x, y, w, h, cx, cy, r, n = 48) => {
+  const pts = [
+    [x, y],
+    [x + w, y],
+    [x + w, y + h],
+    [x, y + h],
+    [x, cy],
+  ];
+  for (let i = 0; i <= n; i++) {
+    const a = Math.PI + (i / n) * TAU;
+    pts.push([cx + r * Math.cos(a), cy - r * Math.sin(a)]);
+  }
+  pts.push([x, cy]);
+  return pts;
+};
+// la planète Mars en papier ; (x, y) = centre, R = rayon.
+// o : layer, t0 (instant de départ de la rotation), spin (px/s : les taches défilent), eau(t) → 0..1 (les mers d'autrefois),
+//     glace(t) → taille des calottes (1 = aujourd'hui), halo(t) → 0..1 (l'air : un halo bleu autour), anim (toute la planète), show
+function planeteMars(x, y, R, o = {}) {
+  const b = { layer: o.layer, jmp: 0, res: o.res },
+    spin = o.spin ?? 22,
+    t0 = o.t0 ?? 0,
+    eau = o.eau,
+    glace = o.glace || (() => 1);
+  return group({ pivot: [x, y], anim: o.anim, show: o.show, flow: true }, () => {
+    if (o.halo)
+      for (const [k, a] of [
+        [1.42, 0.3],
+        [1.2, 0.55],
+      ])
+        lueur(x, y, R * k, R * k, "#8fd3ff", {
+          ...b,
+          a,
+          mid: 0.8,
+          flow: true,
+          anim: (t) => ({ a: o.halo(t), s: 0.92 + 0.08 * o.halo(t) }),
+        });
+    else lueur(x, y, R * 1.45, R * 1.45, "#ff8a5c", { ...b, a: 0.4, mid: 0.68 });
+    P({
+      ...b,
+      pts: oval(x, y, R, R, 44),
+      smooth: true,
+      fill: "#cf6a30",
+      stock: "roche",
+      lift: 8,
+      defs: `<radialGradient id="gMars" cx=".34" cy=".3" r=".85"><stop offset="0" stop-color="#eb9a5c"/><stop offset=".62" stop-color="#cf6a30"/><stop offset="1" stop-color="#7d3618"/></radialGradient>`,
+      over: (w, h) => `<circle cx="${w / 2}" cy="${h / 2}" r="${w / 2}" fill="url(#gMars)"/>`,
+    });
+    const globe = clipbox(x - R, y - R, 2 * R, 2 * R, o.layer || "world", true);
+    const c = { ...b, into: globe, lift: 0, rim: false };
+    for (const j of [0, 1])
+      group(
+        {
+          pivot: [0, 0],
+          flow: true,
+          anim: (t) => ({ x: modulo((t - t0) * spin + j * 4 * R, 8 * R) - 4 * R }),
+        },
+        () => {
+          const u0 = x - R;
+          // les grandes taches sombres
+          for (const [u, v, a, bb, sd] of [
+            [0.35, -0.28, 0.52, 0.2, 1],
+            [1.25, 0.24, 0.66, 0.22, 2],
+            [2.15, -0.12, 0.42, 0.28, 3],
+            [3.0, 0.42, 0.6, 0.2, 4],
+            [3.62, -0.42, 0.34, 0.16, 5],
+            [0.9, 0.58, 0.3, 0.12, 6],
+          ])
+            P({
+              ...c,
+              pts: blob(u0 + u * R, y + v * R, a * R, bb * R, 11, sd * 7, 0.22),
+              smooth: true,
+              fill: "#8f421c",
+              stock: "roche",
+              alpha: 0.62,
+            });
+          // les mers d'autrefois (au nord, dans les creux)
+          if (eau)
+            for (const [u, v, a, bb, sd] of [
+              [0.5, -0.52, 0.7, 0.26, 11],
+              [1.7, -0.46, 0.8, 0.3, 12],
+              [2.9, -0.5, 0.66, 0.24, 13],
+              [3.7, -0.3, 0.3, 0.16, 14],
+              [1.2, 0.3, 0.26, 0.14, 15],
+              [2.5, 0.36, 0.22, 0.12, 16],
+              [0.3, 0.2, 0.18, 0.1, 17],
+            ])
+              P({
+                ...c,
+                pts: blob(u0 + u * R, y + v * R, a * R, bb * R, 12, sd * 5, 0.18),
+                smooth: true,
+                fill: "#3f8fc4",
+                stock: "sugar",
+                flow: true,
+                show: (t) => eau(t) > 0.02,
+                anim: (t) => ({ s: 0.3 + 0.7 * eau(t), a: Math.min(1, eau(t) * 1.6) }),
+                over: (w, h) =>
+                  `<path d="M${w * 0.2} ${h * 0.4}q${w * 0.12} ${-h * 0.14} ${w * 0.24} 0M${w * 0.5} ${h * 0.62}q${w * 0.1} ${-h * 0.12} ${w * 0.2} 0" stroke="#bfe3ff" stroke-width="${R * 0.016}" fill="none" stroke-linecap="round" opacity=".8"/>`,
+              });
+          // le grand canyon et les volcans
+          P({
+            ...c,
+            pts: strip(
+              [
+                [u0 + 0.62 * R, y + 0.07 * R],
+                [u0 + 1.1 * R, y + 0.0 * R],
+                [u0 + 1.6 * R, y + 0.05 * R],
+                [u0 + 2.15 * R, y + 0.12 * R],
+              ],
+              R * 0.07,
+              R * 0.02,
+            ),
+            fill: "#5e2810",
+            stock: "none",
+          });
+          for (const [u, v, r] of [
+            [2.7, -0.2, 0.11],
+            [3.05, 0.02, 0.07],
+            [3.16, 0.16, 0.07],
+            [3.27, 0.3, 0.07],
+          ])
+            P({
+              ...c,
+              pts: oval(u0 + u * R, y + v * R, r * R, r * R, 14),
+              smooth: true,
+              fill: "#e3915a",
+              stock: "none",
+              over: (w, h) =>
+                `<circle cx="${w / 2}" cy="${h / 2}" r="${w * 0.2}" fill="#8f421c"/><circle cx="${w / 2}" cy="${h / 2}" r="${w * 0.46}" fill="none" stroke="#a9552a" stroke-width="${w * 0.07}"/>`,
+            });
+        },
+      );
+    // les calottes de glace
+    for (const [dy, kx, ky] of [
+      [-1, 0.52, 0.17],
+      [1, 0.36, 0.11],
+    ])
+      P({
+        ...c,
+        pts: blob(x, y + dy * R, R * kx, R * ky, 16, dy + 3, 0.1),
+        smooth: true,
+        fill: "#fdfcf6",
+        stock: "fine",
+        flow: true,
+        anim: (t) => ({ s: glace(t) }),
+      });
+    // la nuit sur le bord droit, le reflet en haut à gauche
+    P({
+      ...c,
+      pts: oval(x, y, R, R, 40),
+      smooth: true,
+      fill: "url(#gNuitM)",
+      stock: "none",
+      shade: 0,
+      defs: `<radialGradient id="gNuitM" cx=".3" cy=".28" r=".9"><stop offset=".55" stop-color="#2a0f1c" stop-opacity="0"/><stop offset=".82" stop-color="#2a0f1c" stop-opacity=".34"/><stop offset="1" stop-color="#1a0a18" stop-opacity=".72"/></radialGradient>`,
+    });
+    lueur(x - R * 0.38, y - R * 0.4, R * 0.55, R * 0.42, "#fff3e0", { ...b, a: 0.32 });
+  });
+}
+// Un robot à six roues, façon Perseverance, vu de profil (il regarde à droite) ; (x, y) = le sol sous la roue du milieu.
+// o : s (échelle : ≈ 520 px de long pour s = 1), layer, anim (tout le robot), show, roule(t) → distance parcourue en px (les roues tournent),
+//     tete(t) → angle de la tête, regard(t) → [dx, dy] des pupilles, cligne(t) → vrai : yeux fermés,
+//     bras(t) → [épaule, coude] en degrés (0, 0 = bras replié devant), foret(t) → tours du foret, ombre (faux : pas d'ombre au sol)
+function rover(x, y, o = {}) {
+  const s = o.s ?? 1,
+    b = { layer: o.layer, jmp: 0, res: o.res },
+    q = (dx, dy) => [x + dx * s, y + dy * s],
+    R = (dx, dy, w, h, r) => rrect(x + dx * s, y + dy * s, w * s, h * s, r * s),
+    O = (dx, dy, rx, ry = rx, n = 18) => oval(x + dx * s, y + dy * s, rx * s, ry * s, n),
+    roule = o.roule || (() => 0),
+    WR = 50,
+    blanc = "#f4f0e4",
+    acier = "#4d5157";
+  return group({ pivot: [x, y], anim: o.anim, show: o.show, flow: true }, () => {
+    if (o.ombre !== false) ombreSol(x - 10 * s, y + 6 * s, 330 * s, 34 * s, { ...b, a: 0.55 });
+    // la pile atomique, à l'arrière
+    P({
+      ...b,
+      pts: [q(-268, -250), q(-196, -282), q(-170, -206), q(-246, -176)],
+      fill: "#5b5f66",
+      stock: "sugar",
+      lift: 4,
+      over: (w, h) =>
+        Array.from(
+          { length: 5 },
+          (_, i) =>
+            `<path d="M${w * (0.1 + i * 0.17)} ${h * 0.62 - i * h * 0.07}l${w * 0.3} ${-h * 0.42}" stroke="#2f3237" stroke-width="${5 * s}"/>`,
+        ).join(""),
+    });
+    // les jambes (balancier et bogie) du côté éloigné, puis les roues éloignées
+    for (const [dx] of [[-176], [4], [186]])
+      P({ ...b, pts: O(dx + 14, -WR + 2, WR - 4), smooth: true, fill: "#2a2b2e", lift: 2 });
+    // le châssis
+    P({
+      ...b,
+      pts: R(-190, -262, 350, 96, 16),
+      fill: blanc,
+      stock: "fine",
+      lift: 7,
+      over: (w, h) =>
+        `<rect x="0" y="${h - 22 * s}" width="${w}" height="${22 * s}" fill="#b9b3a2"/><rect x="${24 * s}" y="${18 * s}" width="${92 * s}" height="${34 * s}" rx="${6 * s}" fill="#2f6f8f"/><rect x="${32 * s}" y="${26 * s}" width="${30 * s}" height="${18 * s}" rx="${3 * s}" fill="#bfe3ff"/><path d="M${140 * s} ${16 * s}v${44 * s}M${228 * s} ${16 * s}v${44 * s}" stroke="#cfc8b4" stroke-width="${4 * s}"/>` +
+        [152, 176, 200]
+          .map((k) => `<circle cx="${k * s}" cy="${52 * s}" r="${5 * s}" fill="#e2a93b"/>`)
+          .join("") +
+        `<rect x="${246 * s}" y="${20 * s}" width="${78 * s}" height="${12 * s}" rx="${4 * s}" fill="#e4572e"/>`,
+    });
+    // l'antenne à six côtés et son pied
+    P({ ...b, pts: R(-96, -300, 10, 44, 3), fill: acier, lift: 3 });
+    P({
+      ...b,
+      pts: Array.from({ length: 6 }, (_, i) => [
+        x + (-91 + 44 * Math.cos((i / 6) * TAU)) * s,
+        y + (-318 + 22 * Math.sin((i / 6) * TAU)) * s,
+      ]),
+      fill: "#e2a93b",
+      stock: "sugar",
+      lift: 5,
+      over: (w, h) =>
+        `<ellipse cx="${w / 2}" cy="${h / 2}" rx="${w * 0.3}" ry="${h * 0.3}" fill="none" stroke="#a9781c" stroke-width="${3 * s}"/>`,
+    });
+    // le mât et la tête
+    P({ ...b, pts: R(84, -420, 18, 166, 6), fill: "#c9c3b2", stock: "fine", lift: 5 });
+    P({ ...b, pts: R(70, -280, 46, 26, 6), fill: acier, lift: 6 });
+    group({ pivot: q(93, -420), flow: true, anim: (t) => ({ r: o.tete ? o.tete(t) : 0 }) }, () => {
+      P({
+        ...b,
+        pts: R(28, -490, 150, 84, 18),
+        fill: blanc,
+        stock: "fine",
+        lift: 9,
+        over: (w, h) =>
+          `<rect x="${12 * s}" y="${12 * s}" width="${w - 24 * s}" height="${h - 24 * s}" rx="${12 * s}" fill="#2a2c33"/><circle cx="${w * 0.33}" cy="${h / 2}" r="${21 * s}" fill="#fdfcf6"/><circle cx="${w * 0.7}" cy="${h / 2}" r="${21 * s}" fill="#fdfcf6"/>`,
+      });
+      for (const k of [0.33, 0.7]) {
+        P({
+          ...b,
+          pts: O(28 + 150 * k + 3, -448, 11),
+          smooth: true,
+          fill: "#1c1d22",
+          lift: 0,
+          rim: false,
+          flow: true,
+          show: (t) => !(o.cligne && o.cligne(t)),
+          anim: (t) => {
+            const g = o.regard ? o.regard(t) : [0, 0];
+            return { x: g[0] * s, y: g[1] * s };
+          },
+          over: (w, h) => `<circle cx="${w * 0.36}" cy="${h * 0.34}" r="${3.6 * s}" fill="#fff"/>`,
+        });
+        P({
+          ...b,
+          pts: R(28 + 150 * k - 22, -452, 44, 9, 4),
+          fill: "#2a2c33",
+          lift: 0,
+          rim: false,
+          show: (t) => !!(o.cligne && o.cligne(t)),
+        });
+      }
+      // la visière
+      P({ ...b, pts: R(22, -500, 162, 16, 7), fill: "#d8d2c2", stock: "fine", lift: 11 });
+    });
+    // le bras : l'épaule à l'avant du châssis, le coude, la tourelle et son foret
+    const br = (t) => (o.bras ? o.bras(t) : [0, 0]);
+    P({ ...b, pts: R(150, -232, 34, 44, 8), fill: acier, lift: 8 });
+    group({ pivot: q(168, -210), flow: true, anim: (t) => ({ r: br(t)[0] }) }, () => {
+      group({ pivot: q(250, -150), flow: true, anim: (t) => ({ r: br(t)[1] }) }, () => {
+        P({
+          ...b,
+          pts: strip([q(250, -150), q(206, -236)], 20 * s),
+          fill: "#d8d2c2",
+          stock: "fine",
+          lift: 10,
+        });
+        // la tourelle
+        P({
+          ...b,
+          pts: R(170, -286, 74, 60, 14),
+          fill: blanc,
+          stock: "fine",
+          lift: 12,
+          over: (w, h) =>
+            `<circle cx="${w * 0.36}" cy="${h * 0.5}" r="${12 * s}" fill="#2a2c33"/><circle cx="${w * 0.36}" cy="${h * 0.5}" r="${5 * s}" fill="#8fd3ff"/><rect x="${w * 0.62}" y="${h * 0.24}" width="${w * 0.24}" height="${h * 0.5}" rx="${4 * s}" fill="#e2a93b"/>`,
+        });
+        P({
+          ...b,
+          pts: [q(196, -290), q(218, -290), q(212, -326), q(202, -326)],
+          fill: "#8b9097",
+          stock: "fine",
+          lift: 11,
+        });
+      });
+      P({
+        ...b,
+        pts: strip([q(168, -210), q(250, -150)], 24 * s),
+        fill: blanc,
+        stock: "fine",
+        lift: 11,
+      });
+      P({ ...b, pts: O(250, -150, 16), smooth: true, fill: acier, lift: 12 });
+    });
+    P({ ...b, pts: O(168, -210, 19), smooth: true, fill: acier, lift: 12 });
+    // le balancier, le bogie, les roues proches
+    P({
+      ...b,
+      pts: strip(curve([q(190, -WR), q(120, -150), q(10, -176), q(-84, -124)], 6), 17 * s),
+      fill: acier,
+      stock: "sugar",
+      lift: 9,
+    });
+    P({
+      ...b,
+      pts: strip(
+        curve([q(-176, -WR), q(-130, -112), q(-84, -124), q(-40, -112), q(4, -WR)], 6),
+        15 * s,
+      ),
+      fill: acier,
+      stock: "sugar",
+      lift: 10,
+    });
+    P({ ...b, pts: O(-84, -124, 13), smooth: true, fill: "#e2a93b", lift: 11 });
+    P({ ...b, pts: O(10, -176, 15), smooth: true, fill: "#e2a93b", lift: 11 });
+    for (const dx of [-176, 4, 190])
+      group(
+        {
+          pivot: q(dx, -WR),
+          flow: true,
+          anim: (t) => ({ r: (roule(t) / (WR * s)) * 57.2958 }),
+        },
+        () => {
+          P({
+            ...b,
+            pts: O(dx, -WR, WR, WR, 24),
+            smooth: true,
+            fill: "#3a3b3f",
+            stock: "sugar",
+            lift: 12,
+            over: (w, h) => {
+              const c = w / 2,
+                r = WR * s;
+              let d = "";
+              for (let i = 0; i < 6; i++) {
+                const a = (i / 6) * TAU,
+                  a2 = a + 0.7;
+                d += `<path d="M${c + r * 0.22 * Math.cos(a)} ${c + r * 0.22 * Math.sin(a)}Q${c + r * 0.5 * Math.cos(a2)} ${c + r * 0.5 * Math.sin(a2)} ${c + r * 0.72 * Math.cos(a + 0.5)} ${c + r * 0.72 * Math.sin(a + 0.5)}" stroke="#c3c8cd" stroke-width="${5 * s}" fill="none" stroke-linecap="round"/>`;
+              }
+              for (let i = 0; i < 16; i++) {
+                const a = (i / 16) * TAU;
+                d += `<path d="M${c + r * 0.8 * Math.cos(a)} ${c + r * 0.8 * Math.sin(a)}L${c + r * 0.99 * Math.cos(a + 0.1)} ${c + r * 0.99 * Math.sin(a + 0.1)}" stroke="#1f2023" stroke-width="${4 * s}"/>`;
+              }
+              return (
+                `<circle cx="${c}" cy="${c}" r="${r * 0.74}" fill="#5d6067"/>` +
+                d +
+                `<circle cx="${c}" cy="${c}" r="${r * 0.24}" fill="#c3c8cd"/><circle cx="${c}" cy="${c}" r="${r * 0.1}" fill="#3a3b3f"/>`
+              );
+            },
+          });
+        },
+      );
+    if (o.more) o.more(q, b);
+  });
+}
+// Le petit hélicoptère de Mars (façon Ingenuity) ; (x, y) = le milieu de son corps. o : s, layer, anim, show, pales(t) → 0..1 (vitesse des pales)
+function helico(x, y, o = {}) {
+  const s = o.s ?? 1,
+    b = { layer: o.layer, jmp: 0, res: o.res },
+    q = (dx, dy) => [x + dx * s, y + dy * s],
+    R = (dx, dy, w, h, r) => rrect(x + dx * s, y + dy * s, w * s, h * s, r * s);
+  return group({ pivot: [x, y], anim: o.anim, show: o.show, flow: true }, () => {
+    for (const d of [-1, 1]) {
+      P({
+        ...b,
+        pts: strip([q(d * 14, 20), q(d * 62, 96)], 5 * s),
+        fill: "#3a3b3f",
+        lift: 2,
+      });
+      P({ ...b, pts: R(d * 62 - 12, 94, 24, 7, 3), fill: "#3a3b3f", lift: 2 });
+    }
+    P({ ...b, pts: R(-5, -92, 10, 76, 3), fill: "#8b9097", lift: 3 });
+    P({
+      ...b,
+      pts: R(-34, -22, 68, 52, 9),
+      fill: "#e2a93b",
+      stock: "sugar",
+      lift: 6,
+      over: (w, h) =>
+        `<path d="M0 ${h * 0.36}H${w}M${w * 0.34} 0V${h}M${w * 0.7} ${h * 0.36}V${h}" stroke="#a9781c" stroke-width="${2.4 * s}"/><circle cx="${w * 0.52}" cy="${h * 0.68}" r="${7 * s}" fill="#2a2c33"/><circle cx="${w * 0.5}" cy="${h * 0.65}" r="${2.4 * s}" fill="#fff"/>`,
+    });
+    P({ ...b, pts: R(-38, -106, 76, 12, 3), fill: "#2f6f8f", stock: "sugar", lift: 6 });
+    // deux rotors qui tournent en sens inverse : vus de profil, les pales s'allongent et raccourcissent
+    for (const [dy, ph] of [
+      [-72, 0],
+      [-52, 1.3],
+    ])
+      P({
+        ...b,
+        pts: [
+          q(-150, dy - 3),
+          q(0, dy - 7),
+          q(150, dy - 3),
+          q(150, dy + 3),
+          q(0, dy + 7),
+          q(-150, dy + 3),
+        ],
+        fill: "#2a2c33",
+        stock: "none",
+        lift: 8,
+        pivot: q(0, dy),
+        flow: true,
+        anim: (t) => {
+          const v = o.pales ? o.pales(t) : 1;
+          return { sx: v > 0.02 ? Math.cos(t * 47 * v + ph) : ph ? 0.5 : 1, a: v > 0.5 ? 0.75 : 1 };
+        },
+      });
+  });
+}
+// Un petit bonhomme vert (celui que Zoé imagine) ; (x, y) = entre ses pieds, s = échelle (≈ 300 px de haut pour s = 1).
+// o : layer, anim, show, bras(t, côté) → angle des bras (0 = le long du corps, 150 = en l'air), yeux(t) → 0 normal | 1 surpris | 2 fermés, fill
+function alienVert(x, y, o = {}) {
+  const s = o.s ?? 1,
+    b = { layer: o.layer, into: o.into, jmp: 0, res: o.res },
+    vert = o.fill || "#6cc24a",
+    fonce = "#3f9a3a",
+    q = (dx, dy) => [x + dx * s, y + dy * s],
+    O = (dx, dy, rx, ry = rx, n = 18) => oval(x + dx * s, y + dy * s, rx * s, ry * s, n);
+  return group({ pivot: [x, y], anim: o.anim, show: o.show, flow: true }, () => {
+    for (const d of [-1, 1])
+      P({ ...b, pts: O(d * 30, -8, 26, 13), smooth: true, fill: fonce, stock: "sugar", lift: 3 });
+    for (const d of [-1, 1])
+      group(
+        {
+          pivot: q(d * 44, -120),
+          flow: true,
+          anim: (t) => ({ r: -d * (o.bras ? o.bras(t, d) : 12) }),
+        },
+        () => {
+          P({
+            ...b,
+            pts: strip([q(d * 44, -120), q(d * 56, -40)], 22 * s, 18 * s),
+            fill: fonce,
+            stock: "sugar",
+            lift: 4,
+          });
+          P({ ...b, pts: O(d * 57, -34, 16), smooth: true, fill: vert, stock: "sugar", lift: 5 });
+        },
+      );
+    P({
+      ...b,
+      pts: O(0, -78, 54, 70, 22),
+      smooth: true,
+      fill: vert,
+      stock: "sugar",
+      lift: 6,
+      over: (w, h) =>
+        `<ellipse cx="${w / 2}" cy="${h * 0.62}" rx="${30 * s}" ry="${32 * s}" fill="#b6e58a" opacity=".8"/>`,
+    });
+    // les antennes
+    for (const d of [-1, 1])
+      group(
+        {
+          pivot: q(d * 34, -250),
+          flow: true,
+          anim: (t) => ({ r: d * 6 * Math.sin(t * 5 + d) }),
+        },
+        () => {
+          P({
+            ...b,
+            pts: strip(curve([q(d * 34, -250), q(d * 52, -292), q(d * 78, -318)], 5), 7 * s),
+            fill: fonce,
+            lift: 3,
+          });
+          P({
+            ...b,
+            pts: O(d * 80, -322, 15),
+            smooth: true,
+            fill: "#f2b134",
+            stock: "sugar",
+            lift: 5,
+          });
+        },
+      );
+    // la tête : de grands yeux noirs
+    for (let k = 0; k < 3; k++)
+      P({
+        ...b,
+        pts: O(0, -196, 92, 74, 26),
+        smooth: true,
+        fill: vert,
+        stock: "sugar",
+        lift: 8,
+        show: (t) => (o.yeux ? o.yeux(t) : 0) === k,
+        over: (w, h) => {
+          const eye = (cx, d) =>
+            k === 2
+              ? `<path d="M${cx - 24 * s} ${h * 0.5}q${24 * s} ${16 * s} ${48 * s} 0" stroke="#1c2a1a" stroke-width="${6 * s}" fill="none" stroke-linecap="round"/>`
+              : `<ellipse cx="${cx}" cy="${h * 0.48}" rx="${(k ? 30 : 26) * s}" ry="${(k ? 38 : 34) * s}" fill="#1c2a1a" transform="rotate(${d * (k ? 0 : 14)} ${cx} ${h * 0.48})"/><circle cx="${cx - 8 * s}" cy="${h * 0.38}" r="${9 * s}" fill="#fff"/><circle cx="${cx + 8 * s}" cy="${h * 0.56}" r="${4 * s}" fill="#fff" opacity=".8"/>`;
+          const mouth =
+            k === 1
+              ? `<ellipse cx="${w / 2}" cy="${h * 0.84}" rx="${9 * s}" ry="${11 * s}" fill="#1c2a1a"/>`
+              : `<path d="M${w / 2 - 20 * s} ${h * 0.8}q${20 * s} ${18 * s} ${40 * s} 0" stroke="#1c2a1a" stroke-width="${5 * s}" fill="none" stroke-linecap="round"/>`;
+          return eye(w * 0.3, -1) + eye(w * 0.7, 1) + mouth;
+        },
+      });
+  });
+}

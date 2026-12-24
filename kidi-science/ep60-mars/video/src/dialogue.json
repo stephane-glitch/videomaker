@@ -36,14 +36,26 @@
     "text": "Oui ! C'est la grande surprise. Il y a plus de trois milliards d'années, Mars avait des rivières et des lacs. On voit encore leurs traces : des lits de rivières à sec, et des galets tout ronds, polis par l'eau."
   },
   {
-    "id": "c-2",
-    "scene": "c",
+    "id": "p-1",
+    "scene": "p",
     "who": "zoe",
-    "text": "Et là où il y a de l'eau, il peut y avoir de la vie !"
+    "text": "Et toute cette eau, elle est passée où ?"
   },
   {
-    "id": "c-3",
-    "scene": "c",
+    "id": "p-2",
+    "scene": "p",
+    "who": "max",
+    "text": "Mars a perdu presque tout son air : le vent du Soleil l'a emporté dans l'espace, petit à petit. Et sans air, l'eau ne tient pas : une partie a gelé, le reste s'est envolé."
+  },
+  {
+    "id": "m-1",
+    "scene": "m",
+    "who": "zoe",
+    "text": "Mais attends… quand il y avait de l'eau, il y avait peut-être de la vie !"
+  },
+  {
+    "id": "m-2",
+    "scene": "m",
     "who": "max",
     "text": "Exactement. Pas des bonshommes verts : des microbes. Des êtres vivants si petits qu'on ne les voit qu'au microscope."
   },

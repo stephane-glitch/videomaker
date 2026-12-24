@@ -24,17 +24,29 @@ const WORKERS = 4;
   const font6 = pathToFileURL("assets/commun/fonts/fredoka-600.woff2").href;
   const shell = `<html><head><style>@font-face{font-family:"Fredoka";font-weight:700;src:url("${font}") format("woff2")}@font-face{font-family:"Fredoka";font-weight:600;src:url("${font6}") format("woff2")}html,body{margin:0;background:transparent}#st{position:absolute;left:0;top:0}svg{display:block;overflow:visible}</style></head><body><svg width="0" height="0" style="position:absolute">${defs}</svg><div id="st"></div><span style="position:absolute;left:-200px;top:-200px;font-family:Fredoka;font-weight:700">.</span><span style="position:absolute;left:-200px;top:-200px;font-family:Fredoka;font-weight:600">.</span></body></html>`;
   const keys = Object.keys(all);
+  // garde-fou : au-delà de la grande page de fabrication, l'image serait coupée puis étirée (bords décalés)
+  const BIG = { width: 8200, height: 4400 },
+    STD = { width: 4300, height: 3200 };
+  for (const key of keys)
+    if (all[key].w > BIG.width || all[key].h > BIG.height)
+      throw new Error(
+        `papier trop grand (${all[key].w} × ${all[key].h} px, maximum ${BIG.width} × ${BIG.height}) : baisser « res » ou le couper en deux — ${all[key].html.slice(0, 160)}`,
+      );
   const want = new Set(["grain.png", ...keys.map((k) => k + ".png")]);
-  const todo = keys.filter((k) => !existsSync(`assets/pieces/${k}.png`));
+  const missing = keys.filter((k) => !existsSync(`assets/pieces/${k}.png`));
+  // les très grands papiers (plus larges que la page ordinaire) sont faits à part, dans une grande page
+  const isBig = (k) => all[k].w > STD.width || all[k].h > STD.height;
+  const todo = missing.filter((k) => !isBig(k)),
+    todoBig = missing.filter(isBig);
   // une page de travail par cœur ; il faut une page par fichier (file://) pour que les polices se chargent
   const tmp = "assets/pieces/_bake.html";
   require("node:fs").writeFileSync(tmp, shell);
-  const work = async () => {
-    const page = await browser.newPage({ viewport: { width: 4300, height: 3200 } });
+  const work = async (list = todo, viewport = STD) => {
+    const page = await browser.newPage({ viewport });
     await page.goto(pathToFileURL(tmp).href);
     await page.evaluate(() => document.fonts.ready);
     for (;;) {
-      const key = todo.pop();
+      const key = list.pop();
       if (!key) break;
       const it = all[key];
       await page.evaluate((h) => (document.getElementById("st").innerHTML = h), it.html);
@@ -46,8 +58,9 @@ const WORKERS = 4;
     }
     return page;
   };
-  const n = todo.length;
-  const pages = await Promise.all(Array.from({ length: WORKERS }, work));
+  const n = missing.length;
+  const pages = await Promise.all(Array.from({ length: WORKERS }, () => work()));
+  if (todoBig.length) await (await work(todoBig, BIG)).close();
   if (!existsSync("assets/pieces/grain.png")) {
     await pages[0].evaluate(() => {
       document.getElementById("st").innerHTML =
