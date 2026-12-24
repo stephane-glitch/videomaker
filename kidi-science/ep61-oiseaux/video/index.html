@@ -5512,46 +5512,130 @@ function oiseauVol(x, y, o = {}) {
         [-60 + dx, -30],
         [-34 + dx, 54],
       ][k];
-    return [q(44 + dx, -14), q(mid[0] + 50, mid[1] - (k === 2 ? -8 : 8)), q(tip[0], tip[1]), q(mid[0] - 6, mid[1] + (k === 2 ? -4 : 12)), q(-34 + dx, -6)];
+    return [
+      q(44 + dx, -14),
+      q(mid[0] + 50, mid[1] - (k === 2 ? -8 : 8)),
+      q(tip[0], tip[1]),
+      q(mid[0] - 6, mid[1] + (k === 2 ? -4 : 12)),
+      q(-34 + dx, -6),
+    ];
   };
   return group({ pivot: [x, y], anim: o.anim, show: o.show, flow: true }, () => {
     // l'aile du fond
     for (let k = 0; k < 3; k++)
-      P({ ...b, pts: ailes(k, true), smooth: true, fill: o.aileLoin || aile, stock: "sugar", lift: 2, show: (t) => phase(t) === k });
+      P({
+        ...b,
+        pts: ailes(k, true),
+        smooth: true,
+        fill: o.aileLoin || aile,
+        stock: "sugar",
+        lift: 2,
+        show: (t) => phase(t) === k,
+      });
     // la queue
     if (o.queue === "courte")
-      P({ ...b, pts: [q(-66, -12), q(-118, -16), q(-124, 8), q(-66, 12)], smooth: true, fill: dos, stock: "sugar", lift: 3 });
+      P({
+        ...b,
+        pts: [q(-66, -12), q(-118, -16), q(-124, 8), q(-66, 12)],
+        smooth: true,
+        fill: dos,
+        stock: "sugar",
+        lift: 3,
+      });
     else
       for (const d of [-1, 1])
-        P({ ...b, pts: [q(-60, d * 4 - 6), q(-176, d * 26), q(-150, d * 12), q(-66, d * 4 + 8)], fill: dos, stock: "sugar", lift: 3 });
+        P({
+          ...b,
+          pts: [q(-60, d * 4 - 6), q(-176, d * 26), q(-150, d * 12), q(-66, d * 4 + 8)],
+          fill: dos,
+          stock: "sugar",
+          lift: 3,
+        });
     // le corps (et le cou, pour une oie)
     const nx = 60 + cou * 96,
       ny = -10 - cou * 22;
     P({
       ...b,
       pts: cou
-        ? [q(-84, 0), q(-40, -24), q(20, -26), q(60, -22), q(nx - 10, ny - 16), q(nx + 26, ny - 14), q(nx + 34, ny + 2), q(nx + 16, ny + 14), q(70, 6), q(40, 22), q(-10, 26), q(-56, 14)]
-        : [q(-84, 0), q(-40, -24), q(20, -28), q(64, -22), q(88, -6), q(84, 10), q(52, 20), q(0, 26), q(-56, 14)],
+        ? [
+            q(-84, 0),
+            q(-40, -24),
+            q(20, -26),
+            q(60, -22),
+            q(nx - 10, ny - 16),
+            q(nx + 26, ny - 14),
+            q(nx + 34, ny + 2),
+            q(nx + 16, ny + 14),
+            q(70, 6),
+            q(40, 22),
+            q(-10, 26),
+            q(-56, 14),
+          ]
+        : [
+            q(-84, 0),
+            q(-40, -24),
+            q(20, -28),
+            q(64, -22),
+            q(88, -6),
+            q(84, 10),
+            q(52, 20),
+            q(0, 26),
+            q(-56, 14),
+          ],
       smooth: true,
       fill: dos,
       stock: "sugar",
       lift: 5,
       extra: (w, h) =>
         `<path d="M${w * 0.06} ${h * 0.62}Q${w * 0.4} ${h * 1.2} ${w * (cou ? 0.6 : 0.82)} ${h * (cou ? 0.74 : 0.62)}L${w * (cou ? 0.6 : 0.9)} ${h * 1.2}H0Z" fill="${ventre}"/>` +
-        (o.gorge ? `<ellipse cx="${w * 0.86}" cy="${h * 0.56}" rx="${w * 0.09}" ry="${h * 0.2}" fill="${o.gorge}"/>` : "") +
-        (o.calotte ? `<path d="M${w * (cou ? 0.84 : 0.66)} 0H${w}V${h * (cou ? 0.2 : 0.36)}Q${w * 0.8} ${h * 0.3} ${w * (cou ? 0.84 : 0.66)} ${h * 0.14}Z" fill="${o.calotte}"/>` : ""),
+        (o.gorge
+          ? `<ellipse cx="${w * 0.86}" cy="${h * 0.56}" rx="${w * 0.09}" ry="${h * 0.2}" fill="${o.gorge}"/>`
+          : "") +
+        (o.calotte
+          ? `<path d="M${w * (cou ? 0.84 : 0.66)} 0H${w}V${h * (cou ? 0.2 : 0.36)}Q${w * 0.8} ${h * 0.3} ${w * (cou ? 0.84 : 0.66)} ${h * 0.14}Z" fill="${o.calotte}"/>`
+          : ""),
     });
     // l'œil et le bec
     const hx = cou ? nx + 14 : 70,
       hy = cou ? ny - 2 : -8,
       bl = 30 * (o.becLong ?? 1);
-    P({ ...b, pts: [q(hx + 16, hy - 5), q(hx + 16 + bl, hy + 2), q(hx + 16, hy + 8)], fill: o.bec || "#2a2320", stock: "none", lift: 4 });
-    P({ ...b, pts: oval(x + hx * s, y + hy * s, 6 * s, 6 * s, 10), smooth: true, fill: "#fff", stock: "none", lift: 0, rim: false });
-    P({ ...b, pts: oval(x + (hx + 1.5) * s, y + hy * s, 3.4 * s, 3.4 * s, 8), smooth: true, fill: INK, stock: "none", lift: 0, rim: false });
+    P({
+      ...b,
+      pts: [q(hx + 16, hy - 5), q(hx + 16 + bl, hy + 2), q(hx + 16, hy + 8)],
+      fill: o.bec || "#2a2320",
+      stock: "none",
+      lift: 4,
+    });
+    P({
+      ...b,
+      pts: oval(x + hx * s, y + hy * s, 6 * s, 6 * s, 10),
+      smooth: true,
+      fill: "#fff",
+      stock: "none",
+      lift: 0,
+      rim: false,
+    });
+    P({
+      ...b,
+      pts: oval(x + (hx + 1.5) * s, y + hy * s, 3.4 * s, 3.4 * s, 8),
+      smooth: true,
+      fill: INK,
+      stock: "none",
+      lift: 0,
+      rim: false,
+    });
     if (o.more) o.more(q, b);
     // l'aile de devant
     for (let k = 0; k < 3; k++)
-      P({ ...b, pts: ailes(k, false), smooth: true, fill: aile, stock: "sugar", lift: 7, show: (t) => phase(t) === k });
+      P({
+        ...b,
+        pts: ailes(k, false),
+        smooth: true,
+        fill: aile,
+        stock: "sugar",
+        lift: 7,
+        show: (t) => phase(t) === k,
+      });
   });
 }
 // Une hirondelle posée (sur un fil, un toit), vue de profil ; (x, y) = ses pattes, s = échelle (≈ 150 px de haut).
@@ -5564,62 +5648,107 @@ function hirondelle(x, y, o = {}) {
   return group({ pivot: [x, y], anim: o.anim, show: o.show, flow: true }, () => {
     // la queue en fourche, qui pend sous le fil
     for (const d of [-1, 1])
-      P({ ...b, pts: [q(-30, -30), q(-64 + d * 10, 70), q(-52 + d * 8, 40), q(-18, -22)], fill: "#1f2a4e", stock: "sugar", lift: 2 });
-    group({ pivot: q(0, -60), flow: true, anim: (t) => ({ s: 1 + 0.22 * (o.gonfle ? o.gonfle(t) : 0) }) }, () => {
       P({
         ...b,
-        pts: [q(-34, -24), q(-30, -84), q(-4, -118), q(28, -112), q(40, -70), q(26, -26), q(0, -8)],
-        smooth: true,
-        fill: "#27345e",
-        stock: "sugar",
-        lift: 5,
-        extra: (w, h) =>
-          v > 0
-            ? `<path d="M${w * 0.5} ${h * 0.3}Q${w * 1.1} ${h * 0.5} ${w * 0.62} ${h * 1.1}H${w * 1.2}V${h * 0.2}Z" fill="#f6ecd8"/>`
-            : `<path d="M${w * 0.5} ${h * 0.3}Q${-w * 0.1} ${h * 0.5} ${w * 0.38} ${h * 1.1}H${-w * 0.2}V${h * 0.2}Z" fill="#f6ecd8"/>`,
-      });
-      // l'aile repliée (elle peut s'ouvrir)
-      P({
-        ...b,
-        pts: [q(-20, -96), q(4, -84), q(-8, -30), q(-46, 22), q(-38, -40)],
-        smooth: true,
+        pts: [q(-30, -30), q(-64 + d * 10, 70), q(-52 + d * 8, 40), q(-18, -22)],
         fill: "#1f2a4e",
         stock: "sugar",
-        lift: 7,
-        pivot: q(-14, -90),
+        lift: 2,
+      });
+    group(
+      {
+        pivot: q(0, -60),
         flow: true,
-        anim: (t) => ({ r: -v * 70 * (o.aile ? o.aile(t) : 0) }),
-      });
-    });
+        anim: (t) => ({ s: 1 + 0.22 * (o.gonfle ? o.gonfle(t) : 0) }),
+      },
+      () => {
+        P({
+          ...b,
+          pts: [
+            q(-34, -24),
+            q(-30, -84),
+            q(-4, -118),
+            q(28, -112),
+            q(40, -70),
+            q(26, -26),
+            q(0, -8),
+          ],
+          smooth: true,
+          fill: "#27345e",
+          stock: "sugar",
+          lift: 5,
+          extra: (w, h) =>
+            v > 0
+              ? `<path d="M${w * 0.5} ${h * 0.3}Q${w * 1.1} ${h * 0.5} ${w * 0.62} ${h * 1.1}H${w * 1.2}V${h * 0.2}Z" fill="#f6ecd8"/>`
+              : `<path d="M${w * 0.5} ${h * 0.3}Q${-w * 0.1} ${h * 0.5} ${w * 0.38} ${h * 1.1}H${-w * 0.2}V${h * 0.2}Z" fill="#f6ecd8"/>`,
+        });
+        // l'aile repliée (elle peut s'ouvrir)
+        P({
+          ...b,
+          pts: [q(-20, -96), q(4, -84), q(-8, -30), q(-46, 22), q(-38, -40)],
+          smooth: true,
+          fill: "#1f2a4e",
+          stock: "sugar",
+          lift: 7,
+          pivot: q(-14, -90),
+          flow: true,
+          anim: (t) => ({ r: -v * 70 * (o.aile ? o.aile(t) : 0) }),
+        });
+      },
+    );
     // la tête : front et gorge roux, petit bec
-    group({ pivot: q(10, -112), flow: true, anim: (t) => ({ r: v * (o.tete ? o.tete(t) : 0) }) }, () => {
-      P({ ...b, pts: [q(40, -132), q(64, -126), q(40, -120)], fill: INK, stock: "none", lift: 4 });
-      P({
-        ...b,
-        pts: oval(x + v * 14 * s, y - 130 * s, 32 * s, 29 * s, 20),
-        smooth: true,
-        fill: "#27345e",
-        stock: "sugar",
-        lift: 8,
-        extra: (w, h) =>
-          v > 0
-            ? `<path d="M${w * 0.56} ${h * 0.52}Q${w * 0.8} ${h * 0.5} ${w * 1.1} ${h * 0.46}V${h * 1.1}H${w * 0.36}Z" fill="#b5502c"/><ellipse cx="${w * 0.9}" cy="${h * 0.3}" rx="${w * 0.16}" ry="${h * 0.14}" fill="#b5502c"/>`
-            : `<path d="M${w * 0.44} ${h * 0.52}Q${w * 0.2} ${h * 0.5} ${-w * 0.1} ${h * 0.46}V${h * 1.1}H${w * 0.64}Z" fill="#b5502c"/><ellipse cx="${w * 0.1}" cy="${h * 0.3}" rx="${w * 0.16}" ry="${h * 0.14}" fill="#b5502c"/>`,
-      });
-      P({ ...b, pts: oval(x + v * 26 * s, y - 136 * s, 7 * s, 7 * s, 10), smooth: true, fill: "#fff", stock: "none", lift: 0, rim: false });
-      P({
-        ...b,
-        pts: oval(x + v * 28 * s, y - 136 * s, 4 * s, 4 * s, 8),
-        smooth: true,
-        fill: INK,
-        stock: "none",
-        lift: 0,
-        rim: false,
-        show: (t) => !(o.cligne && o.cligne(t)),
-      });
-    });
+    group(
+      { pivot: q(10, -112), flow: true, anim: (t) => ({ r: v * (o.tete ? o.tete(t) : 0) }) },
+      () => {
+        P({
+          ...b,
+          pts: [q(40, -132), q(64, -126), q(40, -120)],
+          fill: INK,
+          stock: "none",
+          lift: 4,
+        });
+        P({
+          ...b,
+          pts: oval(x + v * 14 * s, y - 130 * s, 32 * s, 29 * s, 20),
+          smooth: true,
+          fill: "#27345e",
+          stock: "sugar",
+          lift: 8,
+          extra: (w, h) =>
+            v > 0
+              ? `<path d="M${w * 0.56} ${h * 0.52}Q${w * 0.8} ${h * 0.5} ${w * 1.1} ${h * 0.46}V${h * 1.1}H${w * 0.36}Z" fill="#b5502c"/><ellipse cx="${w * 0.9}" cy="${h * 0.3}" rx="${w * 0.16}" ry="${h * 0.14}" fill="#b5502c"/>`
+              : `<path d="M${w * 0.44} ${h * 0.52}Q${w * 0.2} ${h * 0.5} ${-w * 0.1} ${h * 0.46}V${h * 1.1}H${w * 0.64}Z" fill="#b5502c"/><ellipse cx="${w * 0.1}" cy="${h * 0.3}" rx="${w * 0.16}" ry="${h * 0.14}" fill="#b5502c"/>`,
+        });
+        P({
+          ...b,
+          pts: oval(x + v * 26 * s, y - 136 * s, 7 * s, 7 * s, 10),
+          smooth: true,
+          fill: "#fff",
+          stock: "none",
+          lift: 0,
+          rim: false,
+        });
+        P({
+          ...b,
+          pts: oval(x + v * 28 * s, y - 136 * s, 4 * s, 4 * s, 8),
+          smooth: true,
+          fill: INK,
+          stock: "none",
+          lift: 0,
+          rim: false,
+          show: (t) => !(o.cligne && o.cligne(t)),
+        });
+      },
+    );
     // les pattes
-    for (const d of [-8, 10]) P({ ...b, pts: rect(x + v * d * s - 2.5 * s, y - 12 * s, 5 * s, 14 * s), fill: "#3a2a20", stock: "none", lift: 3 });
+    for (const d of [-8, 10])
+      P({
+        ...b,
+        pts: rect(x + v * d * s - 2.5 * s, y - 12 * s, 5 * s, 14 * s),
+        fill: "#3a2a20",
+        stock: "none",
+        lift: 3,
+      });
   });
 }
 // une bulle de savon : un rond presque transparent, avec ses reflets ; (x, y) = centre, r = rayon
@@ -5727,9 +5856,27 @@ let FILK;
   });
   // le Soleil couchant
   lueur(1560, 640, 620, 420, "#fff0c0", { layer: "sky", a: 0.85, mid: 0.4, show: (t) => !fin(t) });
-  P({ layer: "sky", pts: oval(1560, 640, 92, 92, 30), smooth: true, fill: "#ffb23f", stock: "none", lift: 2, jmp: 0, show: (t) => !fin(t) });
+  P({
+    layer: "sky",
+    pts: oval(1560, 640, 92, 92, 30),
+    smooth: true,
+    fill: "#ffb23f",
+    stock: "none",
+    lift: 2,
+    jmp: 0,
+    show: (t) => !fin(t),
+  });
   lueur(1300, 220, 400, 400, "#ffffff", { layer: "sky", a: 0.8, mid: 0.4, show: fin });
-  P({ layer: "sky", pts: oval(1300, 220, 60, 60, 30), smooth: true, fill: "#fff6c8", stock: "none", lift: 2, jmp: 0, show: fin });
+  P({
+    layer: "sky",
+    pts: oval(1300, 220, 60, 60, 30),
+    smooth: true,
+    fill: "#fff6c8",
+    stock: "none",
+    lift: 2,
+    jmp: 0,
+    show: fin,
+  });
   for (let i = 0; i < 5; i++)
     cloud(160 + i * 470, 150 + (i % 2) * 150 + (i % 3) * 40, 230 + (i % 3) * 60, {
       layer: "sky",
@@ -5757,7 +5904,13 @@ let FILK;
   };
   P({
     layer: "far",
-    pts: crete(-400, 2700, 60, (x) => 690 - 80 * Math.sin(x / 520 + 1) - 30 * Math.sin(x / 190), 1400),
+    pts: crete(
+      -400,
+      2700,
+      60,
+      (x) => 690 - 80 * Math.sin(x / 520 + 1) - 30 * Math.sin(x / 190),
+      1400,
+    ),
     fill: "#8a5a7a",
     stock: "coton",
     lift: 0,
@@ -5776,11 +5929,22 @@ let FILK;
         y = 770 - h;
       if (i % 9 === 5) pts.push([x, y - 40], [x + 30, y - 190], [x + 60, y - 40]);
       pts.push([x, y], [x + w * 0.5, y - 46], [x + w, y]);
-      if (rnd(i * 13) > 0.4) art += `<rect x="${f1(x + w * 0.3)}" y="${f1(y + 20)}" width="16" height="20" fill="#ffd98a" opacity=".9"/>`;
+      if (rnd(i * 13) > 0.4)
+        art += `<rect x="${f1(x + w * 0.3)}" y="${f1(y + 20)}" width="16" height="20" fill="#ffd98a" opacity=".9"/>`;
       x += w;
     }
     pts.push([2700, 1400]);
-    P({ layer: "far", pts, fill: "#5f3f6a", stock: "coton", lift: 2, jmp: 0, res: 1, art, show: (t) => !fin(t) });
+    P({
+      layer: "far",
+      pts,
+      fill: "#5f3f6a",
+      stock: "coton",
+      lift: 2,
+      jmp: 0,
+      res: 1,
+      art,
+      show: (t) => !fin(t),
+    });
     P({ layer: "far", pts, fill: "#7f9a8a", stock: "coton", lift: 2, jmp: 0, res: 1, show: fin });
   }
   lueur(1300, 760, 1700, 120, "#ffc98a", { layer: "far", a: 0.6, mid: 0.6, res: 0.5 });
@@ -5803,20 +5967,54 @@ let FILK;
     [1850, 930, 1.2, 5],
     [640, 940, 0.9, 9],
   ]) {
-    P({ layer: "mid", pts: rect(x - 16 * sc, y - 140 * sc, 32 * sc, 300 * sc), fill: "#4a2f2a", stock: "sugar", lift: 2, jmp: 0 });
+    P({
+      layer: "mid",
+      pts: rect(x - 16 * sc, y - 140 * sc, 32 * sc, 300 * sc),
+      fill: "#4a2f2a",
+      stock: "sugar",
+      lift: 2,
+      jmp: 0,
+    });
     for (const [dx, dy, r, k] of [
       [0, -230, 130, 0],
       [-96, -170, 96, 1],
       [100, -180, 100, 2],
     ]) {
-      boule(x + dx * sc, y + dy * sc, r * sc, ["#e4772e", "#f2b134", "#d9482f"][(k + sd) % 3], sd + k).show = (t) => !fin(t);
-      boule(x + dx * sc, y + dy * sc, r * sc, ["#6fb167", "#8fc97a", "#4f9a5a"][(k + sd) % 3], sd + k + 20).show = fin;
+      boule(
+        x + dx * sc,
+        y + dy * sc,
+        r * sc,
+        ["#e4772e", "#f2b134", "#d9482f"][(k + sd) % 3],
+        sd + k,
+      ).show = (t) => !fin(t);
+      boule(
+        x + dx * sc,
+        y + dy * sc,
+        r * sc,
+        ["#6fb167", "#8fc97a", "#4f9a5a"][(k + sd) % 3],
+        sd + k + 20,
+      ).show = fin;
     }
   }
   // le toit de la maison, en bas : des tuiles, une cheminée qui fume
   const RY = 900;
-  P({ layer: "mid", pts: rect(1480, RY - 150, 90, 170), fill: "#8f4a3a", stock: "roche", lift: 3, jmp: 0, extra: dots("p-briques", 0.5) });
-  P({ layer: "mid", pts: rect(1466, RY - 168, 118, 26, 3, 2), fill: "#6a3a30", stock: "roche", lift: 5, jmp: 0 });
+  P({
+    layer: "mid",
+    pts: rect(1480, RY - 150, 90, 170),
+    fill: "#8f4a3a",
+    stock: "roche",
+    lift: 3,
+    jmp: 0,
+    extra: dots("p-briques", 0.5),
+  });
+  P({
+    layer: "mid",
+    pts: rect(1466, RY - 168, 118, 26, 3, 2),
+    fill: "#6a3a30",
+    stock: "roche",
+    lift: 5,
+    jmp: 0,
+  });
   vapeur(1525, RY - 176, 3, { layer: "mid", h: 190, fill: "#f6e6d8" });
   P({
     layer: "mid",
@@ -5844,7 +6042,14 @@ let FILK;
   });
   // --- le poteau, les fils ---
   const PX = 300;
-  P({ pts: rect(PX - 22, 110, 44, 1100), fill: "#5a3f30", stock: "sugar", lift: 6, jmp: 0, extra: dots("p-planches", 0.5) });
+  P({
+    pts: rect(PX - 22, 110, 44, 1100),
+    fill: "#5a3f30",
+    stock: "sugar",
+    lift: 6,
+    jmp: 0,
+    extra: dots("p-planches", 0.5),
+  });
   P({ pts: rect(PX - 150, 250, 300, 30, 3, 2), fill: "#4a3226", stock: "sugar", lift: 8, jmp: 0 });
   P({ pts: rect(PX - 120, 450, 240, 26, 3, 2), fill: "#4a3226", stock: "sugar", lift: 8, jmp: 0 });
   const FILS = [0, 1, 2].map((k) => {
@@ -5856,10 +6061,26 @@ let FILK;
     }
     return pts;
   });
-  const secousse = (t) => 10 * wob(t, 0.42, 3.2, 4) + 16 * wob(t, tEnvol + 0.1, 2.6, 3.4) + 6 * wob(t, tDoud, 3, 5);
+  const secousse = (t) =>
+    10 * wob(t, 0.42, 3.2, 4) + 16 * wob(t, tEnvol + 0.1, 2.6, 3.4) + 6 * wob(t, tDoud, 3, 5);
   FILS.forEach((f, k) => {
-    P({ pts: rect(PX - 14 + (k === 1 ? -100 : k === 2 ? 80 : 110), f[5][1] - 20, 22, 30), fill: "#cfd6dc", stock: "fine", lift: 9, jmp: 0 });
-    P({ pts: strip(f, 5), fill: "#2a2320", stock: "none", lift: 2, jmp: 0, res: 1, flow: true, anim: (t) => ({ y: secousse(t) * (k === 1 ? 1 : 0.5) }) });
+    P({
+      pts: rect(PX - 14 + (k === 1 ? -100 : k === 2 ? 80 : 110), f[5][1] - 20, 22, 30),
+      fill: "#cfd6dc",
+      stock: "fine",
+      lift: 9,
+      jmp: 0,
+    });
+    P({
+      pts: strip(f, 5),
+      fill: "#2a2320",
+      stock: "none",
+      lift: 2,
+      jmp: 0,
+      res: 1,
+      flow: true,
+      anim: (t) => ({ y: secousse(t) * (k === 1 ? 1 : 0.5) }),
+    });
   });
   // --- le tableau des départs, pendu au poteau : des petites plaques qui se retournent ---
   {
@@ -5867,8 +6088,15 @@ let FILK;
       by = 520,
       tw = 62,
       th = 82;
-    P({ pts: rect(bx - 24, by - 26, 7 * (tw + 8) + 40, 2 * (th + 12) + 44, 3, 3), fill: "#2a2c33", stock: "sugar", lift: 9, jmp: 0 });
-    for (const dx of [40, 420]) P({ pts: rect(bx + dx, by - 56, 8, 36), fill: "#8b9097", stock: "none", lift: 3, jmp: 0 });
+    P({
+      pts: rect(bx - 24, by - 26, 7 * (tw + 8) + 40, 2 * (th + 12) + 44, 3, 3),
+      fill: "#2a2c33",
+      stock: "sugar",
+      lift: 9,
+      jmp: 0,
+    });
+    for (const dx of [40, 420])
+      P({ pts: rect(bx + dx, by - 56, 8, 36), fill: "#8b9097", stock: "none", lift: 3, jmp: 0 });
     const rang = (r, etats) =>
       // etats : [[instant, texte], …] ; chaque plaque bascule un peu après sa voisine
       etats.forEach(([ts, txt], e) => {
@@ -5927,14 +6155,19 @@ let FILK;
       vers,
       show: (t) => (hero ? t > 0.36 : t < ti || fin(t)),
       anim: (t) => ({
-        y: secousse(t) * (k === 1 ? 1 : 0.5) - 26 * Math.abs(Math.sin(t * 9 + i)) * bump(t, tAtt - 0.1 + (i % 4) * 0.08, tAtt + 0.5 + (i % 4) * 0.08),
+        y:
+          secousse(t) * (k === 1 ? 1 : 0.5) -
+          26 *
+            Math.abs(Math.sin(t * 9 + i)) *
+            bump(t, tAtt - 0.1 + (i % 4) * 0.08, tAtt + 0.5 + (i % 4) * 0.08),
         x: 3 * Math.sin(t * 46) * grelotte(t),
         r: 4 * Math.sin(t * 1.7 + i * 2),
       }),
       tete: (t) => 14 * Math.sin(t * 2.3 + i * 1.3) + (hero ? -18 * bump(t, tAvis, tFacile) : 0),
       cligne: (t) => modulo(t + i * 0.37, 2.6) < 0.12,
       gonfle,
-      aile: (t) => (hero ? 0 : 0.5 * bump(t, ti - 0.3, ti + 0.05)) + (hero ? 0.6 * bump(t, 0.36, 0.9) : 0),
+      aile: (t) =>
+        (hero ? 0 : 0.5 * bump(t, ti - 0.3, ti + 0.05)) + (hero ? 0.6 * bump(t, 0.36, 0.9) : 0),
     });
     // l'envol : la même hirondelle, en vol, qui file vers la droite
     if (!hero)
@@ -5947,9 +6180,17 @@ let FILK;
           const d = t - ti,
             vx = 420 + (i % 4) * 60;
           return t < G0
-            ? { x: vx * d * d * 1.6 + 80 * d + 30 * Math.sin(d * 3 + i), y: -130 * Math.min(1.4, d) - 30 * d + 16 * Math.sin(d * 5 + i), r: -18 * Math.exp(-d * 2) }
+            ? {
+                x: vx * d * d * 1.6 + 80 * d + 30 * Math.sin(d * 3 + i),
+                y: -130 * Math.min(1.4, d) - 30 * d + 16 * Math.sin(d * 5 + i),
+                r: -18 * Math.exp(-d * 2),
+              }
             : // au loin, la troupe s'éloigne vers le soleil
-              { x: 1250 - x + (i % 5) * 60 + 110 * (t - B0), y: 300 - y + ((i * 53) % 190) - 14 * (t - B0) + 8 * Math.sin(t * 3 + i), s: 0.6 - 0.1 * (t - B0) };
+              {
+                x: 1250 - x + (i % 5) * 60 + 110 * (t - B0),
+                y: 300 - y + ((i * 53) % 190) - 14 * (t - B0) + 8 * Math.sin(t * 3 + i),
+                s: 0.6 - 0.1 * (t - B0),
+              };
         },
       });
   });
@@ -5961,7 +6202,11 @@ let FILK;
       gorge: "#b5502c",
       show: (t) => t < 0.36,
       bat: (t) => t * 9,
-      anim: (t) => ({ x: -700 * (1 - EASES.out(lin(t, -0.2, 0.36))), y: -260 * (1 - EASES.out(lin(t, -0.2, 0.36))), r: 14 }),
+      anim: (t) => ({
+        x: -700 * (1 - EASES.out(lin(t, -0.2, 0.36))),
+        y: -260 * (1 - EASES.out(lin(t, -0.2, 0.36))),
+        r: 14,
+      }),
     });
     // sa doudoune : un gros manteau orange, qui apparaît d'un coup
     const g = { tin: tDoud - 0.12, tout: COUPE.PRE1 + 0.3, from: [0, -70, 0], jmp: 0, res: 3 };
@@ -5982,14 +6227,35 @@ let FILK;
       lift: 12,
       snd: "pop",
       extra: (w, h) =>
-        [0.26, 0.5, 0.74].map((k) => `<path d="M0 ${h * k}Q${w / 2} ${h * (k + 0.07)} ${w} ${h * k}" stroke="#c9601c" stroke-width="5" fill="none"/>`).join("") +
+        [0.26, 0.5, 0.74]
+          .map(
+            (k) =>
+              `<path d="M0 ${h * k}Q${w / 2} ${h * (k + 0.07)} ${w} ${h * k}" stroke="#c9601c" stroke-width="5" fill="none"/>`,
+          )
+          .join("") +
         `<path d="M${w * 0.62} 0V${h}" stroke="#fff6e0" stroke-width="4" stroke-dasharray="6 5"/>`,
     });
-    P({ ...g, snd: false, pts: rrect(HX - 26, HY - 96, 60, 18, 8), fill: "#fff6e0", stock: "sugar", lift: 13 });
+    P({
+      ...g,
+      snd: false,
+      pts: rrect(HX - 26, HY - 96, 60, 18, 8),
+      fill: "#fff6e0",
+      stock: "sugar",
+      lift: 13,
+    });
   }
   // --- la neige et le froid (l'idée de Zoé : « parce qu'il fait trop froid ») ---
   const neige = (t) => t > tFacile + 0.1 && t < tLeFroid + 1.0;
-  neigeTombe(46, { layer: "front", x0: 200, x1: 2100, y0: -100, y1: 1100, r: 12, v: 0.3, show: neige });
+  neigeTombe(46, {
+    layer: "front",
+    x0: 200,
+    x1: 2100,
+    y0: -100,
+    y1: 1100,
+    r: 12,
+    v: 0.3,
+    show: neige,
+  });
   P({
     layer: "hud",
     pts: rect(-20, -20, 1960, 1120),
@@ -6027,7 +6293,12 @@ let FILK;
       show: (t) => !fin(t),
       anim: (t) => {
         const u = modulo(t * (0.07 + (i % 5) * 0.012) + i / 16, 1);
-        return { x: -100 + ((i * 263) % 2200) + 90 * Math.sin(u * 9 + i) + 140 * u, y: -60 + 1250 * u, r: 300 * u + 40 * Math.sin(u * 12 + i), s: 1 + (i % 3) * 0.5 };
+        return {
+          x: -100 + ((i * 263) % 2200) + 90 * Math.sin(u * 9 + i) + 140 * u,
+          y: -60 + 1250 * u,
+          r: 300 * u + 40 * Math.sin(u * 12 + i),
+          s: 1 + (i % 3) * 0.5,
+        };
       },
     });
   // --- le nounours aviateur, assis sur le toit : il veut partir aussi ---
@@ -6039,10 +6310,21 @@ let FILK;
       {
         pivot: [nx, ny],
         flow: true,
-        anim: (t) => ({ y: -60 * Math.abs(Math.sin((t - tEnvol) * 8)) * saute(t), r: 3 * Math.sin(t * 1.2) + 6 * saute(t) }),
+        anim: (t) => ({
+          y: -60 * Math.abs(Math.sin((t - tEnvol) * 8)) * saute(t),
+          r: 3 * Math.sin(t * 1.2) + 6 * saute(t),
+        }),
       },
       () => {
-        nounours(nx, ny, { s: 1.0, bras: (t) => 14 + 120 * saute(t) + 30 * Math.sin(t * 26) * saute(t) + (fin(t) ? 110 * bump(t, tBulle - 0.6, FINZ + 2) : 0), peur: (t) => saute(t) > 0.4 });
+        nounours(nx, ny, {
+          s: 1.0,
+          bras: (t) =>
+            14 +
+            120 * saute(t) +
+            30 * Math.sin(t * 26) * saute(t) +
+            (fin(t) ? 110 * bump(t, tBulle - 0.6, FINZ + 2) : 0),
+          peur: (t) => saute(t) > 0.4,
+        });
         // le bonnet d'aviateur et les lunettes
         P({
           pts: [
@@ -6062,11 +6344,30 @@ let FILK;
           jmp: 0,
         });
         for (const d of [-1, 1]) {
-          P({ pts: oval(nx + d * 26, ny - 204, 22, 18, 14), smooth: true, fill: "#bfe3ff", stock: "none", lift: 10, jmp: 0 });
-          P({ pts: anneau(nx + d * 26, ny - 204, 22, 6), fill: "#e2a93b", stock: "none", lift: 11, jmp: 0 });
+          P({
+            pts: oval(nx + d * 26, ny - 204, 22, 18, 14),
+            smooth: true,
+            fill: "#bfe3ff",
+            stock: "none",
+            lift: 10,
+            jmp: 0,
+          });
+          P({
+            pts: anneau(nx + d * 26, ny - 204, 22, 6),
+            fill: "#e2a93b",
+            stock: "none",
+            lift: 11,
+            jmp: 0,
+          });
         }
         // l'écharpe, qui flotte
-        P({ pts: rrect(nx - 56, ny - 132, 112, 26, 12), fill: "#d9342b", stock: "sugar", lift: 9, jmp: 0 });
+        P({
+          pts: rrect(nx - 56, ny - 132, 112, 26, 12),
+          fill: "#d9342b",
+          stock: "sugar",
+          lift: 9,
+          jmp: 0,
+        });
         P({
           pts: [
             [nx - 40, ny - 126],
@@ -6086,8 +6387,23 @@ let FILK;
       },
     );
     // sa petite valise
-    P({ layer: "mid", pts: rrect(nx + 110, ny - 96, 130, 96, 14), fill: "#2f6f8f", stock: "sugar", lift: 8, jmp: 0, over: (w, h) => `<rect x="0" y="${h * 0.42}" width="${w}" height="10" fill="#f2b134"/>` });
-    P({ layer: "mid", pts: anneau(nx + 175, ny - 100, 20, 7), fill: "#2a2c33", stock: "none", lift: 6, jmp: 0 });
+    P({
+      layer: "mid",
+      pts: rrect(nx + 110, ny - 96, 130, 96, 14),
+      fill: "#2f6f8f",
+      stock: "sugar",
+      lift: 8,
+      jmp: 0,
+      over: (w, h) => `<rect x="0" y="${h * 0.42}" width="${w}" height="10" fill="#f2b134"/>`,
+    });
+    P({
+      layer: "mid",
+      pts: anneau(nx + 175, ny - 100, 20, 7),
+      fill: "#2a2c33",
+      stock: "none",
+      lift: 6,
+      jmp: 0,
+    });
   }
   // --- à la fin : les bulles de savon ---
   for (let i = 0; i < 9; i++) {
@@ -6099,7 +6415,11 @@ let FILK;
       show: (t) => t > ts,
       anim: (t) => {
         const d = t - ts;
-        return { x: 1700 - 150 * d - 60 * (i % 4) + 50 * Math.sin(d * 1.3 + i), y: 760 - 90 * d - (i % 3) * 40 + 30 * Math.sin(d * 2 + i * 2), s: Math.min(1, d * 3) * (1 + 0.04 * Math.sin(d * 7)) };
+        return {
+          x: 1700 - 150 * d - 60 * (i % 4) + 50 * Math.sin(d * 1.3 + i),
+          y: 760 - 90 * d - (i % 3) * 40 + 30 * Math.sin(d * 2 + i * 2),
+          s: Math.min(1, d * 3) * (1 + 0.04 * Math.sin(d * 7)),
+        };
       },
     });
   }
@@ -6111,7 +6431,11 @@ let FILK;
     show: (t) => t > tMaxZ - 0.4,
     anim: (t) => {
       const d = t - tMaxZ + 0.4;
-      return { x: 2100 - 190 * d, y: 640 - 46 * d + 30 * Math.sin(d * 1.4), s: 1 + 0.03 * Math.sin(d * 6) };
+      return {
+        x: 2100 - 190 * d,
+        y: 640 - 46 * d + 30 * Math.sin(d * 1.4),
+        s: 1 + 0.03 * Math.sin(d * 6),
+      };
     },
   });
   letters("À BIENTÔT !", 700, 96, { layer: "fixed", size: 86, tin: FINZ + 0.25, tout: END + 1 });
@@ -6155,7 +6479,12 @@ let FILK;
     [0.38, 0.35],
     [tEnvol + 0.08, 0.6],
   ]);
-  S.ones = (t) => t < 1 || (t > tAtt - 0.2 && t < tAtt + 0.9) || (t > tEnvol - 0.4 && t < 9) || (t > tFacile && t < tLeFroid + 1) || (t > tDoud - 0.3 && t < tDoud + 0.5);
+  S.ones = (t) =>
+    t < 1 ||
+    (t > tAtt - 0.2 && t < tAtt + 0.9) ||
+    (t > tEnvol - 0.4 && t < 9) ||
+    (t > tFacile && t < tLeFroid + 1) ||
+    (t > tDoud - 0.3 && t < tDoud + 0.5);
 }
 
       // ===== pre.js =====
@@ -6170,23 +6499,38 @@ function moucheron(x, y, i, o = {}) {
       x: 26 * Math.sin(t * (2.1 + (i % 5) * 0.4) + i * 1.7) + 12 * Math.sin(t * 7.3 + i),
       y: 20 * Math.cos(t * (1.7 + (i % 4) * 0.5) + i * 2.3) + 9 * Math.sin(t * 6.1 + i * 3),
     });
-  return group({ pivot: [x, y], flow: true, show: o.show, anim: (t) => ({ ...vole(t), ...(o.anim ? o.anim(t) : {}) }) }, () => {
-    for (const d of [-1, 1])
+  return group(
+    {
+      pivot: [x, y],
+      flow: true,
+      show: o.show,
+      anim: (t) => ({ ...vole(t), ...(o.anim ? o.anim(t) : {}) }),
+    },
+    () => {
+      for (const d of [-1, 1])
+        P({
+          ...b,
+          pts: oval(x + d * 10, y - 10, 12, 7, 8),
+          smooth: true,
+          fill: "#eef6ff",
+          stock: "none",
+          alpha: 0.85,
+          lift: 0,
+          rim: false,
+          pivot: [x, y - 6],
+          flow: true,
+          anim: (t) => ({ r: d * (20 + 30 * Math.abs(Math.sin(t * 40 + i))) }),
+        });
       P({
         ...b,
-        pts: oval(x + d * 7, y - 7, 8, 5, 8),
+        pts: oval(x, y, 10, 7.5, 10),
         smooth: true,
-        fill: "#eef6ff",
+        fill: o.fill || "#3a3430",
         stock: "none",
-        alpha: 0.85,
-        lift: 0,
-        rim: false,
-        pivot: [x, y - 4],
-        flow: true,
-        anim: (t) => ({ r: d * (20 + 30 * Math.abs(Math.sin(t * 40 + i))) }),
+        lift: 1,
       });
-    P({ ...b, pts: oval(x, y, 6.5, 5, 8), smooth: true, fill: o.fill || "#3a3430", stock: "none", lift: 1 });
-  });
+    },
+  );
 }
 {
   const S = set(
@@ -6252,9 +6596,31 @@ function moucheron(x, y, i, o = {}) {
     over: (w, h) => `<rect width="${w}" height="${h}" fill="url(#cielP2)"/>`,
   });
   // le Soleil : haut en été ; au printemps, il descend lentement (les journées sont longues)
-  const soleil = (t) => (printemps(t) ? { x: 500 * E(t, tJournees - 0.6, tLongues + 0.8), y: 260 * E(t, tJournees - 0.6, tLongues + 0.8) } : { a: 1 - hiver(t) * 0.8 });
-  lueur(700, 220, 460, 460, "#fff6c8", { layer: "sky", a: 0.8, mid: 0.38, flow: true, anim: soleil });
-  P({ layer: "sky", pts: oval(700, 220, 62, 62, 30), smooth: true, fill: "#ffe14d", stock: "none", lift: 2, jmp: 0, flow: true, anim: soleil });
+  const soleil = (t) =>
+    printemps(t)
+      ? {
+          x: 500 * E(t, tJournees - 0.6, tLongues + 0.8),
+          y: 260 * E(t, tJournees - 0.6, tLongues + 0.8),
+        }
+      : { a: 1 - hiver(t) * 0.8 };
+  lueur(700, 220, 460, 460, "#fff6c8", {
+    layer: "sky",
+    a: 0.8,
+    mid: 0.38,
+    flow: true,
+    anim: soleil,
+  });
+  P({
+    layer: "sky",
+    pts: oval(700, 220, 62, 62, 30),
+    smooth: true,
+    fill: "#ffe14d",
+    stock: "none",
+    lift: 2,
+    jmp: 0,
+    flow: true,
+    anim: soleil,
+  });
   for (let i = 0; i < 4; i++)
     cloud(200 + i * 560, 140 + (i % 2) * 120, 230 + (i % 3) * 50, {
       layer: "sky",
@@ -6270,20 +6636,48 @@ function moucheron(x, y, i, o = {}) {
     pts.push([x1, yb], [x0, yb]);
     return pts;
   };
-  const neigeSur = (o) => ({ ...o, flow: true, show: (t) => hiver(t) > 0.01, anim: (t) => ({ a: hiver(t) }) });
+  const neigeSur = (o) => ({
+    ...o,
+    flow: true,
+    show: (t) => hiver(t) > 0.01,
+    anim: (t) => ({ a: hiver(t) }),
+  });
   for (const [k, col, colH] of [
     [0, "#8fc49a", "#e3ebf0"],
     [1, "#6fb07a", "#f2f6f8"],
   ]) {
-    const pts = crete(-400, 2700, 60, (x) => 640 + k * 50 - 70 * Math.sin(x / (480 - k * 130) + k * 2) - 24 * Math.sin(x / 150 + k), 1400);
+    const pts = crete(
+      -400,
+      2700,
+      60,
+      (x) => 640 + k * 50 - 70 * Math.sin(x / (480 - k * 130) + k * 2) - 24 * Math.sin(x / 150 + k),
+      1400,
+    );
     P({ layer: "far", pts, fill: col, stock: "coton", lift: k * 2, rim: k > 0, jmp: 0, res: 1 });
-    P(neigeSur({ layer: "far", pts, fill: colH, stock: "coton", lift: 0, rim: false, jmp: 0, res: 1 }));
+    P(
+      neigeSur({
+        layer: "far",
+        pts,
+        fill: colH,
+        stock: "coton",
+        lift: 0,
+        rim: false,
+        jmp: 0,
+        res: 1,
+      }),
+    );
   }
   maison(330, 700, { layer: "far", s: 0.62, jmp: 0 });
   lueur(1200, 720, 1700, 100, "#ffffff", { layer: "far", a: 0.5, mid: 0.6, res: 0.5 });
   // --- le pré ---
   {
-    const pts = crete(-500, 2500, 70, (x) => GY - 16 * Math.sin(x / 260 + 1) - 6 * Math.sin(x / 80), 1500);
+    const pts = crete(
+      -500,
+      2500,
+      70,
+      (x) => GY - 16 * Math.sin(x / 260 + 1) - 6 * Math.sin(x / 80),
+      1500,
+    );
     P({
       pts,
       fill: "#7fbf5a",
@@ -6311,7 +6705,15 @@ function moucheron(x, y, i, o = {}) {
   // la mare (elle gèle en hiver), ses roseaux
   const MX = 1480,
     MY = 900;
-  P({ pts: blob(MX, MY, 400, 86, 16, 3, 0.08), smooth: true, fill: "#5f8f4a", stock: "coton", lift: 0, rim: false, jmp: 0 });
+  P({
+    pts: blob(MX, MY, 400, 86, 16, 3, 0.08),
+    smooth: true,
+    fill: "#5f8f4a",
+    stock: "coton",
+    lift: 0,
+    rim: false,
+    jmp: 0,
+  });
   P({
     pts: blob(MX, MY + 6, 380, 74, 16, 3, 0.08),
     smooth: true,
@@ -6320,7 +6722,8 @@ function moucheron(x, y, i, o = {}) {
     lift: 0,
     rim: false,
     jmp: 0,
-    extra: (w, h) => `<ellipse cx="${w * 0.4}" cy="${h * 0.4}" rx="${w * 0.3}" ry="${h * 0.2}" fill="#8fd3ff" opacity=".7"/>`,
+    extra: (w, h) =>
+      `<ellipse cx="${w * 0.4}" cy="${h * 0.4}" rx="${w * 0.3}" ry="${h * 0.2}" fill="#8fd3ff" opacity=".7"/>`,
   });
   P(
     neigeSur({
@@ -6359,24 +6762,75 @@ function moucheron(x, y, i, o = {}) {
       flow: true,
       anim: (t) => ({ r: 3 * Math.sin(t * 1.4 + i) }),
     });
-    if (i % 2 === 0) P({ pts: rrect(x - 12 + (i % 3) * 8, MY - h - 50, 20, 62, 10), fill: "#6a4a30", stock: "sugar", lift: 5, jmp: 0, pivot: [x, MY + 30], flow: true, anim: (t) => ({ r: 3 * Math.sin(t * 1.4 + i) }) });
+    if (i % 2 === 0)
+      P({
+        pts: rrect(x - 12 + (i % 3) * 8, MY - h - 50, 20, 62, 10),
+        fill: "#6a4a30",
+        stock: "sugar",
+        lift: 5,
+        jmp: 0,
+        pivot: [x, MY + 30],
+        flow: true,
+        anim: (t) => ({ r: 3 * Math.sin(t * 1.4 + i) }),
+      });
   }
   // la clôture
-  for (let i = 0; i < 12; i++) P({ pts: rect(-300 + i * 220, GY - 96, 22, 130, i, 3), fill: "#b58a5a", stock: "sugar", lift: 4, jmp: 0, extra: dots("p-planches", 0.5) });
+  for (let i = 0; i < 12; i++)
+    P({
+      pts: rect(-300 + i * 220, GY - 96, 22, 130, i, 3),
+      fill: "#b58a5a",
+      stock: "sugar",
+      lift: 4,
+      jmp: 0,
+      extra: dots("p-planches", 0.5),
+    });
   for (const dy of [-70, -22])
-    for (const x0 of [-500, 1000]) P({ pts: rect(x0, GY + dy, 1520, 18, 3, 2), fill: "#c9a06a", stock: "sugar", lift: 5, jmp: 0, res: 1 });
+    for (const x0 of [-500, 1000])
+      P({
+        pts: rect(x0, GY + dy, 1520, 18, 3, 2),
+        fill: "#c9a06a",
+        stock: "sugar",
+        lift: 5,
+        jmp: 0,
+        res: 1,
+      });
   // l'arbre : des feuilles en été, des fleurs roses au printemps, plus rien en hiver
   {
     const x = 260,
       y = GY + 60;
     ombreSol(x + 40, y + 16, 240, 30, { a: 0.4, color: "#1c3a1c" });
-    P({ pts: [[x - 34, y + 10], [x - 22, y - 330], [x + 22, y - 330], [x + 40, y + 10]], fill: "#6a4a30", stock: "sugar", lift: 5, jmp: 0, extra: dots("p-planches", 0.4) });
+    P({
+      pts: [
+        [x - 34, y + 10],
+        [x - 22, y - 330],
+        [x + 22, y - 330],
+        [x + 40, y + 10],
+      ],
+      fill: "#6a4a30",
+      stock: "sugar",
+      lift: 5,
+      jmp: 0,
+      extra: dots("p-planches", 0.4),
+    });
     for (const [dx, dy, r] of [
       [-120, -380, 9],
       [110, -400, 8],
       [0, -470, 7],
     ])
-      P({ pts: strip([[x, y - 320], [x + dx, y + dy]], 22, 9), fill: "#6a4a30", stock: "sugar", lift: 4, jmp: 0 });
+      P({
+        pts: strip(
+          [
+            [x, y - 320],
+            [x + dx, y + dy],
+          ],
+          22,
+          9,
+        ),
+        fill: "#6a4a30",
+        stock: "sugar",
+        lift: 4,
+        jmp: 0,
+      });
     for (const [i, dx, dy, r] of [
       [0, 0, -470, 190],
       [1, -150, -380, 140],
@@ -6393,14 +6847,23 @@ function moucheron(x, y, i, o = {}) {
         flow: true,
         pivot: [x, y - 200],
       };
-      P({ ...o, fill: ["#4f9a4a", "#6fb167", "#3f8a4a"][i % 3], show: (t) => !printemps(t) && hiver(t) < 0.98, anim: (t) => ({ r: 1.5 * Math.sin(t * 1.2 + i), s: 1 - hiver(t) ** 2, a: 1 - hiver(t) }) });
+      P({
+        ...o,
+        fill: ["#4f9a4a", "#6fb167", "#3f8a4a"][i % 3],
+        show: (t) => !printemps(t) && hiver(t) < 0.98,
+        anim: (t) => ({ r: 1.5 * Math.sin(t * 1.2 + i), s: 1 - hiver(t) ** 2, a: 1 - hiver(t) }),
+      });
       P({
         ...o,
         fill: ["#f6b0c8", "#f9c6d6", "#f29ab8"][i % 3],
         show: printemps,
         anim: (t) => ({ r: 1.5 * Math.sin(t * 1.2 + i) }),
         extra: (w, h) =>
-          Array.from({ length: 9 }, (_, k) => `<circle cx="${f1(w * (0.15 + 0.7 * rnd(i * 9 + k)))}" cy="${f1(h * (0.15 + 0.7 * rnd(i * 7 + k + 3)))}" r="9" fill="#fff6f8"/>`).join(""),
+          Array.from(
+            { length: 9 },
+            (_, k) =>
+              `<circle cx="${f1(w * (0.15 + 0.7 * rnd(i * 9 + k)))}" cy="${f1(h * (0.15 + 0.7 * rnd(i * 7 + k + 3)))}" r="9" fill="#fff6f8"/>`,
+          ).join(""),
       });
     }
   }
@@ -6411,11 +6874,39 @@ function moucheron(x, y, i, o = {}) {
       k = 0.7 + (y - GY) / 400,
       col = ["#ffffff", "#e4572e", "#f2b134", "#d9486e"][i % 4];
     if (Math.hypot((x - MX) / 440, (y - MY) / 110) < 1) continue;
-    group({ pivot: [x, y], flow: true, show: (t) => hiver(t) < 0.9, anim: (t) => ({ r: 4 * Math.sin(t * 1.6 + i), s: 1 - hiver(t), a: 1 - hiver(t) }) }, () => {
-      P({ pts: rect(x - 2.5 * k, y - 44 * k, 5 * k, 44 * k), fill: "#3f8a4a", stock: "none", lift: 1, jmp: 0 });
-      P({ pts: starPts(x, y - 48 * k, 17 * k, 9 * k, 7, i), fill: col, stock: "sugar", lift: 3, jmp: 0 });
-      P({ pts: oval(x, y - 48 * k, 6 * k, 6 * k, 8), smooth: true, fill: i % 4 === 2 ? "#a9781c" : "#f2b134", stock: "none", lift: 0, rim: false, jmp: 0 });
-    });
+    group(
+      {
+        pivot: [x, y],
+        flow: true,
+        show: (t) => hiver(t) < 0.9,
+        anim: (t) => ({ r: 4 * Math.sin(t * 1.6 + i), s: 1 - hiver(t), a: 1 - hiver(t) }),
+      },
+      () => {
+        P({
+          pts: rect(x - 2.5 * k, y - 44 * k, 5 * k, 44 * k),
+          fill: "#3f8a4a",
+          stock: "none",
+          lift: 1,
+          jmp: 0,
+        });
+        P({
+          pts: starPts(x, y - 48 * k, 17 * k, 9 * k, 7, i),
+          fill: col,
+          stock: "sugar",
+          lift: 3,
+          jmp: 0,
+        });
+        P({
+          pts: oval(x, y - 48 * k, 6 * k, 6 * k, 8),
+          smooth: true,
+          fill: i % 4 === 2 ? "#a9781c" : "#f2b134",
+          stock: "none",
+          lift: 0,
+          rim: false,
+          jmp: 0,
+        });
+      },
+    );
   }
   // --- les insectes : le garde-manger ---
   // le vol de chasse de l'hirondelle : deux grandes boucles au-dessus du pré
@@ -6428,7 +6919,11 @@ function moucheron(x, y, i, o = {}) {
   for (let i = 0; i < N; i++) {
     const proie = i < 14, // ceux-là sont sur son chemin : elle les gobe
       u = 0.12 + (i / 14) * 0.76,
-      [cx, cy] = proie ? chemin(u) : [140 + ((i * 263) % 1700), 250 + ((i * 131) % 380)],
+      [cx, cy] = proie
+        ? chemin(u)
+        : i === 20
+          ? [1230, 560]
+          : [140 + ((i * 263) % 1700), 250 + ((i * 131) % 380)],
       tMange = proie ? tChasse + u * (tFinChasse - tChasse) : 1e9,
       tGele = tHiver + 0.5 + ((i * 7) % 16) * 0.1, // l'hiver : ils disparaissent un à un
       dernier = i === 20, // le dernier moucheron
@@ -6439,7 +6934,9 @@ function moucheron(x, y, i, o = {}) {
       anim: dernier
         ? (t) => ({
             // le dernier grelotte, puis file vers le sud : l'hirondelle le suit
-            x: 3 * Math.sin(t * 50) * bump(t, tPresque, tDonc) + 1500 * E(t, tDonc + 0.1, tRepas + 0.7) ** 2,
+            x:
+              3 * Math.sin(t * 50) * bump(t, tPresque, tDonc) +
+              1500 * E(t, tDonc + 0.1, tRepas + 0.7) ** 2,
             y: -90 * E(t, tDonc + 0.1, tRepas + 0.7),
             s: 1 + 0.9 * E(t, tPresque, tMouch),
           })
@@ -6455,7 +6952,10 @@ function moucheron(x, y, i, o = {}) {
         jmp: 0,
         flow: true,
         show: (t) => t >= tMange && t < tMange + 0.25,
-        anim: (t) => ({ s: 0.5 + 2 * lin(t, tMange, tMange + 0.25), a: 1 - lin(t, tMange, tMange + 0.25) }),
+        anim: (t) => ({
+          s: 0.5 + 2 * lin(t, tMange, tMange + 0.25),
+          a: 1 - lin(t, tMange, tMange + 0.25),
+        }),
       });
       if (i % 3 === 0) sfx(tMange, "pop", 0.3);
     }
@@ -6481,15 +6981,31 @@ function moucheron(x, y, i, o = {}) {
       s: 0.9,
       vers: 1,
       show: (t) => t > tHiver - 0.6 && t < tDonc + 0.45,
-      anim: (t) => ({ x: 3 * Math.sin(t * 48) * bump(t, tHiver + 0.6, tDonc), y: -200 * (1 - EASES.out(lin(t, tHiver - 0.6, tHiver - 0.2))) }),
-      tete: (t) => 20 * Math.sin(t * 2.6) * bump(t, tHiver + 0.2, tPresque + 0.6) - 10 * bump(t, tPresque + 0.4, tDonc + 0.3),
+      anim: (t) => ({
+        x: 3 * Math.sin(t * 48) * bump(t, tHiver + 0.6, tDonc),
+        y: -200 * (1 - EASES.out(lin(t, tHiver - 0.6, tHiver - 0.2))),
+      }),
+      tete: (t) =>
+        20 * Math.sin(t * 2.6) * bump(t, tHiver + 0.2, tPresque + 0.6) -
+        10 * bump(t, tPresque + 0.4, tDonc + 0.3),
       gonfle: (t) => 0.6 * hiver(t),
       cligne: (t) => modulo(t, 2.3) < 0.12,
     });
     // son ventre gargouille
     for (let i = 0; i < 3; i++)
       P({
-        pts: strip(curve([[PX2 + 60 + i * 26, PY2 - 60], [PX2 + 74 + i * 26, PY2 - 74], [PX2 + 60 + i * 26, PY2 - 88], [PX2 + 74 + i * 26, PY2 - 102]], 4), 6),
+        pts: strip(
+          curve(
+            [
+              [PX2 + 60 + i * 26, PY2 - 60],
+              [PX2 + 74 + i * 26, PY2 - 74],
+              [PX2 + 60 + i * 26, PY2 - 88],
+              [PX2 + 74 + i * 26, PY2 - 102],
+            ],
+            4,
+          ),
+          6,
+        ),
         fill: "#2a2320",
         stock: "none",
         lift: 0,
@@ -6504,7 +7020,11 @@ function moucheron(x, y, i, o = {}) {
       gorge: "#b5502c",
       show: (t) => t >= tDonc + 0.45 && t < FIN1 + 0.4,
       bat: (t) => t * 8,
-      anim: (t) => ({ x: 1300 * E(t, tDonc + 0.45, tRepas + 0.9) ** 1.6, y: -120 * E(t, tDonc + 0.45, tRepas + 0.9), r: -10 }),
+      anim: (t) => ({
+        x: 1300 * E(t, tDonc + 0.45, tRepas + 0.9) ** 1.6,
+        y: -120 * E(t, tDonc + 0.45, tRepas + 0.9),
+        r: -10,
+      }),
     });
     // au printemps : elle revient chasser, le bec plein
     oiseauVol(0, 0, {
@@ -6527,14 +7047,70 @@ function moucheron(x, y, i, o = {}) {
   {
     const cx = 1500,
       cy = 330,
-      g = { layer: "hud", jmp: 0, tin: tJournees - 0.35, tout: tIdeal + 0.5, from: [300, -40, 12], to: [320, -60, 10], snd: false };
-    P({ ...g, pts: rect(cx - 210, cy - 230, 420, 500, 4, 4), fill: "#f7f0dc", stock: "coton", lift: 10, rot: 3, snd: "pop", extra: dots("p-grid", 0.4) });
-    P({ ...g, pts: oval(cx, cy - 30, 150, 150, 36), smooth: true, fill: "#fffdf6", stock: "fine", lift: 4, rot: 3, over: (w, h) => Array.from({ length: 12 }, (_, i) => `<circle cx="${f1(w / 2 + 126 * Math.sin((i / 12) * TAU))}" cy="${f1(h / 2 - 126 * Math.cos((i / 12) * TAU))}" r="${i % 3 ? 5 : 9}" fill="${INK}"/>`).join("") });
-    P({ ...g, pts: bague(cx, cy - 30, 150, 14, 48), fill: "#e4572e", stock: "sugar", lift: 5, rot: 3 });
+      g = {
+        layer: "hud",
+        jmp: 0,
+        tin: tJournees - 0.35,
+        tout: tIdeal + 0.5,
+        from: [300, -40, 12],
+        to: [320, -60, 10],
+        snd: false,
+      };
+    P({
+      ...g,
+      pts: rect(cx - 210, cy - 230, 420, 500, 4, 4),
+      fill: "#f7f0dc",
+      stock: "coton",
+      lift: 10,
+      rot: 3,
+      snd: "pop",
+      extra: dots("p-grid", 0.4),
+    });
+    P({
+      ...g,
+      pts: oval(cx, cy - 30, 150, 150, 36),
+      smooth: true,
+      fill: "#fffdf6",
+      stock: "fine",
+      lift: 4,
+      rot: 3,
+      over: (w, h) =>
+        Array.from(
+          { length: 12 },
+          (_, i) =>
+            `<circle cx="${f1(w / 2 + 126 * Math.sin((i / 12) * TAU))}" cy="${f1(h / 2 - 126 * Math.cos((i / 12) * TAU))}" r="${i % 3 ? 5 : 9}" fill="${INK}"/>`,
+        ).join(""),
+    });
+    P({
+      ...g,
+      pts: bague(cx, cy - 30, 150, 14, 48),
+      fill: "#e4572e",
+      stock: "sugar",
+      lift: 5,
+      rot: 3,
+    });
     // les aiguilles : elles filent jusqu'à neuf heures du soir
     const heure = (t) => 12 + 9 * E(t, tJournees - 0.1, tLongues + 0.5);
-    P({ ...g, pts: rrect(cx - 7, cy - 120, 14, 100, 6), fill: INK, stock: "none", lift: 6, pivot: [cx, cy - 30], flow: true, anim: (t) => ({ r: heure(t) * 30 }) });
-    P({ ...g, pts: rrect(cx - 4, cy - 160, 8, 140, 4), fill: "#d9342b", stock: "none", lift: 7, pivot: [cx, cy - 30], flow: true, anim: (t) => ({ r: heure(t) * 360 }) });
+    P({
+      ...g,
+      pts: rrect(cx - 7, cy - 120, 14, 100, 6),
+      fill: INK,
+      stock: "none",
+      lift: 6,
+      pivot: [cx, cy - 30],
+      flow: true,
+      anim: (t) => ({ r: heure(t) * 30 }),
+    });
+    P({
+      ...g,
+      pts: rrect(cx - 4, cy - 160, 8, 140, 4),
+      fill: "#d9342b",
+      stock: "none",
+      lift: 7,
+      pivot: [cx, cy - 30],
+      flow: true,
+      anim: (t) => ({ r: heure(t) * 360 }),
+    });
     P({
       ...g,
       pts: rect(cx - 170, cy + 150, 340, 84),
@@ -6542,7 +7118,8 @@ function moucheron(x, y, i, o = {}) {
       stock: "sugar",
       lift: 6,
       rot: 3,
-      over: (w, h) => `<text x="${w / 2}" y="${h * 0.72}" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="46" fill="#fff6e0">9 h du soir !</text>`,
+      over: (w, h) =>
+        `<text x="${w / 2}" y="${h * 0.72}" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="46" fill="#fff6e0">9 h du soir !</text>`,
     });
     sfx(tJournees - 0.1, "compteur", 0.3);
   }
@@ -6592,7 +7169,11 @@ function moucheron(x, y, i, o = {}) {
           [tIdeal, { x: 900, y: 500, z: 1.08 }, "lin"],
           [FIN2 + 0.2, { x: 700, y: 480, z: 1.2 }, "io"],
         ])(t);
-  S.ones = (t) => (t > tChasse - 0.2 && t < tFinChasse + 0.3) || (t > tHiver - 0.6 && t < tHiver + 1.2) || (t > tPresque && t < FIN1 + 0.4) || (t > tJournees - 0.4 && t < tLongues + 0.6);
+  S.ones = (t) =>
+    (t > tChasse - 0.2 && t < tFinChasse + 0.3) ||
+    (t > tHiver - 0.6 && t < tHiver + 1.2) ||
+    (t > tPresque && t < FIN1 + 0.4) ||
+    (t > tJournees - 0.4 && t < tLongues + 0.6);
 }
 {
   // --- Décor N : la savane ---
@@ -6630,7 +7211,17 @@ function moucheron(x, y, i, o = {}) {
     over: (w, h) => `<rect width="${w}" height="${h}" fill="url(#cielN)"/>`,
   });
   lueur(1380, 330, 620, 620, "#fff6c8", { layer: "sky", a: 0.9, mid: 0.36 });
-  P({ layer: "sky", pts: oval(1380, 330, 120, 120, 36), smooth: true, fill: "#ffd23f", stock: "none", lift: 2, jmp: 0, flow: true, anim: (t) => ({ s: 1 + 0.02 * Math.sin(t * 2) }) });
+  P({
+    layer: "sky",
+    pts: oval(1380, 330, 120, 120, 36),
+    smooth: true,
+    fill: "#ffd23f",
+    stock: "none",
+    lift: 2,
+    jmp: 0,
+    flow: true,
+    anim: (t) => ({ s: 1 + 0.02 * Math.sin(t * 2) }),
+  });
   // au loin : des collines bleutées, un troupeau
   const crete = (x0, x1, step, f, yb) => {
     const pts = [];
@@ -6638,19 +7229,95 @@ function moucheron(x, y, i, o = {}) {
     pts.push([x1, yb], [x0, yb]);
     return pts;
   };
-  P({ layer: "far", pts: crete(-400, 2700, 60, (x) => 640 - 60 * Math.sin(x / 520 + 2) - 20 * Math.sin(x / 170), 1400), fill: "#c9b88a", stock: "coton", lift: 0, rim: false, jmp: 0, res: 1 });
-  P({ layer: "far", pts: crete(-400, 2700, 60, (x) => 700 - 30 * Math.sin(x / 380), 1400), fill: "#d9b860", stock: "coton", lift: 2, jmp: 0, res: 1 });
-  elephant(560, 716, { layer: "far", s: 0.32, fill: "#8a8f9a", anim: (t) => ({ x: 6 * (t % 40) }) });
+  P({
+    layer: "far",
+    pts: crete(
+      -400,
+      2700,
+      60,
+      (x) => 640 - 60 * Math.sin(x / 520 + 2) - 20 * Math.sin(x / 170),
+      1400,
+    ),
+    fill: "#c9b88a",
+    stock: "coton",
+    lift: 0,
+    rim: false,
+    jmp: 0,
+    res: 1,
+  });
+  P({
+    layer: "far",
+    pts: crete(-400, 2700, 60, (x) => 700 - 30 * Math.sin(x / 380), 1400),
+    fill: "#d9b860",
+    stock: "coton",
+    lift: 2,
+    jmp: 0,
+    res: 1,
+  });
+  elephant(560, 716, {
+    layer: "far",
+    s: 0.32,
+    fill: "#8a8f9a",
+    anim: (t) => ({ x: 6 * (t % 40) }),
+  });
   elephant(700, 720, { layer: "far", s: 0.2, fill: "#8a8f9a", anim: (t) => ({ x: 6 * (t % 40) }) });
   // une girafe, au loin
   {
     const x = 1850,
       y = 716,
       c = "#d9a441";
-    P({ layer: "far", pts: [[x - 40, y], [x - 34, y - 90], [x + 30, y - 96], [x + 40, y]], fill: c, stock: "sugar", lift: 2, jmp: 0 });
-    P({ layer: "far", pts: strip([[x + 20, y - 90], [x + 60, y - 230]], 22, 14), fill: c, stock: "sugar", lift: 2, jmp: 0, pivot: [x + 20, y - 90], flow: true, anim: (t) => ({ r: 4 * Math.sin(t * 0.9) }), extra: dots("p-pois", 0.9) });
-    P({ layer: "far", pts: rrect(x + 46, y - 250, 46, 24, 10), fill: c, stock: "sugar", lift: 3, jmp: 0, pivot: [x + 20, y - 90], flow: true, anim: (t) => ({ r: 4 * Math.sin(t * 0.9) }) });
-    for (const dx of [-32, -12, 14, 32]) P({ layer: "far", pts: rect(x + dx - 5, y - 6, 10, 66), fill: c, stock: "sugar", lift: 1, jmp: 0 });
+    P({
+      layer: "far",
+      pts: [
+        [x - 40, y],
+        [x - 34, y - 90],
+        [x + 30, y - 96],
+        [x + 40, y],
+      ],
+      fill: c,
+      stock: "sugar",
+      lift: 2,
+      jmp: 0,
+    });
+    P({
+      layer: "far",
+      pts: strip(
+        [
+          [x + 20, y - 90],
+          [x + 60, y - 230],
+        ],
+        22,
+        14,
+      ),
+      fill: c,
+      stock: "sugar",
+      lift: 2,
+      jmp: 0,
+      pivot: [x + 20, y - 90],
+      flow: true,
+      anim: (t) => ({ r: 4 * Math.sin(t * 0.9) }),
+      extra: dots("p-pois", 0.9),
+    });
+    P({
+      layer: "far",
+      pts: rrect(x + 46, y - 250, 46, 24, 10),
+      fill: c,
+      stock: "sugar",
+      lift: 3,
+      jmp: 0,
+      pivot: [x + 20, y - 90],
+      flow: true,
+      anim: (t) => ({ r: 4 * Math.sin(t * 0.9) }),
+    });
+    for (const dx of [-32, -12, 14, 32])
+      P({
+        layer: "far",
+        pts: rect(x + dx - 5, y - 6, 10, 66),
+        fill: c,
+        stock: "sugar",
+        lift: 1,
+        jmp: 0,
+      });
   }
   lueur(1200, 740, 1800, 90, "#ffe9a0", { layer: "far", a: 0.6, mid: 0.6, res: 0.5 });
   // les acacias : un tronc tordu, un parasol de feuilles
@@ -6679,7 +7346,21 @@ function moucheron(x, y, i, o = {}) {
       [-150, -330],
       [160, -350],
     ])
-      P({ layer, pts: strip([[x + 26 * sc, y - 270 * sc], [x + dx * sc, y + dy * sc]], 20 * sc, 9 * sc), fill: "#5a3a26", stock: "sugar", lift: 3, jmp: 0 });
+      P({
+        layer,
+        pts: strip(
+          [
+            [x + 26 * sc, y - 270 * sc],
+            [x + dx * sc, y + dy * sc],
+          ],
+          20 * sc,
+          9 * sc,
+        ),
+        fill: "#5a3a26",
+        stock: "sugar",
+        lift: 3,
+        jmp: 0,
+      });
     for (const [i, dx, dy, rx, ry] of [
       [0, 20, -400, 330, 70],
       [1, -150, -360, 190, 50],
@@ -6717,9 +7398,39 @@ function moucheron(x, y, i, o = {}) {
   acacia(AX, AY, 1.25, "world");
   const BRX = AX + 240,
     BRY = AY - 300;
-  P({ pts: strip(curve([[AX + 30, AY - 330], [AX + 150, AY - 310], [BRX + 130, BRY]], 5), 20, 10), fill: "#5a3a26", stock: "sugar", lift: 5, jmp: 0 });
+  P({
+    pts: strip(
+      curve(
+        [
+          [AX + 30, AY - 330],
+          [AX + 150, AY - 310],
+          [BRX + 130, BRY],
+        ],
+        5,
+      ),
+      20,
+      10,
+    ),
+    fill: "#5a3a26",
+    stock: "sugar",
+    lift: 5,
+    jmp: 0,
+  });
   // une termitière, des touffes d'herbe
-  P({ pts: [[1380, GY + 150], [1400, GY + 10], [1440, GY - 70], [1474, GY - 10], [1510, GY + 150]], smooth: true, fill: "#b5703a", stock: "roche", lift: 5, jmp: 0 });
+  P({
+    pts: [
+      [1380, GY + 150],
+      [1400, GY + 10],
+      [1440, GY - 70],
+      [1474, GY - 10],
+      [1510, GY + 150],
+    ],
+    smooth: true,
+    fill: "#b5703a",
+    stock: "roche",
+    lift: 5,
+    jmp: 0,
+  });
   for (let i = 0; i < 30; i++) {
     const x = -300 + ((i * 181) % 2600),
       y = GY + 40 + ((i * 97) % 280),
@@ -6744,7 +7455,10 @@ function moucheron(x, y, i, o = {}) {
     });
   }
   // --- les insectes, partout ---
-  for (let i = 0; i < 40; i++) moucheron(200 + ((i * 263) % 1800), 220 + ((i * 131) % 460), i + 40, { fill: i % 5 ? "#3a3430" : "#b5502c" });
+  for (let i = 0; i < 40; i++)
+    moucheron(200 + ((i * 263) % 1800), 220 + ((i * 131) % 460), i + 40, {
+      fill: i % 5 ? "#3a3430" : "#b5502c",
+    });
   // --- les hirondelles : elles arrivent, se régalent ; l'héroïne se pose sur la branche ---
   for (let i = 0; i < 7; i++)
     oiseauVol(0, 0, {
@@ -6758,15 +7472,24 @@ function moucheron(x, y, i, o = {}) {
           dep = t > 100 ? 1700 * E(t, tReviennent - 0.1, FIN2 + 0.3) ** 2 : 0, // à la fin, elles repartent vers le nord
           x = -500 + modulo(tt * (300 + i * 40) + i * 420, 2900) - dep,
           y = 260 + ((i * 97) % 300) + 80 * Math.sin(tt * 2.2 + i * 1.3);
-        return { x, y, r: 14 * Math.cos(tt * 2.2 + i * 1.3), sx: t > 100 && t > tReviennent - 0.1 ? -1 : 1 };
+        return {
+          x,
+          y,
+          r: 14 * Math.cos(tt * 2.2 + i * 1.3),
+          sx: t > 100 && t > tReviennent - 0.1 ? -1 : 1,
+        };
       },
     });
   hirondelle(BRX + 60, BRY - 8, {
     s: 0.95,
     vers: -1,
-    anim: (t) => ({ y: t < 100 ? -400 * (1 - EASES.out(lin(t, tInsectes - 0.6, tInsectes - 0.1))) : 0, r: 3 * Math.sin(t * 1.4) }),
+    anim: (t) => ({
+      y: t < 100 ? -400 * (1 - EASES.out(lin(t, tInsectes - 0.6, tInsectes - 0.1))) : 0,
+      r: 3 * Math.sin(t * 1.4),
+    }),
     show: (t) => (t < 100 ? t > tInsectes - 0.6 : t < tReviennent + 0.2),
-    tete: (t) => 16 * Math.sin(t * 2.1) + (t > 100 ? 30 * bump(t, tPourquoi - 0.2, tReviennent + 0.3) : 0),
+    tete: (t) =>
+      16 * Math.sin(t * 2.1) + (t > 100 ? 30 * bump(t, tPourquoi - 0.2, tReviennent + 0.3) : 0),
     gonfle: (t) => 0.5 + 0.1 * Math.sin(t * 3),
     cligne: (t) => modulo(t, 2.4) < 0.12,
   });
@@ -6775,14 +7498,38 @@ function moucheron(x, y, i, o = {}) {
     gorge: "#b5502c",
     show: (t) => t > 100 && t >= tReviennent + 0.2,
     bat: (t) => t * 8,
-    anim: (t) => ({ x: -1500 * E(t, tReviennent + 0.2, FIN2 + 0.4) ** 1.5, y: -160 * E(t, tReviennent + 0.2, FIN2 + 0.4), sx: -1, r: 8 }),
+    anim: (t) => ({
+      x: -1500 * E(t, tReviennent + 0.2, FIN2 + 0.4) ** 1.5,
+      y: -160 * E(t, tReviennent + 0.2, FIN2 + 0.4),
+      sx: -1,
+      r: 8,
+    }),
   });
   // premier plan flou
   for (let i = 0; i < 7; i++) {
     const x = -100 + i * 340;
-    P({ layer: "front", pts: [[x - 30, 1130], [x - 4, 860 - (i % 3) * 60], [x + 26, 1130]], smooth: true, fill: "#a9781c", stock: "none", lift: 0, rim: false, jmp: 0, pivot: [x, 1130], flow: true, anim: (t) => ({ r: 5 * Math.sin(t * 1.2 + i) }) });
+    P({
+      layer: "front",
+      pts: [
+        [x - 30, 1130],
+        [x - 4, 860 - (i % 3) * 60],
+        [x + 26, 1130],
+      ],
+      smooth: true,
+      fill: "#a9781c",
+      stock: "none",
+      lift: 0,
+      rim: false,
+      jmp: 0,
+      pivot: [x, 1130],
+      flow: true,
+      anim: (t) => ({ r: 5 * Math.sin(t * 1.2 + i) }),
+    });
   }
-  label(110, 70, "en Afrique : des insectes tout l'hiver", { tin: tInsectes - 0.2, tout: FIN1 - 0.25 });
+  label(110, 70, "en Afrique : des insectes tout l'hiver", {
+    tin: tInsectes - 0.2,
+    tout: FIN1 - 0.25,
+  });
   sfx(t0 + 0.3, "vibreur", 0.18);
   S.cam = (t) =>
     t < 100
@@ -6798,7 +7545,1278 @@ function moucheron(x, y, i, o = {}) {
           [tReviennent + 0.3, { x: 900, y: 500, z: 1.06 }, "io"],
           [FIN2 + 0.2, { x: 800, y: 480, z: 1.1 }, "lin"],
         ])(t);
-  S.ones = (t) => (t > tInsectes - 0.7 && t < tInsectes + 0.2) || (t > 100 && t > tReviennent - 0.2);
+  S.ones = (t) =>
+    (t > tInsectes - 0.7 && t < tInsectes + 0.2) || (t > 100 && t > tReviennent - 0.2);
+}
+
+      // ===== carte.js =====
+/* eslint-disable no-unused-vars -- fragment assemblé par papier/scripts/build.mjs */
+// Décor C : la carte du voyage. De la France à l'Afrique centrale : près de six mille kilomètres, la mer à traverser,
+//           puis le Sahara. La caméra descend le long de la route, derrière l'hirondelle.
+{
+  const S = set(
+    "C",
+    [
+      ["world", 1],
+      ["front", 1.2, 3],
+      ["hud", 0],
+    ],
+    { res: 1.5 },
+  );
+  const t0 = COUPE.CAR1,
+    tVoyage = cue("c-1", "voyage"),
+    tPres = cue("c-1", "Près"),
+    tKm = cue("c-1", "kilomètres"),
+    tMer = cue("c-1", "mer"),
+    tDesert = cue("c-1", "désert"),
+    tSahara = cue("c-1", "Sahara"),
+    tMois = cue("c-1", "mois"),
+    tAiles = cue("c-1", "d'ailes"),
+    FIN = COUPE.CIE1;
+  const bump = (t, a, b) => E(t, a, a + (b - a) * 0.4) - E(t, b - (b - a) * 0.4, b);
+  // --- la mer ---
+  P({
+    pts: rect(-1400, -900, 4700, 3400),
+    fill: "#4f9fd0",
+    stock: "coton",
+    lift: 0,
+    pad: 0,
+    jmp: 0,
+    res: 0.6,
+    defs: `<linearGradient id="gMer" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fb0dc"/><stop offset="1" stop-color="#3f8fc4"/></linearGradient>`,
+    over: (w, h) => `<rect width="${w}" height="${h}" fill="url(#gMer)"/>`,
+  });
+  // les vaguelettes
+  for (let i = 0; i < 40; i++) {
+    const x = -900 + ((i * 397) % 3600),
+      y = -300 + ((i * 211) % 2300);
+    P({
+      pts: strip(
+        curve(
+          [
+            [x - 30, y],
+            [x - 10, y - 7],
+            [x + 10, y],
+            [x + 30, y - 7],
+          ],
+          4,
+        ),
+        5,
+      ),
+      fill: "#bfe3ff",
+      stock: "none",
+      alpha: 0.8,
+      lift: 0,
+      rim: false,
+      jmp: 0,
+      flow: true,
+      anim: (t) => ({ x: 14 * Math.sin(t * 1.4 + i), a: 0.5 + 0.5 * Math.sin(t * 1.8 + i * 2) }),
+    });
+  }
+  // --- l'Europe ---
+  P({
+    pts: [
+      [-1400, -900],
+      [3300, -900],
+      [3300, 430],
+      [1900, 400],
+      [1560, 470],
+      [1400, 560],
+      [1340, 470],
+      [1260, 360],
+      [1140, 330],
+      [1180, 440],
+      [1260, 540],
+      [1240, 600],
+      [1150, 540],
+      [1040, 420],
+      [960, 330],
+      [860, 320],
+      [760, 380],
+      [690, 420],
+      [640, 500],
+      [520, 550],
+      [440, 540],
+      [380, 470],
+      [370, 320],
+      [520, 290],
+      [640, 290],
+      [650, 200],
+      [600, 110],
+      [520, 60],
+      [560, 0],
+      [660, -40],
+      [600, -200],
+      [-1400, -300],
+    ],
+    smooth: false,
+    fill: "#a6cf7a",
+    stock: "coton",
+    lift: 5,
+    jmp: 0,
+    res: 1,
+    art:
+      // les Pyrénées et les Alpes : de petits triangles
+      [
+        [560, 296],
+        [610, 300],
+        [660, 296],
+        [900, 250],
+        [950, 230],
+        [1000, 250],
+        [1050, 240],
+      ]
+        .map(([x, y]) => `<path d="M${x - 26} ${y + 22}L${x} ${y - 24}L${x + 26} ${y + 22}Z" fill="#8a9a8a"/><path d="M${x - 9} ${y - 8}L${x} ${y - 24}L${x + 9} ${y - 8}Z" fill="#ffffff"/>`)
+        .join("") +
+      `<text x="1250" y="150" font-family="Fredoka" font-weight="700" font-size="110" fill="#7fb05a" letter-spacing="14">EUROPE</text>` +
+      Array.from({ length: 30 }, (_, i) => `<ellipse cx="${f1(-200 + ((i * 331) % 2600))}" cy="${f1(-500 + ((i * 173) % 700))}" rx="${f1(60 + (i % 4) * 30)}" ry="${f1(26 + (i % 3) * 10)}" fill="#8fc06a" opacity=".6"/>`).join(""),
+  });
+  // --- l'Afrique : le sable du Sahara en haut, la savane, puis la forêt ---
+  const AFR = [
+    [470, 578],
+    [640, 560],
+    [820, 556],
+    [960, 540],
+    [1010, 600],
+    [1100, 640],
+    [1250, 650],
+    [1400, 620],
+    [1620, 640],
+    [1760, 700],
+    [1900, 1000],
+    [2100, 1300],
+    [2400, 1500],
+    [2300, 2500],
+    [1100, 2500],
+    [980, 1700],
+    [1000, 1480],
+    [900, 1400],
+    [700, 1420],
+    [460, 1400],
+    [260, 1320],
+    [150, 1180],
+    [120, 1040],
+    [200, 880],
+    [300, 740],
+    [380, 620],
+  ];
+  P({
+    pts: AFR,
+    smooth: true,
+    fill: "#f1d08a",
+    stock: "coton",
+    lift: 5,
+    jmp: 0,
+    res: 1,
+    defs: `<linearGradient id="gAfr" gradientUnits="userSpaceOnUse" x1="0" y1="560" x2="0" y2="1700"><stop offset="0" stop-color="#f3d896"/><stop offset=".36" stop-color="#eec87a"/><stop offset=".46" stop-color="#d9c06a"/><stop offset=".56" stop-color="#9fc46a"/><stop offset=".72" stop-color="#5fa04f"/><stop offset="1" stop-color="#3f8a4a"/></linearGradient>`,
+    art:
+      `<rect x="-200" y="400" width="3000" height="2300" fill="url(#gAfr)"/>` +
+      // les dunes du Sahara
+      Array.from({ length: 46 }, (_, i) => {
+        const x = 200 + ((i * 263) % 1800),
+          y = 640 + ((i * 127) % 380);
+        return `<path d="M${x - 46} ${y + 10}Q${x - 10} ${y - 26} ${x + 20} ${y - 6}T${x + 60} ${y + 10}" stroke="#d9a85a" stroke-width="6" fill="none" stroke-linecap="round"/>`;
+      }).join("") +
+      // les arbres de la savane et de la forêt
+      Array.from({ length: 60 }, (_, i) => {
+        const x = 150 + ((i * 197) % 2000),
+          y = 1130 + ((i * 89) % 600),
+          r = 16 + (i % 3) * 7;
+        return `<rect x="${x - 3}" y="${y}" width="6" height="${r}" fill="#6a4a30"/><ellipse cx="${x}" cy="${y}" rx="${r * 1.3}" ry="${r * 0.8}" fill="${y > 1330 ? "#2f7a3a" : "#5f9a3a"}"/>`;
+      }).join("") +
+      `<text x="1180" y="1010" font-family="Fredoka" font-weight="700" font-size="130" fill="#c9a04a" letter-spacing="16">AFRIQUE</text>` +
+      // un grand fleuve
+      `<path d="M520 1330Q700 1200 900 1230T1260 1120" stroke="#5fb0dc" stroke-width="12" fill="none" stroke-linecap="round"/>`,
+  });
+  // des îles : les Baléares, la Corse et la Sardaigne
+  for (const [x, y, rx, ry] of [
+    [760, 470, 30, 14],
+    [1080, 430, 18, 34],
+    [1086, 510, 22, 40],
+  ])
+    P({ pts: blob(x, y, rx, ry, 9, x, 0.14), smooth: true, fill: "#a6cf7a", stock: "coton", lift: 4, jmp: 0 });
+  // --- la route : des pointillés, de la France à l'Afrique centrale ---
+  const ROUTE = curve(
+    [
+      [690, 190],
+      [720, 330],
+      [770, 520],
+      [800, 700],
+      [850, 900],
+      [900, 1100],
+      [960, 1290],
+      [1040, 1440],
+    ],
+    10,
+  );
+  const tTrace = tPres - 0.3, // la route se dessine
+    trace = (t) => E(t, tTrace, tKm + 0.35),
+    // l'hirondelle : elle part, traverse la mer, le désert, arrive
+    vol = (t) =>
+      kf(t, [
+        [t0 + 0.3, 0],
+        [tTrace, 0.05, "io"],
+        [tMer - 0.5, 0.14, "io"],
+        [tMer + 0.5, 0.3, "io"],
+        [tDesert - 0.2, 0.36, "lin"],
+        [tSahara + 0.6, 0.62, "io"],
+        [tMois + 0.2, 0.8, "io"],
+        [tAiles + 0.3, 1, "out"],
+      ]);
+  for (let i = 0; i < 44; i++) {
+    const u = (i + 0.5) / 44,
+      [x, y] = along(ROUTE, u);
+    P({
+      pts: oval(x, y, 9, 9, 10),
+      smooth: true,
+      fill: "#d9342b",
+      stock: "none",
+      lift: 2,
+      jmp: 0,
+      show: (t) => trace(t) > u,
+    });
+  }
+  // le départ : la maison ; l'arrivée : un acacia
+  maison(630, 180, { s: 0.34, jmp: 0 });
+  {
+    const [x, y] = [1090, 1470];
+    P({ pts: strip([[x, y + 40], [x - 6, y - 30]], 16, 10), fill: "#5a3a26", stock: "sugar", lift: 6, jmp: 0 });
+    P({ pts: blob(x - 4, y - 50, 90, 26, 12, 3, 0.12), smooth: true, fill: "#3f7a34", stock: "coton", lift: 8, jmp: 0 });
+    P({
+      pts: starPts(x - 110, y - 10, 46, 20, 5, -0.3),
+      fill: "#ffd84a",
+      stock: "sugar",
+      lift: 9,
+      jmp: 0,
+      tin: tAiles + 0.2,
+      from: [0, -60, 40],
+      snd: "chime",
+      flow: true,
+      anim: (t) => ({ r: 10 * Math.sin(t * 3) }),
+    });
+  }
+  // un voilier sur la mer, une caravane de chameaux dans le désert
+  {
+    const bx = 560,
+      by = 470;
+    group({ pivot: [bx, by], flow: true, anim: (t) => ({ x: 14 * (t - t0), y: 4 * Math.sin(t * 2.4), r: 4 * Math.sin(t * 2.4) }) }, () => {
+      P({ pts: [[bx - 34, by], [bx + 34, by], [bx + 22, by + 20], [bx - 22, by + 20]], fill: "#b5502c", stock: "sugar", lift: 5, jmp: 0 });
+      P({ pts: [[bx - 2, by - 4], [bx - 2, by - 70], [bx + 34, by - 8]], fill: "#fdfcf6", stock: "fine", lift: 6, jmp: 0 });
+      P({ pts: [[bx - 8, by - 4], [bx - 8, by - 56], [bx - 30, by - 8]], fill: "#f7f0dc", stock: "fine", lift: 6, jmp: 0 });
+    });
+    for (let k = 0; k < 3; k++) {
+      const cx = 1180 + k * 96,
+        cy = 840 + k * 10;
+      group({ pivot: [cx, cy], flow: true, anim: (t) => ({ x: -16 * (t - tDesert), y: -5 * Math.abs(Math.sin(t * 4 + k)) }) }, () => {
+        ombreSol(cx, cy + 4, 44, 8, { a: 0.4, color: "#8a5a1c" });
+        for (const dx of [-22, -8, 10, 24]) P({ pts: rect(cx + dx - 3, cy - 30, 6, 32), fill: "#a9743a", stock: "none", lift: 3, jmp: 0 });
+        P({ pts: blob(cx, cy - 44, 36, 20, 9, k, 0.1), smooth: true, fill: "#c98a4a", stock: "sugar", lift: 5, jmp: 0 });
+        P({ pts: oval(cx - 2, cy - 68, 15, 15, 10), smooth: true, fill: "#c98a4a", stock: "sugar", lift: 4, jmp: 0 });
+        P({ pts: strip([[cx - 30, cy - 50], [cx - 50, cy - 86]], 12, 9), fill: "#c98a4a", stock: "sugar", lift: 4, jmp: 0 });
+        P({ pts: rrect(cx - 72, cy - 98, 30, 16, 7), fill: "#c98a4a", stock: "sugar", lift: 5, jmp: 0 });
+      });
+    }
+    // le soleil du désert
+    lueur(1560, 700, 260, 260, "#fff6c8", { a: 0.7, mid: 0.4 });
+    P({ pts: starPts(1560, 700, 74, 54, 12), fill: "#ffb23f", stock: "sugar", lift: 6, jmp: 0, flow: true, anim: (t) => ({ r: t * 20 }) });
+    P({ pts: oval(1560, 700, 50, 50, 20), smooth: true, fill: "#ffd84a", stock: "sugar", lift: 8, jmp: 0 });
+  }
+  // --- l'hirondelle, vue d'au-dessus de la carte ---
+  {
+    const p = (t) => along(ROUTE, vol(t));
+    ombreSol(0, 0, 46, 14, {
+      a: 0.4,
+      color: "#1c2a4a",
+      pivot: [0, 0],
+      flow: true,
+      anim: (t) => {
+        const [x, y] = p(t);
+        return { x: x + 26, y: y + 44 };
+      },
+    });
+    oiseauVol(0, 0, {
+      s: 0.62,
+      gorge: "#b5502c",
+      bat: (t) => t * 7,
+      anim: (t) => {
+        const [x, y, a] = p(t);
+        return { x, y: y - 30 + 6 * Math.sin(t * 5), r: a - 90 + 62 };
+      },
+    });
+  }
+  // la rose des vents, dans un coin de la carte
+  {
+    const x = 1560,
+      y = 130;
+    P({ pts: oval(x, y, 96, 96, 30), smooth: true, fill: "#f7f0dc", stock: "coton", lift: 8, jmp: 0 });
+    P({ pts: starPts(x, y, 80, 20, 4, -Math.PI / 2), fill: "#2f6f8f", stock: "sugar", lift: 9, jmp: 0 });
+    P({ pts: [[x - 14, y], [x, y - 80], [x + 14, y]], fill: "#d9342b", stock: "sugar", lift: 10, jmp: 0 });
+    P({
+      pts: rect(x - 24, y - 150, 48, 50),
+      fill: "none",
+      stock: "none",
+      lift: 0,
+      rim: false,
+      jmp: 0,
+      over: (w, h) => `<text x="${w / 2}" y="${h * 0.84}" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="48" fill="#fff6e0">N</text>`,
+    });
+  }
+  // --- le compteur des kilomètres ---
+  {
+    const cx = 1160,
+      cy = 56,
+      km = (t) => Math.round((6000 * trace(t)) / 10) * 10,
+      g = { layer: "hud", jmp: 0, tin: tTrace - 0.25, tout: tMer - 0.35, from: [0, -220, 6], to: [0, -240, 4], snd: false };
+    P({ ...g, pts: rect(cx, cy, 660, 150, 4, 4), fill: "#f7f0dc", stock: "coton", lift: 10, rot: 1.5, snd: "pop", extra: dots("p-grid", 0.4) });
+    compteur(cx + 40, cy + 22, 4, km, { layer: "hud", w: 78, h: 106, gap: 8, pad: false, jmp: 0, fill: "#fffdf6", g: { tin: tTrace - 0.2, tout: tMer - 0.35, from: [0, -220, 6], to: [0, -240, 4] } });
+    P({
+      ...g,
+      pts: rect(cx + 400, cy + 36, 230, 84),
+      fill: "none",
+      stock: "none",
+      lift: 0,
+      rim: false,
+      rot: 1.5,
+      over: (w, h) => `<text x="${w / 2}" y="${h * 0.72}" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="60" fill="${INK}">km</text>`,
+    });
+    sfx(tTrace, "compteur", 0.4);
+    sfx(tTrace + 0.6, "compteur", 0.35);
+  }
+  // --- le calendrier : plus d'un mois de route ---
+  {
+    const cx = 1320,
+      cy = 60,
+      jours = (t) => Math.round(35 * E(t, tMois - 0.6, tAiles + 0.2)),
+      g = { layer: "hud", jmp: 0, tin: tMois - 0.9, from: [0, -260, -6], snd: false };
+    P({ ...g, pts: rect(cx, cy, 440, 250, 5, 4), fill: "#f7f0dc", stock: "coton", lift: 10, rot: -2, snd: "pop" });
+    P({ ...g, pts: rect(cx, cy, 440, 70, 5, 3), fill: "#d9342b", stock: "sugar", lift: 11, rot: -2, over: (w, h) => `<text x="${w / 2}" y="${h * 0.72}" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="44" fill="#fff6e0">jours de voyage</text>` });
+    compteur(cx + 128, cy + 96, 2, jours, { layer: "hud", w: 86, h: 124, gap: 12, pad: false, jmp: 0, fill: "#fffdf6", g: { tin: tMois - 0.85, from: [0, -260, -6] } });
+    sfx(tMois - 0.5, "compteur", 0.35);
+  }
+  label(110, 70, "la mer Méditerranée", { tin: tMer - 0.3, tout: tDesert - 0.3 });
+  label(110, 70, "le désert du Sahara", { tin: tSahara - 0.5, tout: tMois - 1.0 });
+  sfx(tMer - 0.4, "plouf", 0.25);
+  sfx(tDesert, "vent", 0.4);
+  S.cam = camKeys([
+    [t0 - 0.2, { x: 760, y: 240, z: 1.9 }],
+    [tVoyage, { x: 780, y: 260, z: 1.7 }, "lin"],
+    [tTrace + 0.5, { x: 1000, y: 800, z: 0.62 }, "io"],
+    [tKm + 0.5, { x: 1010, y: 810, z: 0.64 }, "lin"],
+    [tMer + 0.1, { x: 800, y: 470, z: 1.6 }, "io"],
+    [tDesert - 0.3, { x: 820, y: 500, z: 1.66 }, "lin"],
+    [tSahara, { x: 980, y: 820, z: 1.3 }, "io"],
+    [tMois - 0.7, { x: 1000, y: 880, z: 1.34 }, "lin"],
+    [tAiles + 0.1, { x: 1000, y: 1330, z: 1.4 }, "io"],
+    [FIN + 0.2, { x: 1010, y: 1360, z: 1.48 }, "lin"],
+  ]);
+  S.ones = (t) => (t > tTrace - 0.3 && t < tKm + 0.6) || (t > tMois - 1 && t < tAiles + 0.6);
+}
+
+      // ===== ciel.js =====
+/* eslint-disable no-unused-vars -- fragment assemblé par papier/scripts/build.mjs */
+// Décor K : en plein ciel. Sans carte ni téléphone, comment trouver le chemin ? Le Soleil le jour, les étoiles la nuit,
+//           et une boussole dans la tête. Puis, dans les roseaux : le jeune coucou, énorme dans un tout petit nid,
+//           qui part tout seul… et arrive en Afrique quand même.
+{
+  const S = set(
+    "K",
+    [
+      ["sky", 0.05],
+      ["far", 0.2],
+      ["mid", 0.5],
+      ["world", 1],
+      ["front", 1.3, 4],
+      ["hud", 0],
+    ],
+    { res: 1.5 },
+  );
+  const t0 = COUPE.CIE1,
+    tCarte = cue("c-2", "carte"),
+    tTel = cue("c-2", "téléphone"),
+    tComment = cue("c-2", "Comment"),
+    tSoleil = cue("c-3", "Soleil"),
+    tEtoiles = cue("c-3", "étoiles"),
+    tNuit = cue("c-3", "nuit"),
+    tBoussole = cue("c-3", "boussole"),
+    tTete = cue("c-3", "tête"),
+    tSentent = cue("c-3", "sentent"),
+    tNord = cue("c-3", "nord"),
+    tPetits = cue("c-4", "petits"),
+    tParents = cue("c-4", "parents"),
+    tToujours = cue("c-5", "toujours"),
+    tCoucou = cue("c-5", "coucou"),
+    tSeul = cue("c-5", "seul"),
+    tJamais = cue("c-5", "jamais"),
+    tArrive = cue("c-5", "arrive"),
+    tMeme = cue("c-5", "même"),
+    Z2 = tToujours + 0.45, // on passe dans les roseaux
+    FIN = COUPE.V1;
+  const bump = (t, a, b) => E(t, a, a + (b - a) * 0.4) - E(t, b - (b - a) * 0.4, b);
+  const nuit = (t) => E(t, tEtoiles - 0.7, tEtoiles + 0.1) - E(t, tPetits - 0.9, tPetits - 0.2);
+  // --- le ciel du jour, et celui de la nuit par-dessus ---
+  P({
+    layer: "sky",
+    pts: rect(-240, -300, 2400, 1700),
+    fill: "#8fd3ff",
+    stock: "coton",
+    lift: 0,
+    pad: 0,
+    jmp: 0,
+    res: 1,
+    defs: `<linearGradient id="cielK" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f95dc"/><stop offset=".6" stop-color="#a6d8f6"/><stop offset="1" stop-color="#e6f4f6"/></linearGradient>`,
+    over: (w, h) => `<rect width="${w}" height="${h}" fill="url(#cielK)"/>`,
+  });
+  P({
+    layer: "sky",
+    pts: rect(-240, -300, 2400, 1700),
+    fill: "#141b4a",
+    stock: "coton",
+    lift: 0,
+    pad: 0,
+    jmp: 0,
+    res: 1,
+    flow: true,
+    show: (t) => nuit(t) > 0.01,
+    anim: (t) => ({ a: nuit(t) }),
+    defs: `<linearGradient id="cielK2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#090d2a"/><stop offset=".6" stop-color="#1b2460"/><stop offset="1" stop-color="#3a3880"/></linearGradient>`,
+    over: (w, h) =>
+      `<rect width="${w}" height="${h}" fill="url(#cielK2)"/>` +
+      Array.from(
+        { length: 200 },
+        (_, i) => `<circle cx="${f1(rnd(i * 3 + 1) * w)}" cy="${f1(rnd(i * 7 + 2) * h)}" r="${f1(1.4 + 2.4 * rnd(i))}" fill="#fff6dc" opacity="${f1(0.4 + 0.6 * rnd(i + 3))}"/>`,
+      ).join(""),
+  });
+  // le Soleil et ses rayons
+  const SOX = 1520,
+    SOY = 250;
+  lueur(SOX, SOY, 520, 520, "#fff6c8", { layer: "sky", a: 0.9, mid: 0.36, flow: true, anim: (t) => ({ a: 1 - nuit(t), s: 1 + 0.2 * bump(t, tSoleil - 0.3, tSoleil + 1) }) });
+  P({ layer: "sky", pts: starPts(SOX, SOY, 150, 104, 14), fill: "#ffb23f", stock: "sugar", lift: 3, jmp: 0, flow: true, show: (t) => nuit(t) < 0.9, anim: (t) => ({ r: t * 16, s: 1 + 0.2 * bump(t, tSoleil - 0.3, tSoleil + 1), a: 1 - nuit(t), y: 500 * nuit(t) }) });
+  P({ layer: "sky", pts: oval(SOX, SOY, 96, 96, 30), smooth: true, fill: "#ffd84a", stock: "sugar", lift: 5, jmp: 0, flow: true, show: (t) => nuit(t) < 0.9, anim: (t) => ({ a: 1 - nuit(t), y: 500 * nuit(t) }) });
+  // la nuit : la casserole de la Grande Ourse, et l'étoile du Nord
+  {
+    const ET = [
+        [1010, 330],
+        [1110, 300],
+        [1200, 330],
+        [1290, 360],
+        [1300, 450],
+        [1420, 470],
+        [1440, 370],
+      ],
+      PN = [1560, 130], // l'étoile du Nord
+      tLigne = tEtoiles + 0.15;
+    ET.forEach(([x, y], i) => {
+      P({
+        layer: "sky",
+        pts: starPts(x, y, 22, 8, 4, i),
+        fill: "#fff6c8",
+        stock: "none",
+        lift: 0,
+        rim: false,
+        jmp: 0,
+        flow: true,
+        show: (t) => nuit(t) > 0.5,
+        anim: (t) => ({ s: (0.8 + 0.3 * Math.sin(t * 4 + i)) * nuit(t) }),
+      });
+      if (i < 6 || true) {
+        const n = ET[i === 6 ? 3 : i + 1];
+        P({
+          layer: "sky",
+          pts: strip([[x, y], n], 4),
+          fill: "#bfe3ff",
+          stock: "none",
+          alpha: 0.7,
+          lift: 0,
+          rim: false,
+          jmp: 0,
+          show: (t) => nuit(t) > 0.5 && t > tLigne + i * 0.09,
+        });
+      }
+    });
+    // des pointillés jusqu'à l'étoile du Nord
+    for (let k = 1; k <= 5; k++)
+      P({
+        layer: "sky",
+        pts: oval(lerp(ET[6][0], PN[0], k / 6), lerp(ET[6][1], PN[1], k / 6), 5, 5, 8),
+        smooth: true,
+        fill: "#bfe3ff",
+        stock: "none",
+        lift: 0,
+        rim: false,
+        jmp: 0,
+        show: (t) => nuit(t) > 0.5 && t > tLigne + 0.7 + k * 0.07,
+      });
+    lueur(PN[0], PN[1], 120, 120, "#fff6c8", { layer: "sky", a: 0.8, mid: 0.4, flow: true, show: (t) => nuit(t) > 0.5, anim: (t) => ({ a: nuit(t), s: 0.8 + 0.3 * Math.sin(t * 5) }) });
+    P({ layer: "sky", pts: starPts(PN[0], PN[1], 44, 14, 4), fill: "#ffffff", stock: "none", lift: 0, rim: false, jmp: 0, flow: true, show: (t) => nuit(t) > 0.5, anim: (t) => ({ s: (0.9 + 0.25 * Math.sin(t * 5)) * nuit(t), r: t * 20 }) });
+    for (let i = 0; i < 22; i++) {
+      const r = 6 + rnd(i * 2 + 1) * 8;
+      P({
+        layer: "sky",
+        pts: starPts(rnd(i * 3 + 4) * 2000 - 50, rnd(i * 5 + 2) * 800 - 60, r, r * 0.36, 4, i),
+        fill: "#ffffff",
+        stock: "none",
+        lift: 0,
+        rim: false,
+        jmp: 0,
+        flow: true,
+        show: (t) => nuit(t) > 0.3,
+        anim: (t) => ({ s: (0.75 + 0.45 * Math.sin(t * (1.6 + (i % 5) * 0.5) + i)) * nuit(t) }),
+      });
+    }
+  }
+  // --- tout en bas : la terre, très loin ---
+  const crete = (x0, x1, step, f, yb) => {
+    const pts = [];
+    for (let x = x0; x <= x1; x += step) pts.push([x, f(x)]);
+    pts.push([x1, yb], [x0, yb]);
+    return pts;
+  };
+  P({
+    layer: "far",
+    pts: crete(-400, 6000, 80, (x) => 930 - 26 * Math.sin(x / 400) - 10 * Math.sin(x / 130), 1500),
+    fill: "#8fc49a",
+    stock: "coton",
+    lift: 0,
+    rim: false,
+    jmp: 0,
+    res: 0.75,
+    extra: (w, h) =>
+      Array.from({ length: 60 }, (_, i) => `<rect x="${f1(rnd(i * 3) * w)}" y="${f1(40 + rnd(i * 7) * 200)}" width="${f1(80 + rnd(i) * 160)}" height="${f1(30 + rnd(i + 2) * 40)}" fill="${["#a6cf7a", "#eed074", "#7fb167", "#d9c06a"][i % 4]}" opacity=".7" transform="skewX(-20)"/>`).join(""),
+  });
+  lueur(1000, 930, 1800, 110, "#ffffff", { layer: "far", a: 0.6, mid: 0.6, res: 0.5 });
+  // la nuit tombe aussi sur la terre
+  P({
+    layer: "far",
+    pts: rect(-400, 700, 6400, 900),
+    fill: "#1b2460",
+    stock: "none",
+    lift: 0,
+    rim: false,
+    pad: 0,
+    jmp: 0,
+    res: 0.25,
+    blend: "multiply",
+    flow: true,
+    show: (t) => nuit(t) > 0.01,
+    anim: (t) => ({ a: 0.8 * nuit(t) }),
+  });
+  // les nuages qui défilent
+  for (let i = 0; i < 6; i++)
+    cloud(0, 0, 220 + (i % 3) * 70, {
+      layer: i % 2 ? "mid" : "sky",
+      fill: "#ffffff",
+      flat: 0.3,
+      seed: i * 7 + 1,
+      anim: (t) => ({ x: 2400 - modulo(t * (80 + i * 26) + i * 520, 3000), y: 160 + ((i * 151) % 620), a: 1 - 0.75 * nuit(t) }),
+    });
+  for (let i = 0; i < 3; i++)
+    cloud(0, 0, 420, {
+      layer: "front",
+      fill: "#ffffff",
+      flat: 0.3,
+      seed: i * 3 + 20,
+      alpha: 0.8,
+      anim: (t) => ({ x: 2700 - modulo(t * 330 + i * 1500, 4500), y: 960 + i * 50, a: 1 - 0.7 * nuit(t) }),
+    });
+  // --- l'hirondelle : elle vole sur place, c'est le paysage qui défile ---
+  const HX = 760,
+    HY = 540,
+    HS = 1.5,
+    vole = (t) => ({ y: 18 * Math.sin(t * 2.4), r: -4 + 3 * Math.sin(t * 2.4 + 1) });
+  // ses petits la suivent (« ce sont leurs parents qui leur montrent la route ? »)
+  for (let k = 0; k < 3; k++)
+    oiseauVol(HX - 330 - k * 200, HY + 110 + k * 50, {
+      s: 0.62,
+      gorge: "#b5502c",
+      bat: (t) => t * 8 + k * 0.4,
+      show: (t) => t > tPetits - 0.5 && t < Z2,
+      anim: (t) => ({ x: -900 * (1 - EASES.out(lin(t, tPetits - 0.5 + k * 0.12, tPetits + 0.2 + k * 0.12))), y: 14 * Math.sin(t * 3 + k * 1.4), r: -4 }),
+    });
+  oiseauVol(HX, HY, { s: HS, gorge: "#b5502c", bat: (t) => t * 5.5, show: (t) => t < Z2, anim: vole });
+  // la boussole dans sa tête : une aiguille qui cherche le nord
+  {
+    const cx = HX + 70 * HS,
+      cy = HY - 10 * HS,
+      R = 74,
+      g = { jmp: 0, res: 3 },
+      on = (t) => t > tBoussole - 0.25 && t < tPetits - 0.7;
+    group(
+      {
+        pivot: [cx, cy],
+        flow: true,
+        show: on,
+        anim: (t) => ({ ...vole(t), r: 0, s: EASES.back(lin(t, tBoussole - 0.25, tBoussole + 0.05)) * (1 - E(t, tPetits - 0.95, tPetits - 0.7)) }),
+      },
+      () => {
+        P({ ...g, pts: oval(cx, cy, R, R, 36), smooth: true, fill: "#f7f0dc", stock: "coton", lift: 12 });
+        P({ ...g, pts: bague(cx, cy, R, 12, 48), fill: "#e2a93b", stock: "sugar", lift: 13 });
+        P({
+          ...g,
+          pts: rect(cx - 16, cy - R + 14, 32, 30),
+          fill: "none",
+          stock: "none",
+          lift: 0,
+          rim: false,
+          over: (w, h) => `<text x="${w / 2}" y="${h * 0.9}" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="30" fill="#d9342b">N</text>`,
+        });
+        // l'aiguille : elle hésite, puis se cale sur le nord
+        group({ pivot: [cx, cy], flow: true, anim: (t) => ({ r: 130 * Math.exp(-(t - tBoussole) * 1.5) * Math.cos((t - tBoussole) * 9) }) }, () => {
+          P({ ...g, pts: [[cx - 11, cy], [cx, cy - R + 46], [cx + 11, cy]], fill: "#d9342b", stock: "none", lift: 3 });
+          P({ ...g, pts: [[cx - 11, cy], [cx, cy + R - 30], [cx + 11, cy]], fill: "#2f6f8f", stock: "none", lift: 3 });
+        });
+        P({ ...g, pts: oval(cx, cy, 8, 8, 10), smooth: true, fill: INK, stock: "none", lift: 4 });
+      },
+    );
+    sfx(tBoussole - 0.2, "pop", 0.4);
+    sfx(tBoussole, "tic", 0.4);
+    // le nord : une grande flèche, et les lignes de l'aimant de la Terre
+    for (let k = 0; k < 4; k++)
+      P({
+        layer: "sky",
+        pts: bague(960, -1500, 1700 + k * 170, 7, 90),
+        fill: "#bfe3ff",
+        stock: "none",
+        alpha: 0.5,
+        lift: 0,
+        rim: false,
+        jmp: 0,
+        res: 0.5,
+        flow: true,
+        show: (t) => t > tSentent - 0.3 && t < tPetits - 0.6,
+        anim: (t) => ({ a: 0.75 * bump(t, tSentent - 0.3 + k * 0.12, tPetits - 0.6) * (0.6 + 0.4 * Math.sin(t * 5 - k)) }),
+      });
+    P({
+      layer: "hud",
+      pts: arrowPts(960, 260, 190, -90, 44),
+      fill: "#d9342b",
+      stock: "sugar",
+      lift: 10,
+      jmp: 0,
+      tin: tNord - 0.35,
+      tout: tPetits - 0.7,
+      from: [0, 120, 0],
+      to: [0, -160, 0],
+      snd: "pop",
+    });
+    P({
+      layer: "hud",
+      pts: rect(860, 270, 200, 96, 3, 3),
+      fill: "#f7f0dc",
+      stock: "coton",
+      lift: 12,
+      jmp: 0,
+      rot: -3,
+      tin: tNord - 0.25,
+      tout: tPetits - 0.7,
+      from: [0, 120, 0],
+      to: [0, -160, 0],
+      snd: false,
+      over: (w, h) => `<text x="${w / 2}" y="${h * 0.74}" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="62" fill="#d9342b">NORD</text>`,
+    });
+  }
+  // --- « sans carte et sans téléphone ? » : la carte, le téléphone, et deux croix ---
+  {
+    const g = (tin) => ({ layer: "hud", jmp: 0, tin, tout: tComment + 0.1, from: [200, -40, 14], to: [0, -200, 10] });
+    P({
+      ...g(tCarte - 0.3),
+      pts: rect(1180, 300, 250, 190, 4, 4),
+      fill: "#f7f0dc",
+      stock: "coton",
+      lift: 9,
+      rot: -6,
+      over: (w, h) =>
+        `<path d="M${w / 3} 0V${h}M${(2 * w) / 3} 0V${h}" stroke="#cfc8b4" stroke-width="4"/><path d="M30 ${h * 0.7}Q${w * 0.3} ${h * 0.2} ${w * 0.55} ${h * 0.5}T${w - 40} ${h * 0.3}" stroke="#d9342b" stroke-width="7" stroke-dasharray="10 9" fill="none"/><circle cx="${w - 40}" cy="${h * 0.3}" r="12" fill="#d9342b"/><path d="M20 ${h * 0.3}h60M${w * 0.6} ${h * 0.8}h70" stroke="#8fc49a" stroke-width="14" stroke-linecap="round"/>`,
+    });
+    P({
+      ...g(tTel - 0.3),
+      snd: false,
+      pts: rrect(1520, 280, 140, 250, 22),
+      fill: "#2a2c33",
+      stock: "sugar",
+      lift: 9,
+      rot: 7,
+      over: (w, h) =>
+        `<rect x="12" y="24" width="${w - 24}" height="${h - 60}" rx="8" fill="#8fd3ff"/><path d="M${w / 2} ${h * 0.3}v${h * 0.26}M${w / 2 - 26} ${h * 0.48}l26 26l26 -26" stroke="#2f6f8f" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${w / 2}" cy="${h - 18}" r="9" fill="#55504a"/>`,
+    });
+    verdict(1305, 395, false, { layer: "hud", r: 64, tin: tCarte + 0.05, tout: tComment + 0.1, to: [0, -200, 10] });
+    verdict(1590, 405, false, { layer: "hud", r: 64, tin: tTel + 0.3, tout: tComment + 0.1, to: [0, -200, 10] });
+    P({
+      layer: "hud",
+      pts: oval(1060, 250, 110, 110, 30),
+      smooth: true,
+      fill: "#f7f0dc",
+      stock: "coton",
+      lift: 10,
+      jmp: 0,
+      tin: tComment + 0.15,
+      tout: tSoleil - 0.45,
+      from: [0, 80, -20],
+      to: [0, -200, 10],
+      snd: "pop",
+      flow: true,
+      anim: (t) => ({ r: 6 * Math.sin(t * 3) }),
+      over: (w, h) => `<text x="${w / 2}" y="${h * 0.8}" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="190" fill="#d9342b">?</text>`,
+    });
+  }
+  // ================= dans les roseaux : le nid, et le jeune coucou =================
+  const NX = 4000,
+    NY = 640;
+  {
+    // l'eau de l'étang et la rive
+    P({ pts: rect(NX - 1500, NY + 250, 3600, 700), fill: "#4aa3d9", stock: "fine", lift: 2, jmp: 0, res: 0.75, extra: (w, h) => Array.from({ length: 16 }, (_, i) => `<path d="M${f1(rnd(i * 3) * w)} ${f1(60 + rnd(i * 7) * 300)}h${f1(80 + rnd(i) * 100)}" stroke="#bfe3ff" stroke-width="7" stroke-linecap="round" opacity=".7"/>`).join("") });
+    P({ pts: crete(NX - 1500, NX + 2100, 80, (x) => NY + 230 + 14 * Math.sin(x / 150), NY + 420), fill: "#7fbf5a", stock: "coton", lift: 4, jmp: 0, res: 1 });
+    // les roseaux, derrière
+    const roseau = (x, h, k, layer) => {
+      const o = { layer, jmp: 0, pivot: [x, NY + 300], flow: true, anim: (t) => ({ r: 2.5 * Math.sin(t * 1.3 + k) }) };
+      P({ ...o, pts: strip(curve([[x, NY + 300], [x + 8, NY + 300 - h * 0.5], [x - 6 + (k % 3) * 10, NY + 300 - h]], 4), 14, 6), fill: k % 2 ? "#5f8f4a" : "#6fa04a", stock: "sugar", lift: 4 });
+      if (k % 3 !== 1) P({ ...o, pts: rrect(x - 16 + (k % 3) * 10, NY + 300 - h - 86, 26, 96, 13), fill: "#6a4a30", stock: "sugar", lift: 5 });
+      P({ ...o, pts: [[x + 4, NY + 300 - h * 0.4], [x + 110, NY + 300 - h * 0.7], [x + 14, NY + 300 - h * 0.3]], smooth: true, fill: "#6fa04a", stock: "sugar", lift: 3 });
+    };
+    for (let i = 0; i < 16; i++) roseau(NX - 760 + i * 110 + (i % 2) * 30, 560 + ((i * 97) % 240), i, "world");
+    // le petit nid, accroché entre trois roseaux
+    P({
+      pts: [
+        [NX - 110, NY + 20],
+        [NX + 110, NY + 20],
+        [NX + 90, NY + 120],
+        [NX + 30, NY + 160],
+        [NX - 30, NY + 160],
+        [NX - 90, NY + 120],
+      ],
+      smooth: true,
+      fill: "#b58a5a",
+      stock: "kraft",
+      lift: 8,
+      jmp: 0,
+      extra: (w, h) => Array.from({ length: 9 }, (_, i) => `<path d="M0 ${h * (0.1 + i * 0.1)}Q${w / 2} ${h * (0.2 + i * 0.1)} ${w} ${h * (0.1 + i * 0.1)}" stroke="#8a6a3a" stroke-width="5" fill="none"/>`).join(""),
+    });
+  }
+  // le jeune coucou : énorme, il déborde du nid ; son bec s'ouvre tout grand
+  const tEnvolC = tSeul - 0.5;
+  group(
+    {
+      pivot: [NX, NY + 40],
+      flow: true,
+      show: (t) => t < tEnvolC,
+      anim: (t) => ({ y: -10 * Math.abs(Math.sin(t * 5)), r: 3 * Math.sin(t * 2.5), s: 1 + 0.04 * Math.sin(t * 5) }),
+    },
+    () => {
+      P({
+        pts: blob(NX, NY - 60, 170, 130, 14, 3, 0.06),
+        smooth: true,
+        fill: "#8b8f9a",
+        stock: "sugar",
+        lift: 6,
+        jmp: 0,
+        extra: (w, h) => Array.from({ length: 8 }, (_, i) => `<path d="M${w * 0.2} ${h * (0.5 + i * 0.06)}Q${w / 2} ${h * (0.56 + i * 0.06)} ${w * 0.8} ${h * (0.5 + i * 0.06)}" stroke="#5d6067" stroke-width="6" fill="none"/>`).join("") + `<ellipse cx="${w / 2}" cy="${h * 0.8}" rx="${w * 0.36}" ry="${h * 0.3}" fill="#e6e2d6" opacity=".5"/>`,
+      });
+      P({ pts: oval(NX + 30, NY - 190, 84, 76, 22), smooth: true, fill: "#8b8f9a", stock: "sugar", lift: 8, jmp: 0 });
+      for (const d of [-1, 1]) {
+        P({ pts: oval(NX + 30 + d * 34, NY - 212, 15, 15, 12), smooth: true, fill: "#fff", stock: "none", lift: 0, rim: false, jmp: 0 });
+        P({ pts: oval(NX + 32 + d * 34, NY - 210, 7, 7, 10), smooth: true, fill: INK, stock: "none", lift: 0, rim: false, jmp: 0 });
+      }
+      // le bec grand ouvert : un losange orange
+      P({
+        pts: [
+          [NX - 10, NY - 176],
+          [NX + 30, NY - 210],
+          [NX + 70, NY - 176],
+          [NX + 30, NY - 118],
+        ],
+        smooth: true,
+        fill: "#f2812e",
+        stock: "sugar",
+        lift: 9,
+        jmp: 0,
+        pivot: [NX + 30, NY - 176],
+        flow: true,
+        anim: (t) => ({ sy: 0.5 + 0.5 * Math.abs(Math.sin(t * 6)) }),
+        extra: (w, h) => `<ellipse cx="${w / 2}" cy="${h * 0.52}" rx="${w * 0.26}" ry="${h * 0.26}" fill="#b5301c"/>`,
+      });
+    },
+  );
+  // la toute petite maman adoptive, qui lui apporte à manger
+  oiseauVol(NX - 250, NY - 330, {
+    s: 0.42,
+    dos: "#a8875a",
+    ventre: "#f1e6cf",
+    queue: "courte",
+    bat: (t) => t * 10,
+    show: (t) => t > Z2 - 0.2 && t < tEnvolC + 0.3,
+    anim: (t) => {
+      const u = modulo((t - Z2) * 0.9, 1);
+      return { x: 190 * Math.sin(u * Math.PI), y: 150 * Math.sin(u * Math.PI) + 6 * Math.sin(t * 20), r: 20 * Math.cos(u * Math.PI) };
+    },
+  });
+  // … puis il s'envole, tout seul
+  oiseauVol(NX, NY - 120, {
+    s: 1.2,
+    dos: "#8b8f9a",
+    ventre: "#e6e2d6",
+    aile: "#6d7078",
+    queue: "courte",
+    bec: "#f2812e",
+    bat: (t) => t * 4.5,
+    show: (t) => t >= tEnvolC,
+    anim: (t) => ({ x: 900 * E(t, tEnvolC, tJamais + 0.6) + 60 * (t - tEnvolC), y: -220 * E(t, tEnvolC, tEnvolC + 0.9) + 16 * Math.sin(t * 2.6), r: -14 * (1 - E(t, tEnvolC, tEnvolC + 1)) }),
+    more: (q, b) =>
+      // son baluchon
+      P({ ...b, pts: oval(...q(-30, 60), 30 * 1.2, 26 * 1.2, 12), smooth: true, fill: "#d9342b", stock: "sugar", lift: 4, extra: dots("p-pois", 1) }),
+  });
+  // la photo de famille : deux silhouettes inconnues
+  {
+    const cx = 1500,
+      cy = 330,
+      g = { layer: "hud", jmp: 0, tin: tJamais - 0.4, tout: tArrive - 0.35, from: [300, -40, 12], to: [320, -60, 10], snd: false };
+    P({ ...g, pts: rect(cx - 220, cy - 200, 440, 420, 4, 4), fill: "#f7f0dc", stock: "coton", lift: 10, rot: 4, snd: "pop" });
+    P({ ...g, pts: rect(cx - 190, cy - 170, 380, 300), fill: "#bfe0e6", stock: "fine", lift: 0, rim: false, rot: 4 });
+    for (const d of [-1, 1]) {
+      P({ ...g, pts: blob(cx + d * 86, cy + 20, 70, 96, 12, d + 3, 0.08), smooth: true, fill: "#5d6067", stock: "sugar", lift: 4, rot: 4 });
+      P({
+        ...g,
+        pts: rect(cx + d * 86 - 40, cy - 40, 80, 110),
+        fill: "none",
+        stock: "none",
+        lift: 0,
+        rim: false,
+        rot: 4,
+        over: (w, h) => `<text x="${w / 2}" y="${h * 0.8}" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="110" fill="#f7f0dc">?</text>`,
+      });
+    }
+    P({
+      ...g,
+      pts: rect(cx - 190, cy + 140, 380, 70),
+      fill: "none",
+      stock: "none",
+      lift: 0,
+      rim: false,
+      rot: 4,
+      over: (w, h) => `<text x="${w / 2}" y="${h * 0.74}" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="46" fill="${INK}">papa ? maman ?</text>`,
+    });
+  }
+  // la petite carte : il est arrivé !
+  {
+    const cx = 1500,
+      cy = 340,
+      g = { layer: "hud", jmp: 0, tin: tArrive - 0.2, from: [300, -40, -12], snd: false };
+    P({ ...g, pts: rect(cx - 220, cy - 220, 440, 460, 4, 4), fill: "#5fb0dc", stock: "coton", lift: 10, rot: -3, snd: "pop" });
+    P({ ...g, pts: [[cx - 200, cy - 200], [cx + 60, cy - 200], [cx + 20, cy - 130], [cx - 90, cy - 110], [cx - 200, cy - 150]], smooth: false, fill: "#a6cf7a", stock: "coton", lift: 3, rot: -3 });
+    P({ ...g, pts: blob(cx + 10, cy + 70, 170, 150, 12, 9, 0.12), smooth: true, fill: "#eec87a", stock: "coton", lift: 3, rot: -3, extra: (w, h) => `<rect x="0" y="${h * 0.55}" width="${w}" height="${h}" fill="#7fb167"/>` });
+    for (let k = 0; k < 6; k++)
+      P({ ...g, tin: tArrive - 0.1 + k * 0.08, pts: oval(cx - 110 + k * 22, cy - 150 + k * 44, 9, 9, 8), smooth: true, fill: "#d9342b", stock: "none", lift: 4 });
+    verdict(cx + 60, cy + 130, true, { layer: "hud", r: 70, tin: tMeme - 0.1 });
+  }
+  label(110, 70, "le Soleil, le jour", { tin: tSoleil - 0.2, tout: tEtoiles - 0.6 });
+  label(110, 70, "les étoiles, la nuit", { tin: tEtoiles - 0.1, tout: tBoussole - 0.5 });
+  label(110, 70, "le coucou voyage tout seul", { tin: tCoucou - 0.1, tout: tJamais - 0.6 });
+  sfx(tEtoiles - 0.3, "chime", 0.35);
+  sfx(tSentent, "vibreur", 0.2);
+  sfx(Z2 + 0.2, "chatons", 0.3);
+  sfx(tEnvolC, "whoosh", 0.35);
+  S.cam = camKeys([
+    [t0 - 0.2, { x: 900, y: 520, z: 1.12 }],
+    [tComment, { x: 960, y: 530, z: 1.0 }, "out"],
+    [tSoleil - 0.3, { x: 980, y: 520, z: 1.04 }, "lin"],
+    [tSoleil + 0.3, { x: 1060, y: 470, z: 1.0 }, "io"],
+    [tBoussole - 0.5, { x: 1040, y: 440, z: 1.04 }, "lin"],
+    [tBoussole + 0.2, { x: HX + 90, y: HY - 30, z: 1.9 }, "io"],
+    [tSentent - 0.2, { x: HX + 100, y: HY - 36, z: 2.0 }, "lin"],
+    [tNord, { x: 900, y: 480, z: 1.1 }, "io"],
+    [tPetits - 0.4, { x: 880, y: 500, z: 1.12 }, "lin"],
+    [tParents, { x: 640, y: 560, z: 1.06 }, "io"],
+    [Z2 - 0.01, { x: 620, y: 570, z: 1.1 }, "lin"],
+    [Z2, { x: NX + 40, y: NY - 80, z: 1.5 }, "hold"],
+    [tCoucou + 0.2, { x: NX + 60, y: NY - 60, z: 1.24 }, "out"],
+    [tEnvolC, { x: NX + 80, y: NY - 70, z: 1.2 }, "lin"],
+    [tJamais + 0.6, { x: NX + 760, y: NY - 240, z: 1.1 }, "io"],
+    [FIN + 0.2, { x: NX + 1300, y: NY - 260, z: 1.06 }, "lin"],
+  ]);
+  S.ones = (t) => (t > tBoussole - 0.3 && t < tBoussole + 1.6) || (t > tPetits - 0.6 && t < tPetits + 0.6) || (t > tEnvolC - 0.2 && t < tEnvolC + 1.2) || (t > tCarte - 0.4 && t < tComment + 0.4);
+}
+
+      // ===== vol.js =====
+/* eslint-disable no-unused-vars -- fragment assemblé par papier/scripts/build.mjs */
+// Décor V : les oies, vues d'au-dessus. Elles volent en V : chacune se glisse dans l'air brassé par celle de devant.
+//           Celle de tête se fatigue le plus : elles se relaient.
+// Décor R : les cyclistes du Tour de France, qui font pareil.
+{
+  const S = set(
+    "V",
+    [
+      ["far", 0.3, 2.5],
+      ["mid", 0.6],
+      ["world", 1],
+      ["front", 1.3, 4],
+    ],
+    { res: 1.5 },
+  );
+  const t0 = COUPE.V1,
+    tOies = cue("d-1", "oies"),
+    tForme = cue("d-1", "forme"),
+    tFatiguer = cue("d-2", "fatiguer"),
+    tChaque = cue("d-2", "Chaque"),
+    tGlisse = cue("d-2", "glisse"),
+    tBrasse = cue("d-2", "brassé"),
+    tDevant = cue("d-2", "devant"),
+    tAir = cue("d-2", "air", 1),
+    tPorte = cue("d-2", "porte"),
+    tTete = cue("d-2", "tête"),
+    tTravail = cue("d-2", "travail"),
+    tRelaient = cue("d-2", "relaient"),
+    FIN = COUPE.TOUR1;
+  const bump = (t, a, b) => E(t, a, a + (b - a) * 0.4) - E(t, b - (b - a) * 0.4, b);
+  // --- tout en bas : la campagne qui défile ---
+  for (const k of [0, 1])
+    P({
+      layer: "far",
+      pts: rect(-300, -300, 3400, 1700),
+      fill: "#8fc49a",
+      stock: "coton",
+      lift: 0,
+      rim: false,
+      pad: 0,
+      jmp: 0,
+      res: 0.6,
+      flow: true,
+      anim: (t) => ({ x: 3400 * k - modulo(t * 150, 3400) }),
+      extra: (w, h) => {
+        let d = "";
+        for (let i = 0; i < 90; i++) {
+          const x = (i % 10) * 340 + rnd(i) * 60,
+            y = Math.floor(i / 10) * 190 + rnd(i + 3) * 40;
+          d += `<path d="M${f1(x)} ${f1(y)}l${f1(300 + rnd(i * 3) * 40)} ${f1(-20 + rnd(i * 5) * 40)}l${f1(20 - rnd(i * 7) * 40)} ${f1(170)}l${f1(-310)} ${f1(10)}Z" fill="${["#a6cf7a", "#eed074", "#7fb167", "#d9c06a", "#9fc46a"][i % 5]}" stroke="#6fa05a" stroke-width="5"/>`;
+        }
+        // une rivière et une route, qui continuent d'une image à l'autre
+        d += `<path d="M0 ${h * 0.3}C${w * 0.25} ${h * 0.1} ${w * 0.5} ${h * 0.6} ${w * 0.75} ${h * 0.36}S${w} ${h * 0.3} ${w} ${h * 0.3}" stroke="#5fb0dc" stroke-width="40" fill="none"/><path d="M0 ${h * 0.8}C${w * 0.3} ${h * 0.9} ${w * 0.6} ${h * 0.66} ${w} ${h * 0.8}" stroke="#f1e6cf" stroke-width="14" fill="none"/>`;
+        for (let i = 0; i < 14; i++) d += `<rect x="${f1(rnd(i * 11) * w)}" y="${f1(rnd(i * 13) * h)}" width="34" height="26" fill="#f7f0dc"/><path d="M${f1(rnd(i * 11) * w - 4)} ${f1(rnd(i * 13) * h)}l21 -16l21 16Z" fill="#d9482f"/>`;
+        return d;
+      },
+    });
+  P({ layer: "far", pts: rect(-300, -300, 3400, 1700), fill: "#eaf6f2", stock: "none", alpha: 0.42, lift: 0, rim: false, pad: 0, jmp: 0, res: 0.25 });
+  // des nuages, plus bas que les oies
+  for (let i = 0; i < 5; i++)
+    cloud(0, 0, 260 + (i % 3) * 80, {
+      layer: "mid",
+      fill: "#ffffff",
+      flat: 0.4,
+      seed: i * 7 + 2,
+      alpha: 0.9,
+      anim: (t) => ({ x: 2500 - modulo(t * (240 + i * 30) + i * 700, 3400), y: 120 + ((i * 233) % 860) }),
+    });
+  // --- une oie, vue de dessus ; elle vole vers la droite ---
+  // place(t) → [x, y] ; bat(t) → battements ; sueur(t) → 0..1
+  const oie = (place, bat, sueur) => {
+    const b = { jmp: 0, res: 2 };
+    group(
+      {
+        pivot: [0, 0],
+        flow: true,
+        anim: (t) => {
+          const [x, y] = place(t);
+          return { x, y: y + 5 * Math.sin(t * 3 + x * 0.01), s: 0.66 };
+        },
+      },
+      () => {
+        ombreSol(-40, 90, 170, 60, { layer: "mid", a: 0.22, color: "#1c3a2a" });
+        // les ailes : vues de dessus, elles raccourcissent quand elles battent
+        for (const d of [-1, 1])
+          P({
+            ...b,
+            pts: [
+              [34, d * 16],
+              [10, d * 150],
+              [-40, d * 232],
+              [-84, d * 240],
+              [-70, d * 150],
+              [-52, d * 20],
+            ],
+            smooth: true,
+            fill: "#8f8474",
+            stock: "sugar",
+            lift: 7,
+            pivot: [0, d * 14],
+            flow: true,
+            anim: (t) => ({ sy: 0.62 + 0.38 * Math.abs(Math.cos(bat(t) * Math.PI)), r: d * 6 * Math.sin(bat(t) * Math.PI) }),
+            extra: (w, h) =>
+              Array.from({ length: 6 }, (_, i) => `<path d="M${w * (0.2 + i * 0.1)} ${d > 0 ? h * 0.3 : h * 0.7}L${w * (0.1 + i * 0.1)} ${d > 0 ? h : 0}" stroke="#6a6052" stroke-width="5" opacity=".6"/>`).join(""),
+          });
+        // la queue, le corps, le cou, la tête et le bec
+        P({ ...b, pts: [[-70, -22], [-128, -34], [-140, 0], [-128, 34], [-70, 22]], smooth: true, fill: "#f1ece0", stock: "sugar", lift: 6 });
+        P({ ...b, pts: oval(-10, 0, 84, 36, 20), smooth: true, fill: "#a09482", stock: "sugar", lift: 9 });
+        P({ ...b, pts: strip([[60, 0], [150, 0]], 22, 16), fill: "#8f8474", stock: "sugar", lift: 8 });
+        P({ ...b, pts: oval(160, 0, 22, 17, 12), smooth: true, fill: "#8f8474", stock: "sugar", lift: 9 });
+        P({ ...b, pts: [[176, -9], [206, 0], [176, 9]], fill: "#f2812e", stock: "none", lift: 8 });
+        for (const d of [-1, 1]) P({ ...b, pts: oval(164, d * 11, 3.5, 3.5, 8), smooth: true, fill: INK, stock: "none", lift: 0, rim: false });
+        // les gouttes de sueur de celle qui est en tête
+        if (sueur)
+          for (let i = 0; i < 4; i++)
+            P({
+              ...b,
+              pts: gouttePts(0, 0, 9),
+              smooth: true,
+              fill: "#8fd3ff",
+              stock: "none",
+              lift: 2,
+              pivot: [0, 0],
+              flow: true,
+              show: (t) => sueur(t) > 0.3,
+              anim: (t) => {
+                const u = modulo(t * 1.8 + i / 4, 1);
+                return { x: 150 - 150 * u, y: (i % 2 ? 1 : -1) * (30 + 60 * u), r: -90, a: 1 - u, s: 0.7 + 0.5 * sueur(t) };
+              },
+            });
+      },
+    );
+  };
+  // les places du V : la tête à droite, deux branches vers l'arrière
+  const TX = 1240,
+    TY = 540,
+    DX = 236,
+    DY = 160,
+    slot = (rang, cote) => [TX - rang * DX, TY + cote * rang * DY],
+    tRelais = tRelaient - 0.75, // le relais : celle de tête recule, la deuxième passe devant
+    rel = (t) => E(t, tRelais, tRelais + 1.3),
+    entree = (t) => -1500 * (1 - EASES.out(lin(t, t0 - 0.3, t0 + 1.1)));
+  // la branche du haut tourne : 1 → tête, 2 → 1, 3 → 2, et l'ancienne tête va au bout (3)
+  const haut = (r) => (t) => {
+    const a = slot(r, -1),
+      b2 = slot(r - 1, -1);
+    return [lerp(a[0], b2[0], rel(t)) + entree(t), lerp(a[1], b2[1], rel(t))];
+  };
+  const tete = (t) => {
+    const u = rel(t),
+      a = slot(0, 0),
+      b2 = slot(3, -1);
+    // elle s'écarte vers le haut pour laisser passer les autres, puis se range au bout
+    return [lerp(a[0], b2[0], u) + entree(t), lerp(a[1], b2[1], u) - 150 * Math.sin(u * Math.PI)];
+  };
+  const fatigue = (t) => (t < tRelais + 0.6 ? E(t, tTete - 0.4, tTravail) : 0);
+  for (let r = 3; r >= 1; r--) {
+    oie((t) => [slot(r, 1)[0] + entree(t), slot(r, 1)[1]], (t) => t * 2.4 + r * 0.3, null);
+    oie(haut(r), (t) => t * (r === 1 ? 2.4 + 1.4 * rel(t) : 2.4) + r * 0.5, r === 1 ? (t) => (t > tRelais + 0.9 ? 0.6 : 0) : null);
+  }
+  oie(tete, (t) => t * 3.8 - 1.2 * rel(t) * (t - tRelais), fatigue);
+  // --- l'air brassé : des tourbillons qui partent du bout des ailes ---
+  for (let r = 0; r < 3; r++)
+    for (const c of [-1, 1])
+      for (let i = 0; i < 3; i++) {
+        const [sx, sy] = slot(r, c === 1 ? 1 : -1);
+        P({
+          pts: strip(
+            Array.from({ length: 16 }, (_, k) => {
+              const a = k * 0.55,
+                rr = 5 + k * 2.2;
+              return [rr * Math.cos(a), rr * Math.sin(a) * 0.8];
+            }),
+            7,
+            4,
+          ),
+          fill: "#ffffff",
+          stock: "none",
+          lift: 0,
+          rim: false,
+          jmp: 0,
+          res: 2,
+          pivot: [0, 0],
+          flow: true,
+          show: (t) => t > tChaque - 0.2 && t < tRelais + 0.1,
+          anim: (t) => {
+            const u = modulo(t * 1.3 + i / 3 + r * 0.2, 1);
+            return { x: sx - 50 - 180 * u, y: sy + c * (152 - 24 * u), r: -c * 520 * u, s: 0.7 + 1.2 * u, a: Math.min(1, (t - tChaque + 0.2) * 3) * Math.sin(Math.min(1, u * 4) * 1.57) * (1 - u) };
+          },
+        });
+      }
+  // la lueur qui montre l'air porteur, sous l'aile de celle qui suit
+  for (const c of [-1, 1])
+    lueur(slot(1, c)[0] - 10, slot(1, c)[1] - c * 76, 150, 100, "#bfe3ff", {
+      a: 0.7,
+      mid: 0.5,
+      flow: true,
+      show: (t) => t > tAir - 0.5 && t < tTete - 0.2,
+      anim: (t) => ({ a: bump(t, tAir - 0.5, tTete - 0.2) * (0.7 + 0.3 * Math.sin(t * 8)) }),
+    });
+  // le V, souligné d'un trait clair (« en forme de V »)
+  for (const c of [-1, 1])
+    P({
+      pts: strip([slot(0, 0).map((v, i) => v + (i ? 0 : 120)), [slot(3, c)[0] - 160, slot(3, c)[1] + c * 90]], 16),
+      fill: "#fff6c8",
+      stock: "none",
+      lift: 0,
+      rim: false,
+      jmp: 0,
+      flow: true,
+      show: (t) => t > tForme + 0.1 && t < tFatiguer,
+      anim: (t) => ({ a: 0.8 * bump(t, tForme + 0.1, tFatiguer) }),
+    });
+  label(110, 70, "l'air brassé par celle de devant", { tin: tBrasse - 0.4, tout: tAir - 0.4 });
+  label(110, 70, "celle de tête se fatigue le plus", { tin: tTete - 0.2, tout: tRelais - 0.1 });
+  label(110, 70, "elles se relaient", { tin: tRelais + 0.25, tout: FIN - 0.25 });
+  sfx(t0 + 0.2, "vent", 0.4);
+  sfx(tChaque, "souffle", 0.3);
+  sfx(tRelais, "whoosh", 0.35);
+  S.cam = camKeys([
+    [t0 - 0.2, { x: 900, y: 540, z: 1.0 }],
+    [tForme + 0.6, { x: 900, y: 540, z: 0.96 }, "lin"],
+    [tChaque, { x: 960, y: 540, z: 1.0 }, "io"],
+    [tGlisse + 0.3, { x: 1100, y: 440, z: 1.9 }, "io"],
+    [tAir, { x: 1080, y: 430, z: 2.0 }, "lin"],
+    [tTete, { x: 1110, y: 450, z: 1.9 }, "lin"],
+    [tTete + 0.6, { x: 1260, y: 540, z: 2.2 }, "io"],
+    [tRelais - 0.2, { x: 1270, y: 540, z: 2.3 }, "lin"],
+    [tRelais + 0.6, { x: 940, y: 500, z: 1.0 }, "io"],
+    [FIN + 0.2, { x: 960, y: 500, z: 1.05 }, "lin"],
+  ]);
+  S.ones = (t) => t < t0 + 1.2 || (t > tRelais - 0.2 && t < tRelais + 1.5);
+}
+{
+  // --- Décor R : le Tour de France ---
+  const S = set(
+    "R",
+    [
+      ["sky", 0.05],
+      ["far", 0.25],
+      ["mid", 0.55],
+      ["world", 1],
+    ],
+    { res: 1.5 },
+  );
+  const t0 = COUPE.TOUR1,
+    tCycl = cue("d-3", "cyclistes"),
+    tFrance = cue("d-3", "France"),
+    FIN = COUPE.GLO1;
+  const GY = 860,
+    av = (t) => 520 * (t - t0); // la route défile
+  P({
+    layer: "sky",
+    pts: rect(-240, -300, 2400, 1500),
+    fill: "#8fd3ff",
+    stock: "coton",
+    lift: 0,
+    pad: 0,
+    jmp: 0,
+    res: 1,
+    defs: `<linearGradient id="cielR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f95dc"/><stop offset=".6" stop-color="#a6d8f6"/><stop offset="1" stop-color="#eaf6ee"/></linearGradient>`,
+    over: (w, h) => `<rect width="${w}" height="${h}" fill="url(#cielR)"/>`,
+  });
+  lueur(500, 220, 420, 420, "#fff6c8", { layer: "sky", a: 0.8, mid: 0.38 });
+  P({ layer: "sky", pts: oval(500, 220, 64, 64, 30), smooth: true, fill: "#ffe14d", stock: "none", lift: 2, jmp: 0 });
+  // les montagnes, les champs de tournesols : ils défilent
+  for (const k of [0, 1]) {
+    const pts = [[-200, 1300]];
+    for (let x = -200; x <= 3200; x += 170) pts.push([x, 560 - 190 * Math.abs(Math.sin(x / 470 + 0.6)) - 60 * Math.sin(x / 170)]);
+    pts.push([3200, 1300]);
+    P({
+      layer: "far",
+      pts,
+      fill: "#8a9fc0",
+      stock: "coton",
+      lift: 2,
+      jmp: 0,
+      res: 1,
+      flow: true,
+      anim: (t) => ({ x: 3400 * k - modulo(av(t) * 0.25, 3400) }),
+      extra: (w, h) => Array.from({ length: 8 }, (_, i) => `<path d="M${w * (0.07 + i * 0.125)} ${h * 0.02}l-60 110l50 -30l30 40l40 -50l50 30Z" fill="#ffffff" opacity=".9"/>`).join(""),
+    });
+    P({
+      layer: "mid",
+      pts: rect(-200, 700, 3400, 600),
+      fill: "#f2c13a",
+      stock: "coton",
+      lift: 3,
+      jmp: 0,
+      res: 1,
+      flow: true,
+      anim: (t) => ({ x: 3400 * k - modulo(av(t) * 0.55, 3400) }),
+      extra: (w, h) => Array.from({ length: 150 }, (_, i) => `<circle cx="${f1(rnd(i * 3) * w)}" cy="${f1(20 + rnd(i * 7) * 150)}" r="${f1(10 + rnd(i) * 8)}" fill="#f7d84a" stroke="#c9921c" stroke-width="5"/><circle cx="${f1(rnd(i * 3) * w)}" cy="${f1(20 + rnd(i * 7) * 150)}" r="4" fill="#6a4a30"/>`).join("") + `<rect x="0" y="0" width="${w}" height="14" fill="#6fa04a"/>`,
+    });
+    // la route et ses pointillés
+    P({
+      pts: rect(-200, GY - 20, 3400, 400),
+      fill: "#6d7078",
+      stock: "roche",
+      lift: 4,
+      jmp: 0,
+      res: 1,
+      flow: true,
+      anim: (t) => ({ x: 3400 * k - modulo(av(t), 3400) }),
+      extra: (w, h) => `<rect x="0" y="0" width="${w}" height="12" fill="#f7f0dc"/><path d="M0 ${h * 0.4}H${w}" stroke="#f7f0dc" stroke-width="12" stroke-dasharray="100 70"/>`,
+    });
+  }
+  // les spectateurs : des fanions au bord de la route
+  for (let i = 0; i < 9; i++)
+    P({
+      pts: [
+        [0, 0],
+        [70, 22],
+        [0, 44],
+      ],
+      fill: ["#d9342b", "#f7f0dc", "#2f5bd3", "#f2c13a"][i % 4],
+      stock: "sugar",
+      lift: 5,
+      jmp: 0,
+      pivot: [0, 22],
+      flow: true,
+      anim: (t) => ({ x: 2300 - modulo(av(t) * 0.8 + i * 300, 2700), y: GY - 120 - (i % 2) * 30, r: 8 * Math.sin(t * 9 + i) }),
+    });
+  // quatre cyclistes en file : celui de devant prend le vent
+  const coureur = (i, col) => {
+    const x = 1480 - i * 390,
+      s = 0.62,
+      b = { jmp: 0 },
+      ped = (t) => (av(t) / (112 * s)) * 57.3 * 0.6 + i * 50;
+    group({ pivot: [x, GY], flow: true, anim: (t) => ({ x: -1500 * (1 - EASES.out(lin(t, t0 - 0.2, t0 + 0.7))) + 8 * Math.sin(t * 2 + i), y: 0 }) }, () => {
+      ombreSol(x, GY + 6, 190, 18, { a: 0.4, color: "#1c1d22" });
+      velo(x, GY, { s, fill: col, anim: () => ({ sx: -1 }), tourne: (t) => (av(t) / (112 * s)) * 57.3 });
+      // la jambe qui pédale, le corps penché, les bras, la tête et le casque
+      P({
+        ...b,
+        pts: strip([[x - 36 * s, GY - 250 * s], [x + 10 * s, GY - 110 * s]], 26 * s, 18 * s),
+        fill: "#f2c9a0",
+        stock: "sugar",
+        lift: 7,
+        pivot: [x - 36 * s, GY - 250 * s],
+        flow: true,
+        anim: (t) => ({ r: 22 * Math.sin((ped(t) * Math.PI) / 180), sy: 1 - 0.14 * Math.cos((ped(t) * Math.PI) / 180) }),
+      });
+      P({ ...b, pts: [[x - 70 * s, GY - 250 * s], [x - 40 * s, GY - 300 * s], [x + 110 * s, GY - 380 * s], [x + 150 * s, GY - 340 * s], [x + 20 * s, GY - 236 * s]], smooth: true, fill: col, stock: "sugar", lift: 9 });
+      P({ ...b, pts: strip([[x + 120 * s, GY - 350 * s], [x + 180 * s, GY - 262 * s]], 20 * s, 16 * s), fill: "#f2c9a0", stock: "sugar", lift: 8 });
+      P({ ...b, pts: oval(x + 164 * s, GY - 400 * s, 38 * s, 36 * s, 16), smooth: true, fill: "#f2c9a0", stock: "sugar", lift: 10 });
+      P({ ...b, pts: [[x + 122 * s, GY - 406 * s], [x + 140 * s, GY - 446 * s], [x + 190 * s, GY - 446 * s], [x + 206 * s, GY - 410 * s]], smooth: true, fill: "#2a2c33", stock: "sugar", lift: 11 });
+      P({ ...b, pts: oval(x + 180 * s, GY - 398 * s, 4 * s, 4 * s, 8), smooth: true, fill: INK, stock: "none", lift: 0, rim: false });
+    });
+  };
+  ["#f2c13a", "#3a9d6e", "#d9342b", "#2f5bd3"].forEach((c, i) => coureur(i, c));
+  // le vent, qui frappe le premier
+  for (let i = 0; i < 9; i++)
+    P({
+      pts: [
+        [0, -3],
+        [110, -1.5],
+        [118, 0],
+        [110, 1.5],
+        [0, 3],
+      ],
+      fill: "#ffffff",
+      stock: "none",
+      alpha: 0.85,
+      lift: 0,
+      rim: false,
+      jmp: 0,
+      pivot: [0, 0],
+      flow: true,
+      anim: (t) => {
+        const u = modulo(t * 2.2 + i / 9, 1);
+        return { x: 2100 - 640 * u, y: GY - 420 + i * 44 - (u > 0.7 ? (u - 0.7) * 160 * (i < 5 ? 1 : -0.6) : 0), a: Math.sin(u * Math.PI) };
+      },
+    });
+  label(110, 70, "comme les cyclistes !", { tin: tCycl - 0.1, tout: FIN - 0.25 });
+  sfx(t0 + 0.1, "vent", 0.4);
+  S.cam = camKeys([
+    [t0 - 0.2, { x: 860, y: 640, z: 1.3 }],
+    [tFrance, { x: 940, y: 630, z: 1.18 }, "out"],
+    [FIN + 0.2, { x: 1000, y: 620, z: 1.24 }, "lin"],
+  ]);
+  S.ones = (t) => true;
 }
 
       // ===== film.js =====
@@ -6811,6 +8829,10 @@ const SHOTS = [
   { set: "A", at: T("b"), tr: "whip" },
   { set: "P", at: COUPE.PRE1, tr: "whip" },
   { set: "N", at: COUPE.SAV1, tr: "whip" },
+  { set: "C", at: COUPE.CAR1, tr: "whip" },
+  { set: "K", at: COUPE.CIE1, tr: "up" },
+  { set: "V", at: COUPE.V1, tr: "whip" },
+  { set: "R", at: COUPE.TOUR1, tr: "whip" },
   { set: "N", at: COUPE.SAV2, tr: "cut" },
   { set: "P", at: COUPE.PRE2, tr: "whipL" },
   { set: "A", at: COUPE.FIL2, tr: "whip" },
