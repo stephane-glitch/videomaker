@@ -41,6 +41,23 @@ Il vient de l'essai `ep31-hoquet/essai`, corrigé le 10/12/2026 : **l'image ne t
   (« Et » trouve « assiette », « En » trouve « commencé », « Un » trouve « un »). Choisir un fragment sans
   ambiguïté ou donner le rang : `cue("e-1", "Un", 1)`.
 
+## Améliorations du 24/12/2026 (épisode 63, les moustiques)
+
+- **Une pièce `moustique()`** dans la bibliothèque : mâle (antennes en plumeau) ou femelle, posé ou en vol (pattes et
+  ailes de rechange), ventre qui se remplit (`ventre(t)`), trompe et tête qui bougent, œil écarquillé. Elle sert à
+  toutes les tailles, de 0,9 (dans la chambre) à 4,2 (sur la peau).
+- **La même pièce à deux vitesses** : deux moustiques posés au même endroit, l'un à 24 battements, l'autre à 4, et on
+  montre l'un ou l'autre : c'est le ralenti.
+- **Lampe allumée ou éteinte** : un grand papier sombre à moitié transparent posé par-dessus le décor, montré quand
+  `noir(t)` vaut 1 ; ce qui doit rester visible (les yeux du nounours, la moustique) est posé après lui.
+- **Un chasseur qui « mange »** : chaque moustique du soir disparaît à l'instant calculé où l'hirondelle ou la
+  chauve-souris de son passage arrive à sa hauteur.
+- **Des outils sous la peau** : une fonction `outil()` (une lame qui s'allonge depuis le bout de la trompe), une trousse
+  fixe à l'écran dont chaque outil sursaute quand on le nomme.
+- **Pièges notés** : dans `anim`, la transparence `o` ne marche pas sur un papier seul (seulement sur un groupe) :
+  pour un voile, donner `alpha` et jouer sur `show` ; une bouffée faite de plusieurs papiers lancés sous des angles
+  voisins forme un mur : étager les distances.
+
 ## Améliorations du 24/12/2026 (épisode 62, les bulles de savon)
 
 - **Bulles de toutes les formes** (dans `pieces.js`) : `bulleP(pts, o)` pose une bulle de savon sur n'importe quel

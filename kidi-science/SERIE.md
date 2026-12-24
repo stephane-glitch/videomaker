@@ -295,7 +295,7 @@ dans cet ordre. Consigne en plus : viser 2 min 30 à 4 min quand le sujet le per
 | L'espace     | Y a-t-il de la vie sur Mars ?               | ✅ 60 (2 min 16) |
 | La vie       | Pourquoi les oiseaux migrent ?              | ✅ 61 (2 min 27) |
 | La matière   | Pourquoi les bulles de savon sont rondes ?  | ✅ 62 (2 min 21) |
-| La vie       | Pourquoi les moustiques nous piquent ?      | 63, en cours     |
+| La vie       | Pourquoi les moustiques nous piquent ?      | ✅ 63 (2 min 31) |
 
 Autres idées : pourquoi le pain gonfle ? (annoncé à la fin du 63)
 
@@ -385,11 +385,15 @@ savon sont rondes ? ».
 - **62, « Pourquoi les bulles de savon sont rondes ? »** : 2 min 21. Six décors (le jardin et sa table, les molécules
   sous la surface de l'eau, la mare, la peau de la bulle en coupe, le cahier où l'on compare la boule et le cube, les
   couleurs sur fond sombre avec le cheveu et les deux reflets de la lumière).
+- **63, « Pourquoi les moustiques nous piquent ? »** : 2 min 31. Huit décors (la chambre la nuit puis le matin, le carnet
+  femelle et mâle, les fleurs, la maison en coupe et le jardin jusqu'à la mare, la peau en coupe et les six outils de
+  la trompe, les ailes au ralenti, la terrasse et l'eau de la soucoupe vue de dedans, le ciel du soir).
 
-Contrôles des trois épisodes : `hyperframes check` sans erreur, son à −14,1 LUFS, pic sous −1,5 dB, texte prononcé
+Contrôles des quatre épisodes : `hyperframes check` sans erreur, son entre −14,1 et −14,2 LUFS, pic à −1,5 dB ou
+moins, texte prononcé
 conforme au dialogue (seuls écarts : des nombres écrits en chiffres et des accords qu'on n'entend pas), aucune image
 figée plus d'une demi-seconde, aucun silence de plus de 0,7 s. Les fiches (titre, description, chapitres, sous-titres,
-miniature) sont dans `chaine/publication/ep60`, `ep61` et `ep62`. Rien n'a été publié sur YouTube.
+miniature) sont dans `chaine/publication/ep60` à `ep63`. Rien n'a été publié sur YouTube.
 
 Ce qui a progressé par rapport aux épisodes 53 à 59 :
 
@@ -402,7 +406,12 @@ Ce qui a progressé par rapport aux épisodes 53 à 59 :
   du fil en automne et y revient au printemps ; le 62 part de la bulle carrée ratée et finit sur la bulle carrée
   réussie, dans un cube en pailles. Chaque fin annonce la question suivante.
 - **Le nounours joue** : dans le 62, il tient la baguette, la trempe, souffle dans une paille, sursaute, se fait piquer.
-  Les formes du concours (pyramide, cube, boule) ont des yeux et réagissent.
+  Les formes du concours (pyramide, cube, boule) ont des yeux et réagissent. Dans le 63, il manie la tapette, retient
+  son souffle jusqu'à devenir violet, se gratte, pose un glaçon sur son nez, vide la soucoupe.
+- **Les épisodes se suivent** : la piqûre de la fin du 62 ouvre le 63 ; les hirondelles du 61 reviennent chasser dans le
+  63 ; chaque fin annonce le sujet suivant.
+- **Une pièce `moustique()`** articulée (mâle ou femelle, posée ou en vol, ventre qui se remplit) sert à toutes les
+  tailles dans les huit décors du 63.
 - **Des faits vérifiés et montrés** : compteurs (6 000 km, 35 jours, 70 000 km, 11 jours), globe tracé en latitude et
   longitude, balance qui compare la balise et le trombone.
 - **Outillage** (détail dans `papier/README.md`) : très grands papiers fabriqués à part, décor coupé à son cadre pendant
@@ -421,18 +430,17 @@ Ce qui reste perfectible :
 - Dans le 62, les couleurs « rose, vert, bleu » selon l'épaisseur sont un exemple : l'ordre réel des couleurs sur une
   vraie bulle est plus compliqué. La bulle en cube est dessinée avec trois faces ; ses parois de savon sont simplifiées.
 - Dans le 62, six décors seulement, et la scène des couleurs dure trente secondes sur le même fond sombre.
+- Dans le 63, la salive qui « endort un peu la peau » est une explication courante, simplifiée. Les six outils sont
+  montrés bien plus gros et plus écartés qu'en vrai. Le pot de fleurs se soulève tout seul quand on vide la soucoupe.
+- Dans le 63, la chambre de la piste (lit rayé) ne ressemble pas tout à fait à la chambre des autres scènes
+  (couverture en patchwork).
 - Les repères de voix (`cue`) prennent toujours le premier mot qui contient le fragment : six erreurs de ce type
   corrigées à la main dans le 61. Un contrôle automatique reste à écrire.
 - Un nom de bruitage inconnu ne donne aucun message d'erreur.
-- Les fichiers vidéo restent lourds (75, 99 et 84 Mo) et ne sont pas dans le dépôt.
+- Les fichiers vidéo restent lourds (75, 99, 84 et 79 Mo) et ne sont pas dans le dépôt.
 - Les voix n'ont toujours pas été écoutées par l'utilisateur avant production.
 
-Épisode en cours : **63, « Pourquoi les moustiques nous piquent ? »** (dossier `ep63-moustiques`). Le dialogue est
-écrit (380 mots, 2 min 30) et les voix sont faites et vérifiées. Aucun décor n'est écrit. Découpage prévu : la chambre
-la nuit (le nounours et ses trois piqûres), la fleur (le mâle et la femelle boivent du nectar), la piste du gaz
-carbonique jusqu'au lit, la trompe et ses six outils dans la peau, le bouton qui gonfle et le glaçon, les ailes au
-ralenti (cinq cents battements par seconde), la soucoupe pleine d'œufs et de larves, puis le ciel du soir avec les
-hirondelles et les chauves-souris. La fin annonce « Pourquoi le pain gonfle ? ».
+Épisode en cours : aucun. Les quatre épisodes de la soirée (60 à 63) sont terminés, contrôlés et envoyés.
 
-Sujets prévus pour le jeudi suivant, dans cet ordre : finir « Pourquoi les moustiques nous piquent ? », puis
-« Pourquoi le pain gonfle ? ». La liste des sujets validés est épuisée : les suivants sont à choisir.
+Sujets prévus pour le jeudi suivant : « Pourquoi le pain gonfle ? » (annoncé à la fin du 63). La liste des sujets
+validés est épuisée : les suivants sont à choisir.
