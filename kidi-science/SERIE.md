@@ -450,16 +450,20 @@ Ce qui reste perfectible :
   montrés bien plus gros et plus écartés qu'en vrai. Le pot de fleurs se soulève tout seul quand on vide la soucoupe.
 - Dans le 63, la chambre de la piste (lit rayé) ne ressemble pas tout à fait à la chambre des autres scènes
   (couverture en patchwork).
-- Dans le 64, « dix milliards de levures dans un gramme » est le chiffre que donnent les fabricants de levure ; je l'ai
-  repris de mémoire, sans le revérifier en ligne ce soir. À confirmer avant publication.
+- Dans le 64, « dix milliards de levures dans un gramme » vaut pour la levure fraîche (pressée). Chiffre vérifié le
+  24/12 : il figure sur une fiche de fabricant et sur le site de la Cofalec (les fabricants européens de levure).
+  Je n'ai pas trouvé de source scientifique de première main.
 - Dans le 64, deux raccourcis : les levures fabriquent aussi un peu d'alcool, qui s'en va à la cuisson (non dit), et le
   « sucre caché dans la farine » vient surtout de l'amidon, découpé en sucres dans la pâte. Le compteur de température
   dans le four (de 26 à 97 °C) est indicatif ; les levures s'arrêtent vers 50 à 55 °C.
 - Dans le 64, le sac de farine, le pichet et la cuillère bougent tout seuls ; le trait rouge sur le saladier marque un
   niveau, pas un vrai volume doublé ; le fond « dans la pâte » est assez nu ; les trois dernières secondes bougent peu.
-- Dans le 65, trois faits repris de mémoire sans revérification en ligne ce soir : l'étude suisse de 2015 sur les
-  poussières de foin (institut Agroscope), le poids d'une meule d'emmental (affiché « 75 kg » ; il varie de 70 à plus
-  de 100 kg) et la cave chaude à 22 °C environ. À confirmer avant publication.
+- Dans le 65, trois faits vérifiés le 24/12 : l'étude d'Agroscope et de l'Empa (communiqué du 28 mai 2015 : des
+  particules de foin de moins d'un dixième de millimètre servent de point de départ aux trous) ; le poids d'une meule
+  (60 à 130 kg dans le cahier des charges de l'emmental français Est-Central, 75 à 120 kg pour l'Emmentaler suisse :
+  le « 75 kg » affiché est dans le bas de la fourchette) ; la cave chaude (19 à 24 °C dans le cahier des charges
+  suisse : le « 22 °C » affiché convient). Un communiqué suisse précise qu'il faut les deux à la fois, les particules
+  et les bactéries qui fabriquent le gaz : c'est bien ce que montre l'épisode.
 - Dans le 65, deux raccourcis : les bactéries en question sont des bactéries propioniques, qui mangent l'acide laissé
   par d'autres bactéries (non dit) ; aujourd'hui les fromagers ajoutent parfois eux-mêmes un peu de poudre de foin,
   parce que la traite moderne en laisse trop peu (non dit).
