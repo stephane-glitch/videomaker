@@ -4639,3 +4639,288 @@ const bague = (x, y, r, w, n = 120) =>
     ]),
     w,
   );
+
+// --- Pièces de l'épisode 61 (les oiseaux migrateurs) ---
+// Un oiseau en vol, vu de profil (il vole vers la droite) ; (x, y) = le milieu de son corps, s = échelle (≈ 200 px de long).
+// o : layer, anim, show, dos, ventre, aile (couleurs), bec, gorge (couleur de la gorge), calotte (couleur du dessus de la tête),
+//     queue: "fourche" (hirondelle, sterne) | "courte", cou (longueur du cou : 0 = sans, 1 = oie), becLong (longueur du bec, 1 = normal),
+//     bat(t) → nombre de battements d'ailes depuis le début (4 formes de rechange par battement), plane(t) → vrai : ailes à plat, more(q, b)
+function oiseauVol(x, y, o = {}) {
+  const s = o.s ?? 1,
+    b = { layer: o.layer, into: o.into, jmp: 0, res: o.res },
+    dos = o.dos || "#27345e",
+    ventre = o.ventre || "#f6ecd8",
+    aile = o.aile || dos,
+    cou = o.cou ?? 0,
+    q = (dx, dy) => [x + dx * s, y + dy * s],
+    bat = o.bat || ((t) => t * 5),
+    phase = (t) => (o.plane && o.plane(t) ? 1 : [0, 1, 2, 1][Math.floor(modulo(bat(t), 1) * 4)]);
+  // les trois formes d'une aile : levée, à plat, baissée
+  const ailes = (k, loin) => {
+    const dx = loin ? 14 : 0,
+      tip = [
+        [-46 + dx, -150],
+        [-96 + dx, -44],
+        [-30 + dx, 120],
+      ][k],
+      mid = [
+        [-40 + dx, -70],
+        [-60 + dx, -30],
+        [-34 + dx, 54],
+      ][k];
+    return [
+      q(44 + dx, -14),
+      q(mid[0] + 50, mid[1] - (k === 2 ? -8 : 8)),
+      q(tip[0], tip[1]),
+      q(mid[0] - 6, mid[1] + (k === 2 ? -4 : 12)),
+      q(-34 + dx, -6),
+    ];
+  };
+  return group({ pivot: [x, y], anim: o.anim, show: o.show, flow: true }, () => {
+    // l'aile du fond
+    for (let k = 0; k < 3; k++)
+      P({
+        ...b,
+        pts: ailes(k, true),
+        smooth: true,
+        fill: o.aileLoin || aile,
+        stock: "sugar",
+        lift: 2,
+        show: (t) => phase(t) === k,
+      });
+    // la queue
+    if (o.queue === "courte")
+      P({
+        ...b,
+        pts: [q(-66, -12), q(-118, -16), q(-124, 8), q(-66, 12)],
+        smooth: true,
+        fill: dos,
+        stock: "sugar",
+        lift: 3,
+      });
+    else
+      for (const d of [-1, 1])
+        P({
+          ...b,
+          pts: [q(-60, d * 4 - 6), q(-176, d * 26), q(-150, d * 12), q(-66, d * 4 + 8)],
+          fill: dos,
+          stock: "sugar",
+          lift: 3,
+        });
+    // le corps (et le cou, pour une oie)
+    const nx = 60 + cou * 96,
+      ny = -10 - cou * 22;
+    P({
+      ...b,
+      pts: cou
+        ? [
+            q(-84, 0),
+            q(-40, -24),
+            q(20, -26),
+            q(60, -22),
+            q(nx - 10, ny - 16),
+            q(nx + 26, ny - 14),
+            q(nx + 34, ny + 2),
+            q(nx + 16, ny + 14),
+            q(70, 6),
+            q(40, 22),
+            q(-10, 26),
+            q(-56, 14),
+          ]
+        : [
+            q(-84, 0),
+            q(-40, -24),
+            q(20, -28),
+            q(64, -22),
+            q(88, -6),
+            q(84, 10),
+            q(52, 20),
+            q(0, 26),
+            q(-56, 14),
+          ],
+      smooth: true,
+      fill: dos,
+      stock: "sugar",
+      lift: 5,
+      extra: (w, h) =>
+        `<path d="M${w * 0.06} ${h * 0.62}Q${w * 0.4} ${h * 1.2} ${w * (cou ? 0.6 : 0.82)} ${h * (cou ? 0.74 : 0.62)}L${w * (cou ? 0.6 : 0.9)} ${h * 1.2}H0Z" fill="${ventre}"/>` +
+        (o.gorge
+          ? `<ellipse cx="${w * 0.86}" cy="${h * 0.56}" rx="${w * 0.09}" ry="${h * 0.2}" fill="${o.gorge}"/>`
+          : "") +
+        (o.calotte
+          ? `<path d="M${w * (cou ? 0.84 : 0.66)} 0H${w}V${h * (cou ? 0.2 : 0.36)}Q${w * 0.8} ${h * 0.3} ${w * (cou ? 0.84 : 0.66)} ${h * 0.14}Z" fill="${o.calotte}"/>`
+          : ""),
+    });
+    // l'œil et le bec
+    const hx = cou ? nx + 14 : 70,
+      hy = cou ? ny - 2 : -8,
+      bl = 30 * (o.becLong ?? 1);
+    P({
+      ...b,
+      pts: [q(hx + 16, hy - 5), q(hx + 16 + bl, hy + 2), q(hx + 16, hy + 8)],
+      fill: o.bec || "#2a2320",
+      stock: "none",
+      lift: 4,
+    });
+    P({
+      ...b,
+      pts: oval(x + hx * s, y + hy * s, 6 * s, 6 * s, 10),
+      smooth: true,
+      fill: "#fff",
+      stock: "none",
+      lift: 0,
+      rim: false,
+    });
+    P({
+      ...b,
+      pts: oval(x + (hx + 1.5) * s, y + hy * s, 3.4 * s, 3.4 * s, 8),
+      smooth: true,
+      fill: INK,
+      stock: "none",
+      lift: 0,
+      rim: false,
+    });
+    if (o.more) o.more(q, b);
+    // l'aile de devant
+    for (let k = 0; k < 3; k++)
+      P({
+        ...b,
+        pts: ailes(k, false),
+        smooth: true,
+        fill: aile,
+        stock: "sugar",
+        lift: 7,
+        show: (t) => phase(t) === k,
+      });
+  });
+}
+// Une hirondelle posée (sur un fil, un toit), vue de profil ; (x, y) = ses pattes, s = échelle (≈ 150 px de haut).
+// o : layer, anim, show, vers (1 : regarde à droite, −1 : à gauche), tete(t) → angle de la tête, gonfle(t) → 0..1 (plumes gonflées), aile(t) → 0..1 (elle ouvre l'aile)
+function hirondelle(x, y, o = {}) {
+  const s = o.s ?? 1,
+    v = o.vers ?? 1,
+    b = { layer: o.layer, jmp: 0, res: o.res },
+    q = (dx, dy) => [x + v * dx * s, y + dy * s];
+  return group({ pivot: [x, y], anim: o.anim, show: o.show, flow: true }, () => {
+    // la queue en fourche, qui pend sous le fil
+    for (const d of [-1, 1])
+      P({
+        ...b,
+        pts: [q(-30, -30), q(-64 + d * 10, 70), q(-52 + d * 8, 40), q(-18, -22)],
+        fill: "#1f2a4e",
+        stock: "sugar",
+        lift: 2,
+      });
+    group(
+      {
+        pivot: q(0, -60),
+        flow: true,
+        anim: (t) => ({ s: 1 + 0.22 * (o.gonfle ? o.gonfle(t) : 0) }),
+      },
+      () => {
+        P({
+          ...b,
+          pts: [
+            q(-34, -24),
+            q(-30, -84),
+            q(-4, -118),
+            q(28, -112),
+            q(40, -70),
+            q(26, -26),
+            q(0, -8),
+          ],
+          smooth: true,
+          fill: "#27345e",
+          stock: "sugar",
+          lift: 5,
+          extra: (w, h) =>
+            v > 0
+              ? `<path d="M${w * 0.5} ${h * 0.3}Q${w * 1.1} ${h * 0.5} ${w * 0.62} ${h * 1.1}H${w * 1.2}V${h * 0.2}Z" fill="#f6ecd8"/>`
+              : `<path d="M${w * 0.5} ${h * 0.3}Q${-w * 0.1} ${h * 0.5} ${w * 0.38} ${h * 1.1}H${-w * 0.2}V${h * 0.2}Z" fill="#f6ecd8"/>`,
+        });
+        // l'aile repliée (elle peut s'ouvrir)
+        P({
+          ...b,
+          pts: [q(-20, -96), q(4, -84), q(-8, -30), q(-46, 22), q(-38, -40)],
+          smooth: true,
+          fill: "#1f2a4e",
+          stock: "sugar",
+          lift: 7,
+          pivot: q(-14, -90),
+          flow: true,
+          anim: (t) => ({ r: -v * 70 * (o.aile ? o.aile(t) : 0) }),
+        });
+      },
+    );
+    // la tête : front et gorge roux, petit bec
+    group(
+      { pivot: q(10, -112), flow: true, anim: (t) => ({ r: v * (o.tete ? o.tete(t) : 0) }) },
+      () => {
+        P({
+          ...b,
+          pts: [q(40, -132), q(64, -126), q(40, -120)],
+          fill: INK,
+          stock: "none",
+          lift: 4,
+        });
+        P({
+          ...b,
+          pts: oval(x + v * 14 * s, y - 130 * s, 32 * s, 29 * s, 20),
+          smooth: true,
+          fill: "#27345e",
+          stock: "sugar",
+          lift: 8,
+          extra: (w, h) =>
+            v > 0
+              ? `<path d="M${w * 0.56} ${h * 0.52}Q${w * 0.8} ${h * 0.5} ${w * 1.1} ${h * 0.46}V${h * 1.1}H${w * 0.36}Z" fill="#b5502c"/><ellipse cx="${w * 0.9}" cy="${h * 0.3}" rx="${w * 0.16}" ry="${h * 0.14}" fill="#b5502c"/>`
+              : `<path d="M${w * 0.44} ${h * 0.52}Q${w * 0.2} ${h * 0.5} ${-w * 0.1} ${h * 0.46}V${h * 1.1}H${w * 0.64}Z" fill="#b5502c"/><ellipse cx="${w * 0.1}" cy="${h * 0.3}" rx="${w * 0.16}" ry="${h * 0.14}" fill="#b5502c"/>`,
+        });
+        P({
+          ...b,
+          pts: oval(x + v * 26 * s, y - 136 * s, 7 * s, 7 * s, 10),
+          smooth: true,
+          fill: "#fff",
+          stock: "none",
+          lift: 0,
+          rim: false,
+        });
+        P({
+          ...b,
+          pts: oval(x + v * 28 * s, y - 136 * s, 4 * s, 4 * s, 8),
+          smooth: true,
+          fill: INK,
+          stock: "none",
+          lift: 0,
+          rim: false,
+          show: (t) => !(o.cligne && o.cligne(t)),
+        });
+      },
+    );
+    // les pattes
+    for (const d of [-8, 10])
+      P({
+        ...b,
+        pts: rect(x + v * d * s - 2.5 * s, y - 12 * s, 5 * s, 14 * s),
+        fill: "#3a2a20",
+        stock: "none",
+        lift: 3,
+      });
+  });
+}
+// une bulle de savon : un rond presque transparent, avec ses reflets ; (x, y) = centre, r = rayon
+function bulleSavon(x, y, r, o = {}) {
+  return P({
+    jmp: 0,
+    ...o,
+    pts: oval(x, y, r, r, 36),
+    smooth: true,
+    fill: "url(#gBulle)",
+    defs: `<radialGradient id="gBulle" cx=".4" cy=".36" r=".66"><stop offset="0" stop-color="#ffffff" stop-opacity=".1"/><stop offset=".7" stop-color="#bfe3ff" stop-opacity=".28"/><stop offset=".9" stop-color="#f6b0e0" stop-opacity=".5"/><stop offset="1" stop-color="#9fe0c0" stop-opacity=".85"/></radialGradient>`,
+    stock: "none",
+    shade: 0,
+    rim: false,
+    lift: 0,
+    extra: (w, h) =>
+      `<path d="M${w * 0.24} ${h * 0.42}Q${w * 0.26} ${h * 0.22} ${w * 0.46} ${h * 0.18}" stroke="#fff" stroke-width="${r * 0.09}" fill="none" stroke-linecap="round" opacity=".9"/><circle cx="${w * 0.7}" cy="${h * 0.72}" r="${r * 0.07}" fill="#fff" opacity=".8"/>`,
+  });
+}
