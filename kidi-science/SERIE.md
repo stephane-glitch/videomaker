@@ -297,8 +297,9 @@ dans cet ordre. Consigne en plus : viser 2 min 30 à 4 min quand le sujet le per
 | La matière   | Pourquoi les bulles de savon sont rondes ?  | ✅ 62 (2 min 21) |
 | La vie       | Pourquoi les moustiques nous piquent ?      | ✅ 63 (2 min 31) |
 | La matière   | Pourquoi le pain gonfle ?                   | ✅ 64 (2 min 10) |
+| La matière   | Pourquoi le fromage a des trous ?           | ✅ 65 (1 min 52) |
 
-Autres idées : pourquoi le fromage a des trous ? (annoncé à la fin du 64)
+Autres idées : pourquoi le soda fait des bulles ? (annoncé à la fin du 65)
 
 ## Bilan du jeudi 17/12/2026 (production automatique)
 
@@ -393,11 +394,14 @@ savon sont rondes ? ».
   dans la pâte et les grains de farine, la famille des champignons, le frigo et l'intérieur du cube de levure, la pâte
   en coupe et le filet de gluten, le chaud et le froid côte à côte, le four vu de dehors puis de dedans, la mie de très
   près et l'empreinte dans la farine, la table de l'expérience).
+- **65, « Pourquoi le fromage a des trous ? »** : 1 min 52. Huit décors (la cuisine de l'enquête, la fromagerie avec le
+  chaudron, la presse et la balance, la meule en coupe, la pâte de très près avec les bactéries puis la poussière de
+  foin, la cave chaude et la table où l'on sonne la meule, le laboratoire suisse, l'étable, les deux meules).
 
-Contrôles des cinq épisodes : `hyperframes check` sans erreur, son entre −14,1 et −14,2 LUFS, pic à −1,5 dB ou
+Contrôles des six épisodes : `hyperframes check` sans erreur, son entre −14,1 et −14,2 LUFS, pic à −1,5 dB ou
 moins, texte prononcé conforme au dialogue (seuls écarts : des nombres écrits en chiffres et des accords qu'on n'entend pas), aucune image
 figée plus d'une demi-seconde, aucun silence de plus de 0,7 s. Les fiches (titre, description, chapitres, sous-titres,
-miniature) sont dans `chaine/publication/ep60` à `ep64`. Rien n'a été publié sur YouTube.
+miniature) sont dans `chaine/publication/ep60` à `ep65`. Rien n'a été publié sur YouTube.
 
 Ce qui a progressé par rapport aux épisodes 53 à 59 :
 
@@ -422,6 +426,10 @@ Ce qui a progressé par rapport aux épisodes 53 à 59 :
   (elles dorment au frigo, se réveillent, ont faim, mangent, rotent, ont trop chaud). La pâte gonfle vraiment dans un
   saladier en verre (treize formes), la pendule file, le pain grandit puis dore dans le four, et le début (la pâte qui
   déborde) revient à la fin.
+- **Dans le 65, une enquête** : le nounours est détective, la souris est accusée sous un projecteur, puis innocentée
+  et devient enquêtrice ; on remonte la piste du lait à la meule, puis jusqu'à la poussière de foin trouvée par les
+  chercheurs. Les trous deviennent des yeux qui clignent, la meule sans trous met des lunettes noires. Les 64 et 65 se
+  répondent (même gaz, levures puis bactéries ; la levure du pain revient saluer).
 - **Outillage** (détail dans `papier/README.md`) : très grands papiers fabriqués à part, décor coupé à son cadre pendant
   les passages filés, oiseau en vol à ailes de rechange, bruitages propres à chaque épisode.
 
@@ -449,13 +457,22 @@ Ce qui reste perfectible :
   dans le four (de 26 à 97 °C) est indicatif ; les levures s'arrêtent vers 50 à 55 °C.
 - Dans le 64, le sac de farine, le pichet et la cuillère bougent tout seuls ; le trait rouge sur le saladier marque un
   niveau, pas un vrai volume doublé ; le fond « dans la pâte » est assez nu ; les trois dernières secondes bougent peu.
+- Dans le 65, trois faits repris de mémoire sans revérification en ligne ce soir : l'étude suisse de 2015 sur les
+  poussières de foin (institut Agroscope), le poids d'une meule d'emmental (affiché « 75 kg » ; il varie de 70 à plus
+  de 100 kg) et la cave chaude à 22 °C environ. À confirmer avant publication.
+- Dans le 65, deux raccourcis : les bactéries en question sont des bactéries propioniques, qui mangent l'acide laissé
+  par d'autres bactéries (non dit) ; aujourd'hui les fromagers ajoutent parfois eux-mêmes un peu de poudre de foin,
+  parce que la traite moderne en laisse trop peu (non dit).
+- Dans le 65, l'épisode est plus court que les autres (1 min 52) ; le bidon de lait et le couteau bougent tout seuls ;
+  la presse et l'étable ne restent que deux à trois secondes à l'écran.
 - Les repères de voix (`cue`) prennent toujours le premier mot qui contient le fragment : six erreurs de ce type
   corrigées à la main dans le 61. Un contrôle automatique reste à écrire.
 - Un nom de bruitage inconnu ne donne aucun message d'erreur.
-- Les fichiers vidéo restent lourds (75, 99, 84, 79 et 88 Mo) et ne sont pas dans le dépôt.
+- Les fichiers vidéo restent lourds (75, 99, 84, 79, 88 et 67 Mo) et ne sont pas dans le dépôt.
 - Les voix n'ont toujours pas été écoutées par l'utilisateur avant production.
 
-Épisode en cours : aucun. Les cinq épisodes de la soirée (60 à 64) sont terminés, contrôlés et envoyés.
+Épisode en cours : aucun. Les six épisodes de la soirée (60 à 65) sont terminés, contrôlés et envoyés.
 
-Sujets prévus pour le jeudi suivant : « Pourquoi le fromage a des trous ? » (annoncé à la fin du 64). La liste des
-sujets validés est épuisée : les suivants sont à choisir.
+Sujets prévus pour le jeudi suivant : « Pourquoi le soda fait des bulles ? » (annoncé à la fin du 65 ; ce serait le
+troisième épisode sur le gaz carbonique, après le pain et le fromage). La liste des sujets validés est épuisée : les
+suivants sont à choisir.

@@ -41,6 +41,28 @@ Il vient de l'essai `ep31-hoquet/essai`, corrigé le 10/12/2026 : **l'image ne t
   (« Et » trouve « assiette », « En » trouve « commencé », « Un » trouve « un »). Choisir un fragment sans
   ambiguïté ou donner le rang : `cue("e-1", "Un", 1)`.
 
+## Améliorations du 24/12/2026 (épisode 65, le fromage)
+
+- **Deux pièces en plus** dans la bibliothèque : `bacterie()` (bâtonnet à deux cils, quatre visages de rechange) et
+  `souris()` (debout, pattes qui se lèvent, yeux écarquillés ; `more` pour lui faire tenir un objet). Les deux
+  acceptent `into` (masque rond).
+- **Un projecteur sur un personnage** : un grand papier sombre à moitié transparent, troué d'un rond (`trouRond()`),
+  posé par-dessus le décor ; une loupe (`loupeP()` dans `enquete.js`) montre le même personnage en plus grand dans un
+  masque rond.
+- **Une forme arrondie qui se bombe** (`meulePts(cx, bas, largeur, hauteur, b, retrait)`) : quatre coins en arc, un
+  dessus qui se bombe selon `b`, et un `retrait` pour dessiner la pâte à l'intérieur de la croûte. La même fonction
+  sert pour la meule vue de côté, la meule en coupe et la meule « transparente » quand ça sonne creux.
+- **Une roue qui roule** : un disque dont l'angle vaut la distance parcourue divisée par le rayon ; la caméra la suit
+  d'un endroit du décor à l'autre (de la presse à la balance).
+- **Un outil tenu par le nounours qui frappe** : le marteau est dans un groupe posé sur l'épaule, tourné du même angle
+  que le bras ; `tape(t)` donne une petite pointe autour de chaque coup, qui sert à la fois au bras, à l'écrasement
+  de la meule et aux ondes.
+- **Des trous qui deviennent des yeux** : sur chaque trou, un blanc et une pupille posés après coup ; `regard(t)` donne
+  la direction commune, `cligne(t)` cache l'œil un instant.
+- **Voix** : trois répliques avaient un long silence au début (jusqu'à 1,5 s). Il a été coupé (`ffmpeg -ss`) et les
+  repères de la voix décalés d'autant. À vérifier à chaque épisode avec `silencedetect`.
+- **Bruitage propre à l'épisode** : `toc-creux` (et `rot`, `boing`, repris des épisodes 64 et 62).
+
 ## Améliorations du 24/12/2026 (épisode 64, le pain)
 
 - **Trois pièces en plus** dans la bibliothèque : `levure()` (cellule ovale avec son bourgeon, huit visages de
