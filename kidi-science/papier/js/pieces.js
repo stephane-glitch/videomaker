@@ -4985,3 +4985,243 @@ const eclat = (x, y, t0, o = {}) => {
   }
   sfx(t0, "pop", o.vol ?? 0.5);
 };
+
+// --- Pièces de l'épisode 63 (les moustiques) ---
+// Un moustique vu de profil ; (x, y) = le sol sous ses pattes, s = échelle (≈ 170 px de long), il regarde vers la gauche.
+// o : vers (−1 : il regarde à droite), male (antennes en plumeau, pas de piqûre), vol(t) → vrai : il vole (ailes de rechange,
+//     pattes pendantes), ventre(t) → 0..1 (le ventre se remplit de sang), trompe(t) → angle de la trompe (0 = vers le bas),
+//     peur(t) → vrai : œil écarquillé, anim (tout le moustique, pivot au sol), show, layer, more(q, b)
+function moustique(x, y, o = {}) {
+  const s = o.s ?? 1,
+    v = o.vers ?? 1,
+    b = { layer: o.layer, jmp: 0, res: o.res },
+    gris = o.fill || "#4a4a58",
+    q = (dx, dy) => [x + v * dx * s, y + dy * s],
+    vol = o.vol || (() => false),
+    O = (dx, dy, rx, ry, n = 14) => oval(x + v * dx * s, y + dy * s, rx * s, ry * s, n);
+  return group({ pivot: [x, y], anim: o.anim, show: o.show, flow: true }, () => {
+    // les pattes : au sol (genou haut, pied posé) ou en vol (pendantes vers l'arrière) ; trois au fond, trois devant
+    for (const loin of [1, 0])
+      for (const k of [0, 1])
+        [
+          [-14, -64, -44, -118, -66, 0],
+          [4, -62, 6, -122, 18, 0],
+          [22, -60, 62, -116, 96, 0],
+        ].forEach(([hx, hy, kx, ky, fx, fy], i) => {
+          const dx = loin ? 12 : 0,
+            pts = k
+              ? [
+                  q(hx + dx, hy),
+                  q(hx + 26 + dx + i * 10, hy + 34),
+                  q(hx + 70 + dx + i * 16, hy + 46 - i * 6),
+                ]
+              : [q(hx + dx, hy), q(kx + dx, ky + (loin ? 10 : 0)), q(fx + dx * 1.6, fy)];
+          P({
+            ...b,
+            pts: strip(pts, (loin ? 4 : 5) * s, (loin ? 2.5 : 3) * s),
+            fill: loin ? "#6a6a78" : "#33333e",
+            stock: "none",
+            lift: loin ? 0 : 1,
+            rim: false,
+            flow: true,
+            show: (t) => (vol(t) ? 1 : 0) === k,
+          });
+        });
+    // les ailes : repliées sur le dos, ou deux formes en vol
+    P({
+      ...b,
+      pts: [q(-4, -84), q(40, -104), q(118, -92), q(124, -78), q(40, -74)],
+      smooth: true,
+      fill: "#dfeeff",
+      stock: "none",
+      alpha: 0.8,
+      lift: 1,
+      flow: true,
+      show: (t) => !vol(t),
+      extra: (w, h) =>
+        `<path d="M${w * 0.1} ${h * 0.6}L${w * 0.9} ${h * 0.5}M${w * 0.2} ${h * 0.4}L${w * 0.8} ${h * 0.24}" stroke="#9fb6d0" stroke-width="${2 * s}" fill="none"/>`,
+    });
+    for (const k of [0, 1])
+      for (const d of [0, 1])
+        P({
+          ...b,
+          pts: k
+            ? [
+                q(-4 + d * 10, -84),
+                q(-30 + d * 40, -170),
+                q(14 + d * 40, -196),
+                q(34 + d * 30, -150),
+                q(12 + d * 10, -82),
+              ]
+            : [
+                q(-4 + d * 10, -84),
+                q(40 + d * 30, -132),
+                q(112 + d * 20, -128),
+                q(110 + d * 10, -100),
+                q(14 + d * 10, -76),
+              ],
+          smooth: true,
+          fill: "#dfeeff",
+          stock: "none",
+          alpha: d ? 0.55 : 0.85,
+          lift: 1,
+          flow: true,
+          show: (t) => vol(t) && Math.floor(t * (o.bat ?? 24)) % 2 === k,
+        });
+    // l'abdomen rayé, puis le ventre rouge qui gonfle
+    P({
+      ...b,
+      pts: [q(8, -74), q(60, -78), q(118, -64), q(124, -54), q(60, -46), q(8, -52)],
+      smooth: true,
+      fill: gris,
+      stock: "sugar",
+      lift: 3,
+      extra: (w, h) =>
+        [0.3, 0.46, 0.62, 0.78]
+          .map((u) => `<rect x="${w * u}" width="${w * 0.07}" height="${h}" fill="#c9cfdb"/>`)
+          .join(""),
+    });
+    if (o.ventre)
+      P({
+        ...b,
+        pts: [q(10, -62), q(60, -70), q(116, -60), q(120, -48), q(64, -30), q(12, -44)],
+        smooth: true,
+        fill: "#d9342b",
+        stock: "sugar",
+        lift: 4,
+        pivot: q(20, -62),
+        flow: true,
+        show: (t) => o.ventre(t) > 0.03,
+        anim: (t) => ({
+          sy: 0.5 + 1.3 * o.ventre(t),
+          sx: 0.3 + 0.76 * Math.min(1, o.ventre(t) * 1.6),
+        }),
+        extra: (w, h) =>
+          `<ellipse cx="${w * 0.4}" cy="${h * 0.34}" rx="${w * 0.2}" ry="${h * 0.12}" fill="#fff" opacity=".35"/>`,
+      });
+    // le thorax
+    P({
+      ...b,
+      pts: O(-4, -72, 27, 23, 16),
+      smooth: true,
+      fill: "#33333e",
+      stock: "sugar",
+      lift: 5,
+    });
+    // la tête et ce qu'elle porte : trompe, palpes, antennes
+    group(
+      {
+        pivot: q(-36, -76),
+        flow: true,
+        anim: (t) => ({ r: v * (o.tete ? o.tete(t) : 0) }),
+      },
+      () => {
+        // la trompe (elle pivote autour de la bouche)
+        P({
+          ...b,
+          pts: strip([q(-46, -70), q(-60, -2)], 6 * s, 3 * s),
+          fill: "#33333e",
+          stock: "none",
+          lift: 2,
+          pivot: q(-46, -70),
+          flow: true,
+          anim: (t) => ({ r: -v * (o.trompe ? o.trompe(t) : vol(t) ? 42 : 0) }),
+        });
+        P({
+          ...b,
+          pts: strip([q(-48, -74), q(-66, -52)], 5 * s, 3 * s),
+          fill: "#33333e",
+          stock: "none",
+          lift: 1,
+        });
+        // les antennes : fines (femelle) ou en plumeau (mâle)
+        for (const d of [0, 1])
+          if (o.male)
+            P({
+              ...b,
+              pts: [
+                q(-46, -84),
+                q(-70, -112 - d * 16),
+                q(-92, -128 - d * 10),
+                q(-88, -100 - d * 4),
+                q(-104, -104),
+                q(-80, -86),
+                q(-58, -78),
+              ],
+              smooth: true,
+              fill: "#8a6a4a",
+              stock: "sugar",
+              lift: 2,
+              pivot: q(-46, -84),
+              flow: true,
+              anim: (t) => ({ r: v * 5 * Math.sin(t * 5 + d) }),
+              extra: (w, h) =>
+                Array.from(
+                  { length: 7 },
+                  (_, i) =>
+                    `<rect x="${(w * i) / 7}" width="${w * 0.035}" height="${h}" fill="#5f4630"/>`,
+                ).join(""),
+            });
+          else
+            P({
+              ...b,
+              pts: strip(
+                curve([q(-46, -84), q(-66, -106 - d * 14), q(-92, -112 - d * 20)], 4),
+                4 * s,
+                2 * s,
+              ),
+              fill: "#33333e",
+              stock: "none",
+              lift: 1,
+              pivot: q(-46, -84),
+              flow: true,
+              anim: (t) => ({ r: v * 6 * Math.sin(t * 5 + d) }),
+            });
+        P({
+          ...b,
+          pts: O(-36, -76, 17, 16, 14),
+          smooth: true,
+          fill: gris,
+          stock: "sugar",
+          lift: 6,
+        });
+        // l'œil : gros et rouge sombre, ou écarquillé
+        P({
+          ...b,
+          pts: O(-40, -78, 10, 10, 12),
+          smooth: true,
+          fill: "#8a1f2a",
+          stock: "none",
+          lift: 0,
+          rim: false,
+          show: (t) => !(o.peur && o.peur(t)),
+          extra: (w, h) =>
+            `<circle cx="${w * 0.36}" cy="${h * 0.34}" r="${w * 0.16}" fill="#fff" opacity=".8"/>`,
+        });
+        if (o.peur) {
+          P({
+            ...b,
+            pts: O(-40, -78, 12, 12, 12),
+            smooth: true,
+            fill: "#fff",
+            stock: "none",
+            lift: 0,
+            rim: false,
+            show: o.peur,
+          });
+          P({
+            ...b,
+            pts: O(-42, -78, 5, 5, 8),
+            smooth: true,
+            fill: INK,
+            stock: "none",
+            lift: 0,
+            rim: false,
+            show: o.peur,
+          });
+        }
+      },
+    );
+    if (o.more) o.more(q, b);
+  });
+}
