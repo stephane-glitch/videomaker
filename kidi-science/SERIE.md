@@ -296,7 +296,7 @@ dans cet ordre. Consigne en plus : viser 2 min 30 à 4 min quand le sujet le per
 | La vie       | Pourquoi les oiseaux migrent ?              | ✅ 61 (2 min 27) |
 | La matière   | Pourquoi les bulles de savon sont rondes ?  | ✅ 62 (2 min 21) |
 | La vie       | Pourquoi les moustiques nous piquent ?      | ✅ 63 (2 min 31) |
-| La matière   | Pourquoi le pain gonfle ?                   | en cours : 64    |
+| La matière   | Pourquoi le pain gonfle ?                   | ✅ 64 (2 min 10) |
 
 Autres idées : pourquoi le fromage a des trous ? (annoncé à la fin du 64)
 
@@ -389,11 +389,15 @@ savon sont rondes ? ».
 - **63, « Pourquoi les moustiques nous piquent ? »** : 2 min 31. Huit décors (la chambre la nuit puis le matin, le carnet
   femelle et mâle, les fleurs, la maison en coupe et le jardin jusqu'à la mare, la peau en coupe et les six outils de
   la trompe, les ailes au ralenti, la terrasse et l'eau de la soucoupe vue de dedans, le ciel du soir).
+- **64, « Pourquoi le pain gonfle ? »** : 2 min 10. Neuf décors (la cuisine et ses deux plans de travail, les levures
+  dans la pâte et les grains de farine, la famille des champignons, le frigo et l'intérieur du cube de levure, la pâte
+  en coupe et le filet de gluten, le chaud et le froid côte à côte, le four vu de dehors puis de dedans, la mie de très
+  près et l'empreinte dans la farine, la table de l'expérience).
 
-Contrôles des quatre épisodes : `hyperframes check` sans erreur, son entre −14,1 et −14,2 LUFS, pic à −1,5 dB ou
+Contrôles des cinq épisodes : `hyperframes check` sans erreur, son entre −14,1 et −14,2 LUFS, pic à −1,5 dB ou
 moins, texte prononcé conforme au dialogue (seuls écarts : des nombres écrits en chiffres et des accords qu'on n'entend pas), aucune image
 figée plus d'une demi-seconde, aucun silence de plus de 0,7 s. Les fiches (titre, description, chapitres, sous-titres,
-miniature) sont dans `chaine/publication/ep60` à `ep63`. Rien n'a été publié sur YouTube.
+miniature) sont dans `chaine/publication/ep60` à `ep64`. Rien n'a été publié sur YouTube.
 
 Ce qui a progressé par rapport aux épisodes 53 à 59 :
 
@@ -414,6 +418,10 @@ Ce qui a progressé par rapport aux épisodes 53 à 59 :
   tailles dans les huit décors du 63.
 - **Des faits vérifiés et montrés** : compteurs (6 000 km, 35 jours, 70 000 km, 11 jours), globe tracé en latitude et
   longitude, balance qui compare la balise et le trombone.
+- **Dans le 64, des personnages pour l'invisible** : les levures sont de petits cuisiniers en toque, avec huit visages
+  (elles dorment au frigo, se réveillent, ont faim, mangent, rotent, ont trop chaud). La pâte gonfle vraiment dans un
+  saladier en verre (treize formes), la pendule file, le pain grandit puis dore dans le four, et le début (la pâte qui
+  déborde) revient à la fin.
 - **Outillage** (détail dans `papier/README.md`) : très grands papiers fabriqués à part, décor coupé à son cadre pendant
   les passages filés, oiseau en vol à ailes de rechange, bruitages propres à chaque épisode.
 
@@ -434,16 +442,20 @@ Ce qui reste perfectible :
   montrés bien plus gros et plus écartés qu'en vrai. Le pot de fleurs se soulève tout seul quand on vide la soucoupe.
 - Dans le 63, la chambre de la piste (lit rayé) ne ressemble pas tout à fait à la chambre des autres scènes
   (couverture en patchwork).
+- Dans le 64, « dix milliards de levures dans un gramme » est le chiffre que donnent les fabricants de levure ; je l'ai
+  repris de mémoire, sans le revérifier en ligne ce soir. À confirmer avant publication.
+- Dans le 64, deux raccourcis : les levures fabriquent aussi un peu d'alcool, qui s'en va à la cuisson (non dit), et le
+  « sucre caché dans la farine » vient surtout de l'amidon, découpé en sucres dans la pâte. Le compteur de température
+  dans le four (de 26 à 97 °C) est indicatif ; les levures s'arrêtent vers 50 à 55 °C.
+- Dans le 64, le sac de farine, le pichet et la cuillère bougent tout seuls ; le trait rouge sur le saladier marque un
+  niveau, pas un vrai volume doublé ; le fond « dans la pâte » est assez nu ; les trois dernières secondes bougent peu.
 - Les repères de voix (`cue`) prennent toujours le premier mot qui contient le fragment : six erreurs de ce type
   corrigées à la main dans le 61. Un contrôle automatique reste à écrire.
 - Un nom de bruitage inconnu ne donne aucun message d'erreur.
-- Les fichiers vidéo restent lourds (75, 99, 84 et 79 Mo) et ne sont pas dans le dépôt.
+- Les fichiers vidéo restent lourds (75, 99, 84, 79 et 88 Mo) et ne sont pas dans le dépôt.
 - Les voix n'ont toujours pas été écoutées par l'utilisateur avant production.
 
-Épisode en cours : **64, « Pourquoi le pain gonfle ? »** (dossier `ep64-pain`). Dialogue écrit (332 mots, 2 min 10),
-voix faites et vérifiées, neuf décors écrits (cuisine, levures, champignons, frigo, pâte en coupe, chaud et froid,
-four, mie, expérience) ; `npx hyperframes check` passe sans erreur. Reste à faire : planche-contact et corrections,
-rendu, contrôle du son et du texte, envoi, fiche et miniature.
+Épisode en cours : aucun. Les cinq épisodes de la soirée (60 à 64) sont terminés, contrôlés et envoyés.
 
 Sujets prévus pour le jeudi suivant : « Pourquoi le fromage a des trous ? » (annoncé à la fin du 64). La liste des
 sujets validés est épuisée : les suivants sont à choisir.

@@ -25,7 +25,7 @@
     tCroute = cue("d-2", "croûte"),
     tDore = cue("d-2", "dore"),
     GY = 900,
-    OX = 1120, // le milieu du four
+    OX = 1250, // le milieu du four
     tIn = tFour + 0.25, // le pain est posé dans le four
     tPorte = tCont + 0.75; // la porte se ferme
   // --- la cuisine autour du four ---
@@ -169,7 +169,7 @@
     lift: 0,
   });
   // --- le nounours et sa pelle à pain ---
-  const NX = 330,
+  const NX = 200,
     avance = (t) => 230 * E(t, F0 + 0.2, tIn) - 150 * E(t, tIn + 0.15, tPorte - 0.1);
   nounours(NX, GY + 10, {
     s: 2,
@@ -197,33 +197,37 @@
       pivot: [NX + 290, 700],
       show: (t) => t < tPorte,
       anim: (t) => ({
-        x: avance(t) + 230 * E(t, F0 + 0.2, tIn) - 320 * E(t, tIn + 0.15, tPorte - 0.1),
+        x: 590 * E(t, F0 + 0.2, tIn) - 520 * E(t, tIn + 0.15, tPorte - 0.1),
         r: -3 * E(t, tIn + 0.15, tIn + 0.4),
       }),
     },
     () => {
-      P({ pts: rect(NX + 250, 722, 300, 22), fill: "#b0763a", stock: "kraft", lift: 5, jmp: 0 });
+      P({ pts: rect(NX - 70, 722, 410, 22), fill: "#b0763a", stock: "kraft", lift: 5, jmp: 0 });
       P({
-        pts: rrect(NX + 540, 716, 260, 34, 12, 3),
+        pts: rrect(NX + 330, 716, 260, 34, 12, 3),
         fill: "#d9a86c",
         stock: "kraft",
         lift: 6,
         jmp: 0,
       });
-      P({
-        pts: oval(NX + 296, 730, 46, 40, 14),
-        smooth: true,
-        fill: "#d9482f",
-        stock: "coton",
-        lift: 7,
-        jmp: 0,
-      });
     },
   );
-  painCru(NX + 670, 716, {
+  // la manique, sur la patte
+  P({
+    pts: oval(NX + 290, 716, 50, 42, 14),
+    smooth: true,
+    fill: "#d9482f",
+    stock: "coton",
+    lift: 7,
+    jmp: 0,
+    flow: true,
+    show: (t) => t < tPorte,
+    anim: (t) => ({ x: avance(t) }),
+  });
+  painCru(NX + 460, 716, {
     show: (t) => t < tIn,
     flow: true,
-    anim: (t) => ({ x: avance(t) + 230 * E(t, F0 + 0.2, tIn), y: 14 * E(t, tIn - 0.1, tIn) }),
+    anim: (t) => ({ x: 590 * E(t, F0 + 0.2, tIn), y: 14 * E(t, tIn - 0.1, tIn) }),
   });
   sfx(tIn, "tic", 0.3);
   // ===== dans le four : le pain en coupe =====
@@ -450,11 +454,11 @@
   S.cam = (t) =>
     t < C.DEDANS1
       ? camKeys([
-          [F0 - 0.2, { x: 860, y: 600, z: 1.12 }],
-          [tIn, { x: 920, y: 610, z: 1.2 }, "lin"],
-          [tPorte + 0.3, { x: 1060, y: 620, z: 1.5 }, "io"],
-          [tOui, { x: 1000, y: 600, z: 1.3 }, "io"],
-          [C.DEDANS1 - 0.2, { x: 1040, y: 620, z: 1.4 }, "lin"],
+          [F0 - 0.2, { x: 900, y: 600, z: 1.1 }],
+          [tIn, { x: 980, y: 610, z: 1.16 }, "lin"],
+          [tPorte + 0.3, { x: 1200, y: 620, z: 1.5 }, "io"],
+          [tOui, { x: 1010, y: 600, z: 1.2 }, "io"],
+          [C.DEDANS1 - 0.2, { x: 1060, y: 620, z: 1.3 }, "lin"],
           [C.DEDANS1, { x: OX, y: 660, z: 4.5 }, "in"],
         ])(t)
       : camKeys([
@@ -1044,9 +1048,9 @@
       anim: (t) => {
         const u = pose(t);
         return {
-          x: (BX + 450 - COL) * (1 - u),
+          x: (BX + 415 - COL) * (1 - u),
           y: (GY - 20 - HAUT) * (1 - u) - 240 * Math.sin(Math.PI * u),
-          r: 60 * (1 - u) + 10 * wob(t, tBal + 0.1, 4, 6),
+          r: 24 * (1 - u) + 10 * wob(t, tBal + 0.1, 4, 6),
           sy: 1 + 0.16 * wob(t, tBal + 0.1, 4, 6),
         };
       },

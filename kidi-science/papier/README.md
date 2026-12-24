@@ -41,6 +41,30 @@ Il vient de l'essai `ep31-hoquet/essai`, corrigé le 10/12/2026 : **l'image ne t
   (« Et » trouve « assiette », « En » trouve « commencé », « Un » trouve « un »). Choisir un fragment sans
   ambiguïté ou donner le rang : `cue("e-1", "Un", 1)`.
 
+## Améliorations du 24/12/2026 (épisode 64, le pain)
+
+- **Trois pièces en plus** dans la bibliothèque : `levure()` (cellule ovale avec son bourgeon, huit visages de
+  rechange : éveillée, endormie, affamée, qui mange, qui mâche, repue, qui rote, qui a trop chaud ; toque et couverts
+  en option), `toque()` et `bulleGaz()` (bulle bleu pâle, avec ou sans yeux). Les trois acceptent `into` pour être
+  posées dans un masque rond (la loupe).
+- **Une pâte qui gonfle dans un saladier en verre** (`saladier()` et `patePts()` dans `cuisine.js`) : treize formes de
+  rechange calculées d'après une seule valeur `g` de 0 (petite boule) à 1 (elle déborde). Le contour est un rond qui
+  grandit et qu'on rabote là où il dépasse du saladier ; au-dessus du bord il s'élargit. Le verre est un papier à
+  moitié transparent posé après la pâte.
+- **Une pendule qui file** (`pendule(x, y, r, heure)`) : `heure(t)` donne l'heure, les deux aiguilles suivent. Elle sert
+  à montrer le temps qui passe (la pâte lève, le ballon se gonfle).
+- **Un objet qui suit une surface qui grandit** : les ballons dans la pâte et les bulles dans le pain sont posés en
+  coordonnées « de 0 à 1 » dans le dôme ; leur hauteur est recalculée d'après la hauteur du dôme à chaque instant.
+- **Une cuisson en trois temps** (`four.js`) : la forme du pain (six tailles), la couleur de la croûte (quatre) et
+  l'intérieur (pâte, puis mie avec des trous) sont trois jeux de formes de rechange indépendants.
+- **Pièges notés** :
+  - dans `E(t, a, b)`, si `a` est après `b`, le résultat vaut 1 tout de suite : deux instants calculés à partir de mots
+    différents (`tIn`, `tPorte`) peuvent se croiser ; vérifier leur ordre ;
+  - `alpha` s'applique aussi au dessin `free` : pour un papier invisible qui porte un texte, donner `fill: "none"` ;
+  - le formatage automatique d'avant commit change la mise en page des fichiers : un remplacement de texte préparé
+    avant le commit peut ne plus rien trouver après.
+- **Bruitage propre à l'épisode** : `rot` (et `boing`, repris du 62).
+
 ## Améliorations du 24/12/2026 (épisode 63, les moustiques)
 
 - **Une pièce `moustique()`** dans la bibliothèque : mâle (antennes en plumeau) ou femelle, posé ou en vol (pattes et
