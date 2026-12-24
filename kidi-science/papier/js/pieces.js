@@ -4104,7 +4104,7 @@ const modulo = (v, w) => ((v % w) + w) % w;
 const ombreSol = (x, y, rx, ry, o = {}) =>
   lueur(x, y, rx, ry, o.color || "#3a1c0c", { a: o.a ?? 0.5, mid: 0.55, blend: "multiply", ...o });
 // papier troué d'un rond (oculaire, hublot, loupe) : grand rectangle dont on a découpé un disque de rayon r en (cx, cy)
-const trouRond = (x, y, w, h, cx, cy, r, n = 48) => {
+const trouRond = (x, y, w, h, cx, cy, r, n = 120) => {
   const pts = [
     [x, y],
     [x + w, y],
@@ -4131,8 +4131,8 @@ function planeteMars(x, y, R, o = {}) {
   return group({ pivot: [x, y], anim: o.anim, show: o.show, flow: true }, () => {
     if (o.halo)
       for (const [k, a] of [
-        [1.42, 0.3],
-        [1.2, 0.55],
+        [1.55, 0.45],
+        [1.24, 0.8],
       ])
         lueur(x, y, R * k, R * k, "#8fd3ff", {
           ...b,
@@ -4249,6 +4249,18 @@ function planeteMars(x, y, R, o = {}) {
         stock: "fine",
         flow: true,
         anim: (t) => ({ s: glace(t) }),
+      });
+    if (o.halo)
+      P({
+        ...b,
+        pts: anneau(x, y, R * 1.035, R * 0.07),
+        fill: "#9fdcff",
+        stock: "none",
+        alpha: 0.75,
+        lift: 0,
+        rim: false,
+        flow: true,
+        anim: (t) => ({ a: o.halo(t) }),
       });
     // la nuit sur le bord droit, le reflet en haut à gauche
     P({
@@ -4608,3 +4620,22 @@ function alienVert(x, y, o = {}) {
       });
   });
 }
+// contour d'une bande entre deux lignes : haut(x) et bas(x), de x0 à x1 (un ruban d'eau, une couche de terrain)
+const crLigne = (x0, x1, step, haut, bas) => {
+  const a = [],
+    b = [];
+  for (let x = x0; x <= x1; x += step) {
+    a.push([x, haut(x)]);
+    b.unshift([x, bas(x)]);
+  }
+  return a.concat(b);
+};
+// un anneau bien rond (120 points), pour les grands cercles : oculaire, hublot, microscope
+const bague = (x, y, r, w, n = 120) =>
+  strip(
+    Array.from({ length: n + 1 }, (_, i) => [
+      x + r * Math.cos((i / n) * TAU),
+      y + r * Math.sin((i / n) * TAU),
+    ]),
+    w,
+  );

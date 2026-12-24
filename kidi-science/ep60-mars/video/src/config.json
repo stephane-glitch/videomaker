@@ -59,5 +59,21 @@
     "z-2": 0.4
   },
   "gap": 0.22,
-  "js": ["@paper", "@pieces", "sol", "sol-b", "sol-c", "sol-d", "film", "@run"]
+  "js": [
+    "@paper",
+    "@pieces",
+    "sol",
+    "sol-b",
+    "sol-c",
+    "sol-d",
+    "terrasse",
+    "espace",
+    "galets",
+    "eau",
+    "voyage",
+    "forage",
+    "labo",
+    "film",
+    "@run"
+  ]
 }

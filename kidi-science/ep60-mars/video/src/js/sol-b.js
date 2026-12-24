@@ -27,14 +27,14 @@
   P({
     pts: bassin(0.972),
     smooth: true,
-    fill: "#3f8fc4",
+    fill: "#4aa3d9",
     stock: "none",
     lift: 0,
     rim: false,
     jmp: 0,
     flow: true,
     show: (t) => t > tEu - 0.4 && t < tEu + 1,
-    anim: (t) => ({ a: 0.4 * bump(t, tEu - 0.4, tEu + 1) }),
+    anim: (t) => ({ a: 0.62 * bump(t, tEu - 0.4, tEu + 1) }),
   });
   // --- la vie du désert : un tourbillon de poussière au loin, des bouffées de sable poussées par le vent ---
   group(

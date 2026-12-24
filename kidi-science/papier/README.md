@@ -31,7 +31,7 @@ Il vient de l'essai `ep31-hoquet/essai`, corrigé le 10/12/2026 : **l'image ne t
   (arbres, banc) reviennent en boucle. Vu de dos (`route.js`), les objets grossissent en venant vers nous.
 - **Une forme qui se plie** (épisode 57, `coupe.js`) : plusieurs formes de rechange du même papier, de plus en plus
   tordues, montrées l'une après l'autre (`show`), avec le dessin intérieur dans `art` (découpé au contour).
-- **Taille maximale d'un papier** : `bake.cjs` fabrique les images dans une page de 4 300 × 3 200 px. Un papier plus
+- **Taille maximale d'un papier** (avant le 24/12/2026) : `bake.cjs` fabriquait les images dans une page de 4 300 × 3 200 px. Un papier plus
   grand (largeur × `res`) est coupé puis étiré : ses bords se décalent. Pour un très grand fond, baisser `res`
   (`res: 0.5`) ou le couper en deux.
 - `over` n'est pas découpé au contour du papier (un dégradé en rectangle dépasse d'une forme ronde) : utiliser `extra`
@@ -40,6 +40,36 @@ Il vient de l'essai `ep31-hoquet/essai`, corrigé le 10/12/2026 : **l'image ne t
 - **Piège des repères de voix** : `cue("réplique", "mot")` prend le premier mot qui _contient_ le fragment
   (« Et » trouve « assiette », « En » trouve « commencé », « Un » trouve « un »). Choisir un fragment sans
   ambiguïté ou donner le rang : `cue("e-1", "Un", 1)`.
+
+## Améliorations du 24/12/2026 (épisode 60, la vie sur Mars)
+
+- **Deux grains de papier en plus** : `stock: "coton"` (papier aquarelle, relief doux dans tous les sens : ciels, grands
+  aplats) et `stock: "roche"` (relief plus creusé : pierres, sols, planètes). Le grain « kraft », très strié, est à garder
+  pour le bois et le carton.
+- **De très grands papiers** : `bake.cjs` fabrique à part, dans une grande page (8 200 × 4 400 px), les papiers plus larges
+  que la page ordinaire. Un sol de 5 000 px se fait en un seul morceau (plus de raccord visible). Au-delà, il refuse et
+  le dit.
+- **Chaque décor est coupé à son cadre** (`.scene { overflow: hidden }`) : pendant un passage filé, le grand fond du décor
+  qui s'en va ne cache plus celui qui arrive.
+- **Profondeur** : plusieurs calques de parallaxe par décor (`sky` 0,08 · `far` 0,25 · `mid` 0,5 · `world` 1 · `front`
+  1,3 flou), un calque `hud` de parallaxe 0 pour ce qui reste fixe à l'écran (cartes, compteur, masque rond).
+  La caméra peut monter très haut (atterrissage) ou descendre sous le sol (coupe du sous-sol) dans le même décor.
+- **Un décor, plusieurs époques** : une fonction du temps (`eauSol(t)`, `autrefois(t)`) pilote l'eau, le ciel, les nuages,
+  le Soleil : le même paysage passe d'aujourd'hui à il y a trois milliards d'années sans changer de décor.
+- **Plusieurs endroits dans un même décor** : la caméra saute d'un endroit à l'autre avec une pose `"hold"`
+  (forage → tubes → roche tachetée ; sous l'eau → microscope).
+- **Vue à travers un rond** : `trouRond()` (papier noir troué) sur un calque de parallaxe 0, `bague()` pour le bord.
+  Un calque très flou (`["flou", 1, 18]`) fait un objet « pas au point » devant la lunette.
+- **Bras articulé calculé** (`forage.js`) : deux segments dont le coude est calculé pour que la main arrive pile au point
+  voulu.
+- **Nouvelles pièces** : `planeteMars` (rotation, mers d'autrefois, calottes, halo d'air), `rover` (six roues qui roulent,
+  tête, regard, clignement, bras), `helico`, `alienVert`, `ombreSol` (ombre de contact), `trouRond`, `bague`, `crLigne`
+  (bande entre deux lignes), `modulo`. Dans l'épisode : `butte` (falaise en gradins), `rocher`, `galet`, `bonnetVert`,
+  grue volante, parachute, atterrisseur, microbes, loupe à œil géant.
+- **Pièges** : `over` n'est pas découpé au contour (un dégradé ou une facette dépasse en rectangle) : préférer `extra`.
+  Les papiers posés plus tard passent devant : un effet qui doit rester sous un personnage se pose avant lui.
+  `planeteMars` contient une boîte ronde fixe : pour la déplacer, bouger la caméra, pas la planète.
+  Le formateur du dépôt remet les fichiers en forme au moment du commit : après un commit, relire avant de corriger.
 
 ## Fichiers
 

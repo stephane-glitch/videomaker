@@ -293,8 +293,9 @@ dans cet ordre. Consigne en plus : viser 2 min 30 à 4 min quand le sujet le per
 | La vie       | Comment l'araignée tisse sa toile ?         | ✅ 58 (1 min 46) |
 | La matière   | Pourquoi le fer rouille ?                   | ✅ 59 (1 min 44) |
 
-Autres idées, pas encore programmées : y a-t-il de la vie sur Mars ? pourquoi les oiseaux migrent ? pourquoi le fer
-rouille ? pourquoi les bulles de savon sont rondes ?
+| L'espace | Y a-t-il de la vie sur Mars ? | ✅ 60 (2 min 16) |
+
+Autres idées : pourquoi les oiseaux migrent ? (épisode 61, en cours) pourquoi les bulles de savon sont rondes ?
 
 ## Bilan du jeudi 17/12/2026 (production automatique)
 

@@ -348,7 +348,7 @@
       a: 1 - lin(t, tHabitee + 0.4, tHabitee + 0.6),
     }),
   });
-  sfx(tHabitee + 0.25, "claquement", 0.35);
+  sfx(tHabitee + 0.25, "zap", 0.3);
   // --- l'atterrisseur : posé sur ses trois pieds, deux panneaux solaires ronds, un bras qui fait coucou ---
   {
     const x = 3090,
@@ -549,11 +549,11 @@
   rover(3640, 770, {
     s: 0.27,
     anim: (t) => ({
-      x: -26 * (t - E0),
+      x: -12 * (t - E0),
       y: 1.2 * Math.sin(t * 15) - 10 * Math.abs(Math.sin((t - tCe) * 8)) * bump(t, tCe, tCe + 0.7),
       sx: -1,
     }),
-    roule: (t) => 26 * (t - E0),
+    roule: (t) => 12 * (t - E0),
     tete: (t) => 6 * Math.sin(t * 1.3),
     cligne: (t) => modulo(t + 1, 3.1) < 0.12,
     bras: (t) => [
@@ -563,7 +563,7 @@
   });
   // --- le petit hélicoptère : posé, puis il s'envole ---
   {
-    const x = 2900,
+    const x = 2760,
       y = 950,
       hs = 0.72,
       tDec = tHelico - 0.35,
@@ -571,18 +571,18 @@
     ombreSol(x, y + 70, 80, 11, {
       a: 0.5,
       flow: true,
-      anim: (t) => ({ a: 1 - vol(t) * 1.4, x: 200 * vol(t), s: 1 - 0.5 * vol(t) }),
+      anim: (t) => ({ a: 1 - vol(t) * 1.4, x: 120 * vol(t), s: 1 - 0.5 * vol(t) }),
     });
     helico(x, y, {
       s: hs,
       pales: (t) => lin(t, tMeme - 0.5, tDec),
       anim: (t) => ({
-        x: 330 * vol(t) + 60 * Math.max(0, t - tDec - 1.7),
+        x: 220 * vol(t) ** 2 + 60 * Math.max(0, t - tDec - 1.7),
         y: -620 * EASES.io(lin(t, tDec, tDec + 1.9)) + 5 * Math.sin(t * 9) * vol(t),
         r: 9 * vol(t),
       }),
     });
-    sfx(tMeme - 0.4, "vibreur", 0.3);
+    sfx(tMeme - 0.45, "helico", 0.5);
   }
   // --- un satellite passe dans le ciel ---
   group(
@@ -618,7 +618,9 @@
   sfx(tSep, "feu", 0.45);
   sfx(tTouch, "chute", 0.45);
   sfx(tLache + 0.1, "whoosh", 0.35);
-  sfx(tCe, "pop-gros", 0.4);
+  sfx(tCe, "pop-gros", 0.35);
+  sfx(tCe + 0.15, "robot", 0.55);
+  sfx(tTouch + 0.45, "robot", 0.45);
   sfx(E0 + 0.3, "vent", 0.3);
   // --- la caméra ---
   const cam0 = SOLK.S.cam,
@@ -635,8 +637,8 @@
       [tSeuls + 0.6, { x: 2040, y: 630, z: 1.24 }, "lin"],
       [tCe - 0.05, { x: 2680, y: 570, z: 1.0 }, "io"],
       [tMeme - 0.3, { x: 2760, y: 560, z: 1.07 }, "lin"],
-      [tHelico + 0.9, { x: 3110, y: 520, z: 1.5 }, "io"],
-      [COUPE.OC2 + 0.3, { x: 3200, y: 380, z: 1.56 }, "lin"],
+      [tHelico + 0.9, { x: 2880, y: 520, z: 1.5 }, "io"],
+      [COUPE.OC2 + 0.3, { x: 2960, y: 380, z: 1.56 }, "lin"],
     ]);
   SOLK.S.cam = (t) => (t < t0 - 0.4 ? cam0(t) : t < E0 - 0.4 ? camD(t) : camE(t));
   SOLK.S.jump = jumpAt([

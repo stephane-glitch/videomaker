@@ -1,0 +1,128 @@
+[
+  {
+    "id": "a-1",
+    "scene": "a",
+    "who": "zoe",
+    "text": "Max ! Regarde toutes ces hirondelles sur le fil ! On dirait qu'elles attendent le départ. Elles partent où ? Et pourquoi elles s'en vont ?"
+  },
+  {
+    "id": "b-1",
+    "scene": "b",
+    "who": "max",
+    "text": "Elles partent passer l'hiver en Afrique ! À ton avis, pourquoi ?"
+  },
+  {
+    "id": "b-2",
+    "scene": "b",
+    "who": "zoe",
+    "text": "Facile : parce qu'il fait trop froid ici !"
+  },
+  {
+    "id": "b-3",
+    "scene": "b",
+    "who": "max",
+    "text": "Le froid ? Avec leurs plumes, elles sont au chaud comme dans une doudoune. Leur vrai souci, c'est le garde-manger. L'hirondelle mange des insectes, attrapés en plein vol. Et l'hiver, chez nous… presque plus un moucheron !"
+  },
+  {
+    "id": "b-4",
+    "scene": "b",
+    "who": "zoe",
+    "text": "Donc elles suivent leur repas !"
+  },
+  {
+    "id": "b-5",
+    "scene": "b",
+    "who": "max",
+    "text": "Exactement. En Afrique, des insectes, il y en a tout l'hiver."
+  },
+  {
+    "id": "c-1",
+    "scene": "c",
+    "who": "max",
+    "text": "Mais quel voyage ! Près de six mille kilomètres. Il faut traverser la mer, puis un désert immense : le Sahara. Plus d'un mois de route, à coups d'ailes."
+  },
+  {
+    "id": "c-2",
+    "scene": "c",
+    "who": "zoe",
+    "text": "Sans carte et sans téléphone ? Comment elles trouvent le chemin ?"
+  },
+  {
+    "id": "c-3",
+    "scene": "c",
+    "who": "max",
+    "text": "Elles regardent le Soleil le jour, et les étoiles la nuit. Et elles ont une boussole dans la tête : les oiseaux sentent où est le nord !"
+  },
+  {
+    "id": "c-4",
+    "scene": "c",
+    "who": "zoe",
+    "text": "Trop fort ! Et les petits, ce sont leurs parents qui leur montrent la route ?"
+  },
+  {
+    "id": "c-5",
+    "scene": "c",
+    "who": "max",
+    "text": "Pas toujours ! Le jeune coucou part tout seul, sans avoir jamais vu ses parents. Et il arrive en Afrique quand même."
+  },
+  {
+    "id": "d-1",
+    "scene": "d",
+    "who": "zoe",
+    "text": "Et les oies, pourquoi elles volent en forme de V ?"
+  },
+  {
+    "id": "d-2",
+    "scene": "d",
+    "who": "max",
+    "text": "Pour se fatiguer moins. Chaque oie se glisse dans l'air brassé par celle de devant, et cet air la porte un peu. Celle de tête fait le plus gros du travail, alors elles se relaient."
+  },
+  {
+    "id": "d-3",
+    "scene": "d",
+    "who": "zoe",
+    "text": "Comme les cyclistes du Tour de France !"
+  },
+  {
+    "id": "e-1",
+    "scene": "e",
+    "who": "max",
+    "text": "Et il y a des championnes. La sterne arctique va du Grand Nord jusqu'aux glaces du pôle Sud, et elle revient, chaque année : soixante-dix mille kilomètres ! Dans toute sa vie, c'est trois allers-retours jusqu'à la Lune."
+  },
+  {
+    "id": "e-2",
+    "scene": "e",
+    "who": "zoe",
+    "text": "Jusqu'à la Lune ?! Mais comment on le sait ?"
+  },
+  {
+    "id": "e-3",
+    "scene": "e",
+    "who": "max",
+    "text": "On leur pose une balise minuscule, légère comme un trombone. C'est comme ça qu'on a suivi une barge rousse : onze jours de vol, sans se poser une seule fois !"
+  },
+  {
+    "id": "f-1",
+    "scene": "f",
+    "who": "zoe",
+    "text": "Mais si c'est si bien en Afrique, pourquoi elles reviennent ?"
+  },
+  {
+    "id": "f-2",
+    "scene": "f",
+    "who": "max",
+    "text": "Parce qu'au printemps, chez nous, les insectes sont de retour, et les journées sont très longues : c'est l'idéal pour nourrir des bébés. Et l'hirondelle retrouve souvent son nid de l'année d'avant !"
+  },
+  {
+    "id": "z-1",
+    "scene": "z",
+    "who": "zoe",
+    "text": "Une maison d'été, une maison d'hiver… la belle vie ! Oh, une bulle de savon ! Max, pourquoi les bulles sont toujours rondes ?"
+  },
+  {
+    "id": "z-2",
+    "scene": "z",
+    "who": "max",
+    "text": "Ça, c'est pour la prochaine fois."
+  }
+]
