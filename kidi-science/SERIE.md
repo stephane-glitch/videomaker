@@ -295,8 +295,9 @@ dans cet ordre. Consigne en plus : viser 2 min 30 à 4 min quand le sujet le per
 | L'espace     | Y a-t-il de la vie sur Mars ?               | ✅ 60 (2 min 16) |
 | La vie       | Pourquoi les oiseaux migrent ?              | ✅ 61 (2 min 27) |
 | La matière   | Pourquoi les bulles de savon sont rondes ?  | ✅ 62 (2 min 21) |
+| La vie       | Pourquoi les moustiques nous piquent ?      | 63, en cours     |
 
-Autres idées : pourquoi les moustiques nous piquent ? (annoncé à la fin du 62) pourquoi le pain gonfle ?
+Autres idées : pourquoi le pain gonfle ? (annoncé à la fin du 63)
 
 ## Bilan du jeudi 17/12/2026 (production automatique)
 
@@ -426,7 +427,12 @@ Ce qui reste perfectible :
 - Les fichiers vidéo restent lourds (75, 99 et 84 Mo) et ne sont pas dans le dépôt.
 - Les voix n'ont toujours pas été écoutées par l'utilisateur avant production.
 
-Épisode en cours : aucun. Les trois épisodes de la soirée sont terminés.
+Épisode en cours : **63, « Pourquoi les moustiques nous piquent ? »** (dossier `ep63-moustiques`). Le dialogue est
+écrit (380 mots, 2 min 30) et les voix sont faites et vérifiées. Aucun décor n'est écrit. Découpage prévu : la chambre
+la nuit (le nounours et ses trois piqûres), la fleur (le mâle et la femelle boivent du nectar), la piste du gaz
+carbonique jusqu'au lit, la trompe et ses six outils dans la peau, le bouton qui gonfle et le glaçon, les ailes au
+ralenti (cinq cents battements par seconde), la soucoupe pleine d'œufs et de larves, puis le ciel du soir avec les
+hirondelles et les chauves-souris. La fin annonce « Pourquoi le pain gonfle ? ».
 
-Sujets prévus pour le jeudi suivant, dans cet ordre : « Pourquoi les moustiques nous piquent ? » (annoncé à la fin du
-62), puis « Pourquoi le pain gonfle ? ». La liste des sujets validés est épuisée : les suivants sont à choisir.
+Sujets prévus pour le jeudi suivant, dans cet ordre : finir « Pourquoi les moustiques nous piquent ? », puis
+« Pourquoi le pain gonfle ? ». La liste des sujets validés est épuisée : les suivants sont à choisir.

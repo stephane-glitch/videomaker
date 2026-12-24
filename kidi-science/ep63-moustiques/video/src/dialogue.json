@@ -1,0 +1,146 @@
+[
+  {
+    "id": "a-1",
+    "scene": "a",
+    "who": "zoe",
+    "text": "Ah non, elle est revenue ! Trois piqûres rien que cette nuit ! Max, pourquoi les moustiques nous piquent ?"
+  },
+  {
+    "id": "b-1",
+    "scene": "b",
+    "who": "max",
+    "text": "D'abord, tu as raison de dire « elle » : seules les femelles piquent."
+  },
+  {
+    "id": "b-2",
+    "scene": "b",
+    "who": "zoe",
+    "text": "Les filles seulement ? Et les mâles, ils mangent quoi ?"
+  },
+  {
+    "id": "b-3",
+    "scene": "b",
+    "who": "max",
+    "text": "Du sucre ! Le mâle boit le nectar des fleurs, comme un papillon. La femelle aussi, d'ailleurs. Mais pour fabriquer ses œufs, il lui faut un ingrédient de plus : un peu de sang."
+  },
+  {
+    "id": "b-4",
+    "scene": "b",
+    "who": "zoe",
+    "text": "Donc je suis son épicerie ?"
+  },
+  {
+    "id": "b-5",
+    "scene": "b",
+    "who": "max",
+    "text": "Exactement. Et une goutte minuscule lui suffit."
+  },
+  {
+    "id": "c-1",
+    "scene": "c",
+    "who": "zoe",
+    "text": "Mais comment elle me trouve, dans le noir ?"
+  },
+  {
+    "id": "c-2",
+    "scene": "c",
+    "who": "max",
+    "text": "Elle te sent ! Quand tu souffles, tu rejettes un gaz : le gaz carbonique. Elle le repère à plus de dix mètres. Elle remonte la piste, et de plus près, elle sent ta chaleur et l'odeur de ta peau."
+  },
+  {
+    "id": "c-3",
+    "scene": "c",
+    "who": "zoe",
+    "text": "Alors il suffit d'arrêter de respirer !"
+  },
+  {
+    "id": "c-4",
+    "scene": "c",
+    "who": "max",
+    "text": "Mauvaise idée."
+  },
+  {
+    "id": "d-1",
+    "scene": "d",
+    "who": "zoe",
+    "text": "Et sa trompe, c'est une aiguille ?"
+  },
+  {
+    "id": "d-2",
+    "scene": "d",
+    "who": "max",
+    "text": "Mieux : une trousse à outils ! Dans sa trompe se cachent six outils très fins. Deux scies pour entrer dans la peau, deux pinces pour l'écarter, une paille pour boire, et un petit tuyau pour envoyer de la salive."
+  },
+  {
+    "id": "d-3",
+    "scene": "d",
+    "who": "zoe",
+    "text": "De la salive ? Beurk ! Pourquoi ?"
+  },
+  {
+    "id": "d-4",
+    "scene": "d",
+    "who": "max",
+    "text": "Sa salive empêche le sang de durcir, et elle endort un peu la peau : tu ne sens rien. Ensuite, ton corps se défend contre cette salive : il fait gonfler la peau, et ça gratte."
+  },
+  {
+    "id": "d-5",
+    "scene": "d",
+    "who": "zoe",
+    "text": "Et pour que ça arrête de gratter ?"
+  },
+  {
+    "id": "d-6",
+    "scene": "d",
+    "who": "max",
+    "text": "Ne gratte pas, ça empire. Pose plutôt quelque chose de froid dessus."
+  },
+  {
+    "id": "e-1",
+    "scene": "e",
+    "who": "zoe",
+    "text": "Et ce bruit qui rend fou, d'où il vient ?"
+  },
+  {
+    "id": "e-2",
+    "scene": "e",
+    "who": "max",
+    "text": "De ses ailes : elles battent environ cinq cents fois par seconde !"
+  },
+  {
+    "id": "e-3",
+    "scene": "e",
+    "who": "zoe",
+    "text": "Et une fois qu'elle m'a piquée, elle va où ?"
+  },
+  {
+    "id": "e-4",
+    "scene": "e",
+    "who": "max",
+    "text": "Elle cherche de l'eau qui ne bouge pas : une flaque, un seau, une soucoupe sous un pot de fleurs. Elle y pond plus de cent œufs. Les bébés grandissent dans l'eau, puis ils s'envolent."
+  },
+  {
+    "id": "f-1",
+    "scene": "f",
+    "who": "zoe",
+    "text": "Alors pour avoir moins de moustiques…"
+  },
+  {
+    "id": "f-2",
+    "scene": "f",
+    "who": "max",
+    "text": "On vide les soucoupes ! Et on laisse faire les hirondelles et les chauves-souris : elles en mangent des centaines chaque soir."
+  },
+  {
+    "id": "z-1",
+    "scene": "z",
+    "who": "zoe",
+    "text": "Vive les hirondelles ! Oh, ça sent bon… Max, pourquoi le pain gonfle dans le four ?"
+  },
+  {
+    "id": "z-2",
+    "scene": "z",
+    "who": "max",
+    "text": "Ça, c'est pour la prochaine fois."
+  }
+]
