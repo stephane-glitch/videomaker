@@ -1,0 +1,122 @@
+[
+  {
+    "id": "a-1",
+    "scene": "a",
+    "who": "zoe",
+    "text": "Max, regarde ! Ce matin, ma boule de pâte était toute petite. Et maintenant… elle déborde du saladier ! Qui l'a gonflée ?"
+  },
+  {
+    "id": "b-1",
+    "scene": "b",
+    "who": "max",
+    "text": "Des milliards de petits cuisiniers invisibles : les levures."
+  },
+  {
+    "id": "b-2",
+    "scene": "b",
+    "who": "zoe",
+    "text": "Des levures ? C'est quoi, des bêtes ?"
+  },
+  {
+    "id": "b-3",
+    "scene": "b",
+    "who": "max",
+    "text": "Des champignons minuscules ! Dans un petit cube de levure, il y en a des milliards. Au frais, elles dorment. Mais dès qu'on les mélange à la farine et à l'eau tiède, elles se réveillent… et elles ont faim."
+  },
+  {
+    "id": "b-4",
+    "scene": "b",
+    "who": "zoe",
+    "text": "Et elles mangent quoi ?"
+  },
+  {
+    "id": "b-5",
+    "scene": "b",
+    "who": "max",
+    "text": "Le sucre caché dans la farine. Et quand elles ont bien mangé, elles rejettent un gaz : le gaz carbonique. Le même que dans ton souffle !"
+  },
+  {
+    "id": "c-1",
+    "scene": "c",
+    "who": "zoe",
+    "text": "Donc mon pain est plein de… rots de champignons ?"
+  },
+  {
+    "id": "c-2",
+    "scene": "c",
+    "who": "max",
+    "text": "On peut dire ça ! Ces bulles de gaz voudraient s'échapper. Mais la pâte les retient : quand on la pétrit, il se forme un filet élastique, le gluten. Chaque bulle est prise au piège, comme dans un petit ballon."
+  },
+  {
+    "id": "c-3",
+    "scene": "c",
+    "who": "zoe",
+    "text": "Et des milliards de petits ballons, ça fait gonfler la pâte !"
+  },
+  {
+    "id": "c-4",
+    "scene": "c",
+    "who": "max",
+    "text": "Voilà. En une heure ou deux, elle double de taille. À condition d'être au chaud : au froid, les levures travaillent au ralenti."
+  },
+  {
+    "id": "d-1",
+    "scene": "d",
+    "who": "zoe",
+    "text": "Et dans le four, elles continuent ?"
+  },
+  {
+    "id": "d-2",
+    "scene": "d",
+    "who": "max",
+    "text": "Au début, oui. La chaleur dilate le gaz : les bulles grossissent encore, et le pain gonfle d'un coup. Puis il fait trop chaud pour les levures, la pâte durcit, et la croûte dore."
+  },
+  {
+    "id": "d-3",
+    "scene": "d",
+    "who": "zoe",
+    "text": "Alors les trous dans la mie…"
+  },
+  {
+    "id": "d-4",
+    "scene": "d",
+    "who": "max",
+    "text": "Ce sont les bulles ! Elles restent là, figées, comme des empreintes."
+  },
+  {
+    "id": "e-1",
+    "scene": "e",
+    "who": "zoe",
+    "text": "Et si on oublie la levure ?"
+  },
+  {
+    "id": "e-2",
+    "scene": "e",
+    "who": "max",
+    "text": "Tu obtiens une galette toute plate. C'est bon aussi !"
+  },
+  {
+    "id": "e-3",
+    "scene": "e",
+    "who": "zoe",
+    "text": "Je peux voir le gaz, pour de vrai ?"
+  },
+  {
+    "id": "e-4",
+    "scene": "e",
+    "who": "max",
+    "text": "Oui ! Dans une bouteille, verse de l'eau tiède, du sucre et de la levure. Pose un ballon sur le goulot, et attends : il se gonfle tout seul !"
+  },
+  {
+    "id": "z-1",
+    "scene": "z",
+    "who": "zoe",
+    "text": "Trop fort ! Et les trous du fromage, alors ? C'est des levures aussi ?"
+  },
+  {
+    "id": "z-2",
+    "scene": "z",
+    "who": "max",
+    "text": "Ça, c'est pour la prochaine fois."
+  }
+]

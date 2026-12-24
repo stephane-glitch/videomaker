@@ -296,8 +296,9 @@ dans cet ordre. Consigne en plus : viser 2 min 30 à 4 min quand le sujet le per
 | La vie       | Pourquoi les oiseaux migrent ?              | ✅ 61 (2 min 27) |
 | La matière   | Pourquoi les bulles de savon sont rondes ?  | ✅ 62 (2 min 21) |
 | La vie       | Pourquoi les moustiques nous piquent ?      | ✅ 63 (2 min 31) |
+| La matière   | Pourquoi le pain gonfle ?                   | en cours : 64    |
 
-Autres idées : pourquoi le pain gonfle ? (annoncé à la fin du 63)
+Autres idées : pourquoi le fromage a des trous ? (annoncé à la fin du 64)
 
 ## Bilan du jeudi 17/12/2026 (production automatique)
 
@@ -390,8 +391,7 @@ savon sont rondes ? ».
   la trompe, les ailes au ralenti, la terrasse et l'eau de la soucoupe vue de dedans, le ciel du soir).
 
 Contrôles des quatre épisodes : `hyperframes check` sans erreur, son entre −14,1 et −14,2 LUFS, pic à −1,5 dB ou
-moins, texte prononcé
-conforme au dialogue (seuls écarts : des nombres écrits en chiffres et des accords qu'on n'entend pas), aucune image
+moins, texte prononcé conforme au dialogue (seuls écarts : des nombres écrits en chiffres et des accords qu'on n'entend pas), aucune image
 figée plus d'une demi-seconde, aucun silence de plus de 0,7 s. Les fiches (titre, description, chapitres, sous-titres,
 miniature) sont dans `chaine/publication/ep60` à `ep63`. Rien n'a été publié sur YouTube.
 
@@ -440,7 +440,10 @@ Ce qui reste perfectible :
 - Les fichiers vidéo restent lourds (75, 99, 84 et 79 Mo) et ne sont pas dans le dépôt.
 - Les voix n'ont toujours pas été écoutées par l'utilisateur avant production.
 
-Épisode en cours : aucun. Les quatre épisodes de la soirée (60 à 63) sont terminés, contrôlés et envoyés.
+Épisode en cours : **64, « Pourquoi le pain gonfle ? »** (dossier `ep64-pain`). Dialogue écrit (332 mots, 2 min 10),
+voix faites et vérifiées, neuf décors écrits (cuisine, levures, champignons, frigo, pâte en coupe, chaud et froid,
+four, mie, expérience) ; `npx hyperframes check` passe sans erreur. Reste à faire : planche-contact et corrections,
+rendu, contrôle du son et du texte, envoi, fiche et miniature.
 
-Sujets prévus pour le jeudi suivant : « Pourquoi le pain gonfle ? » (annoncé à la fin du 63). La liste des sujets
-validés est épuisée : les suivants sont à choisir.
+Sujets prévus pour le jeudi suivant : « Pourquoi le fromage a des trous ? » (annoncé à la fin du 64). La liste des
+sujets validés est épuisée : les suivants sont à choisir.

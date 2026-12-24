@@ -5225,3 +5225,198 @@ function moustique(x, y, o = {}) {
     if (o.more) o.more(q, b);
   });
 }
+
+// --- Pièces de l'épisode 64 (le pain) ---
+// toque de cuisinier ; (x, y) = le milieu du bas de la toque. o : s, anim, show, layer
+function toque(x, y, o = {}) {
+  const s = o.s ?? 1,
+    b = { layer: o.layer, jmp: 0, res: o.res, into: o.into },
+    q = (dx, dy) => [x + dx * s, y + dy * s];
+  return group({ pivot: [x, y], anim: o.anim, show: o.show, flow: true }, () => {
+    P({
+      ...b,
+      pts: [
+        q(-40, -24),
+        q(-62, -52),
+        q(-60, -84),
+        q(-38, -104),
+        q(-14, -100),
+        q(4, -116),
+        q(30, -112),
+        q(46, -96),
+        q(64, -80),
+        q(62, -50),
+        q(40, -24),
+      ],
+      smooth: true,
+      fill: "#fbf8f0",
+      stock: "sugar",
+      lift: 4,
+      over: (w, h) =>
+        `<path d="M${w * 0.36} ${h * 0.3}q${-4 * s} ${30 * s} ${4 * s} ${52 * s}M${w * 0.62} ${h * 0.26}q${6 * s} ${30 * s} 0 ${56 * s}" stroke="#d9cfb8" stroke-width="${3 * s}" fill="none" stroke-linecap="round"/>`,
+    });
+    P({
+      ...b,
+      pts: rrect(x - 44 * s, y - 32 * s, 88 * s, 34 * s, 8 * s, 3),
+      fill: "#efe6d2",
+      stock: "sugar",
+      lift: 5,
+    });
+  });
+}
+// une levure : cellule ovale avec son bourgeon et un visage de rechange. (x, y) = le centre, s = échelle.
+// o : etat(t) → "eveil" | "dort" | "faim" | "miam" | "mache" | "plein" | "rot" | "chaud" (les états utilisés sont à
+//     donner dans `etats`), toque (vrai, ou fonction du temps), couverts(t) (fourchette et couteau), fill, anim, show,
+//     layer, more(q, b) → ce qui est ajouté dans le groupe
+function levure(x, y, o = {}) {
+  const s = o.s ?? 1,
+    b = { layer: o.layer, jmp: 0, res: o.res, into: o.into },
+    q = (dx, dy) => [x + dx * s, y + dy * s],
+    etats = o.etats || ["eveil"],
+    etat = o.etat || (() => etats[0]),
+    fill = o.fill || "#f2d98c",
+    oeil = (w, h, k) =>
+      `<circle cx="${w * 0.33}" cy="${h * 0.4}" r="${k * s}" fill="${INK}"/><circle cx="${w * 0.67}" cy="${h * 0.4}" r="${k * s}" fill="${INK}"/>`,
+    clos = (w, h, d) =>
+      [0.33, 0.67]
+        .map(
+          (u) =>
+            `<path d="M${w * u - 10 * s} ${h * 0.4}q${10 * s} ${d * 10 * s} ${20 * s} 0" stroke="${INK}" stroke-width="${4 * s}" fill="none" stroke-linecap="round"/>`,
+        )
+        .join(""),
+    joues = (w, h) =>
+      `<ellipse cx="${w * 0.2}" cy="${h * 0.54}" rx="${10 * s}" ry="${7 * s}" fill="#f0a38a" opacity=".8"/><ellipse cx="${w * 0.8}" cy="${h * 0.54}" rx="${10 * s}" ry="${7 * s}" fill="#f0a38a" opacity=".8"/>`,
+    sourire = (w, h, k = 1) =>
+      `<path d="M${w * 0.5 - 14 * k * s} ${h * 0.58}q${14 * k * s} ${14 * k * s} ${28 * k * s} 0" stroke="${INK}" stroke-width="${4 * s}" fill="none" stroke-linecap="round"/>`,
+    gueule = (w, h, rx, ry) =>
+      `<ellipse cx="${w * 0.5}" cy="${h * 0.64}" rx="${rx * s}" ry="${ry * s}" fill="#7a1f2a"/><ellipse cx="${w * 0.5}" cy="${h * 0.64 + ry * 0.5 * s}" rx="${rx * 0.6 * s}" ry="${ry * 0.4 * s}" fill="#e2687a"/>`,
+    faces = {
+      eveil: (w, h) => oeil(w, h, 6.5) + sourire(w, h),
+      dort: (w, h) =>
+        clos(w, h, 1) +
+        `<ellipse cx="${w * 0.5}" cy="${h * 0.62}" rx="${5 * s}" ry="${6 * s}" fill="${INK}" opacity=".75"/>`,
+      faim: (w, h) =>
+        [0.33, 0.67]
+          .map(
+            (u) =>
+              `<circle cx="${w * u}" cy="${h * 0.38}" r="${13 * s}" fill="#fff"/><circle cx="${w * u}" cy="${h * 0.4}" r="${6 * s}" fill="${INK}"/>`,
+          )
+          .join("") + gueule(w, h, 17, 13),
+      miam: (w, h) => clos(w, h, -1) + gueule(w, h, 22, 19) + joues(w, h),
+      mache: (w, h) =>
+        clos(w, h, -1) +
+        joues(w, h) +
+        `<path d="M${w * 0.5 - 16 * s} ${h * 0.62}q${8 * s} ${8 * s} ${16 * s} 0q${8 * s} ${-8 * s} ${16 * s} 0" stroke="${INK}" stroke-width="${4 * s}" fill="none" stroke-linecap="round"/>`,
+      plein: (w, h) => clos(w, h, -1) + sourire(w, h, 1.3) + joues(w, h),
+      rot: (w, h) =>
+        [0.33, 0.67]
+          .map(
+            (u, i) =>
+              `<path d="M${w * u - (i ? -9 : 9) * s} ${h * 0.34}l${(i ? -18 : 18) * s} ${9 * s}l${(i ? 18 : -18) * s} ${9 * s}" stroke="${INK}" stroke-width="${4 * s}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,
+          )
+          .join("") + gueule(w, h, 15, 17),
+      chaud: (w, h) =>
+        oeil(w, h, 5.5) +
+        `<path d="M${w * 0.33 - 13 * s} ${h * 0.31}l${22 * s} ${-7 * s}M${w * 0.67 + 13 * s} ${h * 0.31}l${-22 * s} ${-7 * s}" stroke="${INK}" stroke-width="${3.5 * s}" stroke-linecap="round"/>` +
+        `<path d="M${w * 0.5 - 15 * s} ${h * 0.64}q${7 * s} ${-9 * s} ${15 * s} 0q${8 * s} ${9 * s} ${15 * s} 0" stroke="${INK}" stroke-width="${4 * s}" fill="none" stroke-linecap="round"/>` +
+        `<path d="M${w * 0.1} ${h * 0.2}q${-9 * s} ${14 * s} 0 ${20 * s}q${9 * s} ${-6 * s} 0 ${-20 * s}ZM${w * 0.9} ${h * 0.3}q${-9 * s} ${14 * s} 0 ${20 * s}q${9 * s} ${-6 * s} 0 ${-20 * s}Z" fill="#8fd0f0"/>`,
+    };
+  return group({ pivot: [x, y], anim: o.anim, show: o.show, flow: true }, () => {
+    if (o.couverts)
+      for (const d of [-1, 1])
+        P({
+          ...b,
+          pts: (d < 0
+            ? [
+                [-5, 50],
+                [-5, -38],
+                [-13, -46],
+                [-13, -80],
+                [-8, -80],
+                [-8, -52],
+                [-2.5, -52],
+                [-2.5, -80],
+                [2.5, -80],
+                [2.5, -52],
+                [8, -52],
+                [8, -80],
+                [13, -80],
+                [13, -46],
+                [5, -38],
+                [5, 50],
+              ]
+            : [
+                [-5, 50],
+                [-5, -40],
+                [-7, -44],
+                [-5, -78],
+                [6, -84],
+                [11, -60],
+                [9, -40],
+                [5, -38],
+                [5, 50],
+              ]
+          ).map(([u, v]) => q(d * 82 + u, v)),
+          fill: "#c9ccd2",
+          stock: "sugar",
+          lift: 3,
+          pivot: q(d * 82, 44),
+          show: (t) => !!o.couverts(t),
+          anim: (t) => ({ r: d * (8 + 6 * Math.sin(t * 9 + d)) }),
+        });
+    if (o.bourgeon !== false)
+      P({
+        ...b,
+        pts: oval(x + 46 * s, y - 54 * s, 24 * s, 27 * s, 14),
+        smooth: true,
+        fill,
+        stock: "coton",
+        lift: 3,
+        over: (w, h) =>
+          `<ellipse cx="${w * 0.5}" cy="${h * 0.5}" rx="${w * 0.36}" ry="${h * 0.36}" fill="#fff" opacity=".22"/>`,
+      });
+    for (const e of etats)
+      P({
+        ...b,
+        pts: oval(x, y, 58 * s, 70 * s, 22),
+        smooth: true,
+        fill: e === "chaud" ? "#f2bd8c" : fill,
+        stock: "coton",
+        lift: 5,
+        show: etats.length > 1 ? (t) => etat(t) === e : undefined,
+        extra: (w, h) =>
+          `<ellipse cx="${w * 0.5}" cy="${h * 0.5}" rx="${w * 0.43}" ry="${h * 0.44}" fill="#fff" opacity=".2"/><ellipse cx="${w * 0.3}" cy="${h * 0.8}" rx="${13 * s}" ry="${10 * s}" fill="#d9b45e" opacity=".55"/>`,
+        over: faces[e],
+      });
+    if (o.toque)
+      toque(x, y - 60 * s, {
+        s: 0.62 * s,
+        layer: o.layer,
+        res: o.res,
+        into: o.into,
+        show: typeof o.toque === "function" ? o.toque : undefined,
+        anim: o.toqueAnim,
+      });
+    if (o.more) o.more(q, b);
+  });
+}
+// bulle de gaz carbonique : rond bleu pâle translucide avec un reflet. o : r, anim, show, layer, yeux, tin, tout
+const bulleGaz = (x, y, r, o = {}) =>
+  P({
+    jmp: 0,
+    snd: false,
+    ...o,
+    pts: oval(x, y, r, r, 18),
+    smooth: true,
+    fill: o.fill || "#cfeaf6",
+    alpha: o.alpha ?? 0.8,
+    stock: "none",
+    lift: o.lift ?? 2,
+    rim: false,
+    shade: 0,
+    over: (w, h) =>
+      `<circle cx="${w / 2}" cy="${h / 2}" r="${r - 3}" fill="none" stroke="#8cc4dc" stroke-width="${Math.max(2.5, r * 0.09)}"/><ellipse cx="${w * 0.34}" cy="${h * 0.3}" rx="${r * 0.2}" ry="${r * 0.12}" fill="#fff" transform="rotate(-35 ${w * 0.34} ${h * 0.3})"/>` +
+      (o.yeux
+        ? `<circle cx="${w * 0.4}" cy="${h * 0.52}" r="${r * 0.07}" fill="${INK}"/><circle cx="${w * 0.62}" cy="${h * 0.52}" r="${r * 0.07}" fill="${INK}"/>`
+        : ""),
+  });
