@@ -13,6 +13,7 @@
   { "file": "pop", "at": 16.76, "volume": 0.26 },
   { "file": "pop", "at": 22.93, "volume": 0.26 },
   { "file": "tic", "at": 24.07, "volume": 0.4 },
+  { "file": "pop", "at": 26.74, "volume": 0.26 },
   { "file": "tic", "at": 27.34, "volume": 0.5 },
   { "file": "chime", "at": 29.42, "volume": 0.3 },
   { "file": "pop", "at": 29.62, "volume": 0.26 },

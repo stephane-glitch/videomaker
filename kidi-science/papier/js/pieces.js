@@ -4924,3 +4924,64 @@ function bulleSavon(x, y, r, o = {}) {
       `<path d="M${w * 0.24} ${h * 0.42}Q${w * 0.26} ${h * 0.22} ${w * 0.46} ${h * 0.18}" stroke="#fff" stroke-width="${r * 0.09}" fill="none" stroke-linecap="round" opacity=".9"/><circle cx="${w * 0.7}" cy="${h * 0.72}" r="${r * 0.07}" fill="#fff" opacity=".8"/>`,
   });
 }
+
+// --- Pièces de l'épisode 62 (les bulles de savon) ---
+// une bulle de forme quelconque (même papier que bulleSavon) et un contour « presque carré » (n grand) ou rond (n = 2)
+const BULLE_DEFS = `<radialGradient id="gBulle" cx=".4" cy=".36" r=".66"><stop offset="0" stop-color="#ffffff" stop-opacity=".1"/><stop offset=".7" stop-color="#bfe3ff" stop-opacity=".28"/><stop offset=".9" stop-color="#f6b0e0" stop-opacity=".5"/><stop offset="1" stop-color="#9fe0c0" stop-opacity=".85"/></radialGradient>`;
+const superPts = (cx, cy, r, n, k = 40) =>
+  Array.from({ length: k }, (_, i) => {
+    const a = (i / k) * TAU,
+      c = Math.cos(a),
+      s = Math.sin(a);
+    return [
+      cx + r * Math.sign(c) * Math.abs(c) ** (2 / n),
+      cy + r * Math.sign(s) * Math.abs(s) ** (2 / n),
+    ];
+  });
+const bulleP = (pts, o = {}) =>
+  P({
+    jmp: 0,
+    ...o,
+    pts,
+    smooth: o.smooth ?? true,
+    fill: "url(#gBulle)",
+    defs: BULLE_DEFS,
+    stock: "none",
+    shade: 0,
+    rim: false,
+    lift: 0,
+    extra: (w, h) =>
+      `<path d="M${w * 0.22} ${h * 0.42}Q${w * 0.24} ${h * 0.22} ${w * 0.44} ${h * 0.17}" stroke="#fff" stroke-width="${Math.max(4, w * 0.045)}" fill="none" stroke-linecap="round" opacity=".9"/><circle cx="${w * 0.72}" cy="${h * 0.74}" r="${w * 0.035}" fill="#fff" opacity=".8"/>`,
+  });
+// des gouttelettes qui giclent quand une bulle éclate
+const eclat = (x, y, t0, o = {}) => {
+  const n = o.n ?? 10,
+    r = o.r ?? 150;
+  for (let i = 0; i < n; i++) {
+    const a = (i / n) * TAU + 0.3;
+    P({
+      layer: o.layer,
+      pts: gouttePts(x, y, 9 + (i % 3) * 3),
+      smooth: true,
+      fill: "#bfe3ff",
+      stock: "none",
+      lift: 0,
+      rim: false,
+      jmp: 0,
+      snd: false,
+      pivot: [x, y],
+      flow: true,
+      show: (t) => t > t0 && t < t0 + 0.55,
+      anim: (t) => {
+        const k = lin(t, t0, t0 + 0.55);
+        return {
+          x: r * Math.cos(a) * (1 - (1 - k) ** 2),
+          y: r * Math.sin(a) * (1 - (1 - k) ** 2) + 120 * k * k,
+          s: 1.2 - 0.7 * k,
+          r: (a * 180) / Math.PI + 90,
+        };
+      },
+    });
+  }
+  sfx(t0, "pop", o.vol ?? 0.5);
+};

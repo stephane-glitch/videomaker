@@ -41,6 +41,27 @@ Il vient de l'essai `ep31-hoquet/essai`, corrigé le 10/12/2026 : **l'image ne t
   (« Et » trouve « assiette », « En » trouve « commencé », « Un » trouve « un »). Choisir un fragment sans
   ambiguïté ou donner le rang : `cue("e-1", "Un", 1)`.
 
+## Améliorations du 24/12/2026 (épisode 62, les bulles de savon)
+
+- **Bulles de toutes les formes** (dans `pieces.js`) : `bulleP(pts, o)` pose une bulle de savon sur n'importe quel
+  contour, `superPts(cx, cy, r, n)` donne un contour « presque carré » (n = 9) qui s'arrondit quand n descend vers 2 :
+  quatre formes de rechange suffisent pour qu'une bulle sorte carrée et finisse ronde. `eclat(x, y, t)` fait gicler
+  les gouttelettes d'une bulle qui éclate.
+- **Un objet tenu par le nounours** : un groupe posé sur la même épaule et tourné du même angle que le bras
+  (`{ pivot: épaule, anim: (t) => ({ r: -A(t) }) }`) suit la main sans calcul. `kf()` décrit l'angle par poses clés.
+- **Un état piloté par le temps** : `eauSeule(t)` change l'étiquette de la bassine et fait disparaître la mousse ;
+  `etat(t)` choisit l'épaisseur de la peau, le trajet des rayons et la couleur vue par l'œil.
+- **Une surface qui se creuse** : quelques formes de rechange d'une même bande (à plat, un peu creusée, très creusée,
+  bombée), choisies d'après une oscillation amortie : la coccinelle rebondit sur la peau de l'eau.
+- **Couleurs dans un masque rond** (`grandeBulle` dans `couleurs.js`) : des taches de couleur qui tournent dans une
+  boîte ronde, un dégradé qui pâlit le haut et un autre qui amasse l'eau en bas.
+- **Dessin en perspective simple** (`pr3(u, v, w)` dans `jardin.js`) : un cube en pailles, ses parois de savon et sa
+  bulle en cube se décrivent avec trois coordonnées entre 0 et 1.
+- **Pièges notés** : un personnage qui sert dans deux endroits du même décor doit être posé deux fois, assez loin
+  (4 000 px ici) pour ne pas entrer dans le cadre de l'autre endroit ; un objet qui plonge dans un récipient doit être
+  dessiné avant lui, et le récipient doit être assez haut pour le cacher.
+- **Bruitages propres à l'épisode** : `moustique`, `boing`, `jardin`.
+
 ## Améliorations du 24/12/2026 (épisode 61, les oiseaux migrateurs)
 
 - **Un oiseau qui vole** : `oiseauVol()` a trois formes d'aile de rechange (levée, à plat, baissée) et se décline par

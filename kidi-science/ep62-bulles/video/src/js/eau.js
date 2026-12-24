@@ -145,6 +145,28 @@
         });
       });
     }
+  // au-dessus de la rangée du haut : personne à qui donner la main
+  {
+    const x = pos(6, 0)[0] - 30,
+      y = SY - 150,
+      tin = tSurf + 0.45,
+      tout = tPeau - 0.5;
+    P({
+      pts: rect(x - 250, y - 44, 500, 88, 3, 3),
+      fill: "#fffdf6",
+      stock: "sugar",
+      lift: 8,
+      rot: -2,
+      jmp: 0,
+      tin,
+      tout,
+      from: [0, -80, 6],
+      to: [0, -90, -6],
+      snd: "pop",
+      over: (w, h) =>
+        `<text x="${w / 2}" y="${h * 0.7}" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="48" fill="${INK}">au-dessus : personne !</text>`,
+    });
+  }
   // --- la peau de l'eau : une bande claire, qui se creuse sous la coccinelle ---
   const LX = 1010;
   // la coccinelle : elle tombe, rebondit, saute encore deux fois
@@ -282,8 +304,8 @@
     [tAccr - 0.3, { x: c0[0] + 50, y: c0[1], z: 2.3 }, "lin"],
     [tAutres + 0.3, { x: c0[0] + 20, y: c0[1] + 20, z: 1.25 }, "io"],
     [tSurf - 0.25, { x: c0[0] + 10, y: c0[1] + 10, z: 1.3 }, "lin"],
-    [tSurf + 0.5, { x: LX - 30, y: SY + 70, z: 1.9 }, "io"],
-    [tPeau - 0.3, { x: LX - 10, y: SY + 60, z: 2.0 }, "lin"],
+    [tSurf + 0.5, { x: LX - 30, y: SY + 60, z: 1.7 }, "io"],
+    [tPeau - 0.3, { x: LX - 10, y: SY + 50, z: 1.8 }, "lin"],
     [tElas, { x: LX, y: SY - 40, z: 1.7 }, "io"],
     [tUne, { x: LX + 10, y: SY - 50, z: 1.76 }, "lin"],
     [tSur + 0.2, { x: LX + 20, y: SY - 90, z: 2.1 }, "io"],
