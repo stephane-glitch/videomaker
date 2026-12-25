@@ -35,6 +35,10 @@ confirmées.
    ~3 min des workflows spécialisés), avec storyboard relu avant le build.
    Le `BRIEF.md` à poser après `hyperframes init` est rédigé dans `EPISODE.md`.
 
+## Durée des épisodes
+
+Chaque épisode dure **au moins 2 min 30** (décision de l'utilisateur, 25/12/2026), jusqu'à 5 min si le sujet le mérite. En dessous, l'épisode n'est pas terminé : l'enrichir (histoire, expérience, fait étonnant), sans remplissage.
+
 ## Branche
 
 Tout le travail se fait directement sur `main` (décision de l'utilisateur, 20/12/2026) : pas de branche, pas de pull request.

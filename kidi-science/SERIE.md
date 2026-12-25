@@ -8,7 +8,7 @@ Décisions confirmées par l'utilisateur (18/11/2026), sauf mention « proposé 
 - **Public** : enfants d'environ 10 ans.
 - **Langue** : français.
 - **Image** : 16:9, 1920×1080.
-- **Durée** : 5 minutes maximum par épisode.
+- **Durée** : au moins 2 min 30 (décision de l'utilisateur, 25/12/2026) et 5 minutes maximum par épisode. ~350 mots minimum au débit visé.
 - **Sujets prévus** : la voiture (épisode 1), puis chimie, atomes, allergies,
   gravité, et beaucoup d'autres. Tout ce qui est « commun » doit donc rester
   indépendant du sujet.
