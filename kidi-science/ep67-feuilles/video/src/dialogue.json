@@ -1,0 +1,98 @@
+[
+  {
+    "id": "a-1",
+    "scene": "a",
+    "who": "zoe",
+    "text": "Max ! Je ratisse depuis une heure, et il en tombe encore ! Pourquoi l'arbre jette toutes ses feuilles ?"
+  },
+  {
+    "id": "b-1",
+    "scene": "b",
+    "who": "max",
+    "text": "Parce que l'hiver arrive. Une feuille, c'est une petite usine : avec la lumière du soleil, de l'eau et de l'air, elle fabrique le sucre qui nourrit l'arbre."
+  },
+  {
+    "id": "b-2",
+    "scene": "b",
+    "who": "zoe",
+    "text": "Une usine toute verte, alors !"
+  },
+  {
+    "id": "b-3",
+    "scene": "b",
+    "who": "max",
+    "text": "Verte grâce à la chlorophylle. C'est elle qui attrape la lumière. Et il y en a tellement qu'elle cache les autres couleurs de la feuille : du jaune et de l'orange."
+  },
+  {
+    "id": "b-4",
+    "scene": "b",
+    "who": "zoe",
+    "text": "Elles sont là tout l'été, et on ne les voit jamais ?"
+  },
+  {
+    "id": "c-1",
+    "scene": "c",
+    "who": "max",
+    "text": "Jamais ! Mais en automne, les jours raccourcissent. Moins de lumière : l'arbre arrête de fabriquer la chlorophylle. Le vert s'efface… et le jaune et l'orange apparaissent enfin."
+  },
+  {
+    "id": "c-2",
+    "scene": "c",
+    "who": "zoe",
+    "text": "Et le rouge ? Mon érable est tout rouge !"
+  },
+  {
+    "id": "c-3",
+    "scene": "c",
+    "who": "max",
+    "text": "Le rouge, lui, est tout neuf. Certains arbres le fabriquent en automne, surtout quand il fait beau le jour et frais la nuit."
+  },
+  {
+    "id": "d-1",
+    "scene": "d",
+    "who": "zoe",
+    "text": "D'accord pour les couleurs. Mais pourquoi elles tombent ?"
+  },
+  {
+    "id": "d-2",
+    "scene": "d",
+    "who": "max",
+    "text": "En hiver, l'eau gèle dans le sol, et les feuilles en perdent beaucoup. Alors l'arbre récupère ce qu'il peut, puis il fabrique un petit bouchon de liège, juste au pied de chaque feuille. Plus rien ne passe. Un coup de vent… et elle se détache."
+  },
+  {
+    "id": "d-3",
+    "scene": "d",
+    "who": "zoe",
+    "text": "Mais le sapin, lui, il garde les siennes !"
+  },
+  {
+    "id": "d-4",
+    "scene": "d",
+    "who": "max",
+    "text": "Ses aiguilles sont fines et couvertes de cire : elles perdent très peu d'eau. Il les change quand même, mais petit à petit."
+  },
+  {
+    "id": "e-1",
+    "scene": "e",
+    "who": "zoe",
+    "text": "Bon. Je finis de ratisser, alors."
+  },
+  {
+    "id": "e-2",
+    "scene": "e",
+    "who": "max",
+    "text": "Laisses-en un peu ! Les vers de terre et les champignons vont les transformer en terre toute neuve. Au printemps, l'arbre s'en servira pour refaire ses feuilles."
+  },
+  {
+    "id": "z-1",
+    "scene": "z",
+    "who": "zoe",
+    "text": "Alors mon tas de feuilles, c'est le repas de l'année prochaine ?"
+  },
+  {
+    "id": "z-2",
+    "scene": "z",
+    "who": "max",
+    "text": "Exactement. Et un lit douillet pour le hérisson."
+  }
+]
