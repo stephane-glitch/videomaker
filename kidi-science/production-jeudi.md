@@ -15,6 +15,11 @@ Objectif : utiliser tout le temps et toutes les limites d'usage disponibles ce s
 
 Exigence de qualité (à vérifier pour chaque épisode avant le rendu final) :
 
+- Lis d'abord kidi-science/AUDIT-2026-12-25.md : il décrit ce qui a baissé pendant la nuit du 24/12 (épisodes de plus en plus courts, formule fixe de 16 répliques et 7 scènes, fabrication accélérée avant l'heure d'arrêt) et les règles qui en découlent. Ne reproduis aucun de ces défauts.
+- Pas de formule fixe : le nombre de répliques et de scènes suit l'histoire. Au moins deux étapes d'explication, plus une expérience, une fausse piste ou un fait étonnant développé. Dialogue d'au moins 350 mots avant de lancer les voix.
+- Ne jamais accélérer en fin de soirée pour caser un épisode de plus : l'utilisateur veut utiliser toute sa limite pour la qualité, pas pour la quantité. Le dernier épisode doit être aussi soigné que le premier.
+- Pas plus de 12 s de suite sur le même décor et le même cadrage ; éviter les longs passages abstraits. Aucun texte coupé au bord de l'image ; les personnages touchent ce sur quoi ils marchent ou grimpent.
+
 - Écriture : une vraie histoire avec une question, une progression, une surprise ou un fait étonnant, de l'humour, et une fin qui boucle. Science exacte (vérifie les chiffres), vocabulaire d'un enfant de 10 ans.
 - Mise en scène : au moins 3 décors différents par épisode et plusieurs cadrages par décor (plans larges, gros plans, zooms motivés par ce qui est dit). Aucune image immobile plus d'une demi-seconde. Les objets bougent avec des poses clés, de l'anticipation, du rebond, des formes de rechange, et les actions rapides sont animées à chaque image.
 - Image : décors riches et soignés (plusieurs papiers, textures, premiers plans), lumière et ombres cohérentes, couleurs harmonieuses, textes lisibles, une seule étiquette à la fois.
