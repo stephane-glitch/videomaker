@@ -1,0 +1,104 @@
+[
+  {
+    "id": "a-1",
+    "scene": "a",
+    "who": "zoe",
+    "text": "Max ! J'ouvre ma canette et… pschitt ! Des bulles partout ! Elles étaient cachées où ?"
+  },
+  {
+    "id": "b-1",
+    "scene": "b",
+    "who": "max",
+    "text": "Dans le liquide ! À l'usine, une machine pousse du gaz carbonique dans l'eau, très fort. Sous cette pression, le gaz se mélange à l'eau, et on ne le voit plus."
+  },
+  {
+    "id": "b-2",
+    "scene": "b",
+    "who": "zoe",
+    "text": "Encore du gaz carbonique ! Comme dans le pain et le fromage ?"
+  },
+  {
+    "id": "b-3",
+    "scene": "b",
+    "who": "max",
+    "text": "Le même gaz. Mais cette fois, aucun microbe : juste une machine. Et dans ta canette, il y a assez de gaz pour remplir plus de trois canettes vides !"
+  },
+  {
+    "id": "b-4",
+    "scene": "b",
+    "who": "zoe",
+    "text": "Tout ça là-dedans ? Il doit être serré !"
+  },
+  {
+    "id": "c-1",
+    "scene": "c",
+    "who": "max",
+    "text": "Très serré. Tant que la canette est fermée, il reste sage. Dès que tu l'ouvres, la pression tombe, et le gaz veut sortir."
+  },
+  {
+    "id": "c-2",
+    "scene": "c",
+    "who": "zoe",
+    "text": "Mais pourquoi les bulles partent toujours des mêmes endroits, au fond du verre ?"
+  },
+  {
+    "id": "c-3",
+    "scene": "c",
+    "who": "max",
+    "text": "Bien vu ! Une bulle a besoin d'un point de départ : une rayure du verre, une poussière, un fil de torchon. Là, le gaz se rassemble, la bulle grossit, se détache, et une autre prend sa place."
+  },
+  {
+    "id": "c-4",
+    "scene": "c",
+    "who": "zoe",
+    "text": "Comme la poussière de foin dans le fromage !"
+  },
+  {
+    "id": "d-1",
+    "scene": "d",
+    "who": "max",
+    "text": "Exactement. Et si tu secoues la canette, tu fabriques des milliers de petites bulles : autant de points de départ. À l'ouverture, tout sort d'un coup."
+  },
+  {
+    "id": "d-2",
+    "scene": "d",
+    "who": "zoe",
+    "text": "Un geyser ! Et pourquoi ça pique la langue ?"
+  },
+  {
+    "id": "d-3",
+    "scene": "d",
+    "who": "max",
+    "text": "Sur ta langue, un peu de gaz se change en acide. C'est lui qui pique."
+  },
+  {
+    "id": "e-1",
+    "scene": "e",
+    "who": "zoe",
+    "text": "Et qui a eu l'idée de mettre du gaz dans l'eau ?"
+  },
+  {
+    "id": "e-2",
+    "scene": "e",
+    "who": "max",
+    "text": "Un Anglais, Joseph Priestley, en 1767. Il a posé un bol d'eau juste au-dessus d'une cuve de bière. Et dans la bière, devine qui fabriquait le gaz ?"
+  },
+  {
+    "id": "e-3",
+    "scene": "e",
+    "who": "zoe",
+    "text": "Les levures ! Comme dans le pain !"
+  },
+  {
+    "id": "z-1",
+    "scene": "z",
+    "who": "max",
+    "text": "Gagné. Une dernière chose : laisse tomber un raisin sec dans ton verre."
+  },
+  {
+    "id": "z-2",
+    "scene": "z",
+    "who": "zoe",
+    "text": "Oh ! Il monte, il descend, il remonte… Il danse !"
+  }
+]
