@@ -59,6 +59,25 @@ Il vient de l'essai `ep31-hoquet/essai`, corrigé le 10/12/2026 : **l'image ne t
   de bloc JavaScript (`nom: { … }`) est à éviter, écrire un bloc simple.
 - **Bruitage propre à l'épisode** : `pschitt`.
 
+## Améliorations du 25/12/2026 (épisodes 67 et 68, les feuilles et les flamants)
+
+- **`extra` est découpé à la forme du papier, `over` ne l'est pas** : pour peindre une partie d'un papier (le bout noir
+  du bec du flamant), dessiner un grand rectangle dans `extra`. Le même rectangle dans `over` déborde du papier.
+- **Une couleur sous une autre** : deux papiers de même forme l'un sur l'autre, celui du dessus avec `flow: true` et
+  `anim: (t) => ({ a: … })`. Sert pour le fond de la feuille qui passe du vert au doré, les algues qui deviennent
+  orange, le corps du flamant qui passe du gris au rose puis au pâle, et le nez orange du nounours (avec
+  `blend: "multiply"` pour garder le grain du papier dessous).
+- **Un personnage rond à tout faire** (`grain(x, y, r, { fill, casque, more })` dans `ep67/jardin.js`) : chlorophylle
+  à casque, grains jaunes et orange, peintres rouges, voyageurs à valise.
+- **Un flamant articulé** (`flamant(x, y, { s, d, fill, aile, cou(t), plie })` dans `ep68/lac.js`) : `cou(t)` donne
+  l'angle du cou (110 = le bec dans l'eau), `plie` replie une patte, `d: -1` le retourne. Deux flamants superposés
+  (un pâle, un rose avec `a`) font rosir celui du zoo. Aussi : `poussin()`, `carotte()`, `plumePts()`, et dans
+  `micro.js` une `crevette()` dont le ventre se remplit (`plein(t)`).
+- **Piège** : `cue("c-1", "Le")` a trouvé « avalent » (qui contient « le ») et a placé une coupe trois secondes trop
+  tôt. Pour un mot très court, prendre un mot voisin plus long et décaler à la main.
+- **Piège** : deux plans de suite dans le même décor avec deux zones éloignées ne peuvent pas s'enchaîner par un
+  passage filé (un décor n'a qu'une caméra) : le zoo du 68 a son propre décor.
+
 ## Améliorations du 24/12/2026 (épisode 65, le fromage)
 
 - **Deux pièces en plus** dans la bibliothèque : `bacterie()` (bâtonnet à deux cils, quatre visages de rechange) et
