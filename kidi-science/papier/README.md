@@ -41,6 +41,24 @@ Il vient de l'essai `ep31-hoquet/essai`, corrigé le 10/12/2026 : **l'image ne t
   (« Et » trouve « assiette », « En » trouve « commencé », « Un » trouve « un »). Choisir un fragment sans
   ambiguïté ou donner le rang : `cue("e-1", "Un", 1)`.
 
+## Améliorations du 25/12/2026 (épisode 66, le soda)
+
+- **Un gaz qui a des yeux** : `bulleGaz({ yeux: true })` sert de personnage. Serré, il est aplati (`sx` 1,22, `sy` 0,78)
+  et il tremble ; libéré, il redevient rond et sort chacun à son tour (un instant de sortie par rangée). Dissous, il ne
+  reste que deux points noirs qui clignent.
+- **Un geyser** (`geyser(x, y, t0, H)` dans `cuisine.js`) : une colonne de mousse qui jaillit par `sy`, retombe, et des
+  bulles lancées en cloche (vitesse, puis chute).
+- **Un train de bulles** (`trainBulles(x, y, haut)` dans `verre.js`) : des bulles qui partent en boucle du même point et
+  grossissent en montant ; sert pour le verre, la paroi et la cuve de bière.
+- **Un cadran de pression** (`cadran(x, y, r, niveau)` dans `usine.js`) : l'aiguille suit `niveau(t)` de 0 à 1.
+- **Un tapis qui avance par à-coups** : `pas(t)` vaut un entier plus une fin de mouvement adoucie ; les canettes et les
+  roues du tapis s'en servent.
+- **Un objet qui flotte et coule** : la hauteur du raisin est une fonction `niveau(t)` de 0 (au fond) à 1 (en surface) ;
+  ses bulles accrochées se montrent quand il monte et disparaissent en surface.
+- **Pièges notés** : `savant()` n'accepte pas `into` (le portrait est caché par un papier posé après lui) ; une étiquette
+  de bloc JavaScript (`nom: { … }`) est à éviter, écrire un bloc simple.
+- **Bruitage propre à l'épisode** : `pschitt`.
+
 ## Améliorations du 24/12/2026 (épisode 65, le fromage)
 
 - **Deux pièces en plus** dans la bibliothèque : `bacterie()` (bâtonnet à deux cils, quatre visages de rechange) et
