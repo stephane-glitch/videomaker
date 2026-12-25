@@ -303,7 +303,7 @@ dans cet ordre. Consigne en plus : viser 2 min 30 à 4 min quand le sujet le per
 | La vie       | Pourquoi les flamants roses sont roses ?          | ✅ 68 (1 min 39) |
 | La vie       | Pourquoi les manchots n'ont pas froid aux pieds ? | ✅ 69 (1 min 42) |
 | La vie       | Pourquoi les zèbres ont des rayures ?             | ✅ 70 (1 min 42) |
-| La vie       | Comment l'escargot avance sans pattes ?           | ✅ 71 (1 min 35) |
+| La vie       | Comment l'escargot avance sans pattes ?           | ✅ 71 (1 min 36) |
 
 Autres idées : à choisir (les fins des 66 à 71 n'annoncent pas de sujet).
 
@@ -418,7 +418,7 @@ savon sont rondes ? ».
 - **70, « Pourquoi les zèbres ont des rayures ? »** : 1 min 42. Sept décors (la savane, ce que voit le lion dans ses
   jumelles, les taons sur le pelage brun et autour du zèbre, le pré de l'expérience avec les trois chevaux en manteau,
   l'atterrissage raté au ralenti, les trois zèbres et leurs cartes, la chambre la nuit).
-- **71, « Comment l'escargot avance sans pattes ? »** : 1 min 35. Sept décors (la fenêtre et l'escargot vu par-dessous,
+- **71, « Comment l'escargot avance sans pattes ? »** : 1 min 36. Sept décors (la fenêtre et l'escargot vu par-dessous,
   le pied de très près, le jardin avec le sol, le mur, le plafond et la lame de rasoir, la règle et la chambre à
   traverser, la tête et ses quatre antennes, la langue en râpe, retour à la fenêtre et aux salades).
 
@@ -555,7 +555,7 @@ Ce qui reste perfectible :
   l'escargot de jardin d'après une source pour enfants (Enchanted Learning), soit un peu plus d'un centimètre par
   seconde ; une autre source donne un millimètre par seconde pour une espèce voisine. Max dit « un escargot pressé » :
   c'est la vitesse haute.
-- Dans les 69, 70 et 71, les épisodes font 1 min 35 à 1 min 42, moins que ceux du début de nuit ; les décors sont
+- Dans les 69, 70 et 71, les épisodes font 1 min 36 à 1 min 42, moins que ceux du début de nuit ; les décors sont
   plus simples (moins d'objets au second plan) et la souris joue peu. Le 72e n'a pas été commencé : le temps restant
   a servi à revérifier les 68 à 71.
 - Les repères de voix (`cue`) prennent toujours le premier mot qui contient le fragment : six erreurs de ce type

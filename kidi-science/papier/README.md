@@ -75,6 +75,17 @@ Il vient de l'essai `ep31-hoquet/essai`, corrigé le 10/12/2026 : **l'image ne t
   `micro.js` une `crevette()` dont le ventre se remplit (`plein(t)`).
 - **Piège** : `cue("c-1", "Le")` a trouvé « avalent » (qui contient « le ») et a placé une coupe trois secondes trop
   tôt. Pour un mot très court, prendre un mot voisin plus long et décaler à la main.
+- **Des rayures tirées au sort** (`raies(n, seed, pente, horiz)` dans `ep70/savane.js`) : une fonction à passer dans
+  `extra`, donc découpée à la forme du papier. Une graine différente donne un dessin différent : c'est ce qui fait
+  que les trois zèbres du 70 ne se ressemblent pas. La même pièce `equide()` fait le zèbre, le cheval brun, la forme
+  grise vue par le lion et le cheval en manteau.
+- **Autres pièces d'épisode** : `manchot()` et `mini()` (la foule) dans `ep69/banquise.js`, `taon()` et `lion()` dans
+  `ep70/savane.js`, `escargot()` (antennes qui rentrent avec `rentre(t, i)`) et `dessous()` (le pied vu à travers une
+  vitre, avec ses vagues) dans `ep71/vitre.js`, `carteTxt()` (une carte fixe à l'écran, texte et dessin).
+- **Vérifier la vidéo finie** : `ffmpeg -ss T -t 1.6 -i video.mp4 -vf "fps=10,scale=480:-1,tile=8x2" -frames:v 1 bande.jpg`
+  donne seize images autour d'un moment fort. Trois défauts invisibles sur les planches ont été trouvés ainsi.
+- **Piège** : `kit.py` prend le fichier `renders/*-v1.mp4` ; après un nouveau rendu, remplacer l'ancien fichier sous
+  le même nom.
 - **Piège** : deux plans de suite dans le même décor avec deux zones éloignées ne peuvent pas s'enchaîner par un
   passage filé (un décor n'a qu'une caméra) : le zoo du 68 a son propre décor.
 
