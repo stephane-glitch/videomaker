@@ -371,7 +371,10 @@ function crevette(x, y, o = {}) {
       pivot: [1500, -200],
       flow: true,
       anim: (t) => ({
-        y: -760 * (1 - plonge(t)) + 10 * Math.sin(t * 5) * plonge(t),
+        y:
+          -440 * (1 - plonge(t)) +
+          14 * Math.sin(t * 3) * (1 - plonge(t)) +
+          10 * Math.sin(t * 5) * plonge(t),
         r: 3 * Math.sin(t * 2.4) * plonge(t) - 6 * wob(t, tEnvers, 4, 6),
       }),
     },

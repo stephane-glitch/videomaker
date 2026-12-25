@@ -6487,24 +6487,54 @@ function flamant(x, y, o = {}) {
     q = (dx, dy) => [x + dx * s * d, y + dy * s],
     b = { layer: o.layer, jmp: 0, res: o.res };
   return group({ pivot: [x, y], anim: o.anim, show: o.show, flow: true }, () => {
-    P({ ...b, pts: strip([q(-14, -250), q(-18, -120), q(-10, 0)], 13 * s), fill: patte, stock: "sugar", lift: 2 });
     P({
       ...b,
-      pts: strip(o.plie ? [q(20, -250), q(78, -196), q(14, -168)] : [q(20, -250), q(24, -120), q(18, 0)], 13 * s),
+      pts: strip([q(-14, -250), q(-18, -120), q(-10, 0)], 13 * s),
       fill: patte,
       stock: "sugar",
       lift: 2,
     });
-    P({ ...b, pts: oval(...q(-18, -122), 13 * s, 13 * s, 10), smooth: true, fill: patte, stock: "sugar", lift: 2 });
+    P({
+      ...b,
+      pts: strip(
+        o.plie ? [q(20, -250), q(78, -196), q(14, -168)] : [q(20, -250), q(24, -120), q(18, 0)],
+        13 * s,
+      ),
+      fill: patte,
+      stock: "sugar",
+      lift: 2,
+    });
+    P({
+      ...b,
+      pts: oval(...q(-18, -122), 13 * s, 13 * s, 10),
+      smooth: true,
+      fill: patte,
+      stock: "sugar",
+      lift: 2,
+    });
     // la queue
-    P({ ...b, pts: [q(-80, -340), q(-190, -262), q(-70, -256)], fill: aile, stock: "coton", lift: 3 });
+    P({
+      ...b,
+      pts: [q(-80, -340), q(-190, -262), q(-70, -256)],
+      fill: aile,
+      stock: "coton",
+      lift: 3,
+    });
     // le cou et la tête
     group(
-      { pivot: q(64, -312), flow: true, anim: (t) => ({ r: (o.cou ? o.cou(t) : 3 * Math.sin(t * 1.3 + x)) * d }) },
+      {
+        pivot: q(64, -312),
+        flow: true,
+        anim: (t) => ({ r: (o.cou ? o.cou(t) : 3 * Math.sin(t * 1.3 + x)) * d }),
+      },
       () => {
         P({
           ...b,
-          pts: strip([q(56, -300), q(124, -384), q(96, -480), q(70, -570), q(108, -636)], 36 * s, 24 * s),
+          pts: strip(
+            [q(56, -300), q(124, -384), q(96, -480), q(70, -570), q(108, -636)],
+            36 * s,
+            24 * s,
+          ),
           smooth: true,
           fill,
           stock: "coton",
@@ -6536,7 +6566,14 @@ function flamant(x, y, o = {}) {
       },
     );
     // le corps et l'aile
-    P({ ...b, pts: oval(...q(0, -300), 124 * s, 80 * s, 22), smooth: true, fill, stock: "coton", lift: 5 });
+    P({
+      ...b,
+      pts: oval(...q(0, -300), 124 * s, 80 * s, 22),
+      smooth: true,
+      fill,
+      stock: "coton",
+      lift: 5,
+    });
     P({
       ...b,
       pts: oval(...q(-24, -308), 84 * s, 46 * s, 18),
@@ -6556,20 +6593,47 @@ function poussin(x, y, o = {}) {
     q = (dx, dy) => [x + dx * s, y + dy * s],
     b = { layer: o.layer, jmp: 0 };
   return group({ pivot: [x, y], anim: o.anim, show: o.show, flow: true }, () => {
-    for (const d of [-1, 1]) P({ ...b, pts: strip([q(d * 22, -70), q(d * 26, 0)], 12 * s), fill: "#6f6a66", stock: "sugar", lift: 2 });
-    P({ ...b, pts: blob(...q(0, -110), 86 * s, 72 * s, 14, 3, 0.16), smooth: true, fill: o.fill || "#c9c4be", stock: "coton", lift: 4 });
-    group({ pivot: q(30, -160), flow: true, anim: (t) => ({ r: o.tete ? o.tete(t) : 4 * Math.sin(t * 2) }) }, () => {
-      P({ ...b, pts: [q(86, -226), q(138, -212), q(88, -196)], fill: "#8a8480", stock: "sugar", lift: 2 });
+    for (const d of [-1, 1])
       P({
         ...b,
-        pts: blob(...q(52, -216), 50 * s, 46 * s, 12, 7, 0.16),
-        smooth: true,
-        fill: o.fill2 || "#dedad5",
-        stock: "coton",
-        lift: 4,
-        over: (w, h) => frimousse(w, h, 1.4 * s, { bouche: o.bouche }),
+        pts: strip([q(d * 22, -70), q(d * 26, 0)], 12 * s),
+        fill: "#6f6a66",
+        stock: "sugar",
+        lift: 2,
       });
+    P({
+      ...b,
+      pts: blob(...q(0, -110), 86 * s, 72 * s, 14, 3, 0.16),
+      smooth: true,
+      fill: o.fill || "#c9c4be",
+      stock: "coton",
+      lift: 4,
     });
+    group(
+      {
+        pivot: q(30, -160),
+        flow: true,
+        anim: (t) => ({ r: o.tete ? o.tete(t) : 4 * Math.sin(t * 2) }),
+      },
+      () => {
+        P({
+          ...b,
+          pts: [q(86, -226), q(138, -212), q(88, -196)],
+          fill: "#8a8480",
+          stock: "sugar",
+          lift: 2,
+        });
+        P({
+          ...b,
+          pts: blob(...q(52, -216), 50 * s, 46 * s, 12, 7, 0.16),
+          smooth: true,
+          fill: o.fill2 || "#dedad5",
+          stock: "coton",
+          lift: 4,
+          over: (w, h) => frimousse(w, h, 1.4 * s, { bouche: o.bouche }),
+        });
+      },
+    );
   });
 }
 // une plume en amande, la pointe en haut ; (cx, cy) = son milieu
@@ -6609,9 +6673,31 @@ const carotte = (x, y, o = {}) =>
   });
 // le ciel, les montagnes, l'eau et la rive d'un lac salé ; la zone va de x0 à x0 + w
 function fondLac(x0, w, gy, o = {}) {
-  P({ pts: rect(x0, -700, w, 1500), fill: o.ciel || "#fde6d2", stock: "coton", lift: 0, pad: 0, jmp: 0, res: 0.5 });
-  P({ pts: band(x0, x0 + w, 250, 520, 3, 90, 300), fill: "#d9b3cf", stock: "coton", lift: 1, jmp: 0, res: 0.6 });
-  P({ pts: band(x0, x0 + w, 330, 520, 8, 50, 220), fill: "#c79abf", stock: "coton", lift: 1, jmp: 0, res: 0.6 });
+  P({
+    pts: rect(x0, -700, w, 1500),
+    fill: o.ciel || "#fde6d2",
+    stock: "coton",
+    lift: 0,
+    pad: 0,
+    jmp: 0,
+    res: 0.5,
+  });
+  P({
+    pts: band(x0, x0 + w, 250, 520, 3, 90, 300),
+    fill: "#d9b3cf",
+    stock: "coton",
+    lift: 1,
+    jmp: 0,
+    res: 0.6,
+  });
+  P({
+    pts: band(x0, x0 + w, 330, 520, 8, 50, 220),
+    fill: "#c79abf",
+    stock: "coton",
+    lift: 1,
+    jmp: 0,
+    res: 0.6,
+  });
   P({
     pts: rect(x0, 450, w, gy - 380),
     fill: o.eau || "#8fd3d6",
@@ -6695,7 +6781,14 @@ function fondLac(x0, w, gy, o = {}) {
   // ---------- zone 1 : le lac ----------
   fondLac(-900, 3300, GY);
   lueur(400, 200, 800, 520, "#fff0c8", { a: 0.7 });
-  P({ pts: oval(400, 210, 100, 100, 22), smooth: true, fill: "#ffc070", stock: "sugar", lift: 2, jmp: 0 });
+  P({
+    pts: oval(400, 210, 100, 100, 22),
+    smooth: true,
+    fill: "#ffc070",
+    stock: "sugar",
+    lift: 2,
+    jmp: 0,
+  });
   cloud(1200, 130, 190, { drift: 10, wrap: 2600, fill: "#fff5ee" });
   cloud(-200, 200, 150, { drift: 7, wrap: 2600, fill: "#fff5ee" });
   // les flamants du fond
@@ -6709,7 +6802,10 @@ function fondLac(x0, w, gy, o = {}) {
   flamant(640, 850, {
     s: 0.98,
     plie: true,
-    cou: (t) => 4 * Math.sin(t * 1.4) - 14 * wob(t, tBonbon, 3, 5) + 20 * E(t, tPlumes - 0.2, tPlumes + 0.2) * (1 - E(t, Z1, Z1 + 0.4)),
+    cou: (t) =>
+      4 * Math.sin(t * 1.4) -
+      14 * wob(t, tBonbon, 3, 5) +
+      20 * E(t, tPlumes - 0.2, tPlumes + 0.2) * (1 - E(t, Z1, Z1 + 0.4)),
     anim: (t) => ({ y: -22 * wob(t, tRegarde + 0.2, 4, 6) }),
   });
   for (const [x, w] of [
@@ -6717,7 +6813,15 @@ function fondLac(x0, w, gy, o = {}) {
     [190, 80],
     [1180, 80],
   ])
-    P({ pts: oval(x, x === 640 ? 852 : 702, w, w * 0.16, 16), smooth: true, fill: "#ffffff", alpha: 0.5, stock: "none", lift: 0, jmp: 0 });
+    P({
+      pts: oval(x, x === 640 ? 852 : 702, w, w * 0.16, 16),
+      smooth: true,
+      fill: "#ffffff",
+      alpha: 0.5,
+      stock: "none",
+      lift: 0,
+      jmp: 0,
+    });
   // les roseaux
   for (let i = 0; i < 9; i++) {
     const rx = i < 5 ? -120 + i * 52 : 1820 + (i - 5) * 56;
@@ -6754,7 +6858,17 @@ function fondLac(x0, w, gy, o = {}) {
       show: carot,
     });
   // les carottes que le nounours avale, une par une
-  const MANGE = [tPlein, tPlein + 0.45, tOrange, tVraiment, tVraiment + 0.5, tPeau - 0.5, tCar, tCar + 0.5, tOr2];
+  const MANGE = [
+    tPlein,
+    tPlein + 0.45,
+    tOrange,
+    tVraiment,
+    tVraiment + 0.5,
+    tPeau - 0.5,
+    tCar,
+    tCar + 0.5,
+    tOr2,
+  ];
   MANGE.forEach((tm, i) => {
     carotte(0, 0, {
       s: 0.8,
@@ -6762,33 +6876,53 @@ function fondLac(x0, w, gy, o = {}) {
       show: (t) => t > tm - 0.45 && t < tm + 0.12,
       anim: (t) => {
         const u = E(t, tm - 0.45, tm);
-        return { x: lerp(TASX, bouche[0], u), y: lerp(GY - 20, bouche[1], u) - 260 * Math.sin(Math.PI * u), r: 90 + 300 * u, s: 1 - 0.5 * E(t, tm, tm + 0.12) };
+        return {
+          x: lerp(TASX, bouche[0], u),
+          y: lerp(GY - 20, bouche[1], u) - 260 * Math.sin(Math.PI * u),
+          r: 90 + 300 * u,
+          s: 1 - 0.5 * E(t, tm, tm + 0.12),
+        };
       },
     });
     sfx(tm, "pop", 0.26);
   });
   // l'assiette de crevettes
-  group({ pivot: [TASX - 330, GY + 30], show: (t) => t > tCrev - 0.4 && t < Z1 + 0.3, flow: true, anim: (t) => ({ y: 400 * (1 - E(t, tCrev - 0.4, tCrev)) + 500 * E(t, Z1 - 0.2, Z1 + 0.3) }) }, () => {
-    P({ pts: oval(TASX - 330, GY + 30, 150, 40, 20), smooth: true, fill: "#fbf8f0", stock: "sugar", lift: 4, jmp: 0 });
-    for (let i = 0; i < 5; i++)
+  group(
+    {
+      pivot: [TASX - 330, GY + 30],
+      show: (t) => t > tCrev - 0.4 && t < Z1 + 0.3,
+      flow: true,
+      anim: (t) => ({ y: 400 * (1 - E(t, tCrev - 0.4, tCrev)) + 500 * E(t, Z1 - 0.2, Z1 + 0.3) }),
+    },
+    () => {
       P({
-        pts: strip(
-          [
-            [TASX - 420 + i * 44, GY + 20],
-            [TASX - 404 + i * 44, GY - 14],
-            [TASX - 376 + i * 44, GY - 8],
-            [TASX - 372 + i * 44, GY + 16],
-          ],
-          20,
-          8,
-        ),
+        pts: oval(TASX - 330, GY + 30, 150, 40, 20),
         smooth: true,
-        fill: "#f6a08a",
-        stock: "coton",
-        lift: 3,
+        fill: "#fbf8f0",
+        stock: "sugar",
+        lift: 4,
         jmp: 0,
       });
-  });
+      for (let i = 0; i < 5; i++)
+        P({
+          pts: strip(
+            [
+              [TASX - 420 + i * 44, GY + 20],
+              [TASX - 404 + i * 44, GY - 14],
+              [TASX - 376 + i * 44, GY - 8],
+              [TASX - 372 + i * 44, GY + 16],
+            ],
+            20,
+            8,
+          ),
+          smooth: true,
+          fill: "#f6a08a",
+          stock: "coton",
+          lift: 3,
+          jmp: 0,
+        });
+    },
+  );
   sfx(tCrev - 0.1, "pop", 0.3);
   // ----- la souris et le nounours -----
   const bras = (t, d) =>
@@ -6803,27 +6937,43 @@ function fondLac(x0, w, gy, o = {}) {
         : 12
       : carot(t)
         ? d < 0
-          ? 30 + 60 * E(t, tMains - 0.2, tMains + 0.1) * (1 - E(t, tMal, tMal + 0.4)) + 70 * E(t, tRose - 0.1, tRose + 0.1) * (1 - E(t, tRate, tRate + 0.3))
-          : 20 + 60 * E(t, tMains - 0.2, tMains + 0.1) * (1 - E(t, tMal, tMal + 0.4)) + 70 * E(t, tRose - 0.1, tRose + 0.1) * (1 - E(t, tRate, tRate + 0.3))
+          ? 30 +
+            60 * E(t, tMains - 0.2, tMains + 0.1) * (1 - E(t, tMal, tMal + 0.4)) +
+            70 * E(t, tRose - 0.1, tRose + 0.1) * (1 - E(t, tRate, tRate + 0.3))
+          : 20 +
+            60 * E(t, tMains - 0.2, tMains + 0.1) * (1 - E(t, tMal, tMal + 0.4)) +
+            70 * E(t, tRose - 0.1, tRose + 0.1) * (1 - E(t, tRate, tRate + 0.3))
         : 12;
   souris(NX + 250, GY + 40, {
     s: 0.9,
     bras: (t, d) => (t > tNez2 - 0.5 && d < 0 ? 150 : 14 + 10 * Math.sin(t * 2)),
     peur: (t) => (t > tOrange - 0.2 && t < tUnPeu + 0.6) || (t > tNez - 0.2 && t < tMal),
-    anim: (t) => ({ y: -30 * wob(t, tNez, 4, 6) - 30 * Math.abs(Math.sin((t - tNez2) * 6)) * E(t, tNez2, tNez2 + 0.1) * (1 - E(t, tNez2 + 1, tNez2 + 1.2)) }),
+    anim: (t) => ({
+      y:
+        -30 * wob(t, tNez, 4, 6) -
+        30 *
+          Math.abs(Math.sin((t - tNez2) * 6)) *
+          E(t, tNez2, tNez2 + 0.1) *
+          (1 - E(t, tNez2 + 1, tNez2 + 1.2)),
+    }),
   });
   nounours(NX, GY + 30, {
     s: 2,
     bras,
-    peur: (t) => (debut(t) && t > tBonbon - 0.1 && t < tNe) || (t > tRate - 0.1 && t < tPlumes + 0.6),
+    peur: (t) =>
+      (debut(t) && t > tBonbon - 0.1 && t < tNe) || (t > tRate - 0.1 && t < tPlumes + 0.6),
     anim: (t) => ({
-      y: -14 * Math.abs(Math.sin(t * 9)) * (MANGE.some((tm) => t > tm && t < tm + 0.5) ? 1 : 0) - 18 * wob(t, tGenial, 4, 6),
+      y:
+        -14 * Math.abs(Math.sin(t * 9)) * (MANGE.some((tm) => t > tm && t < tm + 0.5) ? 1 : 0) -
+        18 * wob(t, tGenial, 4, 6),
       r: 2 * Math.sin(t * 1.1),
     }),
   });
   // la peau qui devient un peu orange : le nez et les mains (puis ça repart)
   const teint = (t) =>
-    t < E1 ? E(t, tPeau - 0.2, tNez + 0.3) * (1 - E(t, tRepart, tRepart + 1.4)) : E(t, tOr2, tOr2 + 0.8);
+    t < E1
+      ? E(t, tPeau - 0.2, tNez + 0.3) * (1 - E(t, tRepart, tRepart + 1.4))
+      : E(t, tOr2, tOr2 + 0.8);
   P({
     pts: oval(NX, GY + 30 - 322, 56, 42, 16),
     smooth: true,
@@ -6834,12 +6984,31 @@ function fondLac(x0, w, gy, o = {}) {
     flow: true,
     blend: "multiply",
     show: (t) => carot(t) && teint(t) > 0.01,
-    anim: (t) => ({ a: 0.85 * teint(t), y: -14 * Math.abs(Math.sin(t * 9)) * (MANGE.some((tm) => t > tm && t < tm + 0.5) ? 1 : 0) }),
+    anim: (t) => ({
+      a: 0.85 * teint(t),
+      y: -14 * Math.abs(Math.sin(t * 9)) * (MANGE.some((tm) => t > tm && t < tm + 0.5) ? 1 : 0),
+    }),
   });
   for (const d of [-1, 1])
-    group({ pivot: [NX + d * 112, GY + 30 - 236], flow: true, show: (t) => carot(t) && teint(t) > 0.01, anim: (t) => ({ r: -d * bras(t, d), a: 0.85 * teint(t) }) }, () => {
-      P({ pts: oval(NX + d * 124, GY + 30 - 120, 30, 36, 14), smooth: true, fill: CAROT, stock: "none", lift: 0, jmp: 0, blend: "multiply" });
-    });
+    group(
+      {
+        pivot: [NX + d * 112, GY + 30 - 236],
+        flow: true,
+        show: (t) => carot(t) && teint(t) > 0.01,
+        anim: (t) => ({ r: -d * bras(t, d), a: 0.85 * teint(t) }),
+      },
+      () => {
+        P({
+          pts: oval(NX + d * 124, GY + 30 - 120, 30, 36, 14),
+          smooth: true,
+          fill: CAROT,
+          stock: "none",
+          lift: 0,
+          jmp: 0,
+          blend: "multiply",
+        });
+      },
+    );
   // la carotte collée sur le nez : un nez de bonhomme de neige
   carotte(NX, GY + 30 - 322, {
     s: 0.9,
@@ -6847,7 +7016,12 @@ function fondLac(x0, w, gy, o = {}) {
     rot: -100,
     pivot: [NX, GY + 30 - 322 - 60],
     show: (t) => t > tNez2 - 0.25,
-    anim: (t) => ({ x: 24, y: 60 + -300 * (1 - E(t, tNez2 - 0.25, tNez2)), s: 1 + 0.3 * wob(t, tNez2, 5, 7), r: 6 * Math.sin(t * 3) }),
+    anim: (t) => ({
+      x: 24,
+      y: 60 + -300 * (1 - E(t, tNez2 - 0.25, tNez2)),
+      s: 1 + 0.3 * wob(t, tNez2, 5, 7),
+      r: 6 * Math.sin(t * 3),
+    }),
   });
   sfx(tNez2, "boing", 0.4);
   // le « ? » de Zoé, au début
@@ -6862,7 +7036,8 @@ function fondLac(x0, w, gy, o = {}) {
     tout: T("g") - 0.1,
     from: [0, 60, -20],
     anim: (t) => ({ r: 8 * Math.sin(t * 5) }),
-    over: (w, h) => `<text x="${w / 2}" y="${h / 2 + 32}" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="94" fill="${INK}">?</text>`,
+    over: (w, h) =>
+      `<text x="${w / 2}" y="${h / 2 + 32}" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="94" fill="${INK}">?</text>`,
   });
   // la plume rose qui tombe sur la tête du nounours
   P({
@@ -6876,9 +7051,15 @@ function fondLac(x0, w, gy, o = {}) {
     show: (t) => t > tPlumes - 0.3 && t < Z1 + 0.4,
     anim: (t) => {
       const u = E(t, tPlumes - 0.3, tPlumes + 1.0);
-      return { x: NX - 30 + 120 * Math.sin(u * 7) * (1 - u), y: lerp(GY - 900, GY + 30 - 450, u), r: 40 * Math.sin(u * 9) * (1 - u) + 70, a: 1 - E(t, Z1, Z1 + 0.4) };
+      return {
+        x: NX - 30 + 120 * Math.sin(u * 7) * (1 - u),
+        y: lerp(GY - 900, GY + 30 - 450, u),
+        r: 40 * Math.sin(u * 9) * (1 - u) + 70,
+        a: 1 - E(t, Z1, Z1 + 0.4),
+      };
     },
-    over: (w, h) => `<path d="M${w / 2} ${h * 0.04}V${h * 0.96}" stroke="#fff" stroke-opacity=".7" stroke-width="5"/>`,
+    over: (w, h) =>
+      `<path d="M${w / 2} ${h * 0.04}V${h * 0.96}" stroke="#fff" stroke-opacity=".7" stroke-width="5"/>`,
   });
   // le rêve du nounours tout rose : une carte fixe à l'écran
   P({
@@ -6934,38 +7115,59 @@ function fondLac(x0, w, gy, o = {}) {
   poussin(X2 + 860, GY - 78, {
     s: 1.25,
     tete: (t) => 5 * Math.sin(t * 2) + 16 * wob(t, tPeint, 3, 5),
-    anim: (t) => ({ y: -40 * wob(t, tGris, 4, 6) - 26 * Math.abs(Math.sin((t - tRepas) * 7)) * E(t, tRepas, tRepas + 0.1) }),
+    anim: (t) => ({
+      y:
+        -40 * wob(t, tGris, 4, 6) -
+        26 * Math.abs(Math.sin((t - tRepas) * 7)) * E(t, tRepas, tRepas + 0.1),
+    }),
   });
   // qui l'a peint ? le pot de peinture rose et le pinceau
-  group({ pivot: [X2 + 420, GY + 120], flow: true, show: (t) => t > tPeint - 0.4, anim: (t) => ({ y: 500 * (1 - E(t, tPeint - 0.4, tPeint - 0.1)) - 30 * wob(t, tPeint - 0.1, 5, 7) }) }, () => {
-    P({
-      pts: [
-        [X2 + 300, GY - 60],
-        [X2 + 540, GY - 60],
-        [X2 + 520, GY + 130],
-        [X2 + 320, GY + 130],
-      ],
-      fill: "#c9ccd2",
-      stock: "sugar",
-      lift: 6,
-      jmp: 0,
-      over: (w, h) =>
-        `<rect x="0" y="0" width="${w}" height="30" fill="${ROSE}"/><rect x="${w * 0.14}" y="${h * 0.36}" width="${w * 0.72}" height="70" fill="#fbf8f0"/><text x="${w / 2}" y="${h * 0.36 + 52}" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="46" fill="${ROSEF}">ROSE</text>`,
-    });
-    P({
-      pts: [
-        [X2 + 470, GY - 70],
-        [X2 + 620, GY - 250],
-        [X2 + 640, GY - 234],
-        [X2 + 492, GY - 54],
-      ],
-      fill: "#b0763a",
-      stock: "kraft",
-      lift: 5,
-      jmp: 0,
-    });
-    P({ pts: oval(X2 + 650, GY - 262, 34, 30, 12), smooth: true, fill: ROSE, stock: "coton", lift: 5, jmp: 0 });
-  });
+  group(
+    {
+      pivot: [X2 + 420, GY + 120],
+      flow: true,
+      show: (t) => t > tPeint - 0.4,
+      anim: (t) => ({
+        y: 500 * (1 - E(t, tPeint - 0.4, tPeint - 0.1)) - 30 * wob(t, tPeint - 0.1, 5, 7),
+      }),
+    },
+    () => {
+      P({
+        pts: [
+          [X2 + 300, GY - 60],
+          [X2 + 540, GY - 60],
+          [X2 + 520, GY + 130],
+          [X2 + 320, GY + 130],
+        ],
+        fill: "#c9ccd2",
+        stock: "sugar",
+        lift: 6,
+        jmp: 0,
+        over: (w, h) =>
+          `<rect x="0" y="0" width="${w}" height="30" fill="${ROSE}"/><rect x="${w * 0.14}" y="${h * 0.36}" width="${w * 0.72}" height="70" fill="#fbf8f0"/><text x="${w / 2}" y="${h * 0.36 + 52}" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="46" fill="${ROSEF}">ROSE</text>`,
+      });
+      P({
+        pts: [
+          [X2 + 470, GY - 70],
+          [X2 + 620, GY - 250],
+          [X2 + 640, GY - 234],
+          [X2 + 492, GY - 54],
+        ],
+        fill: "#b0763a",
+        stock: "kraft",
+        lift: 5,
+        jmp: 0,
+      });
+      P({
+        pts: oval(X2 + 650, GY - 262, 34, 30, 12),
+        smooth: true,
+        fill: ROSE,
+        stock: "coton",
+        lift: 5,
+        jmp: 0,
+      });
+    },
+  );
   sfx(tPeint - 0.1, "pop", 0.3);
   P({
     pts: oval(X2 + 1040, GY - 420, 62, 62, 16),
@@ -6978,7 +7180,8 @@ function fondLac(x0, w, gy, o = {}) {
     tout: tRepas - 0.1,
     from: [0, 60, -20],
     anim: (t) => ({ r: 8 * Math.sin(t * 5) }),
-    over: (w, h) => `<text x="${w / 2}" y="${h / 2 + 30}" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="88" fill="${INK}">?</text>`,
+    over: (w, h) =>
+      `<text x="${w / 2}" y="${h / 2 + 30}" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="88" fill="${INK}">?</text>`,
   });
   S.cam = camKeys([
     [0, { x: 760, y: 560, z: 1.5 }],
@@ -7034,10 +7237,39 @@ function fondLac(x0, w, gy, o = {}) {
     tColorant = cue("d-2", "colorant");
   // ---------- zone 3 : le zoo ----------
   const X3 = 0;
-  P({ pts: rect(X3 - 500, -700, 2900, 1500), fill: "#d6ecf5", stock: "coton", lift: 0, pad: 0, jmp: 0, res: 0.5 });
-  P({ pts: band(X3 - 500, X3 + 2400, 330, 620, 4, 60, 200), fill: "#6fa85a", stock: "roche", lift: 1, jmp: 0, res: 0.6 });
-  P({ pts: band(X3 - 500, X3 + 2400, 560, 1700, 9, 14, 140), fill: "#ecdcbc", stock: "roche", lift: 3, jmp: 0, res: 0.6 });
-  P({ pts: oval(X3 + 620, 700, 520, 90, 26), smooth: true, fill: "#8fd3d6", stock: "coton", lift: 0, jmp: 0 });
+  P({
+    pts: rect(X3 - 500, -700, 2900, 1500),
+    fill: "#d6ecf5",
+    stock: "coton",
+    lift: 0,
+    pad: 0,
+    jmp: 0,
+    res: 0.5,
+  });
+  P({
+    pts: band(X3 - 500, X3 + 2400, 330, 620, 4, 60, 200),
+    fill: "#6fa85a",
+    stock: "roche",
+    lift: 1,
+    jmp: 0,
+    res: 0.6,
+  });
+  P({
+    pts: band(X3 - 500, X3 + 2400, 560, 1700, 9, 14, 140),
+    fill: "#ecdcbc",
+    stock: "roche",
+    lift: 3,
+    jmp: 0,
+    res: 0.6,
+  });
+  P({
+    pts: oval(X3 + 620, 700, 520, 90, 26),
+    smooth: true,
+    fill: "#8fd3d6",
+    stock: "coton",
+    lift: 0,
+    jmp: 0,
+  });
   cloud(X3 + 400, 150, 180, { drift: 8, wrap: 2600 });
   // le panneau
   P({ pts: rect(X3 + 250, 380, 30, 420), fill: "#8a5a2c", stock: "kraft", lift: 3, jmp: 0 });
@@ -7048,35 +7280,81 @@ function fondLac(x0, w, gy, o = {}) {
     lift: 5,
     jmp: 0,
     rot: -3,
-    over: (w, h) => `<text x="${w / 2}" y="${h * 0.72}" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="96" fill="${INK}">ZOO</text>`,
+    over: (w, h) =>
+      `<text x="${w / 2}" y="${h * 0.72}" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="96" fill="${INK}">ZOO</text>`,
   });
   // le flamant du zoo : tout pâle, puis rose quand on ajoute le colorant
   const rosit = (t) => E(t, tColorant + 0.3, tColorant + 1.8),
-    picore = (t) => 100 * E(t, tAjoute + 0.5, tAjoute + 0.9) * (1 - E(t, tColorant + 1.2, tColorant + 1.6)) + 5 * Math.sin(t * 9) * E(t, tAjoute + 0.9, tAjoute + 1);
-  flamant(X3 + 700, GY - 40, { s: 1.0, fill: PALE, aile: "#f3cfd6", patte: "#f1c3c8", cou: picore });
-  flamant(X3 + 700, GY - 40, { s: 1.0, cou: picore, anim: (t) => ({ a: rosit(t) }), show: (t) => rosit(t) > 0.01 });
-  flamant(X3 + 1500, GY - 150, { s: 0.6, d: -1, fill: PALE, aile: "#f3cfd6", patte: "#f1c3c8", plie: true });
-  // la gamelle et ses granulés orange
-  group({ pivot: [X3 + 1010, GY + 20], flow: true, show: (t) => t > tAjoute - 0.4, anim: (t) => ({ x: 900 * (1 - E(t, tAjoute - 0.4, tAjoute + 0.1)), y: -24 * wob(t, tAjoute + 0.1, 5, 7) }) }, () => {
-    P({
-      pts: [
-        [X3 + 870, GY - 60],
-        [X3 + 1150, GY - 60],
-        [X3 + 1100, GY + 40],
-        [X3 + 920, GY + 40],
-      ],
-      fill: "#5b8fd0",
-      stock: "sugar",
-      lift: 5,
-      jmp: 0,
-    });
-    for (let i = 0; i < 9; i++)
-      P({ pts: oval(X3 + 900 + i * 28, GY - 66 - (i % 2) * 10, 17, 14, 10), smooth: true, fill: CAROT, stock: "sugar", lift: 2, jmp: 0 });
+    picore = (t) =>
+      100 * E(t, tAjoute + 0.5, tAjoute + 0.9) * (1 - E(t, tColorant + 1.2, tColorant + 1.6)) +
+      5 * Math.sin(t * 9) * E(t, tAjoute + 0.9, tAjoute + 1);
+  flamant(X3 + 700, GY - 40, {
+    s: 1.0,
+    fill: PALE,
+    aile: "#f3cfd6",
+    patte: "#f1c3c8",
+    cou: picore,
   });
+  flamant(X3 + 700, GY - 40, {
+    s: 1.0,
+    cou: picore,
+    anim: (t) => ({ a: rosit(t) }),
+    show: (t) => rosit(t) > 0.01,
+  });
+  flamant(X3 + 1500, GY - 150, {
+    s: 0.6,
+    d: -1,
+    fill: PALE,
+    aile: "#f3cfd6",
+    patte: "#f1c3c8",
+    plie: true,
+  });
+  // la gamelle et ses granulés orange
+  group(
+    {
+      pivot: [X3 + 1010, GY + 20],
+      flow: true,
+      show: (t) => t > tAjoute - 0.4,
+      anim: (t) => ({
+        x: 900 * (1 - E(t, tAjoute - 0.4, tAjoute + 0.1)),
+        y: -24 * wob(t, tAjoute + 0.1, 5, 7),
+      }),
+    },
+    () => {
+      P({
+        pts: [
+          [X3 + 870, GY - 60],
+          [X3 + 1150, GY - 60],
+          [X3 + 1100, GY + 40],
+          [X3 + 920, GY + 40],
+        ],
+        fill: "#5b8fd0",
+        stock: "sugar",
+        lift: 5,
+        jmp: 0,
+      });
+      for (let i = 0; i < 9; i++)
+        P({
+          pts: oval(X3 + 900 + i * 28, GY - 66 - (i % 2) * 10, 17, 14, 10),
+          smooth: true,
+          fill: CAROT,
+          stock: "sugar",
+          lift: 2,
+          jmp: 0,
+        });
+    },
+  );
   sfx(tAjoute, "pop", 0.3);
   sfx(tColorant + 0.5, "chime", 0.3);
   // la barrière, devant
-  for (let i = 0; i < 24; i++) P({ pts: rect(X3 - 480 + i * 120, GY + 50, 44, 330, i, 3), fill: "#b0763a", stock: "kraft", lift: 4, jmp: 0 });
+  for (let i = 0; i < 24; i++)
+    P({
+      pts: rect(X3 - 480 + i * 120, GY + 50, 44, 330, i, 3),
+      fill: "#b0763a",
+      stock: "kraft",
+      lift: 4,
+      jmp: 0,
+    });
   P({ pts: rect(X3 - 500, GY + 110, 2900, 34), fill: "#9a6630", stock: "kraft", lift: 5, jmp: 0 });
   S.cam = camKeys([
     [C.ZOO1 - 0.2, { x: X3 + 820, y: 520, z: 1.15 }],
@@ -7109,7 +7387,13 @@ function crevette(x, y, o = {}) {
         anim: (t) => ({ r: 26 * Math.sin(t * 9 - k * 0.8) }),
       });
     // la queue en éventail
-    P({ jmp: 0, pts: [q(-250, -6), q(-320, -40), q(-306, 4), q(-320, 44)], fill: "#f3b9a8", stock: "coton", lift: 2 });
+    P({
+      jmp: 0,
+      pts: [q(-250, -6), q(-320, -40), q(-306, 4), q(-320, 44)],
+      fill: "#f3b9a8",
+      stock: "coton",
+      lift: 2,
+    });
     // le corps
     P({
       jmp: 0,
@@ -7119,7 +7403,11 @@ function crevette(x, y, o = {}) {
       stock: "coton",
       lift: 3,
       over: (w, h) =>
-        Array.from({ length: 6 }, (_, k) => `<path d="M${w * (0.2 + k * 0.12)} 0V${h}" stroke="#e9a48e" stroke-width="3" opacity=".6"/>`).join(""),
+        Array.from(
+          { length: 6 },
+          (_, k) =>
+            `<path d="M${w * (0.2 + k * 0.12)} 0V${h}" stroke="#e9a48e" stroke-width="3" opacity=".6"/>`,
+        ).join(""),
     });
     // le colorant dans son ventre
     if (o.plein)
@@ -7135,9 +7423,25 @@ function crevette(x, y, o = {}) {
         anim: (t) => ({ sx: 0.1 + 0.9 * o.plein(t), a: 0.9 * E(o.plein(t), 0, 0.15) }),
       });
     // la tête et ses deux yeux
-    P({ jmp: 0, pts: oval(...q(8, -2), 36 * s, 34 * s, 14), smooth: true, fill: "#fbdcd0", stock: "coton", lift: 3, over: (w, h) => `<path d="M${w * 0.36} ${h * 0.68}q${w * 0.14} ${h * 0.12} ${w * 0.28} 0" stroke="${INK}" stroke-width="${3.5 * s}" fill="none" stroke-linecap="round"/>` });
+    P({
+      jmp: 0,
+      pts: oval(...q(8, -2), 36 * s, 34 * s, 14),
+      smooth: true,
+      fill: "#fbdcd0",
+      stock: "coton",
+      lift: 3,
+      over: (w, h) =>
+        `<path d="M${w * 0.36} ${h * 0.68}q${w * 0.14} ${h * 0.12} ${w * 0.28} 0" stroke="${INK}" stroke-width="${3.5 * s}" fill="none" stroke-linecap="round"/>`,
+    });
     for (const e of [-1, 1])
-      P({ jmp: 0, pts: oval(...q(10 + e * 16, -34), 11 * s, 11 * s, 10), smooth: true, fill: INK, stock: "none", lift: 0 });
+      P({
+        jmp: 0,
+        pts: oval(...q(10 + e * 16, -34), 11 * s, 11 * s, 10),
+        smooth: true,
+        fill: INK,
+        stock: "none",
+        lift: 0,
+      });
   });
 }
 // ===== Décor A : sous l'eau du lac salé, les algues et les crevettes =====
@@ -7164,7 +7468,15 @@ function crevette(x, y, o = {}) {
     tAval = cue("c-1", "avalent"),
     tMatin = cue("c-1", "matin"),
     tSoir = cue("c-1", "soir");
-  P({ pts: rect(-500, -600, 2920, 2300), fill: "#7ccbd0", stock: "coton", lift: 0, pad: 0, jmp: 0, res: 0.5 });
+  P({
+    pts: rect(-500, -600, 2920, 2300),
+    fill: "#7ccbd0",
+    stock: "coton",
+    lift: 0,
+    pad: 0,
+    jmp: 0,
+    res: 0.5,
+  });
   lueur(960, 100, 1300, 700, "#d8fbff", { a: 0.7 });
   // les rayons de lumière dans l'eau
   for (let i = 0; i < 5; i++)
@@ -7184,10 +7496,24 @@ function crevette(x, y, o = {}) {
       anim: (t) => ({ x: 40 * Math.sin(t * 0.4 + i) }),
     });
   // le fond : du sel en cristaux
-  P({ pts: band(-500, 2420, 940, 1700, 5, 16, 140), fill: "#ecdcbc", stock: "roche", lift: 2, jmp: 0, res: 0.6 });
+  P({
+    pts: band(-500, 2420, 940, 1700, 5, 16, 140),
+    fill: "#ecdcbc",
+    stock: "roche",
+    lift: 2,
+    jmp: 0,
+    res: 0.6,
+  });
   for (let i = 0; i < 12; i++)
     P({
-      pts: rrect(40 + i * 160 + (i % 3) * 30, 900 + (i % 2) * 40, 70 - (i % 3) * 14, 70 - (i % 3) * 14, 8, 3),
+      pts: rrect(
+        40 + i * 160 + (i % 3) * 30,
+        900 + (i % 2) * 40,
+        70 - (i % 3) * 14,
+        70 - (i % 3) * 14,
+        8,
+        3,
+      ),
       fill: "#ffffff",
       stock: "sugar",
       lift: 3,
@@ -7236,7 +7562,10 @@ function crevette(x, y, o = {}) {
           const k = E(t, te, te + 0.4);
           return {
             x: 20 * Math.sin(t * 0.9 + i) + (cv ? (cv[0] + cv[2] * 30 - x) * k : 0),
-            y: 16 * Math.sin(t * 1.3 + i * 2) - 50 * wob(t, tAlgues + i * 0.05, 4, 6) + (cv ? (cv[1] - y) * k : 0),
+            y:
+              16 * Math.sin(t * 1.3 + i * 2) -
+              50 * wob(t, tAlgues + i * 0.05, 4, 6) +
+              (cv ? (cv[1] - y) * k : 0),
             s: 1 - 0.85 * k,
             r: 8 * Math.sin(t * 1.1 + i),
           };
@@ -7263,7 +7592,15 @@ function crevette(x, y, o = {}) {
             flow: true,
             anim: (t) => ({ r: 14 * Math.sin(t * 6 + i + d) }),
           });
-        P({ jmp: 0, pts: oval(x, y, 66, 82, 18), smooth: true, fill: "#9ccc5a", stock: "coton", lift: 4, over: (w, h) => frimousse(w, h, 1.5) });
+        P({
+          jmp: 0,
+          pts: oval(x, y, 66, 82, 18),
+          smooth: true,
+          fill: "#9ccc5a",
+          stock: "coton",
+          lift: 4,
+          over: (w, h) => frimousse(w, h, 1.5),
+        });
         P({
           jmp: 0,
           pts: oval(x, y, 66, 82, 18),
@@ -7306,7 +7643,11 @@ function crevette(x, y, o = {}) {
       plein: (t) => mes.reduce((a, tm) => a + 0.5 * E(t, tm + 0.3, tm + 0.7), 0),
       show: (t) => t > tCrev - 0.5,
       anim: (t) => ({
-        x: -d * 1500 * (1 - E(t, tCrev - 0.5 + j * 0.2, tCrev + 0.4 + j * 0.2)) + d * 30 * mes.reduce((a, tm) => a + E(t, tm, tm + 0.2) * (1 - E(t, tm + 0.3, tm + 0.6)), 0),
+        x:
+          -d * 1500 * (1 - E(t, tCrev - 0.5 + j * 0.2, tCrev + 0.4 + j * 0.2)) +
+          d *
+            30 *
+            mes.reduce((a, tm) => a + E(t, tm, tm + 0.2) * (1 - E(t, tm + 0.3, tm + 0.6)), 0),
         y: 18 * Math.sin(t * 2 + j * 2),
         r: 4 * Math.sin(t * 1.6 + j),
       }),
@@ -7343,11 +7684,41 @@ function crevette(x, y, o = {}) {
     tRessort = cue("c-1", "ressort"),
     tRestent = cue("c-1", "restent"),
     SURF = 250;
-  P({ pts: rect(-500, -900, 2920, 1200), fill: "#fde6d2", stock: "coton", lift: 0, pad: 0, jmp: 0, res: 0.5 });
-  P({ pts: band(-500, 2420, 40, 300, 3, 70, 300), fill: "#d9b3cf", stock: "coton", lift: 1, jmp: 0, res: 0.6 });
-  P({ pts: rect(-500, SURF, 2920, 1500), fill: "#7ccbd0", stock: "coton", lift: 1, pad: 0, jmp: 0, res: 0.5 });
+  P({
+    pts: rect(-500, -900, 2920, 1200),
+    fill: "#fde6d2",
+    stock: "coton",
+    lift: 0,
+    pad: 0,
+    jmp: 0,
+    res: 0.5,
+  });
+  P({
+    pts: band(-500, 2420, 40, 300, 3, 70, 300),
+    fill: "#d9b3cf",
+    stock: "coton",
+    lift: 1,
+    jmp: 0,
+    res: 0.6,
+  });
+  P({
+    pts: rect(-500, SURF, 2920, 1500),
+    fill: "#7ccbd0",
+    stock: "coton",
+    lift: 1,
+    pad: 0,
+    jmp: 0,
+    res: 0.5,
+  });
   lueur(700, 500, 1100, 600, "#d8fbff", { a: 0.6 });
-  P({ pts: band(-500, 2420, 960, 1700, 5, 16, 140), fill: "#ecdcbc", stock: "roche", lift: 2, jmp: 0, res: 0.6 });
+  P({
+    pts: band(-500, 2420, 960, 1700, 5, 16, 140),
+    fill: "#ecdcbc",
+    stock: "roche",
+    lift: 2,
+    jmp: 0,
+    res: 0.6,
+  });
   // la surface de l'eau
   P({
     pts: band(-500, 2420, SURF - 14, SURF + 16, 7, 8, 60),
@@ -7357,7 +7728,10 @@ function crevette(x, y, o = {}) {
     lift: 0,
     jmp: 0,
     flow: true,
-    anim: (t) => ({ x: 30 * Math.sin(t * 1.2), y: 6 * Math.sin(t * 2) + 14 * wob(t, tPlonge + 0.2, 5, 5) }),
+    anim: (t) => ({
+      x: 30 * Math.sin(t * 1.2),
+      y: 6 * Math.sin(t * 2) + 14 * wob(t, tPlonge + 0.2, 5, 5),
+    }),
   });
   // la tête du flamant : elle plonge, à l'envers
   const plonge = (t) => E(t, tPlonge - 0.2, tPlonge + 0.35);
@@ -7365,7 +7739,10 @@ function crevette(x, y, o = {}) {
     {
       pivot: [1500, -200],
       flow: true,
-      anim: (t) => ({ y: -760 * (1 - plonge(t)) + 10 * Math.sin(t * 5) * plonge(t), r: 3 * Math.sin(t * 2.4) * plonge(t) - 6 * wob(t, tEnvers, 4, 6) }),
+      anim: (t) => ({
+        y: -440 * (1 - plonge(t)) + 14 * Math.sin(t * 3) * (1 - plonge(t)) + 10 * Math.sin(t * 5) * plonge(t),
+        r: 3 * Math.sin(t * 2.4) * plonge(t) - 6 * wob(t, tEnvers, 4, 6),
+      }),
     },
     () => {
       P({
@@ -7418,7 +7795,8 @@ function crevette(x, y, o = {}) {
         fill: ROSE,
         stock: "coton",
         lift: 6,
-        over: (w, h) => `<circle cx="${w * 0.4}" cy="${h * 0.62}" r="26" fill="#fff"/><circle cx="${w * 0.37}" cy="${h * 0.62}" r="14" fill="${INK}"/>`,
+        over: (w, h) =>
+          `<circle cx="${w * 0.4}" cy="${h * 0.62}" r="26" fill="#fff"/><circle cx="${w * 0.37}" cy="${h * 0.62}" r="14" fill="${INK}"/>`,
       });
     },
   );
@@ -7447,8 +7825,16 @@ function crevette(x, y, o = {}) {
       show: (t) => t > tPlonge + 0.5,
       anim: (t) => {
         const u = modulo((t - tPlonge) * 0.36 + i / 6, 1),
-          p = u < 0.5 ? entree(u / 0.5) : [lerp(470, 1000, (u - 0.5) / 0.5), lerp(380, 530, (u - 0.5) / 0.5)];
-        return { x: p[0], y: p[1] + 10 * Math.sin(t * 6 + i), r: 30 * Math.sin(t * 5 + i), a: E(u, 0, 0.08) * (1 - E(u, 0.9, 1)) };
+          p =
+            u < 0.5
+              ? entree(u / 0.5)
+              : [lerp(470, 1000, (u - 0.5) / 0.5), lerp(380, 530, (u - 0.5) / 0.5)];
+        return {
+          x: p[0],
+          y: p[1] + 10 * Math.sin(t * 6 + i),
+          r: 30 * Math.sin(t * 5 + i),
+          a: E(u, 0, 0.08) * (1 - E(u, 0.9, 1)),
+        };
       },
     });
     // l'eau : elle entre avec les crevettes, puis elle ressort par le peigne
@@ -7464,8 +7850,18 @@ function crevette(x, y, o = {}) {
       anim: (t) => {
         const u = modulo((t - tPlonge) * 0.4 + i / 6 + 0.08, 1),
           xs = 600 + (i % 3) * 120,
-          p = u < 0.4 ? entree(u / 0.4) : u < 0.6 ? [lerp(470, xs, (u - 0.4) / 0.2), lerp(380, 470 + (i % 3) * 30, (u - 0.4) / 0.2)] : [xs - 40 * ((u - 0.6) / 0.4), lerp(470 + (i % 3) * 30, 900, (u - 0.6) / 0.4)];
-        return { x: p[0], y: p[1], r: u < 0.6 ? 60 : 180, a: 0.9 * E(u, 0, 0.08) * (1 - E(u, 0.85, 1)) };
+          p =
+            u < 0.4
+              ? entree(u / 0.4)
+              : u < 0.6
+                ? [lerp(470, xs, (u - 0.4) / 0.2), lerp(380, 470 + (i % 3) * 30, (u - 0.4) / 0.2)]
+                : [xs - 40 * ((u - 0.6) / 0.4), lerp(470 + (i % 3) * 30, 900, (u - 0.6) / 0.4)];
+        return {
+          x: p[0],
+          y: p[1],
+          r: u < 0.6 ? 60 : 180,
+          a: 0.9 * E(u, 0, 0.08) * (1 - E(u, 0.85, 1)),
+        };
       },
     });
   }
@@ -7524,10 +7920,31 @@ function crevette(x, y, o = {}) {
     tPalit = cue("d-2", "pâlit"),
     tNouv = cue("d-2", "nouvelles"),
     tBlanches = cue("d-2", "blanches");
-  P({ pts: rect(-500, -700, 2920, 2500), fill: "#fbeadf", stock: "coton", lift: 0, pad: 0, jmp: 0, res: 0.5 });
+  P({
+    pts: rect(-500, -700, 2920, 2500),
+    fill: "#fbeadf",
+    stock: "coton",
+    lift: 0,
+    pad: 0,
+    jmp: 0,
+    res: 0.5,
+  });
   lueur(900, 500, 1200, 800, "#ffffff", { a: 0.7 });
   // les pattes
-  for (const dx of [-60, 70]) P({ pts: strip([[880 + dx, 860], [876 + dx, 1500]], 36), fill: "#c9a4a8", stock: "sugar", lift: 2, jmp: 0 });
+  for (const dx of [-60, 70])
+    P({
+      pts: strip(
+        [
+          [880 + dx, 860],
+          [876 + dx, 1500],
+        ],
+        36,
+      ),
+      fill: "#c9a4a8",
+      stock: "sugar",
+      lift: 2,
+      jmp: 0,
+    });
   // le cou : gris, puis rose, puis pâle
   const cou = [
     [1240, 560],
@@ -7538,19 +7955,75 @@ function crevette(x, y, o = {}) {
   const rosit = (t) => E(t, tGris - 0.2, tDeux),
     palit = (t) => E(t, tPalit, tBlanches + 0.4);
   P({ pts: strip(cou, 140, 100), smooth: true, fill: GRISP, stock: "coton", lift: 4, jmp: 0 });
-  P({ pts: strip(cou, 140, 100), smooth: true, fill: ROSE, stock: "coton", lift: 0, jmp: 0, flow: true, show: (t) => rosit(t) > 0.01, anim: (t) => ({ a: rosit(t) }) });
-  P({ pts: strip(cou, 140, 100), smooth: true, fill: PALE, stock: "coton", lift: 0, jmp: 0, flow: true, show: (t) => palit(t) > 0.01, anim: (t) => ({ a: palit(t) }) });
+  P({
+    pts: strip(cou, 140, 100),
+    smooth: true,
+    fill: ROSE,
+    stock: "coton",
+    lift: 0,
+    jmp: 0,
+    flow: true,
+    show: (t) => rosit(t) > 0.01,
+    anim: (t) => ({ a: rosit(t) }),
+  });
+  P({
+    pts: strip(cou, 140, 100),
+    smooth: true,
+    fill: PALE,
+    stock: "coton",
+    lift: 0,
+    jmp: 0,
+    flow: true,
+    show: (t) => palit(t) > 0.01,
+    anim: (t) => ({ a: palit(t) }),
+  });
   // le corps
-  P({ pts: oval(900, 640, 440, 270, 30), smooth: true, fill: GRISP, stock: "coton", lift: 5, jmp: 0 });
-  P({ pts: oval(900, 640, 440, 270, 30), smooth: true, fill: ROSE, stock: "coton", lift: 0, jmp: 0, flow: true, show: (t) => rosit(t) > 0.01, anim: (t) => ({ a: 0.9 * rosit(t) }) });
-  P({ pts: oval(900, 640, 440, 270, 30), smooth: true, fill: PALE, stock: "coton", lift: 0, jmp: 0, flow: true, show: (t) => palit(t) > 0.01, anim: (t) => ({ a: palit(t) }) });
+  P({
+    pts: oval(900, 640, 440, 270, 30),
+    smooth: true,
+    fill: GRISP,
+    stock: "coton",
+    lift: 5,
+    jmp: 0,
+  });
+  P({
+    pts: oval(900, 640, 440, 270, 30),
+    smooth: true,
+    fill: ROSE,
+    stock: "coton",
+    lift: 0,
+    jmp: 0,
+    flow: true,
+    show: (t) => rosit(t) > 0.01,
+    anim: (t) => ({ a: 0.9 * rosit(t) }),
+  });
+  P({
+    pts: oval(900, 640, 440, 270, 30),
+    smooth: true,
+    fill: PALE,
+    stock: "coton",
+    lift: 0,
+    jmp: 0,
+    flow: true,
+    show: (t) => palit(t) > 0.01,
+    anim: (t) => ({ a: palit(t) }),
+  });
   // le ventre : la réserve de colorant
   const VX = 980,
     VY = 800;
-  P({ pts: oval(VX, VY, 110, 66, 18), smooth: true, fill: "#fbf3ea", stock: "sugar", lift: 2, jmp: 0, tout: tArrete + 0.6 });
+  P({
+    pts: oval(VX, VY, 110, 66, 18),
+    smooth: true,
+    fill: "#fbf3ea",
+    stock: "sugar",
+    lift: 2,
+    jmp: 0,
+    tout: tArrete + 0.6,
+  });
   // les plumes : la grise, puis la rose qui pousse à sa place, puis la blanche
   const PL = [];
-  for (let r = 0; r < 3; r++) for (let c = 0; c < 6; c++) PL.push([560 + c * 112 + r * 36, 470 + r * 96]);
+  for (let r = 0; r < 3; r++)
+    for (let c = 0; c < 6; c++) PL.push([560 + c * 112 + r * 36, 470 + r * 96]);
   const N = PL.length;
   PL.forEach(([x, y], i) => {
     const k = (i * 7) % N,
@@ -7568,8 +8041,12 @@ function crevette(x, y, o = {}) {
           flow: true,
           pivot: base,
           show: t0 == null ? undefined : (t) => t > t0,
-          anim: (t) => ({ r: 3 * Math.sin(t * 1.6 + i), s: t0 == null ? 1 : 0.2 + 0.8 * E(t, t0, t0 + 0.5) + 0.2 * wob(t, t0 + 0.5, 5, 7) }),
-          over: (w, h) => `<path d="M${w * 0.08} ${h * 0.3}L${w * 0.94} ${h * 0.72}" stroke="#fff" stroke-opacity=".55" stroke-width="5"/>`,
+          anim: (t) => ({
+            r: 3 * Math.sin(t * 1.6 + i),
+            s: t0 == null ? 1 : 0.2 + 0.8 * E(t, t0, t0 + 0.5) + 0.2 * wob(t, t0 + 0.5, 5, 7),
+          }),
+          over: (w, h) =>
+            `<path d="M${w * 0.08} ${h * 0.3}L${w * 0.94} ${h * 0.72}" stroke="#fff" stroke-opacity=".55" stroke-width="5"/>`,
         });
     mk("#a8a29c", null, 4);
     mk(i % 2 ? ROSE : ROSEF, tp, 3);
@@ -7588,7 +8065,11 @@ function crevette(x, y, o = {}) {
         const u = E(t, tp - 0.7, tp),
           hx = VX - 70 + (i % 6) * 28,
           hy = VY - 20 + Math.floor(i / 6) * 22;
-        return { x: lerp(hx, base[0], u), y: lerp(hy, base[1], u) + 5 * Math.sin(t * 5 + i) * (1 - u), s: E(t, tOu - 0.6 + i * 0.03, tOu - 0.4 + i * 0.03) };
+        return {
+          x: lerp(hx, base[0], u),
+          y: lerp(hy, base[1], u) + 5 * Math.sin(t * 5 + i) * (1 - u),
+          s: E(t, tOu - 0.6 + i * 0.03, tOu - 0.4 + i * 0.03),
+        };
       },
     });
     if (i % 3 === 0) sfx(tp, "pop", 0.18);
@@ -7605,7 +8086,8 @@ function crevette(x, y, o = {}) {
     tout: tCorps + 0.2,
     from: [0, 60, -20],
     anim: (t) => ({ r: 8 * Math.sin(t * 5) }),
-    over: (w, h) => `<text x="${w / 2}" y="${h / 2 + 30}" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="88" fill="${INK}">?</text>`,
+    over: (w, h) =>
+      `<text x="${w / 2}" y="${h / 2 + 30}" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="88" fill="${INK}">?</text>`,
   });
   // le calendrier, fixe à l'écran : un an, deux ans, trois ans
   [
@@ -7641,7 +8123,12 @@ function crevette(x, y, o = {}) {
     from: [-80, -60, -10],
     over: (w, h) =>
       `<ellipse cx="${w / 2}" cy="${h * 0.62}" rx="140" ry="40" fill="#dfe6ee"/>` +
-      [0, 1, 2].map((k) => `<path d="M${w * (0.26 + k * 0.18)} ${h * 0.56}q30 -70 60 0" stroke="#f6a08a" stroke-width="22" fill="none" stroke-linecap="round"/>`).join(""),
+      [0, 1, 2]
+        .map(
+          (k) =>
+            `<path d="M${w * (0.26 + k * 0.18)} ${h * 0.56}q30 -70 60 0" stroke="#f6a08a" stroke-width="22" fill="none" stroke-linecap="round"/>`,
+        )
+        .join(""),
   });
   interdit(270, 220, 130, { layer: "hud", tin: tCrev - 0.1 });
   S.cam = camKeys([

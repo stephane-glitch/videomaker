@@ -279,30 +279,33 @@ Les dix-huit sujets validés le 27/11/2026 étant tous produits (épisodes 31 à
 sujets choisis par elle (« scientifiques et intéressants », comme le prévoit la section « Production automatique »),
 dans cet ordre. Consigne en plus : viser 2 min 30 à 4 min quand le sujet le permet, avec plus de mise en scène.
 
-| Série        | Question de Zoé                             | Épisode          |
-| ------------ | ------------------------------------------- | ---------------- |
-| Le corps     | Pourquoi on pleure en épluchant un oignon ? | ✅ 49 (2 min 33) |
-| La Terre     | Comment se forme la neige ?                 | ✅ 50 (2 min 42) |
-| L'espace     | Comment décolle une fusée ?                 | ✅ 51 (2 min 48) |
-| La vie       | Pourquoi le caméléon change de couleur ?    | ✅ 52 (2 min 26) |
-| Les machines | Comment marche un micro-ondes ?             | ✅ 53 (2 min 38) |
-| Le corps     | Pourquoi les dents de lait tombent ?        | ✅ 54 (2 min 17) |
-| Le corps     | D'où viennent les bleus ?                   | ✅ 55 (2 min 00) |
-| Les machines | Pourquoi un vélo tient debout ?             | ✅ 56 (1 min 55) |
-| La Terre     | Pourquoi la Terre tremble ?                 | ✅ 57 (2 min 22) |
-| La vie       | Comment l'araignée tisse sa toile ?         | ✅ 58 (1 min 46) |
-| La matière   | Pourquoi le fer rouille ?                   | ✅ 59 (1 min 44) |
-| L'espace     | Y a-t-il de la vie sur Mars ?               | ✅ 60 (2 min 16) |
-| La vie       | Pourquoi les oiseaux migrent ?              | ✅ 61 (2 min 27) |
-| La matière   | Pourquoi les bulles de savon sont rondes ?  | ✅ 62 (2 min 21) |
-| La vie       | Pourquoi les moustiques nous piquent ?      | ✅ 63 (2 min 31) |
-| La matière   | Pourquoi le pain gonfle ?                   | ✅ 64 (2 min 10) |
-| La matière   | Pourquoi le fromage a des trous ?           | ✅ 65 (1 min 52) |
-| La matière   | Pourquoi le soda fait des bulles ?          | ✅ 66 (2 min 00) |
-| La vie       | Pourquoi les feuilles tombent en automne ?  | ✅ 67 (1 min 53) |
-| La vie       | Pourquoi les flamants roses sont roses ?    | ✅ 68 (1 min 39) |
+| Série        | Question de Zoé                                   | Épisode          |
+| ------------ | ------------------------------------------------- | ---------------- |
+| Le corps     | Pourquoi on pleure en épluchant un oignon ?       | ✅ 49 (2 min 33) |
+| La Terre     | Comment se forme la neige ?                       | ✅ 50 (2 min 42) |
+| L'espace     | Comment décolle une fusée ?                       | ✅ 51 (2 min 48) |
+| La vie       | Pourquoi le caméléon change de couleur ?          | ✅ 52 (2 min 26) |
+| Les machines | Comment marche un micro-ondes ?                   | ✅ 53 (2 min 38) |
+| Le corps     | Pourquoi les dents de lait tombent ?              | ✅ 54 (2 min 17) |
+| Le corps     | D'où viennent les bleus ?                         | ✅ 55 (2 min 00) |
+| Les machines | Pourquoi un vélo tient debout ?                   | ✅ 56 (1 min 55) |
+| La Terre     | Pourquoi la Terre tremble ?                       | ✅ 57 (2 min 22) |
+| La vie       | Comment l'araignée tisse sa toile ?               | ✅ 58 (1 min 46) |
+| La matière   | Pourquoi le fer rouille ?                         | ✅ 59 (1 min 44) |
+| L'espace     | Y a-t-il de la vie sur Mars ?                     | ✅ 60 (2 min 16) |
+| La vie       | Pourquoi les oiseaux migrent ?                    | ✅ 61 (2 min 27) |
+| La matière   | Pourquoi les bulles de savon sont rondes ?        | ✅ 62 (2 min 21) |
+| La vie       | Pourquoi les moustiques nous piquent ?            | ✅ 63 (2 min 31) |
+| La matière   | Pourquoi le pain gonfle ?                         | ✅ 64 (2 min 10) |
+| La matière   | Pourquoi le fromage a des trous ?                 | ✅ 65 (1 min 52) |
+| La matière   | Pourquoi le soda fait des bulles ?                | ✅ 66 (2 min 00) |
+| La vie       | Pourquoi les feuilles tombent en automne ?        | ✅ 67 (1 min 53) |
+| La vie       | Pourquoi les flamants roses sont roses ?          | ✅ 68 (1 min 39) |
+| La vie       | Pourquoi les manchots n'ont pas froid aux pieds ? | ✅ 69 (1 min 42) |
+| La vie       | Pourquoi les zèbres ont des rayures ?             | ✅ 70 (1 min 42) |
+| La vie       | Comment l'escargot avance sans pattes ?           | ✅ 71 (1 min 35) |
 
-Autres idées : à choisir (la fin du 66 n'annonce pas de sujet).
+Autres idées : à choisir (les fins des 66 à 71 n'annoncent pas de sujet).
 
 ## Bilan du jeudi 17/12/2026 (production automatique)
 
@@ -409,11 +412,20 @@ savon sont rondes ? ».
 - **68, « Pourquoi les flamants roses sont roses ? »** : 1 min 39. Sept décors (le lac salé, les nids de boue et le
   poussin gris, sous l'eau avec les algues et les crevettes, le bec à l'envers qui filtre, le corps et ses plumes qui
   passent du gris au rose puis au blanc, le zoo, le lac avec les carottes).
+- **69, « Pourquoi les manchots n'ont pas froid aux pieds ? »** : 1 min 42. Cinq décors (la banquise, la patte en coupe
+  avec ses deux tuyaux de sang, le manteau en coupe avec la graisse et les plumes en tuiles, la tempête et la tortue,
+  la nuit polaire avec l'œuf sur les pieds du papa).
+- **70, « Pourquoi les zèbres ont des rayures ? »** : 1 min 42. Sept décors (la savane, ce que voit le lion dans ses
+  jumelles, les taons sur le pelage brun et autour du zèbre, le pré de l'expérience avec les trois chevaux en manteau,
+  l'atterrissage raté au ralenti, les trois zèbres et leurs cartes, la chambre la nuit).
+- **71, « Comment l'escargot avance sans pattes ? »** : 1 min 35. Sept décors (la fenêtre et l'escargot vu par-dessous,
+  le pied de très près, le jardin avec le sol, le mur, le plafond et la lame de rasoir, la règle et la chambre à
+  traverser, la tête et ses quatre antennes, la langue en râpe, retour à la fenêtre et aux salades).
 
-Contrôles des neuf épisodes : `hyperframes check` sans erreur, son entre −14,1 et −14,2 LUFS, pic à −1,5 dB ou
+Contrôles des douze épisodes : `hyperframes check` sans erreur, son entre −14,1 et −14,2 LUFS, pic à −1,5 dB ou
 moins, texte prononcé conforme au dialogue (seuls écarts : des nombres écrits en chiffres et des accords qu'on n'entend pas), aucune image
 figée plus d'une demi-seconde, aucun silence de plus de 0,7 s. Les fiches (titre, description, chapitres, sous-titres,
-miniature) sont dans `chaine/publication/ep60` à `ep68`. Rien n'a été publié sur YouTube.
+miniature) sont dans `chaine/publication/ep60` à `ep71`. Rien n'a été publié sur YouTube.
 
 Ce qui a progressé par rapport aux épisodes 53 à 59 :
 
@@ -453,6 +465,15 @@ Ce qui a progressé par rapport aux épisodes 53 à 59 :
   suit le colorant de l'algue à la crevette, de la crevette au bec, du ventre à chaque plume (un grain orange monte
   dans chaque plume qui rosit). La fin retourne la question vers Zoé : le nounours mange des carottes, son nez et ses
   mains deviennent orange, et la souris lui colle une carotte sur le nez.
+- **Dans les 69, 70 et 71, un animal articulé par épisode et une idée montrée par une expérience** : le manchot
+  (ailerons, tête, foule de quarante-quatre qui se serre en tortue et tourne), le zèbre (rayures tirées au sort, donc
+  un dessin différent pour chacun, et la même pièce sert au cheval en manteau), l'escargot (de côté, par-dessous, la
+  tête en gros plan, antennes qui rentrent). Le 70 raconte une vraie expérience (les chevaux en manteau rayé, noir ou
+  blanc) avec un compteur d'atterrissages ; le 71 fait grimper l'escargot au mur, au plafond et sur une lame.
+- **Une vérification de plus en fin de nuit** : bandes d'images à dix images par seconde tirées des vidéos finies des
+  67 à 71, autour de quinze moments forts. Trois défauts trouvés et corrigés (le lion du 70 apparaissait sous la
+  touffe d'herbe ; l'eau du 68 restait vide une seconde avant le plongeon ; à la fin du 71, l'escargot sortait du
+  cadre), puis nouveaux rendus. Les 67 et 69 n'ont rien montré d'anormal.
 - **Outillage** (détail dans `papier/README.md`) : très grands papiers fabriqués à part, décor coupé à son cadre pendant
   les passages filés, oiseau en vol à ailes de rechange, bruitages propres à chaque épisode.
 
@@ -515,13 +536,37 @@ Ce qui reste perfectible :
   secondes à l'écran : en vrai il faut attendre que de nouvelles plumes poussent.
 - Dans le 68, le poussin est une forme très simple ; le zoo ne reste que quatre secondes ; la fin (carottes, crevettes,
   carottes) se passe pendant trente secondes dans le même décor, avec des cadrages différents.
+- Dans le 69, faits vérifiés le 25/12 : l'échange de chaleur entre le sang qui descend et le sang qui remonte dans les
+  pattes, la température du corps (37 à 38 °C), les manchots serrés en tortue. Point à connaître : une étude par
+  caméra thermique (publiée en 2013, lue sur le site des NIH) mesure la surface des pieds sous zéro par grand froid,
+  alors qu'un article grand public parle d'un ou deux degrés au-dessus : Max dit « tout près de zéro », ce qui couvre
+  les deux. « Deux mois sans manger » pour la couvaison et « moins quarante » sont des ordres de grandeur courants,
+  non revérifiés cette nuit. La carte « 0 °C » est donc indicative.
+- Dans le 70, faits vérifiés le 25/12 : l'étude de Tim Caro et Martin How (PLOS ONE, février 2019, lue sur les sites
+  de l'université de Californie à Davis et de ScienceDaily) : les taons s'approchent autant des zèbres que des
+  chevaux, mais se posent bien moins sur les zèbres ; ils ne ralentissent pas à l'approche et rebondissent ; les
+  chevaux en manteau rayé reçoivent bien moins d'atterrissages qu'en manteau noir ou blanc. Non revérifié cette nuit :
+  la peau noire sous les poils et le dessin unique de chaque zèbre (connaissances courantes). L'idée des taons est
+  aujourd'hui la mieux étayée, mais d'autres idées existent (la chaleur) : l'épisode n'en parle pas. Les chiffres du
+  compteur (0, 4 et 3) sont un exemple, pas les mesures de l'étude.
+- Dans le 71, faits vérifiés le 25/12 (Wikipédia en anglais, article Land snail ; EarthSky) : les vagues de muscles
+  sous le pied, la bave qui protège des arêtes vives (l'escargot passe sur une lame de rasoir), les yeux au bout des
+  grandes antennes, la langue couverte de milliers de dents qui se renouvellent. Vitesse : environ 0,05 km/h pour
+  l'escargot de jardin d'après une source pour enfants (Enchanted Learning), soit un peu plus d'un centimètre par
+  seconde ; une autre source donne un millimètre par seconde pour une espèce voisine. Max dit « un escargot pressé » :
+  c'est la vitesse haute.
+- Dans les 69, 70 et 71, les épisodes font 1 min 35 à 1 min 42, moins que ceux du début de nuit ; les décors sont
+  plus simples (moins d'objets au second plan) et la souris joue peu. Le 72e n'a pas été commencé : le temps restant
+  a servi à revérifier les 68 à 71.
 - Les repères de voix (`cue`) prennent toujours le premier mot qui contient le fragment : six erreurs de ce type
   corrigées à la main dans le 61. Un contrôle automatique reste à écrire.
 - Un nom de bruitage inconnu ne donne aucun message d'erreur.
 - Les fichiers vidéo restent lourds (75, 99, 84, 79, 88, 67 et 60 Mo environ) et ne sont pas dans le dépôt.
 - Les voix n'ont toujours pas été écoutées par l'utilisateur avant production.
 
-Épisode en cours : le 69, « Pourquoi les manchots n'ont pas froid aux pieds ? » (dialogue, voix et cinq décors faits, contrôle passé, rendu lancé). Les neuf épisodes 60 à 68 sont terminés, contrôlés et envoyés.
+Épisode en cours : aucun. Les douze épisodes 60 à 71 sont terminés, contrôlés et envoyés (les 68, 70 et 71 ont été rendus une deuxième fois après correction ; le fichier garde le nom `-v1`).
 
-Sujets prévus pour le jeudi suivant : la liste des sujets validés est épuisée, les suivants sont à choisir. La fin
-du 66 n'annonce rien (elle se termine sur l'expérience du raisin sec).
+Sujets prévus pour le jeudi suivant : la liste des sujets validés est épuisée. Les cinq derniers (67 à 71) ont été
+choisis pendant la nuit, sans validation préalable. Propositions pour la suite, à valider : « Pourquoi les étoiles
+filantes filent ? », « Pourquoi on éternue ? », « Comment le hérisson se met en boule ? », « Pourquoi les chiens
+remuent la queue ? », « Pourquoi les arcs-en-ciel sont ronds ? ». Aucune fin d'épisode n'annonce le sujet suivant.

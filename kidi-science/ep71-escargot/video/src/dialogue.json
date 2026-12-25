@@ -1,0 +1,98 @@
+[
+  {
+    "id": "a-1",
+    "scene": "a",
+    "who": "zoe",
+    "text": "Max ! Un escargot grimpe sur la vitre ! Mais il n'a pas de pattes… Comment il avance ?"
+  },
+  {
+    "id": "b-1",
+    "scene": "b",
+    "who": "max",
+    "text": "Il a un pied. Un seul, très large et tout plat : c'est tout le dessous de son corps."
+  },
+  {
+    "id": "b-2",
+    "scene": "b",
+    "who": "zoe",
+    "text": "Un pied sans orteils ?"
+  },
+  {
+    "id": "b-3",
+    "scene": "b",
+    "who": "max",
+    "text": "Sans orteils, mais plein de muscles. Regarde par-dessous : des vagues courent le long du pied, de l'arrière vers l'avant. Chaque vague le pousse un tout petit peu."
+  },
+  {
+    "id": "b-4",
+    "scene": "b",
+    "who": "zoe",
+    "text": "Et la bave, elle sert à quoi ?"
+  },
+  {
+    "id": "c-1",
+    "scene": "c",
+    "who": "max",
+    "text": "C'est son tapis ! Elle glisse quand il avance, et elle colle quand il s'arrête. Grâce à elle, il grimpe aux murs, il marche au plafond, et il passe même sur une lame de rasoir sans se couper."
+  },
+  {
+    "id": "c-2",
+    "scene": "c",
+    "who": "zoe",
+    "text": "Trop fort ! Et il va vite ?"
+  },
+  {
+    "id": "c-3",
+    "scene": "c",
+    "who": "max",
+    "text": "Un escargot pressé fait à peu près un centimètre par seconde. Pour traverser ta chambre, il lui faut plusieurs minutes."
+  },
+  {
+    "id": "d-1",
+    "scene": "d",
+    "who": "zoe",
+    "text": "Et ses yeux, ils sont où ?"
+  },
+  {
+    "id": "d-2",
+    "scene": "d",
+    "who": "max",
+    "text": "Au bout des deux grandes antennes. Si tu les frôles, il les rentre comme un doigt de gant. Les deux petites, en bas, servent à sentir et à goûter."
+  },
+  {
+    "id": "d-3",
+    "scene": "d",
+    "who": "zoe",
+    "text": "Et il mange avec quoi ?"
+  },
+  {
+    "id": "d-4",
+    "scene": "d",
+    "who": "max",
+    "text": "Avec sa langue ! Elle est couverte de milliers de dents minuscules, comme une râpe à fromage. Il râpe les feuilles."
+  },
+  {
+    "id": "e-1",
+    "scene": "e",
+    "who": "zoe",
+    "text": "Des milliers de dents ! Et il ne les brosse jamais ?"
+  },
+  {
+    "id": "e-2",
+    "scene": "e",
+    "who": "max",
+    "text": "Pas besoin. Elles s'usent, et d'autres poussent juste derrière."
+  },
+  {
+    "id": "z-1",
+    "scene": "z",
+    "who": "zoe",
+    "text": "Et maintenant, il va où ?"
+  },
+  {
+    "id": "z-2",
+    "scene": "z",
+    "who": "max",
+    "text": "Vers tes salades. Tu as quelques minutes pour les sauver."
+  }
+]

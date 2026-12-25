@@ -1,0 +1,98 @@
+[
+  {
+    "id": "a-1",
+    "scene": "a",
+    "who": "zoe",
+    "text": "Max ! Un cheval en pyjama ! Ah non… un zèbre. Mais pourquoi il a des rayures ?"
+  },
+  {
+    "id": "b-1",
+    "scene": "b",
+    "who": "max",
+    "text": "Les savants se posent la question depuis plus de cent ans. Première idée : pour se cacher des lions."
+  },
+  {
+    "id": "b-2",
+    "scene": "b",
+    "who": "zoe",
+    "text": "Se cacher ? En noir et blanc, dans l'herbe jaune ?"
+  },
+  {
+    "id": "b-3",
+    "scene": "b",
+    "who": "max",
+    "text": "Tu as raison, ça ne marche pas. De loin, le lion voit une grande forme grise, et il la repère très bien."
+  },
+  {
+    "id": "b-4",
+    "scene": "b",
+    "who": "zoe",
+    "text": "Alors, la deuxième idée ?"
+  },
+  {
+    "id": "c-1",
+    "scene": "c",
+    "who": "max",
+    "text": "Les mouches ! Dans la savane, de grosses mouches, les taons, piquent très fort et donnent des maladies. Et les taons se posent très mal sur les rayures."
+  },
+  {
+    "id": "c-2",
+    "scene": "c",
+    "who": "zoe",
+    "text": "Comment on le sait ?"
+  },
+  {
+    "id": "c-3",
+    "scene": "c",
+    "who": "max",
+    "text": "Des chercheurs ont habillé des chevaux avec des manteaux rayés. Les taons arrivaient, s'approchaient… et rataient leur atterrissage. Sur un manteau tout noir ou tout blanc, ils se posaient sans problème."
+  },
+  {
+    "id": "d-1",
+    "scene": "d",
+    "who": "zoe",
+    "text": "Les rayures les embrouillent !"
+  },
+  {
+    "id": "d-2",
+    "scene": "d",
+    "who": "max",
+    "text": "Oui. Ils arrivent trop vite, ne freinent pas à temps, et ils rebondissent."
+  },
+  {
+    "id": "d-3",
+    "scene": "d",
+    "who": "zoe",
+    "text": "Et tous les zèbres ont les mêmes rayures ?"
+  },
+  {
+    "id": "d-4",
+    "scene": "d",
+    "who": "max",
+    "text": "Aucun ! Chaque zèbre a son dessin à lui, comme tes empreintes digitales. Et sous ses poils, sa peau est toute noire."
+  },
+  {
+    "id": "e-1",
+    "scene": "e",
+    "who": "zoe",
+    "text": "Alors je mets mon pyjama rayé, et plus un seul moustique ne me pique !"
+  },
+  {
+    "id": "e-2",
+    "scene": "e",
+    "who": "max",
+    "text": "Contre les taons, ça marche. Contre les moustiques, rien n'est prouvé."
+  },
+  {
+    "id": "z-1",
+    "scene": "z",
+    "who": "zoe",
+    "text": "Alors j'essaie ce soir. Pour la science !"
+  },
+  {
+    "id": "z-2",
+    "scene": "z",
+    "who": "max",
+    "text": "Bonne nuit, petit zèbre."
+  }
+]
