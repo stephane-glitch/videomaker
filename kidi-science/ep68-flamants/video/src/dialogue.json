@@ -1,0 +1,98 @@
+[
+  {
+    "id": "a-1",
+    "scene": "a",
+    "who": "zoe",
+    "text": "Max ! Regarde ce flamant : il est rose bonbon ! Il est né comme ça ?"
+  },
+  {
+    "id": "b-1",
+    "scene": "b",
+    "who": "max",
+    "text": "Pas du tout ! À la naissance, un flamant est gris et blanc. Une petite boule de duvet."
+  },
+  {
+    "id": "b-2",
+    "scene": "b",
+    "who": "zoe",
+    "text": "Gris ? Alors qui l'a peint en rose ?"
+  },
+  {
+    "id": "b-3",
+    "scene": "b",
+    "who": "max",
+    "text": "Son repas ! Dans les lacs salés vivent des algues minuscules. Elles fabriquent un colorant orange, le même que celui des carottes."
+  },
+  {
+    "id": "b-4",
+    "scene": "b",
+    "who": "zoe",
+    "text": "Le flamant mange des algues ?"
+  },
+  {
+    "id": "c-1",
+    "scene": "c",
+    "who": "max",
+    "text": "Des algues, et surtout de toutes petites crevettes, qui en avalent du matin au soir. Le flamant plonge son bec dans l'eau, la tête à l'envers, et il filtre : l'eau ressort, les crevettes restent."
+  },
+  {
+    "id": "c-2",
+    "scene": "c",
+    "who": "zoe",
+    "text": "Et le colorant, il va où ?"
+  },
+  {
+    "id": "c-3",
+    "scene": "c",
+    "who": "max",
+    "text": "Son corps le range dans ses plumes, pendant qu'elles poussent. Plume après plume, le gris devient rose. Il lui faut deux ou trois ans."
+  },
+  {
+    "id": "d-1",
+    "scene": "d",
+    "who": "zoe",
+    "text": "Et s'il arrête de manger des crevettes ?"
+  },
+  {
+    "id": "d-2",
+    "scene": "d",
+    "who": "max",
+    "text": "Il pâlit ! Ses nouvelles plumes poussent presque blanches. Au zoo, on ajoute donc du colorant dans son repas."
+  },
+  {
+    "id": "d-3",
+    "scene": "d",
+    "who": "zoe",
+    "text": "Et moi ? Si je mange plein de carottes, je deviens orange ?"
+  },
+  {
+    "id": "d-4",
+    "scene": "d",
+    "who": "max",
+    "text": "Un peu, oui ! Avec vraiment beaucoup de carottes, la peau devient un peu orange, surtout les mains et le nez. Ça ne fait pas mal, et ça repart quand on arrête."
+  },
+  {
+    "id": "e-1",
+    "scene": "e",
+    "who": "zoe",
+    "text": "Génial ! Alors je mange des crevettes : je veux être rose !"
+  },
+  {
+    "id": "e-2",
+    "scene": "e",
+    "who": "max",
+    "text": "Raté. Toi, tu n'as pas de plumes pour ranger le colorant."
+  },
+  {
+    "id": "z-1",
+    "scene": "z",
+    "who": "zoe",
+    "text": "Bon. Des carottes, alors. Orange, c'est bien aussi."
+  },
+  {
+    "id": "z-2",
+    "scene": "z",
+    "who": "max",
+    "text": "Demain, tu auras un nez de bonhomme de neige."
+  }
+]

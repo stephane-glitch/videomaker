@@ -300,6 +300,7 @@ dans cet ordre. Consigne en plus : viser 2 min 30 à 4 min quand le sujet le per
 | La matière   | Pourquoi le fromage a des trous ?           | ✅ 65 (1 min 52) |
 | La matière   | Pourquoi le soda fait des bulles ?          | ✅ 66 (2 min 00) |
 | La vie       | Pourquoi les feuilles tombent en automne ?  | ✅ 67 (1 min 53) |
+| La vie       | Pourquoi les flamants roses sont roses ?    | ✅ 68 (1 min 39) |
 
 Autres idées : à choisir (la fin du 66 n'annonce pas de sujet).
 
@@ -405,11 +406,14 @@ savon sont rondes ? ».
 - **67, « Pourquoi les feuilles tombent en automne ? »** : 1 min 53. Sept décors (le jardin en automne avec l'arbre
   feuillu puis nu, l'intérieur de la feuille, la branche de l'érable, le sol gelé en hiver, le pied de la feuille et son
   bouchon de liège, les aiguilles du sapin de très près, le sol sous les feuilles mortes puis l'arbre au printemps).
+- **68, « Pourquoi les flamants roses sont roses ? »** : 1 min 39. Sept décors (le lac salé, les nids de boue et le
+  poussin gris, sous l'eau avec les algues et les crevettes, le bec à l'envers qui filtre, le corps et ses plumes qui
+  passent du gris au rose puis au blanc, le zoo, le lac avec les carottes).
 
-Contrôles des huit épisodes : `hyperframes check` sans erreur, son entre −14,1 et −14,2 LUFS, pic à −1,5 dB ou
+Contrôles des neuf épisodes : `hyperframes check` sans erreur, son entre −14,1 et −14,2 LUFS, pic à −1,5 dB ou
 moins, texte prononcé conforme au dialogue (seuls écarts : des nombres écrits en chiffres et des accords qu'on n'entend pas), aucune image
 figée plus d'une demi-seconde, aucun silence de plus de 0,7 s. Les fiches (titre, description, chapitres, sous-titres,
-miniature) sont dans `chaine/publication/ep60` à `ep67`. Rien n'a été publié sur YouTube.
+miniature) sont dans `chaine/publication/ep60` à `ep68`. Rien n'a été publié sur YouTube.
 
 Ce qui a progressé par rapport aux épisodes 53 à 59 :
 
@@ -445,6 +449,10 @@ Ce qui a progressé par rapport aux épisodes 53 à 59 :
   solaires) cache un grain jaune ou orange, qui dépasse la tête quand Max le nomme et reste seul quand les verts s'en
   vont. L'arbre a un visage et une écharpe quand le sol gèle, les grains redescendent de la feuille avec leur valise,
   la goutte rebondit sur le bouchon de liège, et le tas de feuilles du début devient le lit du hérisson à la fin.
+- **Dans le 68, un personnage articulé et une chute** : le flamant plie une patte, plonge le cou, se retourne ; on
+  suit le colorant de l'algue à la crevette, de la crevette au bec, du ventre à chaque plume (un grain orange monte
+  dans chaque plume qui rosit). La fin retourne la question vers Zoé : le nounours mange des carottes, son nez et ses
+  mains deviennent orange, et la souris lui colle une carotte sur le nez.
 - **Outillage** (détail dans `papier/README.md`) : très grands papiers fabriqués à part, décor coupé à son cadre pendant
   les passages filés, oiseau en vol à ailes de rechange, bruitages propres à chaque épisode.
 
@@ -498,13 +506,22 @@ Ce qui reste perfectible :
   (non dit) ; tous les arbres ne virent pas au rouge (dit).
 - Dans le 67, la scène du sol gelé ne dure que quatre secondes et demie ; les aiguilles du sapin sont dessinées sur un
   fond assez nu ; les feuilles neuves du printemps flottent un peu à côté des branches.
+- Dans le 68, faits vérifiés le 25/12 : les poussins naissent gris ou blancs, le rose vient des caroténoïdes des algues
+  et des petits crustacés, il faut environ deux à trois ans (Live Science, Science Notes, le WWT, une réserve
+  britannique d'oiseaux d'eau) ; un flamant de zoo pâlit sans caroténoïdes dans sa nourriture ; manger beaucoup de
+  carottes teinte la peau (paumes, plantes des pieds, nez), sans danger, et cela disparaît en quelques semaines
+  (Cleveland Clinic). Raccourcis : « le même colorant que celui des carottes » vaut pour l'algue (bêta-carotène) ; le
+  flamant le transforme ensuite en pigments voisins, plus rouges (non dit). Au zoo, le flamant redevient rose en deux
+  secondes à l'écran : en vrai il faut attendre que de nouvelles plumes poussent.
+- Dans le 68, le poussin est une forme très simple ; le zoo ne reste que quatre secondes ; la fin (carottes, crevettes,
+  carottes) se passe pendant trente secondes dans le même décor, avec des cadrages différents.
 - Les repères de voix (`cue`) prennent toujours le premier mot qui contient le fragment : six erreurs de ce type
   corrigées à la main dans le 61. Un contrôle automatique reste à écrire.
 - Un nom de bruitage inconnu ne donne aucun message d'erreur.
 - Les fichiers vidéo restent lourds (75, 99, 84, 79, 88, 67 et 60 Mo environ) et ne sont pas dans le dépôt.
 - Les voix n'ont toujours pas été écoutées par l'utilisateur avant production.
 
-Épisode en cours : le 68, « Pourquoi les flamants roses sont roses ? » (dialogue, voix et sept décors faits, contrôle passé, rendu lancé). Les huit épisodes 60 à 67 sont terminés, contrôlés et envoyés.
+Épisode en cours : le 69, « Pourquoi les manchots n'ont pas froid aux pieds ? » (dialogue, voix et cinq décors faits, contrôle passé, rendu lancé). Les neuf épisodes 60 à 68 sont terminés, contrôlés et envoyés.
 
 Sujets prévus pour le jeudi suivant : la liste des sujets validés est épuisée, les suivants sont à choisir. La fin
 du 66 n'annonce rien (elle se termine sur l'expérience du raisin sec).

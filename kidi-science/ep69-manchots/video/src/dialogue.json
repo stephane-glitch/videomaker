@@ -1,0 +1,98 @@
+[
+  {
+    "id": "a-1",
+    "scene": "a",
+    "who": "zoe",
+    "text": "Brrr ! Max, j'ai les pieds gelés ! Comment il fait, le pingouin, pieds nus sur la glace ?"
+  },
+  {
+    "id": "b-1",
+    "scene": "b",
+    "who": "max",
+    "text": "Le manchot ! Le pingouin, lui, vit au nord, et il vole. Le manchot empereur vit en Antarctique, où il fait jusqu'à moins quarante."
+  },
+  {
+    "id": "b-2",
+    "scene": "b",
+    "who": "zoe",
+    "text": "Moins quarante, pieds nus ? Ses pieds sont des glaçons !"
+  },
+  {
+    "id": "b-3",
+    "scene": "b",
+    "who": "max",
+    "text": "Presque ! Ses pieds restent très froids, tout près de zéro. Et c'est justement son astuce."
+  },
+  {
+    "id": "b-4",
+    "scene": "b",
+    "who": "zoe",
+    "text": "Avoir froid aux pieds, c'est une astuce ?"
+  },
+  {
+    "id": "c-1",
+    "scene": "c",
+    "who": "max",
+    "text": "Oui ! Dans ses pattes, le sang chaud qui descend frôle le sang froid qui remonte, et lui donne sa chaleur au passage. La chaleur retourne dans le corps, au lieu de fuir dans la glace."
+  },
+  {
+    "id": "c-2",
+    "scene": "c",
+    "who": "zoe",
+    "text": "Donc ses pieds froids ne lui volent presque pas de chaleur !"
+  },
+  {
+    "id": "c-3",
+    "scene": "c",
+    "who": "max",
+    "text": "Exactement. Et le reste du corps est bien emballé : une couche de graisse, et des plumes serrées comme des tuiles."
+  },
+  {
+    "id": "d-1",
+    "scene": "d",
+    "who": "zoe",
+    "text": "Et quand le vent souffle très fort ?"
+  },
+  {
+    "id": "d-2",
+    "scene": "d",
+    "who": "max",
+    "text": "Ils se serrent tous ensemble, par milliers. On appelle ça la tortue. Au milieu, il fait bien chaud. Et chacun son tour : ceux du bord passent au centre."
+  },
+  {
+    "id": "d-3",
+    "scene": "d",
+    "who": "zoe",
+    "text": "Et leur œuf ? Il est posé sur la glace ?"
+  },
+  {
+    "id": "d-4",
+    "scene": "d",
+    "who": "max",
+    "text": "Jamais ! Le papa le garde sur ses pieds, sous un pli de peau bien chaud, pendant deux mois. Sans manger."
+  },
+  {
+    "id": "e-1",
+    "scene": "e",
+    "who": "zoe",
+    "text": "Deux mois debout, sans manger, avec un œuf sur les pieds ?"
+  },
+  {
+    "id": "e-2",
+    "scene": "e",
+    "who": "max",
+    "text": "Et sans le faire tomber."
+  },
+  {
+    "id": "z-1",
+    "scene": "z",
+    "who": "zoe",
+    "text": "Bon. Moi, je garde mes chaussettes."
+  },
+  {
+    "id": "z-2",
+    "scene": "z",
+    "who": "max",
+    "text": "Mets-en deux paires. Et serre-toi contre le nounours : ça s'appelle faire la tortue."
+  }
+]
