@@ -6492,35 +6492,65 @@ function escargot(x, y, o = {}) {
           flow: true,
           anim: (t) => ({
             s: grande ? 1 - 0.82 * (o.rentre ? o.rentre(t, i) : 0) : 1,
-            r: d * (4 * Math.sin(t * 2 + i) + (grande ? 0 : 12 * Math.sin(t * 8 + i) * (o.flaire ? o.flaire(t) : 0))),
+            r:
+              d *
+              (4 * Math.sin(t * 2 + i) +
+                (grande ? 0 : 12 * Math.sin(t * 8 + i) * (o.flaire ? o.flaire(t) : 0))),
           }),
         },
         () => {
-          P({ ...b, pts: strip([q(x0, y0), q(x1, y1)], (grande ? 18 : 12) * s, (grande ? 12 : 9) * s), fill: CORPS, stock: "coton", lift: 2 });
-          P({ ...b, pts: oval(...q(x1, y1), (grande ? 15 : 9) * s, (grande ? 15 : 9) * s, 10), smooth: true, fill: grande ? INK : CORPS, stock: grande ? "none" : "coton", lift: grande ? 0 : 2 });
+          P({
+            ...b,
+            pts: strip([q(x0, y0), q(x1, y1)], (grande ? 18 : 12) * s, (grande ? 12 : 9) * s),
+            fill: CORPS,
+            stock: "coton",
+            lift: 2,
+          });
+          P({
+            ...b,
+            pts: oval(...q(x1, y1), (grande ? 15 : 9) * s, (grande ? 15 : 9) * s, 10),
+            smooth: true,
+            fill: grande ? INK : CORPS,
+            stock: grande ? "none" : "coton",
+            lift: grande ? 0 : 2,
+          });
         },
       ),
     );
-    group({ pivot: q(-40, -60), flow: true, anim: (t) => ({ r: d * 2.5 * Math.sin(t * 1.6 + x) }) }, () =>
-      P({
-        ...b,
-        pts: oval(...q(-50, -172), 142 * s, 130 * s, 24),
-        smooth: true,
-        fill: o.coquille || COQ,
-        stock: "kraft",
-        lift: 5,
-        over: (w, h) =>
-          `<path d="M${w * 0.5} ${h * 0.54}a${w * 0.07} ${h * 0.07} 0 1 1 ${w * 0.1} ${h * 0.05}a${w * 0.18} ${h * 0.18} 0 1 1 ${-w * 0.28} ${-h * 0.1}a${w * 0.32} ${h * 0.32} 0 1 1 ${w * 0.5} ${h * 0.2}" stroke="#8a4a22" stroke-width="${11 * s}" fill="none" stroke-linecap="round"/>`,
-      }),
+    group(
+      { pivot: q(-40, -60), flow: true, anim: (t) => ({ r: d * 2.5 * Math.sin(t * 1.6 + x) }) },
+      () =>
+        P({
+          ...b,
+          pts: oval(...q(-50, -172), 142 * s, 130 * s, 24),
+          smooth: true,
+          fill: o.coquille || COQ,
+          stock: "kraft",
+          lift: 5,
+          over: (w, h) =>
+            `<path d="M${w * 0.5} ${h * 0.54}a${w * 0.07} ${h * 0.07} 0 1 1 ${w * 0.1} ${h * 0.05}a${w * 0.18} ${h * 0.18} 0 1 1 ${-w * 0.28} ${-h * 0.1}a${w * 0.32} ${h * 0.32} 0 1 1 ${w * 0.5} ${h * 0.2}" stroke="#8a4a22" stroke-width="${11 * s}" fill="none" stroke-linecap="round"/>`,
+        }),
     );
     P({
       ...b,
-      pts: [q(-204, 0), q(-164, -40), q(-40, -58), q(90, -66), q(150, -122), q(196, -160), q(234, -138), q(232, -70), q(206, -18), q(170, 0)],
+      pts: [
+        q(-204, 0),
+        q(-164, -40),
+        q(-40, -58),
+        q(90, -66),
+        q(150, -122),
+        q(196, -160),
+        q(234, -138),
+        q(232, -70),
+        q(206, -18),
+        q(170, 0),
+      ],
       smooth: true,
       fill: CORPS,
       stock: "coton",
       lift: 4,
-      over: (w, h) => `<path d="M${w * (d > 0 ? 0.9 : 0.1) - 10 * s} ${h * 0.5}q${10 * s} ${10 * s} ${20 * s} 0" stroke="${INK}" stroke-width="${4 * s}" fill="none" stroke-linecap="round"/>`,
+      over: (w, h) =>
+        `<path d="M${w * (d > 0 ? 0.9 : 0.1) - 10 * s} ${h * 0.5}q${10 * s} ${10 * s} ${20 * s} 0" stroke="${INK}" stroke-width="${4 * s}" fill="none" stroke-linecap="round"/>`,
     });
     if (o.more) o.more(q, b);
   });
@@ -6552,13 +6582,21 @@ const pointInt = (x, y, o = {}) =>
     from: [0, 60, -20],
     anim: (t) => ({ r: 8 * Math.sin(t * 5) }),
     ...o,
-    over: (w, h) => `<text x="${w / 2}" y="${h / 2 + 31}" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="90" fill="${INK}">?</text>`,
+    over: (w, h) =>
+      `<text x="${w / 2}" y="${h / 2 + 31}" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="90" fill="${INK}">?</text>`,
   });
 // le dessous de l'escargot, vu à travers une vitre ; (cx, cy) = le milieu du pied, la tête en haut ; k = échelle
 function dessous(cx, cy, k, o = {}) {
   return group({ pivot: [cx, cy], anim: o.anim, flow: true }, () => {
     // la coquille, derrière
-    P({ jmp: 0, pts: oval(cx + 10 * k, cy + 30 * k, 130 * k, 140 * k, 22), smooth: true, fill: "#a85f2c", stock: "kraft", lift: 2 });
+    P({
+      jmp: 0,
+      pts: oval(cx + 10 * k, cy + 30 * k, 130 * k, 140 * k, 22),
+      smooth: true,
+      fill: "#a85f2c",
+      stock: "kraft",
+      lift: 2,
+    });
     // les antennes
     for (const [dx, dy, r] of [
       [-36, -230, 12],
@@ -6566,11 +6604,38 @@ function dessous(cx, cy, k, o = {}) {
       [-70, -190, 8],
       [70, -190, 8],
     ]) {
-      P({ jmp: 0, pts: strip([[cx + dx * 0.5 * k, cy - 160 * k], [cx + dx * k, cy + dy * k]], 14 * k, 9 * k), fill: CORPS, stock: "coton", lift: 2 });
-      P({ jmp: 0, pts: oval(cx + dx * k, cy + dy * k, r * k, r * k, 10), smooth: true, fill: r > 10 ? INK : CORPS, stock: "none", lift: 0 });
+      P({
+        jmp: 0,
+        pts: strip(
+          [
+            [cx + dx * 0.5 * k, cy - 160 * k],
+            [cx + dx * k, cy + dy * k],
+          ],
+          14 * k,
+          9 * k,
+        ),
+        fill: CORPS,
+        stock: "coton",
+        lift: 2,
+      });
+      P({
+        jmp: 0,
+        pts: oval(cx + dx * k, cy + dy * k, r * k, r * k, 10),
+        smooth: true,
+        fill: r > 10 ? INK : CORPS,
+        stock: "none",
+        lift: 0,
+      });
     }
     // le pied
-    P({ jmp: 0, pts: oval(cx, cy, 78 * k, 180 * k, 22), smooth: true, fill: "#f3dfb4", stock: "coton", lift: 3 });
+    P({
+      jmp: 0,
+      pts: oval(cx, cy, 78 * k, 180 * k, 22),
+      smooth: true,
+      fill: "#f3dfb4",
+      stock: "coton",
+      lift: 3,
+    });
     // les vagues : des bandes sombres qui montent de l'arrière vers l'avant
     for (let i = 0; i < 5; i++)
       P({
@@ -6584,7 +6649,11 @@ function dessous(cx, cy, k, o = {}) {
         anim: (t) => {
           const u = modulo(t * 0.5 + i / 5, 1),
             yy = lerp(150, -150, u);
-          return { y: yy * k, sx: Math.sqrt(Math.max(0.05, 1 - (yy / 180) ** 2)), a: Math.sin(Math.PI * u) };
+          return {
+            y: yy * k,
+            sx: Math.sqrt(Math.max(0.05, 1 - (yy / 180) ** 2)),
+            a: Math.sin(Math.PI * u),
+          };
         },
       });
   });
@@ -6621,14 +6690,29 @@ function dessous(cx, cy, k, o = {}) {
     END = SCHED.total,
     fin = (t) => t > Z0 - 0.5;
   // le mur de la chambre
-  P({ pts: rect(-900, -900, 3700, 2600), fill: "#f3d9b0", stock: "coton", lift: 0, pad: 0, jmp: 0, res: 0.5, extra: (w, h) => `<rect width="${w}" height="${h}" fill="url(#p-raies)" opacity=".1"/>` });
+  P({
+    pts: rect(-900, -900, 3700, 2600),
+    fill: "#f3d9b0",
+    stock: "coton",
+    lift: 0,
+    pad: 0,
+    jmp: 0,
+    res: 0.5,
+    extra: (w, h) => `<rect width="${w}" height="${h}" fill="url(#p-raies)" opacity=".1"/>`,
+  });
   // le jardin, dehors : le ciel de pluie, la haie, la pelouse, les salades
   const WX = 620,
     WY = 60,
     WW = 1000,
     WH = 880;
   P({ pts: rect(WX, WY, WW, WH), fill: "#cfe0ea", stock: "coton", lift: 0, pad: 0, jmp: 0 });
-  P({ pts: band(WX, WX + WW, WY + 420, WY + 640, 3, 40, 160), fill: "#6f9a4c", stock: "roche", lift: 0, jmp: 0 });
+  P({
+    pts: band(WX, WX + WW, WY + 420, WY + 640, 3, 40, 160),
+    fill: "#6f9a4c",
+    stock: "roche",
+    lift: 0,
+    jmp: 0,
+  });
   P({ pts: rect(WX, WY + 600, WW, 280), fill: "#9bc46a", stock: "roche", lift: 0, pad: 0, jmp: 0 });
   for (let i = 0; i < 4; i++)
     P({
@@ -6640,7 +6724,10 @@ function dessous(cx, cy, k, o = {}) {
       jmp: 0,
       flow: true,
       pivot: [WX + 180 + i * 210, WY + 800],
-      anim: (t) => ({ x: 8 * Math.sin(t * 40) * E(t, tSalades, tSalades + 0.2), s: 1 + 0.12 * wob(t, tSalades + i * 0.06, 5, 7) }),
+      anim: (t) => ({
+        x: 8 * Math.sin(t * 40) * E(t, tSalades, tSalades + 0.2),
+        s: 1 + 0.12 * wob(t, tSalades + i * 0.06, 5, 7),
+      }),
       over: (w, h) => frimousse(w, h, 1.6, { bouche: "o" }),
     });
   // la pluie, dehors
@@ -6661,7 +6748,8 @@ function dessous(cx, cy, k, o = {}) {
   // l'escargot sur la vitre, vu par-dessous : il monte lentement, puis il fait demi-tour vers les salades
   const demi = (t) => E(t, tSalades - 0.4, tSalades + 0.5);
   const EX = WX + 750,
-    EY = (t) => WY + 620 - 3.2 * Math.min(t, tSalades) + 34 * (t > tSalades ? (t - tSalades) * demi(t) : 0);
+    EY = (t) =>
+      WY + 620 - 3.2 * Math.min(t, tSalades) + 34 * (t > tSalades ? (t - tSalades) * demi(t) : 0);
   // sa trace de bave
   P({
     pts: rrect(EX - 30, WY + 240, 60, 640, 26, 3),
@@ -6674,7 +6762,9 @@ function dessous(cx, cy, k, o = {}) {
     flow: true,
     anim: (t) => ({ sy: (WY + 880 - (WY + 620 - 3.2 * Math.min(t, tSalades) + 120)) / 640 }),
   });
-  dessous(EX, WY + 620, 1.0, { anim: (t) => ({ y: EY(t) - (WY + 620), r: 4 * Math.sin(t * 1.2) + 180 * demi(t) }) });
+  dessous(EX, WY + 620, 1.0, {
+    anim: (t) => ({ y: EY(t) - (WY + 620), r: 4 * Math.sin(t * 1.2) + 180 * demi(t) }),
+  });
   // le cadre de la fenêtre et ses croisillons
   for (const [x, y, w, h] of [
     [WX - 40, WY - 40, WW + 80, 50],
@@ -6715,7 +6805,11 @@ function dessous(cx, cy, k, o = {}) {
           ])
         : 14 + 136 * E(t, tSalades, tSalades + 0.2),
     peur: (t) => (t > tPattes - 0.1 && t < tComment + 0.8) || t > tSalades - 0.1,
-    anim: (t) => ({ y: -18 * wob(t, tEsc, 4, 6), x: -1100 * E(t, tSauver - 0.2, tSauver + 0.6), r: -8 * E(t, tSauver - 0.2, tSauver + 0.1) }),
+    anim: (t) => ({
+      y: -18 * wob(t, tEsc, 4, 6),
+      x: -1100 * E(t, tSauver - 0.2, tSauver + 0.6),
+      r: -8 * E(t, tSauver - 0.2, tSauver + 0.1),
+    }),
   });
   souris(1780, GY + 40, {
     s: 0.9,
@@ -6736,7 +6830,12 @@ function dessous(cx, cy, k, o = {}) {
     from: [80, 60, 10],
     dessin: (W, H) =>
       `<path d="M${W * 0.3} ${H * 0.9}V${H * 0.42}q0 -40 60 -44q90 -4 100 60v${H * 0.34}Z" fill="#f3c9a8"/>` +
-      [0, 1, 2, 3, 4].map((k) => `<circle cx="${W * 0.34 + k * 34}" cy="${H * 0.26 - (k === 0 ? 10 : 0) + k * 6}" r="${k === 0 ? 24 : 17 - k}" fill="#f3c9a8"/>`).join(""),
+      [0, 1, 2, 3, 4]
+        .map(
+          (k) =>
+            `<circle cx="${W * 0.34 + k * 34}" cy="${H * 0.26 - (k === 0 ? 10 : 0) + k * 6}" r="${k === 0 ? 24 : 17 - k}" fill="#f3c9a8"/>`,
+        )
+        .join(""),
   });
   interdit(1620, 765, 150, { layer: "hud", tin: tOrteils, tout: tMuscles + 0.6 });
   S.cam = camKeys([
@@ -6776,11 +6875,34 @@ function dessous(cx, cy, k, o = {}) {
     tQuoi = cue("b-4", "quoi"),
     CY = 560;
   // la vitre : le jardin flou derrière, des gouttes
-  P({ pts: rect(-900, -900, 3700, 2600), fill: "#cfe0ea", stock: "coton", lift: 0, pad: 0, jmp: 0, res: 0.5 });
-  P({ pts: band(-900, 2800, 700, 1900, 3, 60, 300), fill: "#b4d49a", stock: "coton", lift: 0, jmp: 0, res: 0.5 });
+  P({
+    pts: rect(-900, -900, 3700, 2600),
+    fill: "#cfe0ea",
+    stock: "coton",
+    lift: 0,
+    pad: 0,
+    jmp: 0,
+    res: 0.5,
+  });
+  P({
+    pts: band(-900, 2800, 700, 1900, 3, 60, 300),
+    fill: "#b4d49a",
+    stock: "coton",
+    lift: 0,
+    jmp: 0,
+    res: 0.5,
+  });
   lueur(960, 300, 1300, 700, "#ffffff", { a: 0.6 });
   for (let i = 0; i < 14; i++)
-    P({ pts: gouttePts(60 + rnd(i * 3 + 1) * 1800, 60 + rnd(i * 7 + 2) * 960, 10 + (i % 3) * 5), smooth: true, fill: "#ffffff", alpha: 0.6, stock: "none", lift: 0, jmp: 0 });
+    P({
+      pts: gouttePts(60 + rnd(i * 3 + 1) * 1800, 60 + rnd(i * 7 + 2) * 960, 10 + (i % 3) * 5),
+      smooth: true,
+      fill: "#ffffff",
+      alpha: 0.6,
+      stock: "none",
+      lift: 0,
+      jmp: 0,
+    });
   // l'escargot vu par-dessous, couché : la queue à gauche, la tête à droite. Il avance par petits pas.
   const pas = (t) => {
     const n = (t - P0) * 1.25,
@@ -6798,11 +6920,25 @@ function dessous(cx, cy, k, o = {}) {
     jmp: 0,
     flow: true,
     anim: (t) => ({ x: pas(t) - 60, s: 1 + 0.03 * wob(t, tBave, 4, 6) }),
-    extra: (w, h) => Array.from({ length: 12 }, (_, k) => `<ellipse cx="${w * (0.1 + k * 0.075)}" cy="${h * (0.3 + 0.4 * rnd(k))}" rx="34" ry="10" fill="#fff" opacity=".8"/>`).join(""),
+    extra: (w, h) =>
+      Array.from(
+        { length: 12 },
+        (_, k) =>
+          `<ellipse cx="${w * (0.1 + k * 0.075)}" cy="${h * (0.3 + 0.4 * rnd(k))}" rx="34" ry="10" fill="#fff" opacity=".8"/>`,
+      ).join(""),
   });
   group({ pivot: [X0, CY], flow: true, anim: (t) => ({ x: pas(t) }) }, () => {
     // la coquille, derrière
-    P({ jmp: 0, pts: oval(X0 - 60, CY - 20, 400, 360, 26), smooth: true, fill: "#a85f2c", stock: "kraft", lift: 2, over: (w, h) => `<path d="M${w * 0.5} ${h * 0.5}a${w * 0.1} ${h * 0.1} 0 1 1 ${w * 0.12} ${h * 0.06}a${w * 0.22} ${h * 0.22} 0 1 1 ${-w * 0.32} ${-h * 0.1}" stroke="#7a3f1c" stroke-width="16" fill="none" opacity=".5"/>` });
+    P({
+      jmp: 0,
+      pts: oval(X0 - 60, CY - 20, 400, 360, 26),
+      smooth: true,
+      fill: "#a85f2c",
+      stock: "kraft",
+      lift: 2,
+      over: (w, h) =>
+        `<path d="M${w * 0.5} ${h * 0.5}a${w * 0.1} ${h * 0.1} 0 1 1 ${w * 0.12} ${h * 0.06}a${w * 0.22} ${h * 0.22} 0 1 1 ${-w * 0.32} ${-h * 0.1}" stroke="#7a3f1c" stroke-width="16" fill="none" opacity=".5"/>`,
+    });
     // les antennes
     for (const [dy, len, r] of [
       [-70, 250, 30],
@@ -6810,13 +6946,53 @@ function dessous(cx, cy, k, o = {}) {
       [-150, 150, 20],
       [150, 150, 20],
     ]) {
-      P({ jmp: 0, pts: strip([[X0 + 480, CY + dy * 0.5], [X0 + 480 + len, CY + dy]], 36, 24), fill: CORPS, stock: "coton", lift: 2, pivot: [X0 + 480, CY + dy * 0.5], flow: true, anim: (t) => ({ r: 4 * Math.sin(t * 2 + dy) }) });
-      P({ jmp: 0, pts: oval(X0 + 480 + len, CY + dy, r, r, 12), smooth: true, fill: r > 24 ? INK : CORPS, stock: "none", lift: 0, pivot: [X0 + 480, CY + dy * 0.5], flow: true, anim: (t) => ({ r: 4 * Math.sin(t * 2 + dy) }) });
+      P({
+        jmp: 0,
+        pts: strip(
+          [
+            [X0 + 480, CY + dy * 0.5],
+            [X0 + 480 + len, CY + dy],
+          ],
+          36,
+          24,
+        ),
+        fill: CORPS,
+        stock: "coton",
+        lift: 2,
+        pivot: [X0 + 480, CY + dy * 0.5],
+        flow: true,
+        anim: (t) => ({ r: 4 * Math.sin(t * 2 + dy) }),
+      });
+      P({
+        jmp: 0,
+        pts: oval(X0 + 480 + len, CY + dy, r, r, 12),
+        smooth: true,
+        fill: r > 24 ? INK : CORPS,
+        stock: "none",
+        lift: 0,
+        pivot: [X0 + 480, CY + dy * 0.5],
+        flow: true,
+        anim: (t) => ({ r: 4 * Math.sin(t * 2 + dy) }),
+      });
     }
     // le pied : large et plat
-    P({ jmp: 0, pts: oval(X0, CY, 560, 230, 30), smooth: true, fill: "#f3dfb4", stock: "coton", lift: 4 });
+    P({
+      jmp: 0,
+      pts: oval(X0, CY, 560, 230, 30),
+      smooth: true,
+      fill: "#f3dfb4",
+      stock: "coton",
+      lift: 4,
+    });
     // la bouche, tout devant
-    P({ jmp: 0, pts: oval(X0 + 470, CY, 26, 44, 12), smooth: true, fill: "#d9a86c", stock: "none", lift: 0 });
+    P({
+      jmp: 0,
+      pts: oval(X0 + 470, CY, 26, 44, 12),
+      smooth: true,
+      fill: "#d9a86c",
+      stock: "none",
+      lift: 0,
+    });
     // les vagues : des bandes plus sombres qui courent de l'arrière vers l'avant
     for (let i = 0; i < 7; i++)
       P({
@@ -6830,12 +7006,26 @@ function dessous(cx, cy, k, o = {}) {
         anim: (t) => {
           const u = modulo((t - P0) * 0.36 + i / 7, 1),
             xx = lerp(-500, 500, u);
-          return { x: xx, sy: Math.sqrt(Math.max(0.03, 1 - (xx / 560) ** 2)), a: 0.85 * Math.sin(Math.PI * u) };
+          return {
+            x: xx,
+            sy: Math.sqrt(Math.max(0.03, 1 - (xx / 560) ** 2)),
+            a: 0.85 * Math.sin(Math.PI * u),
+          };
         },
       });
   });
   // de l'arrière vers l'avant : la grande flèche
-  P({ jmp: 0, pts: arrowPts(500, 940, 900, 0, 50), fill: "#e0473a", stock: "sugar", lift: 6, tin: tArriere - 0.2, tout: tChaque + 0.2, from: [-200, 0, 0], snd: "pop" });
+  P({
+    jmp: 0,
+    pts: arrowPts(500, 940, 900, 0, 50),
+    fill: "#e0473a",
+    stock: "sugar",
+    lift: 6,
+    tin: tArriere - 0.2,
+    tout: tChaque + 0.2,
+    from: [-200, 0, 0],
+    snd: "pop",
+  });
   // chaque vague le pousse : un petit « hop » à chaque pas
   for (let k = 0; k < 4; k++) sfx(tChaque + k * 0.8, "tic", 0.22);
   label(120, 90, "DES VAGUES", { tin: tVagues - 0.1, tout: tArriere - 0.4 });
@@ -6881,9 +7071,31 @@ function dessous(cx, cy, k, o = {}) {
     tRasoir = cue("c-1", "rasoir"),
     tCouper = cue("c-1", "couper");
   // le jardin : le ciel, la haie, la terre
-  P({ pts: rect(-900, -900, 8600, 1900), fill: "#d6ecf5", stock: "coton", lift: 0, pad: 0, jmp: 0, res: 0.5 });
-  P({ pts: band(-900, 7700, 380, 700, 3, 60, 260), fill: "#7fae5a", stock: "roche", lift: 1, jmp: 0, res: 0.6 });
-  P({ pts: band(-900, 7700, GY - 30, 1800, 9, 10, 170), fill: "#b98f5c", stock: "roche", lift: 3, jmp: 0, res: 0.6 });
+  P({
+    pts: rect(-900, -900, 8600, 1900),
+    fill: "#d6ecf5",
+    stock: "coton",
+    lift: 0,
+    pad: 0,
+    jmp: 0,
+    res: 0.5,
+  });
+  P({
+    pts: band(-900, 7700, 380, 700, 3, 60, 260),
+    fill: "#7fae5a",
+    stock: "roche",
+    lift: 1,
+    jmp: 0,
+    res: 0.6,
+  });
+  P({
+    pts: band(-900, 7700, GY - 30, 1800, 9, 10, 170),
+    fill: "#b98f5c",
+    stock: "roche",
+    lift: 3,
+    jmp: 0,
+    res: 0.6,
+  });
   cloud(300, 150, 200, { drift: 10, wrap: 2600 });
   // ---------- zone 1 : ça glisse, ça colle ----------
   const avance = (t) => 520 * E(t, tGlisse - 0.3, tColle - 0.2);
@@ -6897,35 +7109,101 @@ function dessous(cx, cy, k, o = {}) {
     pivot: [140, GY],
     flow: true,
     anim: (t) => ({ sx: 0.36 + 0.5 * (avance(t) / 520) }),
-    extra: (w, h) => Array.from({ length: 16 }, (_, k) => `<ellipse cx="${w * (0.03 + k * 0.06)}" cy="${h * 0.4}" rx="22" ry="5" fill="#fff"/>`).join(""),
+    extra: (w, h) =>
+      Array.from(
+        { length: 16 },
+        (_, k) =>
+          `<ellipse cx="${w * (0.03 + k * 0.06)}" cy="${h * 0.4}" rx="22" ry="5" fill="#fff"/>`,
+      ).join(""),
   });
-  escargot(520, GY - 10, { s: 1.0, anim: (t) => ({ x: avance(t), sx: 1 + 0.04 * Math.sin(t * 6) * (t < tColle ? 1 : 0), x2: 0 }) });
+  escargot(520, GY - 10, {
+    s: 1.0,
+    anim: (t) => ({ x: avance(t), sx: 1 + 0.04 * Math.sin(t * 6) * (t < tColle ? 1 : 0), x2: 0 }),
+  });
   // la souris pousse de toutes ses forces : il ne bouge plus
   souris(1040 - 500, GY + 30, {
     s: 0.9,
     bras: (t, d) => 100,
     show: (t) => t > tColle - 0.5,
-    anim: (t) => ({ x: -700 * (1 - E(t, tColle - 0.5, tColle)) + 250 + 8 * Math.sin(t * 30) * E(t, tColle, tColle + 0.2), r: 14 * E(t, tColle, tColle + 0.2) }),
+    anim: (t) => ({
+      x:
+        -700 * (1 - E(t, tColle - 0.5, tColle)) +
+        250 +
+        8 * Math.sin(t * 30) * E(t, tColle, tColle + 0.2),
+      r: 14 * E(t, tColle, tColle + 0.2),
+    }),
   });
   sfx(tGlisse - 0.2, "whoosh", 0.22);
   sfx(tColle, "pop", 0.3);
-  carteTxt(1380, 80, 440, 200, "ÇA GLISSE", { tin: tGlisse - 0.15, tout: tColle - 0.3, rot: 3, from: [80, -60, 10], fs: 70, ty: 0.66, ink: "#2c7fb8" });
-  carteTxt(1380, 80, 440, 200, "ÇA COLLE", { tin: tColle - 0.1, tout: tGrace, rot: -3, from: [0, -200, 14], fs: 70, ty: 0.66, ink: "#c0392b" });
+  carteTxt(1380, 80, 440, 200, "ÇA GLISSE", {
+    tin: tGlisse - 0.15,
+    tout: tColle - 0.3,
+    rot: 3,
+    from: [80, -60, 10],
+    fs: 70,
+    ty: 0.66,
+    ink: "#2c7fb8",
+  });
+  carteTxt(1380, 80, 440, 200, "ÇA COLLE", {
+    tin: tColle - 0.1,
+    tout: tGrace,
+    rot: -3,
+    from: [0, -200, 14],
+    fs: 70,
+    ty: 0.66,
+    ink: "#c0392b",
+  });
   // ---------- zone 2 : le mur et le plafond ----------
   const X2 = 2800;
   // le mur de briques et l'avancée du toit
-  P({ pts: rect(X2 + 700, 0, 420, GY, 3, 3), fill: "#c8553a", stock: "kraft", lift: 4, jmp: 0, extra: (w, h) => `<rect width="${w}" height="${h}" fill="url(#p-briques)" opacity=".5"/>` });
-  P({ pts: rect(X2 + 100, -60, 1500, 90, 3, 3), fill: "#8a5a2c", stock: "kraft", lift: 5, jmp: 0, extra: (w, h) => `<rect width="${w}" height="${h}" fill="url(#p-planches)" opacity=".4"/>` });
+  P({
+    pts: rect(X2 + 700, 0, 420, GY, 3, 3),
+    fill: "#c8553a",
+    stock: "kraft",
+    lift: 4,
+    jmp: 0,
+    extra: (w, h) => `<rect width="${w}" height="${h}" fill="url(#p-briques)" opacity=".5"/>`,
+  });
+  P({
+    pts: rect(X2 + 100, -60, 1500, 90, 3, 3),
+    fill: "#8a5a2c",
+    stock: "kraft",
+    lift: 5,
+    jmp: 0,
+    extra: (w, h) => `<rect width="${w}" height="${h}" fill="url(#p-planches)" opacity=".4"/>`,
+  });
   // la trace : sur le mur, puis sous le plafond
-  P({ pts: rect(X2 + 686, 40, 20, GY - 40), fill: BAVE, stock: "sugar", lift: 2, jmp: 0, pivot: [X2 + 696, GY], flow: true, anim: (t) => ({ sy: E(t, tGrace, tPlafond - 0.2) }) });
-  P({ pts: rect(X2 + 160, 26, 540, 20), fill: BAVE, stock: "sugar", lift: 2, jmp: 0, pivot: [X2 + 700, 36], flow: true, anim: (t) => ({ sx: E(t, tPlafond - 0.2, tLame) }) });
+  P({
+    pts: rect(X2 + 686, 40, 20, GY - 40),
+    fill: BAVE,
+    stock: "sugar",
+    lift: 2,
+    jmp: 0,
+    pivot: [X2 + 696, GY],
+    flow: true,
+    anim: (t) => ({ sy: E(t, tGrace, tPlafond - 0.2) }),
+  });
+  P({
+    pts: rect(X2 + 160, 26, 540, 20),
+    fill: BAVE,
+    stock: "sugar",
+    lift: 2,
+    jmp: 0,
+    pivot: [X2 + 700, 36],
+    flow: true,
+    anim: (t) => ({ sx: E(t, tPlafond - 0.2, tLame) }),
+  });
   // l'escargot grimpe (tourné d'un quart de tour), puis marche la tête en bas
   escargot(X2 + 690, GY - 200, {
     s: 0.9,
     anim: (t) => {
       const m = E(t, tGrace, tPlafond - 0.2),
         p = E(t, tPlafond - 0.2, tLame);
-      return { r: -90 - 90 * E(t, tPlafond - 0.4, tPlafond), y: -(GY - 440) * m - 190 * E(t, tPlafond - 0.4, tPlafond), x: -420 * p };
+      return {
+        r: -90 - 90 * E(t, tPlafond - 0.4, tPlafond),
+        y: -(GY - 440) * m - 190 * E(t, tPlafond - 0.4, tPlafond),
+        x: -420 * p,
+      };
     },
   });
   // ---------- zone 3 : la lame de rasoir ----------
@@ -6941,10 +7219,20 @@ function dessous(cx, cy, k, o = {}) {
     stock: "sugar",
     lift: 5,
     jmp: 0,
-    extra: (w, h) => `<path d="M${w * 0.5} 0L${w * 0.2} ${h}M${w * 0.5} 0L${w * 0.8} ${h}" stroke="#fff" stroke-width="10" opacity=".7"/>`,
+    extra: (w, h) =>
+      `<path d="M${w * 0.5} 0L${w * 0.2} ${h}M${w * 0.5} 0L${w * 0.8} ${h}" stroke="#fff" stroke-width="10" opacity=".7"/>`,
   });
   // l'éclat du tranchant
-  P({ pts: starPts(X3 + 950, GY - 340, 60, 20, 4), fill: "#ffffff", stock: "none", lift: 0, jmp: 0, flow: true, pivot: [X3 + 950, GY - 340], anim: (t) => ({ s: 0.6 + 0.5 * Math.abs(Math.sin(t * 3)), r: t * 60 }) });
+  P({
+    pts: starPts(X3 + 950, GY - 340, 60, 20, 4),
+    fill: "#ffffff",
+    stock: "none",
+    lift: 0,
+    jmp: 0,
+    flow: true,
+    pivot: [X3 + 950, GY - 340],
+    anim: (t) => ({ s: 0.6 + 0.5 * Math.abs(Math.sin(t * 3)), r: t * 60 }),
+  });
   // l'escargot passe par-dessus : il monte un côté, redescend l'autre
   escargot(X3 + 950, GY - 336, {
     s: 0.8,
@@ -6957,7 +7245,12 @@ function dessous(cx, cy, k, o = {}) {
   });
   sfx(tRasoir, "chime", 0.3);
   // la souris n'ose pas regarder
-  souris(X3 + 1500, GY + 30, { s: 0.9, bras: (t, d) => 150, peur: () => true, anim: (t) => ({ y: -20 * wob(t, tCouper, 4, 6) }) });
+  souris(X3 + 1500, GY + 30, {
+    s: 0.9,
+    bras: (t, d) => 150,
+    peur: () => true,
+    anim: (t) => ({ y: -20 * wob(t, tCouper, 4, 6) }),
+  });
   S.cam = camKeys([
     [M0 - 0.2, { x: 800, y: 600, z: 1.3 }],
     [tGlisse, { x: 860, y: 600, z: 1.34 }, "lin"],
@@ -6995,8 +7288,25 @@ function dessous(cx, cy, k, o = {}) {
     tChambre = cue("c-3", "chambre"),
     tMinutes = cue("c-3", "minutes");
   // ---------- zone 1 : la règle ----------
-  P({ pts: rect(-900, -900, 3200, 1900), fill: "#fbe9c8", stock: "coton", lift: 0, pad: 0, jmp: 0, res: 0.5 });
-  P({ pts: rect(-900, GY - 20, 3200, 900), fill: "#c99a5c", stock: "kraft", lift: 3, pad: 0, jmp: 0, res: 0.6, extra: (w, h) => `<rect width="${w}" height="${h}" fill="url(#p-planches)" opacity=".3"/>` });
+  P({
+    pts: rect(-900, -900, 3200, 1900),
+    fill: "#fbe9c8",
+    stock: "coton",
+    lift: 0,
+    pad: 0,
+    jmp: 0,
+    res: 0.5,
+  });
+  P({
+    pts: rect(-900, GY - 20, 3200, 900),
+    fill: "#c99a5c",
+    stock: "kraft",
+    lift: 3,
+    pad: 0,
+    jmp: 0,
+    res: 0.6,
+    extra: (w, h) => `<rect width="${w}" height="${h}" fill="url(#p-planches)" opacity=".3"/>`,
+  });
   // la règle : un centimètre fait ici 200 pixels
   P({
     pts: rect(200, GY - 30, 1600, 110, 3, 3),
@@ -7005,15 +7315,36 @@ function dessous(cx, cy, k, o = {}) {
     lift: 4,
     jmp: 0,
     over: (w, h) =>
-      Array.from({ length: 41 }, (_, k) => `<path d="M${40 + k * 38} 0v${k % 5 ? 26 : 50}" stroke="${INK}" stroke-width="${k % 5 ? 4 : 7}"/>`).join("") +
-      Array.from({ length: 9 }, (_, k) => `<text x="${40 + k * 190}" y="96" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="46" fill="${INK}">${k}</text>`).join(""),
+      Array.from(
+        { length: 41 },
+        (_, k) =>
+          `<path d="M${40 + k * 38} 0v${k % 5 ? 26 : 50}" stroke="${INK}" stroke-width="${k % 5 ? 4 : 7}"/>`,
+      ).join("") +
+      Array.from(
+        { length: 9 },
+        (_, k) =>
+          `<text x="${40 + k * 190}" y="96" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="46" fill="${INK}">${k}</text>`,
+      ).join(""),
   });
   // l'escargot pressé, avec son casque de course : un centimètre (190 pixels) par seconde
   escargot(330, GY - 36, {
     s: 0.7,
-    anim: (t) => ({ x: 190 * Math.max(0, t - tPresse + 0.3) * (t < tTraverser ? 1 : 0) + (t >= tTraverser ? 190 * (tTraverser - tPresse + 0.3) : 0), sx: 1 + 0.05 * Math.sin(t * 10) }),
+    anim: (t) => ({
+      x:
+        190 * Math.max(0, t - tPresse + 0.3) * (t < tTraverser ? 1 : 0) +
+        (t >= tTraverser ? 190 * (tTraverser - tPresse + 0.3) : 0),
+      sx: 1 + 0.05 * Math.sin(t * 10),
+    }),
     more: (q, b) => {
-      P({ ...b, pts: oval(...q(196, -176), 50, 34, 14), smooth: true, fill: "#e0473a", stock: "sugar", lift: 5, extra: (w, h) => `<rect y="${h * 0.4}" width="${w}" height="${h * 0.2}" fill="#fff"/>` });
+      P({
+        ...b,
+        pts: oval(...q(196, -176), 50, 34, 14),
+        smooth: true,
+        fill: "#e0473a",
+        stock: "sugar",
+        lift: 5,
+        extra: (w, h) => `<rect y="${h * 0.4}" width="${w}" height="${h * 0.2}" fill="#fff"/>`,
+      });
     },
   });
   // les traits de vitesse (il est pressé, lui)
@@ -7026,7 +7357,11 @@ function dessous(cx, cy, k, o = {}) {
       jmp: 0,
       flow: true,
       show: (t) => t > tPresse - 0.2 && t < tTraverser,
-      anim: (t) => ({ x: 100 + 190 * Math.max(0, t - tPresse + 0.3) - i * 20, y: GY - 200 + i * 44, a: 0.5 + 0.5 * Math.sin(t * 12 + i) }),
+      anim: (t) => ({
+        x: 100 + 190 * Math.max(0, t - tPresse + 0.3) - i * 20,
+        y: GY - 200 + i * 44,
+        a: 0.5 + 0.5 * Math.sin(t * 12 + i),
+      }),
     });
   sfx(tPresse, "whoosh", 0.2);
   // le chronomètre, fixe à l'écran : une seconde, un centimètre
@@ -7035,7 +7370,8 @@ function dessous(cx, cy, k, o = {}) {
     tout: tTraverser - 0.2,
     rot: 3,
     from: [80, -60, 10],
-    dessin: (W, H) => `<circle cx="${W / 2}" cy="${H * 0.56}" r="120" fill="#fff" stroke="${INK}" stroke-width="12"/><rect x="${W / 2 - 20}" y="${H * 0.08}" width="40" height="34" fill="${INK}"/>`,
+    dessin: (W, H) =>
+      `<circle cx="${W / 2}" cy="${H * 0.56}" r="120" fill="#fff" stroke="${INK}" stroke-width="12"/><rect x="${W / 2 - 20}" y="${H * 0.08}" width="40" height="34" fill="${INK}"/>`,
   });
   P({
     layer: "hud",
@@ -7055,25 +7391,119 @@ function dessous(cx, cy, k, o = {}) {
   label(120, 90, "1 CM PAR SECONDE", { tin: tCenti - 0.1, tout: tTraverser - 0.3 });
   // ---------- zone 2 : la chambre à traverser ----------
   const X2 = 3400;
-  P({ pts: rect(X2 - 400, -900, 3000, 1900), fill: "#f3d9b0", stock: "coton", lift: 0, pad: 0, jmp: 0, res: 0.5, extra: (w, h) => `<rect width="${w}" height="${h}" fill="url(#p-raies)" opacity=".1"/>` });
-  P({ pts: rect(X2 - 400, GY - 20, 3000, 900), fill: "#c99a5c", stock: "kraft", lift: 3, pad: 0, jmp: 0, res: 0.6, extra: (w, h) => `<rect width="${w}" height="${h}" fill="url(#p-planches)" opacity=".3"/>` });
+  P({
+    pts: rect(X2 - 400, -900, 3000, 1900),
+    fill: "#f3d9b0",
+    stock: "coton",
+    lift: 0,
+    pad: 0,
+    jmp: 0,
+    res: 0.5,
+    extra: (w, h) => `<rect width="${w}" height="${h}" fill="url(#p-raies)" opacity=".1"/>`,
+  });
+  P({
+    pts: rect(X2 - 400, GY - 20, 3000, 900),
+    fill: "#c99a5c",
+    stock: "kraft",
+    lift: 3,
+    pad: 0,
+    jmp: 0,
+    res: 0.6,
+    extra: (w, h) => `<rect width="${w}" height="${h}" fill="url(#p-planches)" opacity=".3"/>`,
+  });
   // le lit, à gauche ; la porte, à droite
-  P({ pts: rrect(X2 - 80, GY - 260, 520, 250, 30, 4), fill: "#4a8fd0", stock: "coton", lift: 4, jmp: 0 });
-  P({ pts: rrect(X2 - 120, GY - 400, 70, 400, 20, 3), fill: "#a8683a", stock: "kraft", lift: 5, jmp: 0 });
-  P({ pts: rrect(X2 - 40, GY - 330, 190, 90, 40, 3), fill: "#fbf8f0", stock: "coton", lift: 5, jmp: 0 });
-  P({ pts: rect(X2 + 1560, GY - 640, 300, 630, 3, 3), fill: "#a8683a", stock: "kraft", lift: 4, jmp: 0, over: (w, h) => `<circle cx="${w * 0.16}" cy="${h * 0.54}" r="16" fill="#ffd84a"/>` });
+  P({
+    pts: rrect(X2 - 80, GY - 260, 520, 250, 30, 4),
+    fill: "#4a8fd0",
+    stock: "coton",
+    lift: 4,
+    jmp: 0,
+  });
+  P({
+    pts: rrect(X2 - 120, GY - 400, 70, 400, 20, 3),
+    fill: "#a8683a",
+    stock: "kraft",
+    lift: 5,
+    jmp: 0,
+  });
+  P({
+    pts: rrect(X2 - 40, GY - 330, 190, 90, 40, 3),
+    fill: "#fbf8f0",
+    stock: "coton",
+    lift: 5,
+    jmp: 0,
+  });
+  P({
+    pts: rect(X2 + 1560, GY - 640, 300, 630, 3, 3),
+    fill: "#a8683a",
+    stock: "kraft",
+    lift: 4,
+    jmp: 0,
+    over: (w, h) => `<circle cx="${w * 0.16}" cy="${h * 0.54}" r="16" fill="#ffd84a"/>`,
+  });
   // le tapis
-  P({ pts: oval(X2 + 960, GY + 30, 420, 60, 20), smooth: true, fill: "#e0473a", stock: "coton", lift: 2, jmp: 0 });
+  P({
+    pts: oval(X2 + 960, GY + 30, 420, 60, 20),
+    smooth: true,
+    fill: "#e0473a",
+    stock: "coton",
+    lift: 2,
+    jmp: 0,
+  });
   // l'horloge qui file
-  P({ pts: oval(X2 + 960, 260, 150, 150, 26), smooth: true, fill: "#fbf8f0", stock: "sugar", lift: 5, jmp: 0, over: (w, h) => Array.from({ length: 12 }, (_, k) => `<circle cx="${w / 2 + Math.sin((k * Math.PI) / 6) * w * 0.4}" cy="${h / 2 - Math.cos((k * Math.PI) / 6) * h * 0.4}" r="7" fill="${INK}"/>`).join("") });
-  P({ pts: rrect(X2 + 954, 150, 12, 116, 6, 2), fill: "#e0473a", stock: "none", lift: 0, jmp: 0, pivot: [X2 + 960, 260], flow: true, anim: (t) => ({ r: 300 * Math.max(0, t - tTraverser) }) });
-  P({ pts: rrect(X2 + 952, 190, 16, 76, 6, 2), fill: INK, stock: "none", lift: 0, jmp: 0, pivot: [X2 + 960, 260], flow: true, anim: (t) => ({ r: 25 * Math.max(0, t - tTraverser) }) });
+  P({
+    pts: oval(X2 + 960, 260, 150, 150, 26),
+    smooth: true,
+    fill: "#fbf8f0",
+    stock: "sugar",
+    lift: 5,
+    jmp: 0,
+    over: (w, h) =>
+      Array.from(
+        { length: 12 },
+        (_, k) =>
+          `<circle cx="${w / 2 + Math.sin((k * Math.PI) / 6) * w * 0.4}" cy="${h / 2 - Math.cos((k * Math.PI) / 6) * h * 0.4}" r="7" fill="${INK}"/>`,
+      ).join(""),
+  });
+  P({
+    pts: rrect(X2 + 954, 150, 12, 116, 6, 2),
+    fill: "#e0473a",
+    stock: "none",
+    lift: 0,
+    jmp: 0,
+    pivot: [X2 + 960, 260],
+    flow: true,
+    anim: (t) => ({ r: 300 * Math.max(0, t - tTraverser) }),
+  });
+  P({
+    pts: rrect(X2 + 952, 190, 16, 76, 6, 2),
+    fill: INK,
+    stock: "none",
+    lift: 0,
+    jmp: 0,
+    pivot: [X2 + 960, 260],
+    flow: true,
+    anim: (t) => ({ r: 25 * Math.max(0, t - tTraverser) }),
+  });
   // le petit escargot et sa trace : il traverse toute la pièce
   const trav = (t) => E(t, tTraverser, C.TETE1 + 0.3);
-  P({ pts: rect(X2 + 460, GY - 22, 1100, 12), fill: BAVE, stock: "sugar", lift: 2, jmp: 0, pivot: [X2 + 460, GY - 16], flow: true, anim: (t) => ({ sx: trav(t) }) });
+  P({
+    pts: rect(X2 + 460, GY - 22, 1100, 12),
+    fill: BAVE,
+    stock: "sugar",
+    lift: 2,
+    jmp: 0,
+    pivot: [X2 + 460, GY - 16],
+    flow: true,
+    anim: (t) => ({ sx: trav(t) }),
+  });
   escargot(X2 + 470, GY - 20, { s: 0.3, anim: (t) => ({ x: 1100 * trav(t) }) });
   // le nounours attend sur le lit… et s'endort
-  nounours(X2 + 250, GY - 200, { s: 1.3, bras: () => 20, anim: (t) => ({ r: 8 * E(t, tMinutes - 0.3, tMinutes + 0.4) }) });
+  nounours(X2 + 250, GY - 200, {
+    s: 1.3,
+    bras: () => 20,
+    anim: (t) => ({ r: 8 * E(t, tMinutes - 0.3, tMinutes + 0.4) }),
+  });
   for (let i = 0; i < 3; i++)
     P({
       pts: rect(X2 + 360 + i * 50, GY - 620 - i * 70, 50 + i * 12, 50 + i * 12),
@@ -7119,31 +7549,120 @@ function dessous(cx, cy, k, o = {}) {
     tGouter = cue("d-2", "goûter"),
     HX = 700,
     HY = 700;
-  P({ pts: rect(-900, -900, 3700, 2600), fill: "#cfe8d6", stock: "coton", lift: 0, pad: 0, jmp: 0, res: 0.5 });
+  P({
+    pts: rect(-900, -900, 3700, 2600),
+    fill: "#cfe8d6",
+    stock: "coton",
+    lift: 0,
+    pad: 0,
+    jmp: 0,
+    res: 0.5,
+  });
   lueur(960, 300, 1300, 800, "#ffffff", { a: 0.7 });
-  P({ pts: band(-900, 2800, 900, 1900, 5, 12, 170), fill: "#9bc46a", stock: "roche", lift: 3, jmp: 0, res: 0.6 });
+  P({
+    pts: band(-900, 2800, 900, 1900, 5, 12, 170),
+    fill: "#9bc46a",
+    stock: "roche",
+    lift: 3,
+    jmp: 0,
+    res: 0.6,
+  });
   // la coquille, derrière, et le cou
-  P({ pts: oval(HX - 560, HY - 60, 460, 430, 28), smooth: true, fill: COQ, stock: "kraft", lift: 4, jmp: 0, over: (w, h) => `<path d="M${w * 0.6} ${h * 0.5}a${w * 0.1} ${h * 0.1} 0 1 1 ${w * 0.12} ${h * 0.06}a${w * 0.24} ${h * 0.24} 0 1 1 ${-w * 0.36} ${-h * 0.1}" stroke="#8a4a22" stroke-width="22" fill="none" stroke-linecap="round"/>` });
+  P({
+    pts: oval(HX - 560, HY - 60, 460, 430, 28),
+    smooth: true,
+    fill: COQ,
+    stock: "kraft",
+    lift: 4,
+    jmp: 0,
+    over: (w, h) =>
+      `<path d="M${w * 0.6} ${h * 0.5}a${w * 0.1} ${h * 0.1} 0 1 1 ${w * 0.12} ${h * 0.06}a${w * 0.24} ${h * 0.24} 0 1 1 ${-w * 0.36} ${-h * 0.1}" stroke="#8a4a22" stroke-width="22" fill="none" stroke-linecap="round"/>`,
+  });
   // les deux grandes antennes : un œil au bout ; celle de droite rentre quand la souris la frôle
   const rentre = (t) => E(t, tRentre - 0.1, tRentre + 0.25) * (1 - E(t, tPetites - 0.6, tPetites));
   [
     [HX - 30, HY - 190, HX - 110, HY - 620, 0],
     [HX + 170, HY - 180, HX + 300, HY - 590, 1],
   ].forEach(([x0, y0, x1, y1, k]) =>
-    group({ pivot: [x0, y0], flow: true, anim: (t) => ({ sy: k ? 1 - 0.8 * rentre(t) : 1, sx: k ? 1 + 0.3 * rentre(t) : 1, r: 4 * Math.sin(t * 1.6 + k) + (k ? 0 : 10 * wob(t, tRentre, 4, 6)) }) }, () => {
-      P({ jmp: 0, pts: strip([[x0, y0], [x1, y1]], 80, 54), fill: CORPS, stock: "coton", lift: 3 });
-      P({ jmp: 0, pts: oval(x1, y1, 64, 64, 18), smooth: true, fill: CORPS, stock: "coton", lift: 4, over: (w, h) => `<circle cx="${w / 2}" cy="${h / 2}" r="34" fill="${INK}"/><circle cx="${w * 0.6}" cy="${h * 0.4}" r="10" fill="#fff"/>` });
-    }),
+    group(
+      {
+        pivot: [x0, y0],
+        flow: true,
+        anim: (t) => ({
+          sy: k ? 1 - 0.8 * rentre(t) : 1,
+          sx: k ? 1 + 0.3 * rentre(t) : 1,
+          r: 4 * Math.sin(t * 1.6 + k) + (k ? 0 : 10 * wob(t, tRentre, 4, 6)),
+        }),
+      },
+      () => {
+        P({
+          jmp: 0,
+          pts: strip(
+            [
+              [x0, y0],
+              [x1, y1],
+            ],
+            80,
+            54,
+          ),
+          fill: CORPS,
+          stock: "coton",
+          lift: 3,
+        });
+        P({
+          jmp: 0,
+          pts: oval(x1, y1, 64, 64, 18),
+          smooth: true,
+          fill: CORPS,
+          stock: "coton",
+          lift: 4,
+          over: (w, h) =>
+            `<circle cx="${w / 2}" cy="${h / 2}" r="34" fill="${INK}"/><circle cx="${w * 0.6}" cy="${h * 0.4}" r="10" fill="#fff"/>`,
+        });
+      },
+    ),
   );
   // les deux petites, en bas : elles s'agitent pour sentir
   [
     [HX + 300, HY - 30, HX + 470, HY + 10],
     [HX + 280, HY + 60, HX + 430, HY + 130],
   ].forEach(([x0, y0, x1, y1], k) =>
-    group({ pivot: [x0, y0], flow: true, anim: (t) => ({ r: 4 * Math.sin(t * 2 + k) + 14 * Math.sin(t * 9 + k * 2) * E(t, tPetites - 0.1, tPetites + 0.2), s: 1 + 0.2 * wob(t, tPetites + k * 0.1, 4, 6) }) }, () => {
-      P({ jmp: 0, pts: strip([[x0, y0], [x1, y1]], 54, 40), fill: CORPS, stock: "coton", lift: 3 });
-      P({ jmp: 0, pts: oval(x1, y1, 30, 30, 14), smooth: true, fill: "#f6e3bc", stock: "coton", lift: 3 });
-    }),
+    group(
+      {
+        pivot: [x0, y0],
+        flow: true,
+        anim: (t) => ({
+          r:
+            4 * Math.sin(t * 2 + k) +
+            14 * Math.sin(t * 9 + k * 2) * E(t, tPetites - 0.1, tPetites + 0.2),
+          s: 1 + 0.2 * wob(t, tPetites + k * 0.1, 4, 6),
+        }),
+      },
+      () => {
+        P({
+          jmp: 0,
+          pts: strip(
+            [
+              [x0, y0],
+              [x1, y1],
+            ],
+            54,
+            40,
+          ),
+          fill: CORPS,
+          stock: "coton",
+          lift: 3,
+        });
+        P({
+          jmp: 0,
+          pts: oval(x1, y1, 30, 30, 14),
+          smooth: true,
+          fill: "#f6e3bc",
+          stock: "coton",
+          lift: 3,
+        });
+      },
+    ),
   );
   // la tête
   P({
@@ -7153,25 +7672,78 @@ function dessous(cx, cy, k, o = {}) {
     stock: "coton",
     lift: 5,
     jmp: 0,
-    over: (w, h) => `<path d="M${w * 0.7} ${h * 0.66}q${w * 0.07} ${h * 0.07} ${w * 0.14} 0" stroke="${INK}" stroke-width="9" fill="none" stroke-linecap="round"/><ellipse cx="${w * 0.6}" cy="${h * 0.6}" rx="${w * 0.07}" ry="${h * 0.05}" fill="#f0a8a0" opacity=".6"/>`,
+    over: (w, h) =>
+      `<path d="M${w * 0.7} ${h * 0.66}q${w * 0.07} ${h * 0.07} ${w * 0.14} 0" stroke="${INK}" stroke-width="9" fill="none" stroke-linecap="round"/><ellipse cx="${w * 0.6}" cy="${h * 0.6}" rx="${w * 0.07}" ry="${h * 0.05}" fill="#f0a8a0" opacity=".6"/>`,
   });
   // la souris frôle l'œil du bout de la patte
   souris(HX + 640, HY - 360, {
     s: 1.1,
     bras: (t, d) => (d < 0 ? 100 : 14),
     show: (t) => t > tFroles - 0.8 && t < tPetites,
-    anim: (t) => ({ x: 800 * (1 - E(t, tFroles - 0.8, tFroles)) + 900 * E(t, tPetites - 0.5, tPetites), y: -20 * wob(t, tRentre, 4, 6) }),
+    anim: (t) => ({
+      x: 800 * (1 - E(t, tFroles - 0.8, tFroles)) + 900 * E(t, tPetites - 0.5, tPetites),
+      y: -20 * wob(t, tRentre, 4, 6),
+    }),
   });
-  P({ pts: rrect(HX + 420, HY - 300, 260, 60, 20, 3), fill: "#8a5a2c", stock: "kraft", lift: 3, jmp: 0, show: (t) => t > tFroles - 0.8 && t < tPetites, flow: true, anim: (t) => ({ x: 800 * (1 - E(t, tFroles - 0.8, tFroles)) + 900 * E(t, tPetites - 0.5, tPetites) }) });
+  P({
+    pts: rrect(HX + 420, HY - 300, 260, 60, 20, 3),
+    fill: "#8a5a2c",
+    stock: "kraft",
+    lift: 3,
+    jmp: 0,
+    show: (t) => t > tFroles - 0.8 && t < tPetites,
+    flow: true,
+    anim: (t) => ({
+      x: 800 * (1 - E(t, tFroles - 0.8, tFroles)) + 900 * E(t, tPetites - 0.5, tPetites),
+    }),
+  });
   sfx(tRentre, "boing", 0.34);
   // la fraise : son odeur arrive jusqu'aux petites antennes
-  group({ pivot: [HX + 900, HY + 100], flow: true, show: (t) => t > tPetites - 0.4, anim: (t) => ({ x: 700 * (1 - E(t, tPetites - 0.4, tPetites)), r: 6 * Math.sin(t * 2) }) }, () => {
-    P({ jmp: 0, pts: [[HX + 800, HY + 20], [HX + 1000, HY + 20], [HX + 900, HY + 230]], smooth: true, fill: "#e0473a", stock: "coton", lift: 5, over: (w, h) => Array.from({ length: 9 }, (_, k) => `<circle cx="${w * (0.3 + (k % 3) * 0.2)}" cy="${h * (0.2 + Math.floor(k / 3) * 0.2)}" r="6" fill="#ffd84a"/>`).join("") });
-    P({ jmp: 0, pts: starPts(HX + 900, HY + 20, 70, 26, 5), fill: "#5f9a4c", stock: "coton", lift: 3 });
-  });
+  group(
+    {
+      pivot: [HX + 900, HY + 100],
+      flow: true,
+      show: (t) => t > tPetites - 0.4,
+      anim: (t) => ({ x: 700 * (1 - E(t, tPetites - 0.4, tPetites)), r: 6 * Math.sin(t * 2) }),
+    },
+    () => {
+      P({
+        jmp: 0,
+        pts: [
+          [HX + 800, HY + 20],
+          [HX + 1000, HY + 20],
+          [HX + 900, HY + 230],
+        ],
+        smooth: true,
+        fill: "#e0473a",
+        stock: "coton",
+        lift: 5,
+        over: (w, h) =>
+          Array.from(
+            { length: 9 },
+            (_, k) =>
+              `<circle cx="${w * (0.3 + (k % 3) * 0.2)}" cy="${h * (0.2 + Math.floor(k / 3) * 0.2)}" r="6" fill="#ffd84a"/>`,
+          ).join(""),
+      });
+      P({
+        jmp: 0,
+        pts: starPts(HX + 900, HY + 20, 70, 26, 5),
+        fill: "#5f9a4c",
+        stock: "coton",
+        lift: 3,
+      });
+    },
+  );
   for (let i = 0; i < 4; i++)
     P({
-      pts: strip([[0, -40], [14, 0], [0, 40]], 12),
+      pts: strip(
+        [
+          [0, -40],
+          [14, 0],
+          [0, 40],
+        ],
+        12,
+      ),
       smooth: true,
       fill: "#f0a8c0",
       stock: "none",
@@ -7181,7 +7753,12 @@ function dessous(cx, cy, k, o = {}) {
       show: (t) => t > tSentir - 0.2,
       anim: (t) => {
         const u = modulo((t - tSentir) * 0.7 + i / 4, 1);
-        return { x: HX + 780 - 280 * u, y: HY + 90 + 20 * Math.sin(u * 9 + i), a: Math.sin(Math.PI * u), s: 0.6 + 0.8 * u };
+        return {
+          x: HX + 780 - 280 * u,
+          y: HY + 90 + 20 * Math.sin(u * 9 + i),
+          a: Math.sin(Math.PI * u),
+          s: 0.6 + 0.8 * u,
+        };
       },
     });
   // comme un doigt de gant : le gant, fixe à l'écran
@@ -7190,7 +7767,12 @@ function dessous(cx, cy, k, o = {}) {
     tout: tPetites - 0.2,
     dessin: (W, H) =>
       `<rect x="${W * 0.3}" y="${H * 0.46}" width="${W * 0.4}" height="${H * 0.42}" rx="24" fill="#4a8fd0"/>` +
-      [0, 1, 2, 3].map((k) => `<rect x="${W * 0.3 + k * W * 0.1}" y="${H * (k === 1 ? 0.4 : 0.16)}" width="${W * 0.085}" height="${H * (k === 1 ? 0.12 : 0.36)}" rx="14" fill="#4a8fd0"/>`).join("") +
+      [0, 1, 2, 3]
+        .map(
+          (k) =>
+            `<rect x="${W * 0.3 + k * W * 0.1}" y="${H * (k === 1 ? 0.4 : 0.16)}" width="${W * 0.085}" height="${H * (k === 1 ? 0.12 : 0.36)}" rx="14" fill="#4a8fd0"/>`,
+        )
+        .join("") +
       `<rect x="${W * 0.18}" y="${H * 0.5}" width="${W * 0.14}" height="${H * 0.12}" rx="14" fill="#4a8fd0"/>`,
   });
   label(120, 90, "LES YEUX", { tin: tBout - 0.1, tout: tFroles - 0.6 });
@@ -7233,7 +7815,15 @@ function dessous(cx, cy, k, o = {}) {
     tDerriere = cue("e-2", "derrière"),
     LY = 700; // le dessus de la langue
   // l'intérieur de la bouche
-  P({ pts: rect(-900, -900, 3700, 2600), fill: "#f0b8a8", stock: "coton", lift: 0, pad: 0, jmp: 0, res: 0.5 });
+  P({
+    pts: rect(-900, -900, 3700, 2600),
+    fill: "#f0b8a8",
+    stock: "coton",
+    lift: 0,
+    pad: 0,
+    jmp: 0,
+    res: 0.5,
+  });
   lueur(960, 300, 1300, 700, "#ffe3d6", { a: 0.7 });
   // la feuille de salade, au-dessus : elle se fait râper
   const rape = (t) => E(t, tFeuilles - 0.6, tFeuilles + 2.5);
@@ -7246,8 +7836,13 @@ function dessous(cx, cy, k, o = {}) {
     jmp: 0,
     flow: true,
     pivot: [1000, 640],
-    anim: (t) => ({ y: 80 - 60 * Math.sin(t * 1.2), sy: 1 - 0.3 * rape(t), x: 30 * Math.sin(t * 2) }),
-    over: (w, h) => `<path d="M${w * 0.1} ${h * 0.5}H${w * 0.9}M${w * 0.3} ${h * 0.5}l${-w * 0.08} ${-h * 0.3}M${w * 0.5} ${h * 0.5}l${-w * 0.06} ${-h * 0.36}M${w * 0.7} ${h * 0.5}l${w * 0.06} ${-h * 0.32}" stroke="#5f9a4c" stroke-width="9" fill="none" stroke-linecap="round"/>`,
+    anim: (t) => ({
+      y: 80 - 60 * Math.sin(t * 1.2),
+      sy: 1 - 0.3 * rape(t),
+      x: 30 * Math.sin(t * 2),
+    }),
+    over: (w, h) =>
+      `<path d="M${w * 0.1} ${h * 0.5}H${w * 0.9}M${w * 0.3} ${h * 0.5}l${-w * 0.08} ${-h * 0.3}M${w * 0.5} ${h * 0.5}l${-w * 0.06} ${-h * 0.36}M${w * 0.7} ${h * 0.5}l${w * 0.06} ${-h * 0.32}" stroke="#5f9a4c" stroke-width="9" fill="none" stroke-linecap="round"/>`,
   });
   // les miettes de feuille
   for (let i = 0; i < 10; i++)
@@ -7262,11 +7857,23 @@ function dessous(cx, cy, k, o = {}) {
       show: (t) => t > tRape - 0.2 && t < E0 + 0.5,
       anim: (t) => {
         const u = modulo((t - tRape) * 0.9 + i / 10, 1);
-        return { x: 700 + i * 60 - 300 * u, y: LY - 60 - 120 * Math.sin(Math.PI * u), r: 400 * u, a: Math.sin(Math.PI * u) };
+        return {
+          x: 700 + i * 60 - 300 * u,
+          y: LY - 60 - 120 * Math.sin(Math.PI * u),
+          r: 400 * u,
+          a: Math.sin(Math.PI * u),
+        };
       },
     });
   // la langue : un ruban rose qui avance comme un tapis roulant
-  P({ pts: band(-900, 2800, LY, 1900, 4, 16, 240), fill: "#e87a8a", stock: "coton", lift: 4, jmp: 0, res: 0.6 });
+  P({
+    pts: band(-900, 2800, LY, 1900, 4, 16, 240),
+    fill: "#e87a8a",
+    stock: "coton",
+    lift: 4,
+    jmp: 0,
+    res: 0.6,
+  });
   // les dents : des rangées de petites pointes blanches qui avancent vers la gauche ; devant, elles sont usées et tombent ; derrière, des neuves poussent
   const PASD = 96,
     NB = 30;
@@ -7311,7 +7918,11 @@ function dessous(cx, cy, k, o = {}) {
     from: [80, -60, 10],
     dessin: (W, H) =>
       `<rect x="${W * 0.3}" y="${H * 0.14}" width="${W * 0.4}" height="${H * 0.6}" rx="12" fill="#c9ccd2"/>` +
-      Array.from({ length: 12 }, (_, k) => `<ellipse cx="${W * (0.37 + (k % 3) * 0.13)}" cy="${H * (0.22 + Math.floor(k / 3) * 0.13)}" rx="12" ry="7" fill="#5a5f6c"/>`).join("") +
+      Array.from(
+        { length: 12 },
+        (_, k) =>
+          `<ellipse cx="${W * (0.37 + (k % 3) * 0.13)}" cy="${H * (0.22 + Math.floor(k / 3) * 0.13)}" rx="12" ry="7" fill="#5a5f6c"/>`,
+      ).join("") +
       `<rect x="${W * 0.42}" y="${H * 0.74}" width="${W * 0.16}" height="${H * 0.18}" rx="10" fill="#e0473a"/><path d="M${W * 0.74} ${H * 0.5}l${W * 0.16} ${H * 0.3}h${-W * 0.22}Z" fill="#ffd84a"/>`,
   });
   label(120, 90, "DES MILLIERS DE DENTS", { tin: tMilliers - 0.1, tout: tRape - 0.5 });
@@ -7324,8 +7935,30 @@ function dessous(cx, cy, k, o = {}) {
   });
   interdit(300, 210, 120, { layer: "hud", tin: tBesoin - 0.1, tout: tUsent + 0.2 });
   // les flèches : devant, elles s'usent ; derrière, elles poussent
-  P({ layer: "hud", jmp: 0, pts: arrowPts(300, 500, 170, 90, 34), fill: "#8a8478", stock: "sugar", lift: 6, tin: tUsent - 0.15, tout: C.FIN1, from: [0, -100, 0], snd: "pop" });
-  P({ layer: "hud", jmp: 0, pts: arrowPts(1640, 660, 170, -90, 34), fill: "#2e9a4a", stock: "sugar", lift: 6, tin: tPoussent - 0.15, tout: C.FIN1, from: [0, 100, 0], snd: "pop" });
+  P({
+    layer: "hud",
+    jmp: 0,
+    pts: arrowPts(300, 500, 170, 90, 34),
+    fill: "#8a8478",
+    stock: "sugar",
+    lift: 6,
+    tin: tUsent - 0.15,
+    tout: C.FIN1,
+    from: [0, -100, 0],
+    snd: "pop",
+  });
+  P({
+    layer: "hud",
+    jmp: 0,
+    pts: arrowPts(1640, 660, 170, -90, 34),
+    fill: "#2e9a4a",
+    stock: "sugar",
+    lift: 6,
+    tin: tPoussent - 0.15,
+    tout: C.FIN1,
+    from: [0, 100, 0],
+    snd: "pop",
+  });
   pointInt(300, 300, { tin: tMange - 0.2, tout: tLangue });
   S.cam = camKeys([
     [R0 - 0.2, { x: 960, y: 560, z: 1.0 }],

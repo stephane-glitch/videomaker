@@ -24,28 +24,118 @@
     "text": "Sans orteils, mais plein de muscles. Regarde par-dessous : des vagues courent le long du pied, de l'arrière vers l'avant. Chaque vague le pousse un tout petit peu."
   },
   {
-    "id": "b-4",
+    "id": "b-5",
     "scene": "b",
+    "who": "zoe",
+    "text": "Des vagues ? Alors il se tortille, comme un serpent !"
+  },
+  {
+    "id": "b-6",
+    "scene": "b",
+    "who": "max",
+    "text": "Raté ! Le serpent ondule de gauche à droite. L'escargot, lui, file tout droit, comme un train. Ses vagues restent cachées sous le pied."
+  },
+  {
+    "id": "b-7",
+    "scene": "t",
+    "who": "zoe",
+    "text": "Mais comment une vague peut pousser quelqu'un ?"
+  },
+  {
+    "id": "b-8",
+    "scene": "t",
+    "who": "max",
+    "text": "Essaie avec ton tapis. Fais un pli tout au bout, et pousse ce pli jusqu'à l'autre bout."
+  },
+  {
+    "id": "b-9",
+    "scene": "t",
+    "who": "zoe",
+    "text": "Oh ! Le tapis a avancé ! D'un tout petit peu."
+  },
+  {
+    "id": "b-10",
+    "scene": "t",
+    "who": "max",
+    "text": "Voilà. Chaque vague de l'escargot est un pli comme celui-là. Et il en envoie sans arrêt, l'une derrière l'autre."
+  },
+  {
+    "id": "b-4",
+    "scene": "c",
     "who": "zoe",
     "text": "Et la bave, elle sert à quoi ?"
   },
   {
-    "id": "c-1",
+    "id": "c-5",
     "scene": "c",
     "who": "max",
-    "text": "C'est son tapis ! Elle glisse quand il avance, et elle colle quand il s'arrête. Grâce à elle, il grimpe aux murs, il marche au plafond, et il passe même sur une lame de rasoir sans se couper."
+    "text": "C'est une colle très spéciale. Sous chaque vague, elle devient liquide : ça glisse. Partout ailleurs, elle reste épaisse : ça colle."
+  },
+  {
+    "id": "c-6",
+    "scene": "c",
+    "who": "zoe",
+    "text": "Il glisse et il colle en même temps ? Le tricheur !"
+  },
+  {
+    "id": "c-7",
+    "scene": "c",
+    "who": "max",
+    "text": "Grâce à elle, il grimpe aux murs, il marche au plafond, et il passe même sur une lame de rasoir sans se couper."
+  },
+  {
+    "id": "c-8",
+    "scene": "s",
+    "who": "zoe",
+    "text": "Et pourquoi je le vois seulement quand il pleut ?"
+  },
+  {
+    "id": "c-9",
+    "scene": "s",
+    "who": "max",
+    "text": "Parce que sa bave, c'est presque uniquement de l'eau. Quand il fait trop sec, il rentre dans sa coquille et il ferme la porte… avec un bouchon de bave séchée."
+  },
+  {
+    "id": "c-10",
+    "scene": "s",
+    "who": "zoe",
+    "text": "Une porte en bave ? Beurk… mais c'est malin !"
   },
   {
     "id": "c-2",
-    "scene": "c",
+    "scene": "v",
     "who": "zoe",
     "text": "Trop fort ! Et il va vite ?"
   },
   {
-    "id": "c-3",
-    "scene": "c",
+    "id": "v-1",
+    "scene": "v",
     "who": "max",
-    "text": "Un escargot pressé fait à peu près un centimètre par seconde. Pour traverser ta chambre, il lui faut plusieurs minutes."
+    "text": "En Angleterre, il existe un championnat du monde de course d'escargots. Le départ se donne en criant : à vos marques… prêts… lentement !"
+  },
+  {
+    "id": "v-2",
+    "scene": "v",
+    "who": "zoe",
+    "text": "Et le record du monde ?"
+  },
+  {
+    "id": "v-3",
+    "scene": "v",
+    "who": "max",
+    "text": "Il appartient à un escargot nommé Archie : trente-trois centimètres en deux minutes."
+  },
+  {
+    "id": "v-4",
+    "scene": "v",
+    "who": "zoe",
+    "text": "Deux minutes pour faire la longueur de ma règle ?"
+  },
+  {
+    "id": "v-5",
+    "scene": "v",
+    "who": "max",
+    "text": "Et lui, c'est le champion ! Pour traverser ta chambre, il lui faudrait presque une demi-heure."
   },
   {
     "id": "d-1",
@@ -60,14 +150,26 @@
     "text": "Au bout des deux grandes antennes. Si tu les frôles, il les rentre comme un doigt de gant. Les deux petites, en bas, servent à sentir et à goûter."
   },
   {
-    "id": "d-3",
+    "id": "d-5",
     "scene": "d",
+    "who": "zoe",
+    "text": "Et de là-haut, il voit bien ?"
+  },
+  {
+    "id": "d-6",
+    "scene": "d",
+    "who": "max",
+    "text": "Pas du tout ! Il voit tout flou : le clair, le sombre, et c'est à peu près tout. Pour trouver son repas, il suit les odeurs."
+  },
+  {
+    "id": "d-3",
+    "scene": "e",
     "who": "zoe",
     "text": "Et il mange avec quoi ?"
   },
   {
     "id": "d-4",
-    "scene": "d",
+    "scene": "e",
     "who": "max",
     "text": "Avec sa langue ! Elle est couverte de milliers de dents minuscules, comme une râpe à fromage. Il râpe les feuilles."
   },
@@ -94,5 +196,11 @@
     "scene": "z",
     "who": "max",
     "text": "Vers tes salades. Tu as quelques minutes pour les sauver."
+  },
+  {
+    "id": "z-3",
+    "scene": "z",
+    "who": "zoe",
+    "text": "Quelques minutes ? À sa vitesse, j'ai même le temps de prendre mon goûter !"
   }
 ]
