@@ -3,102 +3,203 @@
     "id": "a-1",
     "scene": "a",
     "who": "zoe",
-    "text": "Max ! J'ouvre ma canette et… pschitt ! Des bulles partout ! Elles étaient cachées où ?"
+    "text": "Max ! J'ouvre ma canette et… pschitt ! Des bulles partout ! Elles étaient cachées où ?",
+    "volume": 0.66
   },
   {
     "id": "b-1",
     "scene": "b",
     "who": "max",
-    "text": "Dans le liquide ! À l'usine, une machine pousse du gaz carbonique dans l'eau, très fort. Sous cette pression, le gaz se mélange à l'eau, et on ne le voit plus."
+    "text": "Dans le liquide ! À l'usine, une machine pousse du gaz carbonique dans l'eau, très fort. Sous cette pression, le gaz se mélange à l'eau, et on ne le voit plus.",
+    "volume": 0.89
+  },
+  {
+    "id": "p-1",
+    "scene": "b",
+    "who": "zoe",
+    "text": "Fort comment ?",
+    "volume": 0.66
+  },
+  {
+    "id": "p-2",
+    "scene": "b",
+    "who": "max",
+    "text": "À peu près comme dans un pneu de voiture !",
+    "volume": 0.79
   },
   {
     "id": "b-2",
     "scene": "b",
     "who": "zoe",
-    "text": "Encore du gaz carbonique ! Comme dans le pain et le fromage ?"
+    "text": "Encore du gaz carbonique ! Comme dans le pain et le fromage ?",
+    "volume": 0.75
   },
   {
     "id": "b-3",
     "scene": "b",
     "who": "max",
-    "text": "Le même gaz. Mais cette fois, aucun microbe : juste une machine. Et dans ta canette, il y a assez de gaz pour remplir plus de trois canettes vides !"
+    "text": "Le même gaz. Mais cette fois, aucun microbe : juste une machine. Et dans ta canette, il y a assez de gaz pour remplir plus de trois canettes vides !",
+    "volume": 1
   },
   {
     "id": "b-4",
     "scene": "b",
     "who": "zoe",
-    "text": "Tout ça là-dedans ? Il doit être serré !"
+    "text": "Tout ça là-dedans ? Il doit être serré !",
+    "volume": 0.73
   },
   {
     "id": "c-1",
     "scene": "c",
     "who": "max",
-    "text": "Très serré. Tant que la canette est fermée, il reste sage. Dès que tu l'ouvres, la pression tombe, et le gaz veut sortir."
+    "text": "Très serré. Tant que la canette est fermée, il reste sage. Dès que tu l'ouvres, la pression tombe, et le gaz veut sortir.",
+    "volume": 0.88
   },
   {
     "id": "c-2",
     "scene": "c",
     "who": "zoe",
-    "text": "Mais pourquoi les bulles partent toujours des mêmes endroits, au fond du verre ?"
+    "text": "Mais pourquoi les bulles partent toujours des mêmes endroits, au fond du verre ?",
+    "volume": 1
   },
   {
     "id": "c-3",
     "scene": "c",
     "who": "max",
-    "text": "Bien vu ! Une bulle a besoin d'un point de départ : une rayure du verre, une poussière, un fil de torchon. Là, le gaz se rassemble, la bulle grossit, se détache, et une autre prend sa place."
+    "text": "Bien vu ! Une bulle a besoin d'un point de départ : une rayure du verre, une poussière, un fil de torchon. Là, le gaz se rassemble, la bulle grossit, se détache, et une autre prend sa place.",
+    "volume": 0.88
   },
   {
     "id": "c-4",
     "scene": "c",
     "who": "zoe",
-    "text": "Comme la poussière de foin dans le fromage !"
+    "text": "Comme la poussière de foin dans le fromage !",
+    "volume": 0.82
   },
   {
     "id": "d-1",
     "scene": "d",
     "who": "max",
-    "text": "Exactement. Et si tu secoues la canette, tu fabriques des milliers de petites bulles : autant de points de départ. À l'ouverture, tout sort d'un coup."
+    "text": "Exactement. Et si tu secoues la canette, tu fabriques des milliers de petites bulles : autant de points de départ. À l'ouverture, tout sort d'un coup.",
+    "volume": 0.91
   },
   {
-    "id": "d-2",
+    "id": "t-1",
     "scene": "d",
     "who": "zoe",
-    "text": "Un geyser ! Et pourquoi ça pique la langue ?"
+    "text": "Un geyser ! Sauf si je tapote la canette avant d'ouvrir.",
+    "volume": 0.68
+  },
+  {
+    "id": "t-2",
+    "scene": "d",
+    "who": "max",
+    "text": "Tout le monde le croit. Des chercheurs danois ont essayé, avec mille canettes secouées. Résultat : tapoter ne change rien.",
+    "volume": 0.97
+  },
+  {
+    "id": "t-3",
+    "scene": "d",
+    "who": "zoe",
+    "text": "Mille canettes ! Alors on fait quoi ?",
+    "volume": 1
+  },
+  {
+    "id": "t-4",
+    "scene": "d",
+    "who": "max",
+    "text": "On attend. Les petites bulles remontent toutes seules.",
+    "volume": 1
+  },
+  {
+    "id": "m-1",
+    "scene": "m",
+    "who": "zoe",
+    "text": "Et le bonbon à la menthe dans la bouteille ? Ça fait un geyser géant !",
+    "volume": 0.82
+  },
+  {
+    "id": "m-2",
+    "scene": "m",
+    "who": "max",
+    "text": "Parce que sa peau est toute rugueuse : des milliers de petits creux, donc des milliers de points de départ. Toutes les bulles naissent en même temps.",
+    "volume": 1
+  },
+  {
+    "id": "l-1",
+    "scene": "l",
+    "who": "zoe",
+    "text": "Et pourquoi le soda pique la langue ?",
+    "volume": 0.89
   },
   {
     "id": "d-3",
-    "scene": "d",
+    "scene": "l",
     "who": "max",
-    "text": "Sur ta langue, un peu de gaz se change en acide. C'est lui qui pique."
+    "text": "Sur ta langue, un peu de gaz se change en acide. C'est lui qui pique.",
+    "volume": 0.89
+  },
+  {
+    "id": "f-1",
+    "scene": "l",
+    "who": "zoe",
+    "text": "Et un soda tout chaud, pourquoi il est si vite plat ?",
+    "volume": 0.79
+  },
+  {
+    "id": "f-2",
+    "scene": "l",
+    "who": "max",
+    "text": "L'eau froide garde bien son gaz. L'eau chaude le laisse filer. Voilà pourquoi on range les canettes au frais.",
+    "volume": 0.86
   },
   {
     "id": "e-1",
     "scene": "e",
     "who": "zoe",
-    "text": "Et qui a eu l'idée de mettre du gaz dans l'eau ?"
+    "text": "Et qui a eu l'idée de mettre du gaz dans l'eau ?",
+    "volume": 0.92
   },
   {
     "id": "e-2",
     "scene": "e",
     "who": "max",
-    "text": "Un Anglais, Joseph Priestley, en 1767. Il a posé un bol d'eau juste au-dessus d'une cuve de bière. Et dans la bière, devine qui fabriquait le gaz ?"
+    "text": "Un Anglais, Joseph Priestley, en 1767. Il a posé un bol d'eau juste au-dessus d'une cuve de bière. Et dans la bière, devine qui fabriquait le gaz ?",
+    "volume": 1
   },
   {
     "id": "e-3",
     "scene": "e",
     "who": "zoe",
-    "text": "Les levures ! Comme dans le pain !"
+    "text": "Les levures ! Comme dans le pain !",
+    "volume": 0.71
   },
   {
     "id": "z-1",
     "scene": "z",
     "who": "max",
-    "text": "Gagné. Une dernière chose : laisse tomber un raisin sec dans ton verre."
+    "text": "Gagné. Une dernière chose : laisse tomber un raisin sec dans ton verre.",
+    "volume": 0.81
   },
   {
     "id": "z-2",
     "scene": "z",
     "who": "zoe",
-    "text": "Oh ! Il monte, il descend, il remonte… Il danse !"
+    "text": "Oh ! Il monte, il descend, il remonte… Il danse !",
+    "volume": 0.84
+  },
+  {
+    "id": "y-1",
+    "scene": "z",
+    "who": "max",
+    "text": "Ses rides sont pleines de points de départ. Les bulles s'y accrochent comme des bouées et le soulèvent. En haut, elles éclatent… et il replonge.",
+    "volume": 0.94
+  },
+  {
+    "id": "y-2",
+    "scene": "z",
+    "who": "zoe",
+    "text": "Un raisin avec des bouées ! J'en mets dix : ça fera un bal.",
+    "volume": 1
   }
 ]

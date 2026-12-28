@@ -177,10 +177,10 @@ function cadran(x, y, r, niveau, o = {}) {
   S.cam = camKeys([
     [U0 - 0.2, { x: 800, y: 500, z: 1.06 }],
     [tMachine, { x: 860, y: 500, z: 1.12 }, "lin"],
-    [tPousse + 0.2, { x: 980, y: 520, z: 1.5 }, "io"],
-    [tTres, { x: 990, y: 520, z: 1.56 }, "lin"],
-    [tTres + 0.3, { x: 1060, y: 460, z: 1.9 }, "io"],
-    [C.PRESS1 + 0.3, { x: 1060, y: 470, z: 2.0 }, "lin"],
+    [tPousse + 0.2, { x: 1150, y: 520, z: 1.5 }, "io"],
+    [tTres, { x: 1160, y: 520, z: 1.56 }, "lin"],
+    [tTres + 0.3, { x: 1130, y: 460, z: 1.9 }, "io"],
+    [C.PRESS1 + 0.3, { x: 1130, y: 470, z: 2.0 }, "lin"],
   ]);
   S.ones = (t) => t > tPousse - 0.3;
 }
@@ -289,7 +289,7 @@ function cadran(x, y, r, niveau, o = {}) {
   }
   sfx(tPress - 0.2, "gonfle", 0.3);
   sfx(tMel + 0.2, "bulles", 0.3);
-  label(680, 930, "LA PRESSION", { tin: tPress - 0.1, tout: C.TRIO1 - 0.15 });
+  label(680, 930, "LA PRESSION", { tin: tPress - 0.1, tout: C.PNEU1 - 0.15 });
   // --- zone 2 : la canette pleine, vue en coupe ; le gaz y est serré ---
   const ZX = 6000,
     CX = ZX + 900,
@@ -397,9 +397,9 @@ function cadran(x, y, r, niveau, o = {}) {
     over: (w, h) =>
       `<circle cx="${w / 2}" cy="${h * 0.44}" r="11" fill="${INK}"/><rect x="${w / 2 - 5}" y="${h * 0.44}" width="10" height="24" fill="${INK}"/>`,
   });
-  cadran(CX + 620, 330, 130, (t) => 0.92 - 0.8 * E(t, tOuvres + 0.1, tTombe + 0.4));
+  cadran(CX + 510, 505, 130, (t) => 0.92 - 0.8 * E(t, tOuvres + 0.1, tTombe + 0.4));
   P({
-    pts: rect(CX + 500, 480, 240, 70, 3, 2),
+    pts: rect(CX + 390, 655, 240, 70, 3, 2),
     fill: "#fbf8f0",
     stock: "sugar",
     lift: 6,
@@ -416,7 +416,7 @@ function cadran(x, y, r, niveau, o = {}) {
           [I0 + 0.5, { x: 960, y: 520, z: 1.0 }, "out"],
           [tMel, { x: 960, y: 540, z: 1.06 }, "lin"],
           [tVoit, { x: 960, y: 700, z: 1.4 }, "io"],
-          [C.TRIO1 + 0.3, { x: 960, y: 720, z: 1.5 }, "lin"],
+          [C.PNEU1 + 0.3, { x: 960, y: 720, z: 1.5 }, "lin"],
         ])(t)
       : camKeys([
           [S0 - 0.2, { x: CX + 60, y: 380, z: 1.5 }],
@@ -424,9 +424,9 @@ function cadran(x, y, r, niveau, o = {}) {
           [tFermee - 0.3, { x: CX + 60, y: 740, z: 1.56 }, "lin"],
           [tFermee + 0.3, { x: CX + 100, y: 520, z: 1.0 }, "io"],
           [tOuvres - 0.3, { x: CX + 100, y: 516, z: 1.04 }, "lin"],
-          [tOuvres, { x: CX + 40, y: 300, z: 1.5 }, "io"],
-          [tTombe, { x: CX + 300, y: 330, z: 1.5 }, "io"],
-          [tSortir - 0.2, { x: CX + 300, y: 330, z: 1.54 }, "lin"],
+          [tOuvres, { x: CX + 40, y: 280, z: 1.5 }, "io"],
+          [tTombe, { x: CX + 240, y: 500, z: 1.5 }, "io"],
+          [tSortir - 0.2, { x: CX + 240, y: 500, z: 1.54 }, "lin"],
           [tSortir + 0.3, { x: CX + 60, y: 420, z: 1.1 }, "io"],
           [C.VERRE1 + 0.3, { x: CX + 60, y: 400, z: 1.14 }, "lin"],
         ])(t);

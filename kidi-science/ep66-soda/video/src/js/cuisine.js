@@ -17,6 +17,16 @@ const COUPE = {
   CUVE1: cue("e-2", "Il") - 0.3, // la brasserie, en 1767
   LEV1: cue("e-2", "devine") - 0.4, // dans la mousse : les levures
   RAISIN1: cue("z-1", "Une") - 0.3, // la cuisine : le raisin sec qui danse
+  PNEU1: cue("p-2", "À") - 0.3, // le garage : aussi fort que dans un pneu
+  LABO1: cue("t-2", "Des") - 0.3, // le laboratoire danois : mille canettes secouées
+  QUOI1: cue("t-3", "Mille") - 0.3, // la cuisine : alors on fait quoi ?
+  ATTEND1: cue("t-4", "On") - 0.3, // dans la canette : on attend, les bulles remontent
+  BONBON1: cue("m-1", "Et") - 0.3, // le jardin : le bonbon à la menthe et le geyser géant
+  PEAU1: cue("m-2", "Parce") - 0.3, // la peau du bonbon de très près
+  PIQUE1: cue("l-1", "Et") - 0.3, // la cuisine : ça pique la langue
+  CHAUD1: cue("f-1", "Et") - 0.3, // le verre au soleil et le verre au frais
+  RIDES1: cue("y-1", "Ses") - 0.3, // le raisin de très près : ses rides et ses bouées
+  BAL1: cue("y-2", "Un") - 0.3, // la cuisine : le bal des raisins
 };
 // ===== pièces communes à l'épisode =====
 const SODA = "#e9f3a6", // la limonade
@@ -155,6 +165,24 @@ function geyser(x, y, t0, H, o = {}) {
   }
   sfx(t0, "pschitt", o.vol ?? 0.5);
 }
+// une pastille « ? » ; elle entre à ta et sort à tb
+const pastilleQ = (x, y, ta, tb, o = {}) =>
+  P({
+    layer: o.layer,
+    pts: oval(x, y, o.r ?? 64, o.r ?? 64, 16),
+    smooth: true,
+    fill: "#ffd84a",
+    stock: "sugar",
+    lift: 8,
+    jmp: 0,
+    tin: ta,
+    tout: tb,
+    from: [0, 60, -20],
+    snd: "pop",
+    anim: (t) => ({ r: 8 * Math.sin(t * 5) }),
+    over: (w, h) =>
+      `<text x="${w / 2}" y="${h / 2 + (o.r ?? 64) * 0.5}" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="${(o.r ?? 64) * 1.4}" fill="${INK}">${o.signe || "?"}</text>`,
+  });
 // ===== Décor K : la cuisine =====
 {
   const S = set(
@@ -178,8 +206,17 @@ function geyser(x, y, t0, H, o = {}) {
     tMil = cue("d-1", "milliers"),
     tOuv = cue("d-1", "l'ouverture"),
     tSort = cue("d-1", "sort"),
-    tGey = cue("d-2", "geyser"),
-    tPique = cue("d-2", "pique"),
+    tGey = cue("t-1", "geyser"),
+    tPique = cue("l-1", "pique"),
+    tSauf = cue("t-1", "Sauf"),
+    tTapote = cue("t-1", "tapote"),
+    tOuvrir = cue("t-1", "d'ouvrir"),
+    tCroit = cue("t-2", "croit"),
+    tMilleK = cue("t-3", "Mille"),
+    tQuoi = cue("t-3", "quoi"),
+    tBouees = cue("y-2", "bouées"),
+    tDix = cue("y-2", "dix"),
+    tBal = cue("y-2", "bal"),
     tLaisse = cue("z-1", "laisse"),
     tRaisin = cue("z-1", "raisin"),
     tVerre = cue("z-1", "verre"),
@@ -194,7 +231,11 @@ function geyser(x, y, t0, H, o = {}) {
     SX = 680, // la souris
     VX = 900; // le grand verre de la fin
   const debut = (t) => t < C.USINE1 + 0.5,
-    secoue = (t) => t > C.SECOUE1 - 0.5 && t < C.LANGUE1 + 0.5,
+    secoue = (t) => t > C.SECOUE1 - 0.5 && t < C.LABO1 + 0.5,
+    quoi = (t) => t > C.QUOI1 - 0.5 && t < C.ATTEND1 + 0.5,
+    piqueW = (t) => t > C.PIQUE1 - 0.5 && t < C.LANGUE1 + 0.5,
+    tapote = (t) =>
+      t > tTapote - 0.1 && t < tCroit - 0.2 ? Math.max(0, Math.sin((t - tTapote) * 20)) : 0,
     fin = (t) => t > C.RAISIN1 - 0.5;
   fondCuisine(-700, 3400);
   // la fenêtre
@@ -279,15 +320,30 @@ function geyser(x, y, t0, H, o = {}) {
             [tOuv, 96],
             [tOuv + 0.4, 100],
             [tSort + 0.1, 150],
-            [tPique - 0.3, 140],
-            [tPique, 30],
-          ])
+            [tGey + 0.5, 140],
+            [tSauf, 84],
+          ]) -
+            24 * tapote(t)
         : kf(t, [
             [tSort, 14],
             [tSort + 0.15, 146],
-            [tPique - 0.3, 136],
-            [tPique, 20],
+            [tGey + 0.5, 136],
+            [tSauf, 20],
           ]);
+    if (quoi(t))
+      return kf(t, [
+        [tMilleK - 0.1, 30],
+        [tMilleK + 0.15, 150],
+        [tQuoi - 0.3, 150],
+        [tQuoi, 70],
+      ]);
+    if (piqueW(t))
+      return d > 0
+        ? kf(t, [
+            [tPique - 0.25, 14],
+            [tPique, 124],
+          ])
+        : 20;
     return d < 0
       ? kf(t, [
           [tLaisse - 0.2, 20],
@@ -300,9 +356,15 @@ function geyser(x, y, t0, H, o = {}) {
   };
   const peur = (t) =>
     (debut(t) && t > tPsch - 0.05 && t < tCachees + 0.4) ||
-    (secoue(t) && t > tSort - 0.05 && t < tPique - 0.2) ||
+    (secoue(t) && t > tSort - 0.05 && t < tGey + 0.5) ||
+    (quoi(t) && t < tQuoi - 0.2) ||
     (fin(t) && t > tMonte - 0.2 && t < tDanse);
-  const sautN = (t) => -26 * wob(t, tPsch, 3.5, 5) - 30 * wob(t, tSort + 0.02, 3.5, 5);
+  const sautN = (t) =>
+    -26 * wob(t, tPsch, 3.5, 5) -
+    30 * wob(t, tSort + 0.02, 3.5, 5) -
+    18 * wob(t, tCroit - 0.1, 3.5, 5) -
+    26 * wob(t, tMilleK, 3.5, 5) -
+    20 * wob(t, tBal, 3.5, 5);
   nounours(NX, NY, {
     s: 2,
     bras,
@@ -321,7 +383,7 @@ function geyser(x, y, t0, H, o = {}) {
     lift: 2,
     jmp: 0,
     flow: true,
-    show: (t) => secoue(t) && t > tPique - 0.15,
+    show: (t) => piqueW(t) && t > tPique - 0.15,
     anim: (t) => ({ sy: 0.3 + 0.7 * E(t, tPique - 0.15, tPique) + 0.1 * Math.sin(t * 30) }),
     pivot: [NX, NY - 286],
   });
@@ -332,10 +394,11 @@ function geyser(x, y, t0, H, o = {}) {
       stock: "none",
       lift: 1,
       jmp: 0,
-      show: (t) => secoue(t) && t > tPique && Math.floor(t * 8 + k) % 2 === 0,
+      show: (t) => piqueW(t) && t > tPique && Math.floor(t * 8 + k) % 2 === 0,
     });
   // ===== la souris et son parapluie =====
-  const vole = (t) => (secoue(t) ? E(t, tSort, tSort + 0.25) * (1 - E(t, tGey + 0.8, tPique)) : 0);
+  const vole = (t) =>
+    secoue(t) ? E(t, tSort, tSort + 0.25) * (1 - E(t, tGey + 0.3, tSauf + 0.4)) : 0;
   souris(SX, GY, {
     s: 1.1,
     bras: (t, d) =>
@@ -417,6 +480,9 @@ function geyser(x, y, t0, H, o = {}) {
       r: secoue(t) && t > tSec - 0.05 && t < tFab - 0.1 ? 14 * Math.sin(t * 40) : 0,
     }),
   });
+  onomato("TOC TOC", tTapote, 250, 150, { size: 100, dur: 1.2 });
+  for (let k = 0; k < 4; k++) sfx(tTapote + 0.08 + k * 0.314, "tic", 0.3);
+  pastilleQ(NX + 270, NY - 600, tQuoi - 0.15, C.ATTEND1 + 0.5);
   geyser(CX, GY - 280, tPsch, 300, { dur: 0.9, n: 22 });
   geyser(CX, GY - 280, tSort, 720, { dur: 1.6, n: 30, vol: 0.6 });
   onomato("PSCHITT !", tPsch, 180, 120, { size: 110, halo: 1.4, dur: 1.2 });
@@ -429,7 +495,7 @@ function geyser(x, y, t0, H, o = {}) {
     lift: 5,
     jmp: 0,
     flow: true,
-    show: (t) => secoue(t) && t > tSort + 0.6,
+    show: (t) => (secoue(t) && t > tSort + 0.6) || quoi(t),
     anim: (t) => ({
       y: -300 * (1 - E(t, tSort + 0.6, tSort + 0.9)) ** 2,
       sy: 1 - 0.2 * wob(t, tSort + 0.9, 5, 8),
@@ -582,6 +648,34 @@ function geyser(x, y, t0, H, o = {}) {
           });
       },
     );
+    // « J'en mets dix » : neuf autres raisins tombent dans le verre et dansent
+    for (let i = 0; i < 9; i++) {
+      const dx = -86 + (i % 5) * 43 + (i > 4 ? 20 : 0),
+        ti = tDix + 0.1 + i * 0.09,
+        ph = i * 0.7;
+      P({
+        pts: blob(VX + dx, fond - 14, 24, 18, 9, i + 2, 0.22),
+        smooth: true,
+        fill: i % 2 ? "#6b3a2e" : "#7d4636",
+        stock: "roche",
+        lift: 2,
+        jmp: 0,
+        flow: true,
+        pivot: [VX + dx, fond - 14],
+        show: (t) => t > ti,
+        anim: (t) => {
+          const tombe = E(t, ti, ti + 0.45),
+            danse = E(t, ti + 0.5, ti + 0.9);
+          return {
+            y:
+              -(fond - haut + 300) * (1 - tombe) ** 2 -
+              (fond - haut - 40) * danse * (0.5 - 0.5 * Math.cos((t - ti) * 2.4 + ph)),
+            r: 30 * Math.sin(t * 4 + i),
+          };
+        },
+      });
+      if (i % 3 === 0) sfx(ti + 0.4, "plouf", 0.2);
+    }
     sfx(tVerre + 0.3, "plouf", 0.3);
     for (const t0 of [tMonte + 0.5, tRem + 0.6]) sfx(t0, "pop", 0.3);
     P({
@@ -620,7 +714,7 @@ function geyser(x, y, t0, H, o = {}) {
             [C.USINE1 - 0.2, { x: CX, y: 620, z: 2.6 }, "io"],
             [C.USINE1 + 0.05, { x: CX, y: 640, z: 5 }, "in"],
           ])(t)
-        : t < C.LANGUE1 + 0.5
+        : t < C.LABO1 + 0.5
           ? camKeys([
               [C.SECOUE1 - 0.2, { x: 1160, y: 520, z: 1.5 }],
               [tFab - 0.3, { x: 1180, y: 510, z: 1.6 }, "lin"],
@@ -629,21 +723,46 @@ function geyser(x, y, t0, H, o = {}) {
               [tOuv + 0.2, { x: 1040, y: 500, z: 1.3 }, "io"],
               [tSort - 0.1, { x: 1040, y: 500, z: 1.34 }, "lin"],
               [tSort + 0.2, { x: 1000, y: 430, z: 1.06 }, "out"],
-              [tPique - 0.4, { x: 1000, y: 430, z: 1.1 }, "lin"],
-              [tPique, { x: 1380, y: 540, z: 2.0 }, "io"],
-              [C.LANGUE1 + 0.05, { x: NX, y: NY - 270, z: 5 }, "in"],
+              [tSauf - 0.2, { x: 1000, y: 430, z: 1.1 }, "lin"],
+              [tSauf + 0.3, { x: 1200, y: 560, z: 1.7 }, "io"],
+              [tCroit, { x: 1210, y: 560, z: 1.76 }, "lin"],
+              [C.LABO1 + 0.3, { x: 1000, y: 500, z: 1.2 }, "io"],
             ])(t)
-          : camKeys([
-              [C.RAISIN1 - 0.2, { x: 1040, y: 520, z: 1.3 }],
-              [tRaisin, { x: 1000, y: 500, z: 1.4 }, "lin"],
-              [tVerre + 0.4, { x: VX, y: 560, z: 1.9 }, "io"],
-              [tDanse - 0.2, { x: VX, y: 550, z: 2.0 }, "lin"],
-              [tDanse + 0.6, { x: 960, y: 510, z: 1.3 }, "io"],
-              [END + 1, { x: 970, y: 500, z: 1.36 }, "lin"],
-            ])(t);
+          : t < C.ATTEND1 + 0.5
+            ? camKeys([
+                [C.QUOI1 - 0.2, { x: 1300, y: 500, z: 1.5 }],
+                [tQuoi - 0.3, { x: 1310, y: 500, z: 1.56 }, "lin"],
+                [tQuoi + 0.1, { x: 1200, y: 520, z: 1.3 }, "io"],
+                [C.ATTEND1 + 0.3, { x: 1190, y: 520, z: 1.34 }, "lin"],
+              ])(t)
+            : t < C.LANGUE1 + 0.5
+              ? camKeys([
+                  [C.PIQUE1 - 0.2, { x: 1220, y: 540, z: 1.4 }],
+                  [tPique - 0.3, { x: 1240, y: 540, z: 1.46 }, "lin"],
+                  [tPique, { x: 1380, y: 540, z: 2.0 }, "io"],
+                  [C.LANGUE1 + 0.05, { x: NX, y: NY - 270, z: 5 }, "in"],
+                ])(t)
+              : t < C.RIDES1 + 0.5
+                ? camKeys([
+                    [C.RAISIN1 - 0.2, { x: 1040, y: 520, z: 1.3 }],
+                    [tRaisin, { x: 1000, y: 500, z: 1.4 }, "lin"],
+                    [tVerre + 0.4, { x: VX, y: 560, z: 1.9 }, "io"],
+                    [tDanse - 0.2, { x: VX, y: 550, z: 2.0 }, "lin"],
+                    [tDanse + 0.6, { x: 960, y: 510, z: 1.3 }, "io"],
+                    [C.RIDES1 + 0.3, { x: 950, y: 520, z: 1.5 }, "lin"],
+                  ])(t)
+                : camKeys([
+                    [C.BAL1 - 0.2, { x: 1100, y: 520, z: 1.3 }],
+                    [tDix - 0.3, { x: 1080, y: 520, z: 1.36 }, "lin"],
+                    [tDix + 0.2, { x: VX, y: 560, z: 1.9 }, "io"],
+                    [tBal, { x: VX, y: 550, z: 1.96 }, "lin"],
+                    [tBal + 0.6, { x: 960, y: 510, z: 1.3 }, "io"],
+                    [END + 1, { x: 970, y: 500, z: 1.36 }, "lin"],
+                  ])(t);
   S.ones = (t) =>
     (t > tPsch - 0.2 && t < tPsch + 1) ||
     (t > tSec - 0.2 && t < tFab) ||
     (t > tSort - 0.2 && t < tSort + 1.2) ||
-    t > tDanse;
+    (t > tDanse && t < C.RIDES1) ||
+    t > tDix;
 }

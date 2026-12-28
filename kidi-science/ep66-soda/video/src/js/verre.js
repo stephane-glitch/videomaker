@@ -450,6 +450,11 @@ const trainBulles = (x, y, haut, o = {}) => {
     over: (w, h) =>
       `<text x="${w / 2}" y="${h / 2 + 40}" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="120" fill="#fff">=</text>`,
   });
+  // une étiquette pour chaque point de départ (une seule à la fois)
+  label(1180, 110, "UNE RAYURE", { tin: tRayure - 0.1, tout: tPouss - 0.3 });
+  label(1180, 110, "UNE POUSSIÈRE", { tin: tPouss - 0.05, tout: tFil - 0.3 });
+  label(1180, 110, "UN FIL DE TORCHON", { tin: tFil - 0.05, tout: tTorchon + 0.5 });
+  label(1100, 110, "LE BOUT DU FIL", { tin: Y0 + 0.5, tout: tGrossit - 0.2 });
   S.cam = (t) =>
     t < C.SITES1
       ? camKeys([
@@ -636,7 +641,7 @@ const trainBulles = (x, y, haut, o = {}) => {
     });
   sfx(tPique - 0.3, "zap", 0.3);
   sfx(tPique + 0.1, "zap", 0.24);
-  label(700, 110, "UN ACIDE", { tin: tAcide - 0.1, tout: C.IDEE1 - 0.15 });
+  label(700, 110, "UN ACIDE", { tin: tAcide - 0.1, tout: C.CHAUD1 - 0.15 });
   S.cam = camKeys([
     [L0 - 0.1, { x: 960, y: 560, z: 1.5 }],
     [L0 + 0.5, { x: 960, y: 520, z: 1.0 }, "out"],
@@ -644,7 +649,7 @@ const trainBulles = (x, y, haut, o = {}) => {
     [tChange + 0.2, { x: 960, y: 580, z: 1.3 }, "io"],
     [tLui, { x: 960, y: 590, z: 1.34 }, "lin"],
     [tPique, { x: 960, y: 640, z: 1.6 }, "io"],
-    [C.IDEE1 + 0.3, { x: 960, y: 640, z: 1.66 }, "lin"],
+    [C.CHAUD1 + 0.3, { x: 960, y: 640, z: 1.66 }, "lin"],
   ]);
   S.ones = (t) => t > tPique - 0.4;
 }

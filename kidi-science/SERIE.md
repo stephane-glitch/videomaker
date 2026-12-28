@@ -298,7 +298,7 @@ dans cet ordre. Consigne en plus : viser 2 min 30 à 4 min quand le sujet le per
 | La vie       | Pourquoi les moustiques nous piquent ?            | ✅ 63 (2 min 31)                  |
 | La matière   | Pourquoi le pain gonfle ?                         | ✅ 64 (2 min 10)                  |
 | La matière   | Pourquoi le fromage a des trous ?                 | ✅ 65 (2 min 42, refait le 28/12) |
-| La matière   | Pourquoi le soda fait des bulles ?                | ✅ 66 (2 min 00)                  |
+| La matière   | Pourquoi le soda fait des bulles ?                | ✅ 66 (2 min 56, refait le 28/12) |
 | La vie       | Pourquoi les feuilles tombent en automne ?        | ✅ 67 (3 min 19, refait le 28/12) |
 | La vie       | Pourquoi les flamants roses sont roses ?          | ✅ 68 (2 min 45, refait le 27/12) |
 | La vie       | Pourquoi les manchots n'ont pas froid aux pieds ? | ✅ 69 (3 min 31, refait le 28/12) |
@@ -584,6 +584,7 @@ Décision de l'utilisateur (25/12/2026) : refaire, du plus faible au moins faibl
 | 70      | Pourquoi les zèbres ont des rayures ?             | 1 min 42       | **2 min 52**   | refait, envoyé |
 | 65      | Pourquoi le fromage a des trous ?                 | 1 min 52       | **2 min 42**   | refait, envoyé |
 | 67      | Pourquoi les feuilles tombent en automne ?        | 1 min 53       | **3 min 19**   | refait, envoyé |
+| 66      | Pourquoi le soda fait des bulles ?                | 2 min 00       | **2 min 56**   | refait, envoyé |
 
 ### Épisode 71, l'escargot (refait)
 
@@ -790,6 +791,36 @@ Décision de l'utilisateur (25/12/2026) : refaire, du plus faible au moins faibl
   soit deux à trois piscines de jardin) ; les décors d'origine (sol gelé, aiguilles, sous-sol) n'ont pas été
   retouchés.
 
+### Épisode 66, les bulles du soda (refait)
+
+- **Histoire** : 29 répliques et 442 mots (17 répliques et 282 mots avant). 16 anciennes répliques sont gardées,
+  une est remplacée, 13 nouvelles s'y ajoutent : une comparaison pour la pression (un pneu de voiture), une fausse
+  piste (tapoter la canette secouée), la vraie solution (attendre), le bonbon à la menthe et son geyser, le soda
+  chaud qui devient plat, et la fin de l'expérience du raisin sec, qui s'arrêtait à « il danse » : on explique
+  maintenant pourquoi (les rides, les bulles comme des bouées, elles éclatent en haut).
+- **Faits vérifiés le 28/12/2026** : la pression dans une canette à 20 °C est d'environ 250 kPa, celle d'un pneu de
+  voiture de 210 à 240 kPa (The Physics Factbook ; Wikipédia, « Cold inflation pressure ») ; tapoter une canette
+  secouée ne réduit pas la perte de liquide, essai sur 1 031 canettes à l'université du Danemark du Sud en 2018,
+  et la seule parade est d'attendre (Sopina et al., prépublication arXiv 1912.01999) ; la surface du bonbon à la
+  menthe est couverte de milliers de petits creux qui servent de points de départ aux bulles (Coffey, American
+  Journal of Physics, 2008, d'après ses résumés). Tenu pour sûr sans nouvelle recherche : l'eau froide garde mieux
+  le gaz que l'eau chaude ; le raisin sec monte porté par ses bulles et redescend quand elles éclatent.
+- **Image** : 6 décors ajoutés aux 8 d'origine (le pneu et la canette avec leurs deux cadrans, le laboratoire danois
+  et sa table qui secoue, la canette en coupe où les bulles remontent, le jardin et le geyser géant puis la peau du
+  bonbon, les deux verres au frais et au soleil puis le frigo, le raisin de très près avec ses bouées). 21 plans,
+  1 424 papiers (737 avant).
+- **Défauts de l'audit corrigés** : « GAZ carbonique » et « PRESSION » ne sont plus coupés par le bord de l'image
+  (cadrages et place du cadran revus) ; la paroi du verre porte maintenant une étiquette à chaque point de départ
+  (« une rayure », « une poussière », « un fil de torchon », « le bout du fil »).
+- **Contrôles** : `hyperframes check` sans erreur ; 176,0 s ; −14,1 LUFS, pic −1,8 dB ; texte entendu conforme à
+  0,971 (« canette » transcrit « cannette », nombres en chiffres) ; aucun silence de plus de 0,7 s ; aucune image
+  figée plus d'une demi-seconde ; planches et bandes de chaque nouveau décor, deux bandes à 10 images/s tirées de
+  la vidéo finie.
+- **Ce qui reste perfectible** : la marque du bonbon n'est pas dite et la boisson reste une limonade jaune, alors
+  que le geyser le plus connu se fait avec un soda sans sucre ; « tout plat » n'apparaît qu'une seconde sur le
+  verre chaud ; le nounours tapote la canette avec un mouvement de bras assez discret ; les décors d'origine
+  (usine, portrait de Priestley, brasserie) n'ont pas été retouchés.
+
 ### Résumé de la séance spéciale (dimanche 27/12 au soir, jusqu'au lundi 28/12/2026)
 
 **Épisodes refaits** (aucun nouveau sujet commencé, comme demandé) :
@@ -802,6 +833,7 @@ Décision de l'utilisateur (25/12/2026) : refaire, du plus faible au moins faibl
 | 70      | Pourquoi les zèbres ont des rayures ?             | 1 min 42 | **2 min 52** | oui                  |
 | 65      | Pourquoi le fromage a des trous ?                 | 1 min 52 | **2 min 42** | oui                  |
 | 67      | Pourquoi les feuilles tombent en automne ?        | 1 min 53 | **3 min 19** | oui                  |
+| 66      | Pourquoi le soda fait des bulles ?                | 2 min 00 | **2 min 56** | oui                  |
 
 Chaque vidéo a été envoyée à l'utilisateur, sa fiche et sa miniature sont refaites dans `chaine/publication/`, rien
 n'est publié.
@@ -831,9 +863,11 @@ n'est publié.
 - Ces cinq épisodes ont été faits en une seule séance : un regard neuf jeudi sur chacun (une planche, deux bandes)
   reste utile avant publication.
 
-**Épisode en cours** (lundi 28/12, à la demande de l'utilisateur : continuer jusqu'au bout) : le 66 (le soda). Son nouveau dialogue est écrit et ses voix sont enregistrées ; les décors restent à faire.
+**Épisode en cours** (lundi 28/12, à la demande de l'utilisateur : continuer jusqu'au bout) : le 64 (le pain). Son
+nouveau dialogue est écrit, ses voix sont enregistrées et ses cinq nouveaux décors sont en place ; il reste les
+contrôles et le rendu.
 
-**Pour le jeudi suivant**, dans cet ordre : d'abord les refontes restantes (66 soda, 64 pain, 60 Mars,
+**Pour le jeudi suivant**, dans cet ordre : d'abord les refontes restantes (64 pain, 60 Mars,
 62 bulles, 61 oiseaux), une par une, en ne passant à la suivante que lorsque la précédente est bonne. Ensuite
 seulement, les sujets proposés et encore à valider : « Pourquoi les étoiles filantes filent ? », « Pourquoi on
 éternue ? », « Comment le hérisson se met en boule ? », « Pourquoi les chiens remuent la queue ? », « Pourquoi les
