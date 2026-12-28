@@ -5,6 +5,7 @@
 #   python3 -I publier.py publier ep22 ep23 … → passe en public les vidéos déjà envoyées
 #   python3 -I publier.py chaine     → installe la description et la bannière de la chaîne
 #   python3 -I publier.py rattacher  → retrouve les vidéos envoyées à la main depuis YouTube Studio et les associe aux fiches
+#   python3 -I publier.py ordonner   → remet la playlist dans l'ordre des épisodes (la lecture automatique suit cet ordre)
 #   python3 -I publier.py completer  → pour ces vidéos : miniature, fiche, passage en public, playlist, puis sous-titres
 # Quota : environ 600 unités par vidéo (dont 400 pour les sous-titres), sur 10 000 par jour : relancer le lendemain si besoin.
 # L'avancement est noté dans publication/etat.json : relancer une commande reprend là où elle s'était arrêtée.
@@ -75,6 +76,7 @@ def envoyer():
         if not v.get("playlist"):
             call("POST", f"{API}/playlistItems?part=snippet", {"snippet": {"playlistId": etat["playlist"], "resourceId": {"kind": "youtube#video", "videoId": v["id"]}}}); v["playlist"] = True; save()
     print("Playlist :", etat["playlist"])
+    ordonner()
 
 def fiches():
     # seulement les fiches (titre, description, mots-clés, « conçue pour les enfants ») des vidéos déjà en ligne
@@ -141,6 +143,25 @@ def completer():
             call("POST", f"{UP}/captions?uploadType=multipart&part=snippet", headers=[f"Content-Type: multipart/related; boundary={b}"], data_file=f.name); os.remove(f.name)
             v["sous_titres"] = True; save(); print(f"ep{m['episode']:02d}", "sous-titres posés")
 
+def ordonner():
+    # remet la playlist dans l'ordre des épisodes (ep01, ep02, …), pour que la lecture automatique enchaîne sur l'épisode suivant
+    ep = {v["id"]: k for k, v in etat["videos"].items() if "id" in v}
+    items, tok = [], None
+    while True:
+        r = call("GET", f"{API}/playlistItems?part=snippet&maxResults=50&playlistId={etat['playlist']}" + (f"&pageToken={tok}" if tok else ""))
+        items += r.get("items", []); tok = r.get("nextPageToken")
+        if not tok: break
+    rang = lambda it: ep.get(it["snippet"]["resourceId"]["videoId"], "zz")
+    voulu = sorted(items, key=rang)
+    actuel = [it["id"] for it in sorted(items, key=lambda it: it["snippet"]["position"])]
+    for pos, it in enumerate(voulu):
+        if actuel.index(it["id"]) == pos: continue
+        sn = it["snippet"]
+        call("PUT", f"{API}/playlistItems?part=snippet", {"id": it["id"], "snippet": {"playlistId": sn["playlistId"], "resourceId": sn["resourceId"], "position": pos}})
+        actuel.remove(it["id"]); actuel.insert(pos, it["id"])
+        print(rang(it), "→ position", pos + 1)
+    print("Playlist dans l'ordre :", len(voulu), "vidéos")
+
 def chaine():
     c = call("GET", f"{API}/channels?part=brandingSettings&mine=true")["items"][0]
     txt = open("DESCRIPTION.md").read()
@@ -153,4 +174,4 @@ def chaine():
     call("PUT", f"{API}/channels?part=brandingSettings", {"id": c["id"], "brandingSettings": bs})
     print("Description et bannière installées")
 
-{"verifier": verifier, "fiches": fiches, "envoyer": envoyer, "publier": publier, "chaine": chaine, "rattacher": rattacher, "completer": completer}[sys.argv[1]]()
+{"verifier": verifier, "fiches": fiches, "envoyer": envoyer, "publier": publier, "chaine": chaine, "rattacher": rattacher, "completer": completer, "ordonner": ordonner}[sys.argv[1]]()
