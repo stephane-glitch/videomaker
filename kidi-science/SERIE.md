@@ -919,3 +919,12 @@ n'est publié.
 seulement, les sujets proposés et encore à valider : « Pourquoi les étoiles filantes filent ? », « Pourquoi on
 éternue ? », « Comment le hérisson se met en boule ? », « Pourquoi les chiens remuent la queue ? », « Pourquoi les
 arcs-en-ciel sont ronds ? ».
+
+## Sujets ajoutés par l'utilisateur (28/12/2026)
+
+- « Comment marchent nos neurones ? » (pas encore traité dans la série).
+- « Que fait la cigarette à notre corps ? » (goudron dans les poumons, cils des bronches, monoxyde de carbone, nicotine).
+- « Que fait l'alcool à notre corps ? » (messages entre neurones perturbés, foie, neurones et connexions abîmés).
+
+Cigarette et alcool : ton factuel, jamais moralisateur, et au moins quatre épisodes entre les deux. L'ordre complet est dans
+`production-jeudi.md` (point 5).
