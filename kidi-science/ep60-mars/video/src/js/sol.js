@@ -18,6 +18,11 @@ const COUPE = {
   SOL4: T("e"), // la plaine des robots
   OC2: T("z"), // l'oculaire, de nouveau
   TER2: cue("z-1", "Ah") - 0.1, // la terrasse
+  RX1: cue("r-1", "Et") - 0.3, // Mars est rouillée
+  KX1: cue("k-1", "Pourtant") - 0.3, // les canaux des Martiens
+  BX2: cue("b-2", "Et") - 0.3, // retour au désert : et de l'eau ?
+  TUB1: cue("s-1", "Et") - 0.3, // les tubes attendent une autre fusée
+  HX1: cue("h-1", "Un") - 0.3, // le petit hélicoptère
 };
 // le temps qui recule : 0 = aujourd'hui, 1 = il y a trois milliards d'années
 const tAvait = cue("c-1", "avait"),
