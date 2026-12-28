@@ -302,7 +302,7 @@ const fondCave = (x0, w, gy) => {
     jmp: 0,
     rot: -4,
     tin: tCoussin - 0.1,
-    tout: C.LABO1 + 0.5,
+    tout: C.CAVES + 0.3,
     from: [-80, -60, -10],
     over: (w, h) =>
       `<path d="M${w * 0.14} ${h * 0.34}Q${w * 0.5} ${h * 0.1} ${w * 0.86} ${h * 0.34}Q${w * 0.96} ${h * 0.56} ${w * 0.86} ${h * 0.8}Q${w * 0.5} ${h * 0.96} ${w * 0.14} ${h * 0.8}Q${w * 0.04} ${h * 0.56} ${w * 0.14} ${h * 0.34}Z" fill="#d9486e"/><path d="M${w * 0.24} ${h * 0.4}Q${w * 0.5} ${h * 0.3} ${w * 0.76} ${h * 0.4}" stroke="#f4a8bc" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="${w * 0.5}" cy="${h * 0.58}" r="12" fill="#fbf8f0"/><path d="M${w * 0.1} ${h * 0.3}l-16 -16M${w * 0.9} ${h * 0.3}l16 -16M${w * 0.1} ${h * 0.84}l-16 16M${w * 0.9} ${h * 0.84}l16 16" stroke="#f2b134" stroke-width="9" stroke-linecap="round"/>`,
@@ -525,8 +525,13 @@ const fondCave = (x0, w, gy) => {
       ? camKeys([
           [P0 - 0.2, { x: 960, y: 560, z: 1.5 }],
           [tPleine + 0.5, { x: 960, y: 540, z: 1.06 }, "io"],
-          [tOu, { x: 960, y: 530, z: 1.1 }, "lin"],
-          [tInt - 0.1, { x: 960, y: 530, z: 1.14 }, "lin"],
+          [C.MILLE + 0.3, { x: 960, y: 536, z: 1.1 }, "lin"],
+          [C.TOUJOURS - 0.1, { x: 960, y: 540, z: 1.4 }, "hold"],
+          [tOu - 0.3, { x: 960, y: 540, z: 1.34 }, "lin"],
+          [tOu + 0.2, { x: 960, y: 530, z: 1.1 }, "io"],
+          [C.CUILLERE + 0.3, { x: 960, y: 530, z: 1.16 }, "lin"],
+          [C.VIENNENT - 0.1, { x: 960, y: 530, z: 1.2 }, "hold"],
+          [tInt - 0.1, { x: 960, y: 530, z: 1.3 }, "lin"],
           [INTER, { x: 960, y: 600, z: 4.5 }, "in"],
         ])(t)
       : t < K0
@@ -552,6 +557,8 @@ const fondCave = (x0, w, gy) => {
               [tRass + 0.2, { x: 960, y: 560, z: 1.2 }, "io"],
               [tGonfle - 0.2, { x: 960, y: 550, z: 1.3 }, "lin"],
               [tCoussin, { x: 960, y: 500, z: 1.0 }, "io"],
+              [C.CAVES + 0.3, { x: 960, y: 496, z: 1.04 }, "lin"],
+              [C.ICI - 0.1, { x: 960, y: 500, z: 1.1 }, "hold"],
               [tIci - 0.3, { x: 960, y: 496, z: 1.04 }, "lin"],
               [tIci + 0.2, { x: 900, y: 600, z: 1.5 }, "io"],
               [tAucune - 0.2, { x: 910, y: 600, z: 1.54 }, "lin"],
@@ -586,6 +593,7 @@ const fondCave = (x0, w, gy) => {
     tYeux = cue("d-4", "yeux"),
     tEmm = cue("d-4", "emmental"),
     tAveugle = cue("d-4", "aveugle"),
+    tIdee = cue("h-1", "l'idée"),
     GY = 760,
     AX = 500, // la meule avec foin
     BX = 1430, // la meule sans foin
@@ -749,7 +757,7 @@ const fondCave = (x0, w, gy) => {
   botte(BX, GY + 136);
   interdit(BX, GY + 136, 74, { tin: tSans - 0.1 });
   label(250, 120, "DES YEUX", { tin: tYeux - 0.1, tout: tAveugle - 0.45 });
-  label(1190, 120, "AVEUGLE", { tin: tAveugle - 0.1, tout: C.TAPE1 - 0.15 });
+  label(1190, 120, "AVEUGLE", { tin: tAveugle - 0.1, tout: tIdee - 0.3 });
   S.cam = camKeys([
     [D0 - 0.2, { x: AX + 40, y: 540, z: 1.7 }],
     [tInv + 0.6, { x: AX + 40, y: 530, z: 1.8 }, "lin"],
@@ -762,6 +770,8 @@ const fondCave = (x0, w, gy) => {
     [tEmm + 0.3, { x: 960, y: 520, z: 1.04 }, "io"],
     [tAveugle - 0.3, { x: 980, y: 516, z: 1.06 }, "lin"],
     [tAveugle + 0.1, { x: BX - 60, y: 520, z: 1.5 }, "io"],
-    [C.TAPE1 + 0.3, { x: BX - 70, y: 516, z: 1.56 }, "lin"],
+    [tIdee - 0.3, { x: BX - 70, y: 516, z: 1.56 }, "lin"],
+    [tIdee + 0.3, { x: 960, y: 520, z: 1.08 }, "io"],
+    [C.RARES + 0.3, { x: 960, y: 516, z: 1.16 }, "lin"],
   ]);
 }

@@ -4,6 +4,17 @@
 const COUPE = {
   FROM1: cue("b-3", "Au") - 0.3, // la fromagerie : le lait, le caillé, la presse, la meule
   PLEINE1: cue("b-3", "moment") - 0.55, // la meule coupée : pas un trou
+  MILLE: cue("b-5", "lourde") - 0.5, // mille litres de lait : les bidons
+  BAINS: cue("b-7", "Mille") - 0.3, // cinq baignoires
+  TOUJOURS: cue("b-8", "toujours") - 0.4, // retour à la meule pleine
+  CUILLERE: cue("f-2", "fromager") - 0.5, // la fausse piste : le fromager et sa cuillère
+  VIENNENT: cue("f-3", "trous") - 0.5, // « les trous viennent… »
+  PAIN: cue("c-2", "comme") - 0.3, // comme les levures du pain
+  CAVES: cue("k-1", "Elle") - 0.3, // de la cave chaude à la cave froide
+  ICI: cue("d-1", "Mais") - 0.3, // retour à la meule en coupe
+  RARES: cue("h-2", "Pendant") - 0.3, // les trous se faisaient rares
+  MACHINE: cue("h-2", "machines") - 0.5, // la machine à traire
+  PINCEE: cue("h-4", "Alors") - 0.3, // la pincée de poudre de foin
   CAVE1: cue("c-1", "On") - 0.3, // la cave chaude
   REGAL1: cue("c-1", "bactéries", 1) - 0.75, // dans la pâte : les bactéries se régalent
   COINCE1: cue("c-3", "Mais") - 0.3, // la meule en coupe : le gaz est coincé

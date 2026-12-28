@@ -3,96 +3,203 @@
     "id": "a-1",
     "scene": "a",
     "who": "zoe",
-    "text": "Max ! Mon fromage est plein de trous ! C'est la souris qui l'a grignoté ?"
+    "text": "Max ! Mon fromage est plein de trous ! C'est la souris qui l'a grignoté ?",
+    "volume": 0.87
   },
   {
     "id": "b-1",
     "scene": "b",
     "who": "max",
-    "text": "La souris est innocente. Ces trous-là, le fromage les a faits tout seul."
+    "text": "La souris est innocente. Ces trous-là, le fromage les a faits tout seul.",
+    "volume": 0.92
   },
   {
     "id": "b-2",
     "scene": "b",
     "who": "zoe",
-    "text": "Tout seul ? Comment ça ?"
+    "text": "Tout seul ? Comment ça ?",
+    "volume": 0.75
   },
   {
     "id": "b-3",
     "scene": "b",
     "who": "max",
-    "text": "Au départ, le fromage, c'est du lait. On le fait cailler, on le presse, et on obtient une énorme roue : une meule. Une meule d'emmental pèse aussi lourd qu'un adulte ! Et à ce moment-là, elle est pleine, sans un seul trou."
+    "text": "Au départ, le fromage, c'est du lait. On le fait cailler, on le presse, et on obtient une énorme roue : une meule. Une meule d'emmental pèse aussi lourd qu'un adulte ! Et à ce moment-là, elle est pleine, sans un seul trou.",
+    "volume": 0.82
+  },
+  {
+    "id": "b-5",
+    "scene": "b",
+    "who": "zoe",
+    "text": "Si lourde que ça ? Il doit en falloir, du lait !",
+    "volume": 0.84
+  },
+  {
+    "id": "b-6",
+    "scene": "b",
+    "who": "max",
+    "text": "Près de mille litres pour une seule meule.",
+    "volume": 0.85
+  },
+  {
+    "id": "b-7",
+    "scene": "b",
+    "who": "zoe",
+    "text": "Mille litres ! De quoi remplir cinq baignoires !",
+    "volume": 1
+  },
+  {
+    "id": "b-8",
+    "scene": "b",
+    "who": "max",
+    "text": "Et toujours pas un seul trou.",
+    "volume": 0.76
   },
   {
     "id": "b-4",
-    "scene": "b",
+    "scene": "f",
     "who": "zoe",
-    "text": "Alors ils viennent d'où, les trous ?"
+    "text": "Alors ils viennent d'où, les trous ?",
+    "volume": 0.87
+  },
+  {
+    "id": "f-1",
+    "scene": "f",
+    "who": "max",
+    "text": "Devine.",
+    "volume": 0.68
+  },
+  {
+    "id": "f-2",
+    "scene": "f",
+    "who": "zoe",
+    "text": "Le fromager les creuse avec une petite cuillère !",
+    "volume": 0.86
+  },
+  {
+    "id": "f-3",
+    "scene": "f",
+    "who": "max",
+    "text": "Raté ! Personne ne touche à la meule. Les trous viennent…",
+    "volume": 0.87
   },
   {
     "id": "c-1",
     "scene": "c",
     "who": "max",
-    "text": "De l'intérieur ! Dans la pâte vivent des milliards de bactéries. On range la meule dans une cave bien chaude, pendant des semaines. Là, les bactéries se régalent… et elles rejettent un gaz."
+    "text": "De l'intérieur ! Dans la pâte vivent des milliards de bactéries. On range la meule dans une cave bien chaude, pendant des semaines. Là, les bactéries se régalent… et elles rejettent un gaz.",
+    "volume": 0.79
   },
   {
     "id": "c-2",
     "scene": "c",
     "who": "zoe",
-    "text": "Laisse-moi deviner : du gaz carbonique, comme les levures du pain !"
+    "text": "Laisse-moi deviner : du gaz carbonique, comme les levures du pain !",
+    "volume": 0.72
   },
   {
     "id": "c-3",
     "scene": "c",
     "who": "max",
-    "text": "Gagné ! Mais le gaz est coincé : la pâte est serrée, et la croûte est épaisse. Alors il se rassemble en bulles, qui grossissent, grossissent… et la meule gonfle comme un coussin."
+    "text": "Gagné ! Mais le gaz est coincé : la pâte est serrée, et la croûte est épaisse. Alors il se rassemble en bulles, qui grossissent, grossissent… et la meule gonfle comme un coussin.",
+    "volume": 0.92
+  },
+  {
+    "id": "k-1",
+    "scene": "k",
+    "who": "zoe",
+    "text": "Elle ne va pas éclater ?",
+    "volume": 0.9
+  },
+  {
+    "id": "k-2",
+    "scene": "k",
+    "who": "max",
+    "text": "Non. Quand il y a assez de trous, le fromager la déplace dans une cave froide. Les bactéries s'endorment, et les bulles arrêtent de grossir.",
+    "volume": 0.98
   },
   {
     "id": "d-1",
     "scene": "d",
     "who": "zoe",
-    "text": "Mais pourquoi une bulle ici, et aucune juste à côté ?"
+    "text": "Mais pourquoi une bulle ici, et aucune juste à côté ?",
+    "volume": 0.87
   },
   {
     "id": "d-2",
     "scene": "d",
     "who": "max",
-    "text": "Des chercheurs suisses ont trouvé la réponse en 2015. Chaque bulle démarre sur une poussière de foin, minuscule, tombée dans le lait pendant la traite."
+    "text": "Des chercheurs suisses ont trouvé la réponse en 2015. Chaque bulle démarre sur une poussière de foin, minuscule, tombée dans le lait pendant la traite.",
+    "volume": 0.93
   },
   {
     "id": "d-3",
     "scene": "d",
     "who": "zoe",
-    "text": "De la poussière de foin ? Dans mon fromage ?"
+    "text": "De la poussière de foin ? Dans mon fromage ?",
+    "volume": 0.83
   },
   {
     "id": "d-4",
     "scene": "d",
     "who": "max",
-    "text": "Quelques grains invisibles. Sans eux, presque pas de trous ! D'ailleurs, les fromagers appellent ces trous des yeux. Et un emmental sans trous, ils disent qu'il est aveugle."
+    "text": "Quelques grains invisibles. Sans eux, presque pas de trous ! D'ailleurs, les fromagers appellent ces trous des yeux. Et un emmental sans trous, ils disent qu'il est aveugle.",
+    "volume": 0.9
+  },
+  {
+    "id": "h-1",
+    "scene": "h",
+    "who": "zoe",
+    "text": "Et comment ils ont eu l'idée, pour le foin ?",
+    "volume": 1
+  },
+  {
+    "id": "h-2",
+    "scene": "h",
+    "who": "max",
+    "text": "Pendant quinze ans, les trous se sont faits de plus en plus rares ! Les machines à traire modernes sont si propres que plus rien ne tombe dans le lait.",
+    "volume": 0.92
+  },
+  {
+    "id": "h-3",
+    "scene": "h",
+    "who": "zoe",
+    "text": "Trop propre pour faire des trous !",
+    "volume": 0.74
+  },
+  {
+    "id": "h-4",
+    "scene": "h",
+    "who": "max",
+    "text": "Alors maintenant, les fromagers ajoutent une pincée de poudre de foin. Plus ils en mettent, plus il y a de trous.",
+    "volume": 0.97
   },
   {
     "id": "e-1",
     "scene": "e",
     "who": "zoe",
-    "text": "Et comment ils savent s'il y a des yeux, sans couper la meule ?"
+    "text": "Et comment ils savent s'il y a des yeux, sans couper la meule ?",
+    "volume": 1
   },
   {
     "id": "e-2",
     "scene": "e",
     "who": "max",
-    "text": "Ils tapent dessus avec un petit marteau, et ils écoutent. Si ça sonne creux, les trous sont là."
+    "text": "Ils tapent dessus avec un petit marteau, et ils écoutent. Si ça sonne creux, les trous sont là.",
+    "volume": 1
   },
   {
     "id": "z-1",
     "scene": "z",
     "who": "zoe",
-    "text": "Trop fort ! Dis, et les bulles de mon soda, qui les fabrique ?"
+    "text": "Trop fort ! Dis, et les bulles de mon soda, qui les fabrique ?",
+    "volume": 0.86
   },
   {
     "id": "z-2",
     "scene": "z",
     "who": "max",
-    "text": "Ça, c'est pour la prochaine fois."
+    "text": "Ça, c'est pour la prochaine fois.",
+    "volume": 1
   }
 ]
