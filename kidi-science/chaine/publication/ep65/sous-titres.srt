@@ -7,129 +7,193 @@ Max ! Mon fromage est plein de trous !
 C'est la souris qui l'a grignoté ?
 
 3
-00:00:07,550 --> 00:00:09,670
+00:00:07,620 --> 00:00:09,740
 La souris est innocente. Ces trous-là,
 
 4
-00:00:09,720 --> 00:00:11,670
+00:00:09,790 --> 00:00:11,320
 le fromage les a faits tout seul.
 
 5
-00:00:12,130 --> 00:00:13,340
+00:00:11,830 --> 00:00:13,040
 Tout seul ? Comment ça ?
 
 6
-00:00:13,870 --> 00:00:17,550
+00:00:13,580 --> 00:00:17,260
 Au départ, le fromage, c'est du lait. On le fait cailler,
 
 7
-00:00:17,580 --> 00:00:20,770
+00:00:17,290 --> 00:00:20,480
 on le presse, et on obtient une énorme roue :
 
 8
-00:00:20,810 --> 00:00:25,550
+00:00:20,520 --> 00:00:25,260
 une meule. Une meule d'emmental pèse aussi lourd qu'un adulte !
 
 9
-00:00:25,580 --> 00:00:28,940
+00:00:25,290 --> 00:00:28,650
 Et à ce moment-là, elle est pleine, sans un seul trou.
 
 10
-00:00:29,400 --> 00:00:30,680
-Alors ils viennent d'où, les trous ?
+00:00:29,280 --> 00:00:31,470
+Si lourde que ça ? Il doit en falloir, du lait !
 
 11
-00:00:31,810 --> 00:00:36,100
-De l'intérieur ! Dans la pâte vivent des milliards de bactéries.
+00:00:32,040 --> 00:00:34,500
+Près de mille litres pour une seule meule.
 
 12
-00:00:36,160 --> 00:00:38,450
-On range la meule dans une cave bien chaude,
+00:00:35,230 --> 00:00:39,270
+Mille litres ! De quoi remplir cinq baignoires !
 
 13
-00:00:38,480 --> 00:00:42,360
-pendant des semaines. Là, les bactéries se régalent…
+00:00:39,800 --> 00:00:41,770
+Et toujours pas un seul trou.
 
 14
-00:00:42,390 --> 00:00:43,580
-et elles rejettent un gaz.
+00:00:42,500 --> 00:00:43,780
+Alors ils viennent d'où, les trous ?
 
 15
-00:00:44,110 --> 00:00:46,320
-Laisse-moi deviner : du gaz carbonique,
+00:00:44,330 --> 00:00:45,130
+Devine.
 
 16
-00:00:46,350 --> 00:00:49,160
-comme les levures du pain !
+00:00:45,220 --> 00:00:48,020
+Le fromager les creuse avec une petite cuillère !
 
 17
-00:00:49,730 --> 00:00:53,310
-Gagné ! Mais le gaz est coincé : la pâte est serrée,
+00:00:48,590 --> 00:00:52,740
+Raté ! Personne ne touche à la meule. Les trous viennent…
 
 18
-00:00:53,340 --> 00:00:56,710
-et la croûte est épaisse. Alors il se rassemble en bulles,
+00:00:52,950 --> 00:00:57,240
+De l'intérieur ! Dans la pâte vivent des milliards de bactéries.
 
 19
-00:00:56,750 --> 00:01:01,050
-qui grossissent, grossissent… et la meule gonfle comme un coussin.
+00:00:57,300 --> 00:00:59,590
+On range la meule dans une cave bien chaude,
 
 20
-00:01:02,170 --> 00:01:05,060
-Mais pourquoi une bulle ici, et aucune juste à côté ?
+00:00:59,620 --> 00:01:03,500
+pendant des semaines. Là, les bactéries se régalent…
 
 21
-00:01:05,500 --> 00:01:08,390
-Des chercheurs suisses ont trouvé la réponse en 2015.
+00:01:03,530 --> 00:01:04,720
+et elles rejettent un gaz.
 
 22
-00:01:08,710 --> 00:01:11,950
-Chaque bulle démarre sur une poussière de foin,
+00:01:05,240 --> 00:01:07,450
+Laisse-moi deviner : du gaz carbonique,
 
 23
-00:01:12,000 --> 00:01:14,910
-minuscule, tombée dans le lait pendant la traite.
+00:01:07,480 --> 00:01:08,690
+comme les levures du pain !
 
 24
-00:01:15,470 --> 00:01:18,350
-De la poussière de foin ? Dans mon fromage ?
+00:01:09,270 --> 00:01:12,850
+Gagné ! Mais le gaz est coincé : la pâte est serrée,
 
 25
-00:01:18,910 --> 00:01:23,010
-Quelques grains invisibles. Sans eux, presque pas de trous !
+00:01:12,880 --> 00:01:16,250
+et la croûte est épaisse. Alors il se rassemble en bulles,
 
 26
-00:01:23,030 --> 00:01:26,490
-D'ailleurs, les fromagers appellent ces trous des yeux.
+00:01:16,290 --> 00:01:20,590
+qui grossissent, grossissent… et la meule gonfle comme un coussin.
 
 27
-00:01:26,520 --> 00:01:29,450
-Et un emmental sans trous, ils disent qu'il est aveugle.
+00:01:21,390 --> 00:01:23,240
+Elle ne va pas éclater ?
 
 28
-00:01:30,610 --> 00:01:32,380
-Et comment ils savent s'il y a des yeux,
+00:01:23,860 --> 00:01:27,620
+Non. Quand il y a assez de trous, le fromager la déplace dans une cave
 
 29
-00:01:32,430 --> 00:01:34,700
-sans couper la meule ?
+00:01:27,660 --> 00:01:31,790
+froide. Les bactéries s'endorment, et les bulles arrêtent de grossir.
 
 30
-00:01:35,170 --> 00:01:36,860
-Ils tapent dessus avec un petit marteau,
+00:01:32,750 --> 00:01:35,640
+Mais pourquoi une bulle ici, et aucune juste à côté ?
 
 31
-00:01:37,060 --> 00:01:41,200
-et ils écoutent. Si ça sonne creux, les trous sont là.
+00:01:36,080 --> 00:01:38,970
+Des chercheurs suisses ont trouvé la réponse en 2015.
 
 32
-00:01:42,490 --> 00:01:45,330
-Trop fort ! Dis, et les bulles de mon soda,
+00:01:39,180 --> 00:01:42,210
+Chaque bulle démarre sur une poussière de foin,
 
 33
-00:01:45,410 --> 00:01:46,370
-qui les fabrique ?
+00:01:42,260 --> 00:01:45,170
+minuscule, tombée dans le lait pendant la traite.
 
 34
-00:01:46,880 --> 00:01:48,880
+00:01:45,660 --> 00:01:48,180
+De la poussière de foin ? Dans mon fromage ?
+
+35
+00:01:48,740 --> 00:01:52,840
+Quelques grains invisibles. Sans eux, presque pas de trous !
+
+36
+00:01:52,860 --> 00:01:56,320
+D'ailleurs, les fromagers appellent ces trous des yeux.
+
+37
+00:01:56,350 --> 00:01:59,280
+Et un emmental sans trous, ils disent qu'il est aveugle.
+
+38
+00:02:00,230 --> 00:02:02,150
+Et comment ils ont eu l'idée, pour le foin ?
+
+39
+00:02:02,760 --> 00:02:06,290
+Pendant quinze ans, les trous se sont faits de plus en plus rares !
+
+40
+00:02:06,310 --> 00:02:10,190
+Les machines à traire modernes sont si propres que plus rien ne tombe dans le lait.
+
+41
+00:02:10,680 --> 00:02:12,620
+Trop propre pour faire des trous !
+
+42
+00:02:13,110 --> 00:02:17,580
+Alors maintenant, les fromagers ajoutent une pincée de poudre de foin.
+
+43
+00:02:17,750 --> 00:02:20,960
+Plus ils en mettent, plus il y a de trous.
+
+44
+00:02:21,960 --> 00:02:23,730
+Et comment ils savent s'il y a des yeux,
+
+45
+00:02:23,780 --> 00:02:25,020
+sans couper la meule ?
+
+46
+00:02:25,480 --> 00:02:27,170
+Ils tapent dessus avec un petit marteau,
+
+47
+00:02:27,370 --> 00:02:31,240
+et ils écoutent. Si ça sonne creux, les trous sont là.
+
+48
+00:02:32,340 --> 00:02:35,180
+Trop fort ! Dis, et les bulles de mon soda,
+
+49
+00:02:35,260 --> 00:02:36,220
+qui les fabrique ?
+
+50
+00:02:36,730 --> 00:02:38,010
 Ça, c'est pour la prochaine fois.

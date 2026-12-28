@@ -297,7 +297,7 @@ dans cet ordre. Consigne en plus : viser 2 min 30 à 4 min quand le sujet le per
 | La matière   | Pourquoi les bulles de savon sont rondes ?        | ✅ 62 (2 min 21)                  |
 | La vie       | Pourquoi les moustiques nous piquent ?            | ✅ 63 (2 min 31)                  |
 | La matière   | Pourquoi le pain gonfle ?                         | ✅ 64 (2 min 10)                  |
-| La matière   | Pourquoi le fromage a des trous ?                 | ✅ 65 (1 min 52)                  |
+| La matière   | Pourquoi le fromage a des trous ?                 | ✅ 65 (2 min 42, refait le 28/12) |
 | La matière   | Pourquoi le soda fait des bulles ?                | ✅ 66 (2 min 00)                  |
 | La vie       | Pourquoi les feuilles tombent en automne ?        | ✅ 67 (1 min 53)                  |
 | La vie       | Pourquoi les flamants roses sont roses ?          | ✅ 68 (2 min 45, refait le 27/12) |
@@ -582,6 +582,7 @@ Décision de l'utilisateur (25/12/2026) : refaire, du plus faible au moins faibl
 | 68      | Pourquoi les flamants roses sont roses ?          | 1 min 39       | **2 min 45**   | refait, envoyé |
 | 69      | Pourquoi les manchots n'ont pas froid aux pieds ? | 1 min 42       | **3 min 31**   | refait, envoyé |
 | 70      | Pourquoi les zèbres ont des rayures ?             | 1 min 42       | **2 min 52**   | refait, envoyé |
+| 65      | Pourquoi le fromage a des trous ?                 | 1 min 52       | **2 min 42**   | refait, envoyé |
 
 ### Épisode 71, l'escargot (refait)
 
@@ -724,6 +725,33 @@ Décision de l'utilisateur (25/12/2026) : refaire, du plus faible au moins faibl
   0,990 (deux nombres transcrits en chiffres, « oui » entendu « ouais ») ; aucun silence de plus de 0,7 s ; aucune
   image figée plus d'une demi-seconde ; bandes à 10 images/s sur cinq moments, dont deux tirées de la vidéo finie.
 
+### Épisode 65, les trous du fromage (refait)
+
+- **Histoire** : 29 répliques et 413 mots (16 répliques et 269 mots avant). Les 16 anciennes répliques sont gardées,
+  13 nouvelles s'y ajoutent : le lait qu'il faut pour une meule, une fausse piste (le fromager creuse les trous à la
+  petite cuillère), la cave froide qui endort les bactéries, et surtout l'histoire derrière la découverte : pendant
+  quinze ans les trous se faisaient rares, parce que les machines à traire modernes ne laissent plus rien tomber dans
+  le lait, et les fromagers ajoutent maintenant une pincée de poudre de foin.
+- **Faits vérifiés le 28/12/2026** : une meule d'environ 80 kg demande 960 litres de lait (INAO) ; les trous se
+  forment en cave chaude, puis la meule passe en cave froide quand elle est assez « ouverte » (fiche de l'IGP
+  Emmental français Est-Central) ; la raréfaction des trous depuis une quinzaine d'années vient du passage à la
+  traite fermée, et l'on règle le nombre de trous en ajoutant de la poudre de foin, 5 à 10 milligrammes pour
+  1 000 kilos de lait (communiqué d'Agroscope du 28 mai 2015 ; dépêche AP reprise par CBS News et Swissinfo).
+  « Cinq baignoires » pour mille litres compte 200 litres par baignoire bien pleine : c'est un ordre de grandeur.
+- **Image** : 5 décors ajoutés aux 7 d'origine (la cour de la ferme et ses bidons, les cinq baignoires, le fromager
+  à la cuillère dans le nuage des idées, la pâte à pain qui lève, les deux caves, les tranches de moins en moins
+  trouées, la machine à traire, le chaudron et la pincée de foin). 1 334 papiers (895 avant). Une pièce nouvelle : la
+  vache laitière.
+- **Défauts de l'audit corrigés** : les 40 secondes sur la pâte jaune (25 s à 63 s) sont coupées par quatre autres
+  lieux (les bidons, la cuillère, la cave, le pain). Le tampon « INNOCENTE » est entier sur la planche de contrôle.
+- **Contrôles** : `hyperframes check` sans erreur ; 162,0 s ; −14,1 LUFS, pic −1,7 dB ; texte entendu conforme à
+  0,991 (nombres transcrits en chiffres) ; aucun silence de plus de 0,7 s ; aucune image figée plus d'une
+  demi-seconde ; deux bandes à 10 images/s tirées de la vidéo finie.
+- **Ce qui reste perfectible** : une réplique a été refusée par le service de voix (« Aussi lourd qu'un adulte ? Il
+  en faut, du lait ! ») et remplacée par « Si lourde que ça ? Il doit en falloir, du lait ! » ; les décors d'origine
+  (fromagerie, laboratoire, étable) n'ont pas été retouchés ; la meule reste encore 10 secondes en coupe pendant
+  « le gaz est coincé » ; l'entrée du tampon « INNOCENTE » n'a pas été revue image par image.
+
 ### Résumé de la séance spéciale (dimanche 27/12 au soir, jusqu'au lundi 28/12/2026)
 
 **Épisodes refaits** (aucun nouveau sujet commencé, comme demandé) :
@@ -734,18 +762,19 @@ Décision de l'utilisateur (25/12/2026) : refaire, du plus faible au moins faibl
 | 68      | Pourquoi les flamants roses sont roses ?          | 1 min 39 | **2 min 45** | oui                  |
 | 69      | Pourquoi les manchots n'ont pas froid aux pieds ? | 1 min 42 | **3 min 31** | oui                  |
 | 70      | Pourquoi les zèbres ont des rayures ?             | 1 min 42 | **2 min 52** | oui                  |
+| 65      | Pourquoi le fromage a des trous ?                 | 1 min 52 | **2 min 42** | oui                  |
 
 Chaque vidéo a été envoyée à l'utilisateur, sa fiche et sa miniature sont refaites dans `chaine/publication/`, rien
 n'est publié.
 
 **Ce qui s'est amélioré**
 
-- Les histoires ont doublé (212 à 235 mots avant, 396 à 532 après) sans remplissage : chaque épisode a maintenant une
+- Les histoires ont beaucoup grandi (212 à 269 mots avant, 396 à 532 après) sans remplissage : chaque épisode a maintenant une
   deuxième étape d'explication, une fausse piste, une expérience racontée jusqu'au bout et au moins un fait étonnant
   vérifié le jour même, avec sa source notée plus haut.
 - L'image change de cadrage ou de décor toutes les 2 à 9 secondes : 12 à 17 lieux par épisode (4 à 7 avant), 1 267 à
-  2 389 papiers (313 à 712 avant).
-- Les défauts de l'audit du 25/12 sont corrigés pour ces quatre épisodes (l'escargot qui ne touchait pas le mur, les
+  2 389 papiers (313 à 895 avant).
+- Les défauts de l'audit du 25/12 sont corrigés pour ces cinq épisodes (l'escargot qui ne touchait pas le mur, les
   30 secondes sur le même plan du lac, la tortue en tas de pions, les traits de vent en rayures).
 - Les voix nouvelles se fondent avec les anciennes : silences coupés, volumes égalisés (deux outils ajoutés au moteur
   commun, `trimvo.py` et `egalvo.py`).
@@ -759,13 +788,14 @@ n'est publié.
 - 70 : le pré aux chevaux et le ralenti sont restés ceux de la première version.
 - 68 : la langue en coupe est très schématique.
 - 71 : le corps souple de l'escargot a un bord un peu dentelé.
-- Ces quatre épisodes ont été faits en une seule séance : un regard neuf jeudi sur chacun (une planche, deux bandes)
+- 65 : les décors d'origine n'ont pas été retouchés, seuls cinq décors ont été ajoutés.
+- Ces cinq épisodes ont été faits en une seule séance : un regard neuf jeudi sur chacun (une planche, deux bandes)
   reste utile avant publication.
 
-**Épisode en cours** : aucun. Le 65 (le fromage) n'est pas commencé : seul son dialogue a été relu.
+**Épisode en cours** : aucun. Le 67 (les feuilles) n'est pas commencé.
 
-**Pour le jeudi suivant**, dans cet ordre : d'abord les refontes restantes (65 fromage, 67 feuilles, 66 soda, 64 pain,
-60 Mars, 62 bulles, 61 oiseaux), une par une, en ne passant à la suivante que lorsque la précédente est bonne. Ensuite
+**Pour le jeudi suivant**, dans cet ordre : d'abord les refontes restantes (67 feuilles, 66 soda, 64 pain, 60 Mars,
+62 bulles, 61 oiseaux), une par une, en ne passant à la suivante que lorsque la précédente est bonne. Ensuite
 seulement, les sujets proposés et encore à valider : « Pourquoi les étoiles filantes filent ? », « Pourquoi on
 éternue ? », « Comment le hérisson se met en boule ? », « Pourquoi les chiens remuent la queue ? », « Pourquoi les
 arcs-en-ciel sont ronds ? ».
