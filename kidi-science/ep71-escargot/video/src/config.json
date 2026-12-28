@@ -80,5 +80,21 @@
     "z-3": 0.45
   },
   "gap": 0.25,
-  "js": ["@paper", "@pieces", "vitre", "jardin", "film", "@run"]
+  "js": [
+    "@paper",
+    "@pieces",
+    "esc",
+    "fenetre",
+    "pied",
+    "jardin",
+    "tapis",
+    "bave",
+    "mur",
+    "sec",
+    "course",
+    "tete",
+    "langue",
+    "film",
+    "@run"
+  ]
 }

@@ -1,5 +1,147 @@
 [
-  { "file": "fond", "at": 0, "loop": 41.74, "volume": 0.12 },
-  { "file": "whoosh", "at": ["@g", "start"], "offset": -0.25, "volume": 0.35 },
-  { "file": "jingle", "at": ["@g", "start"], "offset": 0.05, "volume": 0.42, "dur": 2.6 }
+  {
+    "file": "fond",
+    "at": 0,
+    "loop": 41.74,
+    "volume": 0.1
+  },
+  {
+    "file": "whoosh",
+    "at": ["@g", "start"],
+    "offset": -0.25,
+    "volume": 0.35
+  },
+  {
+    "file": "jingle",
+    "at": ["@g", "start"],
+    "offset": 0.05,
+    "volume": 0.42,
+    "dur": 2.6
+  },
+  {
+    "file": "pluie",
+    "at": 0,
+    "volume": 0.2,
+    "dur": 5.73
+  },
+  {
+    "file": "pluie",
+    "at": 82.53,
+    "volume": 0.22,
+    "dur": 6.0
+  },
+  {
+    "file": "pluie",
+    "at": 88.28,
+    "volume": 0.22,
+    "dur": 0.62
+  },
+  {
+    "file": "pluie",
+    "at": 170.4,
+    "volume": 0.18,
+    "dur": 6.0
+  },
+  {
+    "file": "pluie",
+    "at": 176.15,
+    "volume": 0.18,
+    "dur": 6.0
+  },
+  {
+    "file": "pluie",
+    "at": 181.9,
+    "volume": 0.18,
+    "dur": 2.0
+  },
+  {
+    "file": "jardin",
+    "at": 28.51,
+    "volume": 0.5,
+    "dur": 7.0
+  },
+  {
+    "file": "jardin",
+    "at": 35.26,
+    "volume": 0.5,
+    "dur": 4.97
+  },
+  {
+    "file": "jardin",
+    "at": 54.38,
+    "volume": 0.5,
+    "dur": 7.0
+  },
+  {
+    "file": "jardin",
+    "at": 61.13,
+    "volume": 0.5,
+    "dur": 7.0
+  },
+  {
+    "file": "jardin",
+    "at": 67.88,
+    "volume": 0.5,
+    "dur": 7.0
+  },
+  {
+    "file": "jardin",
+    "at": 74.63,
+    "volume": 0.5,
+    "dur": 4.49
+  },
+  {
+    "file": "jardin",
+    "at": 89.89,
+    "volume": 0.5,
+    "dur": 7.0
+  },
+  {
+    "file": "jardin",
+    "at": 96.64,
+    "volume": 0.5,
+    "dur": 3.83
+  },
+  {
+    "file": "jardin",
+    "at": 131,
+    "volume": 0.5,
+    "dur": 7.0
+  },
+  {
+    "file": "jardin",
+    "at": 137.75,
+    "volume": 0.5,
+    "dur": 6.44
+  },
+  {
+    "file": "jardin",
+    "at": 149.38,
+    "volume": 0.5,
+    "dur": 6.95
+  },
+  {
+    "file": "jardin",
+    "at": 160.7,
+    "volume": 0.5,
+    "dur": 6.29
+  },
+  {
+    "file": "foule",
+    "at": 100.57,
+    "volume": 0.2,
+    "dur": 3.0
+  },
+  {
+    "file": "foule",
+    "at": 103.32,
+    "volume": 0.2,
+    "dur": 3.0
+  },
+  {
+    "file": "foule",
+    "at": 106.07,
+    "volume": 0.2,
+    "dur": 1.68
+  }
 ]

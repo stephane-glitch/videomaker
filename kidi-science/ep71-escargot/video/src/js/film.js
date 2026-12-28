@@ -4,13 +4,21 @@ pastille(T("b") + 0.5);
 const SHOTS = [
   { set: "F", at: 0 },
   { set: "G", at: T("g"), tr: "whip" },
-  { set: "F", at: T("b"), tr: "whip" },
-  { set: "P", at: COUPE.DESSOUS1, tr: "cut" },
-  { set: "M", at: COUPE.BAVE1, tr: "whip" },
-  { set: "V", at: COUPE.VITESSE1, tr: "whip" },
-  { set: "T", at: COUPE.TETE1, tr: "whip" },
-  { set: "R", at: COUPE.RAPE1, tr: "cut" },
-  { set: "F", at: COUPE.FIN1, tr: "whip" },
+  { set: "B", at: COUPE.PLANCHE, tr: "whip" },
+  { set: "P", at: COUPE.DESSOUS, tr: "cut" },
+  { set: "S", at: COUPE.SERPENT, tr: "whip" },
+  { set: "T", at: COUPE.TAPIS, tr: "whip" },
+  { set: "C", at: COUPE.PLI, tr: "whip" },
+  { set: "M", at: COUPE.MUR, tr: "up" },
+  { set: "D", at: COUPE.SEC, tr: "whip" },
+  { set: "V", at: COUPE.COURSE, tr: "whip" },
+  { set: "W", at: COUPE.TABLE, tr: "cut" },
+  { set: "T", at: COUPE.CHAMBRE, tr: "whip" },
+  { set: "Y", at: COUPE.TETE, tr: "whip" },
+  { set: "O", at: COUPE.FLOU, tr: "cut" },
+  { set: "Y", at: COUPE.ODEURS, tr: "whip" },
+  { set: "R", at: COUPE.LANGUE, tr: "whip" },
+  { set: "F", at: COUPE.FIN, tr: "whip" },
 ];
 // un souffle à chaque passage filé
 for (const s of SHOTS)
