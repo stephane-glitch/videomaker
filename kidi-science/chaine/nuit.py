@@ -7,6 +7,8 @@
 # Journal : ~/.kidi-science/nuit.log
 import datetime, glob, json, os, shutil, subprocess, sys
 
+os.environ["PYTHONUTF8"] = "1"  # Windows : les scripts appelés écrivent leurs accents en UTF-8
+sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 ICI = os.path.dirname(os.path.abspath(__file__))
 DEPOT = os.path.abspath(os.path.join(ICI, "..", ".."))
 SCRIPTS = os.path.abspath(os.path.join(ICI, "..", "papier", "scripts"))

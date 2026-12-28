@@ -39,14 +39,19 @@ def call(method, url, body=None, headers=(), data_file=None, want_headers=False,
     try:
         cmd = ["curl", "-sS", "-X", method, url, "-D", hname, "--max-time", "1800"]
         for k in headers: cmd += ["-H", k]
-        if body is not None: cmd += ["-H", "Content-Type: application/json; charset=UTF-8", "--data-binary", json.dumps(body, ensure_ascii=False)]
+        if body is not None:  # le corps passe par un fichier : les accents survivent aussi sous Windows
+            fdb, bname = tempfile.mkstemp(suffix=".json")
+            with os.fdopen(fdb, "w", encoding="utf-8") as f: json.dump(body, f, ensure_ascii=False)
+            cmd += ["-H", "Content-Type: application/json; charset=UTF-8", "--data-binary", "@" + bname]
         if data_file: cmd += ["--data-binary", "@" + data_file]
         conf = None
         if IDENTIFIANTS:  # le jeton passe par l'entrée standard de curl, pas par la ligne de commande
             cmd += ["-K", "-"]; conf = f'header = "Authorization: Bearer {jeton_acces(neuf=essai > 0)}"\n'
         out = subprocess.run(cmd, input=conf, capture_output=True, text=True, encoding="utf-8").stdout
         hdr = open(hname, encoding="utf-8", errors="replace").read()
-    finally: os.remove(hname)
+    finally:
+        os.remove(hname)
+        if body is not None: os.remove(bname)
     code = int(re.findall(r"HTTP/\S+ (\d+)", hdr)[-1]) if hdr else 0
     try: js = json.loads(out) if out.strip() else {}
     except ValueError: js = {"raw": out[:300]}
