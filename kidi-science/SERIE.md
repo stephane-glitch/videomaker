@@ -294,7 +294,7 @@ dans cet ordre. Consigne en plus : viser 2 min 30 à 4 min quand le sujet le per
 | La matière   | Pourquoi le fer rouille ?                         | ✅ 59 (1 min 44)                  |
 | L'espace     | Y a-t-il de la vie sur Mars ?                     | ✅ 60 (2 min 16)                  |
 | La vie       | Pourquoi les oiseaux migrent ?                    | ✅ 61 (2 min 27)                  |
-| La matière   | Pourquoi les bulles de savon sont rondes ?        | ✅ 62 (2 min 21)                  |
+| La matière   | Pourquoi les bulles de savon sont rondes ?        | ✅ 62 (2 min 44, refait le 28/12) |
 | La vie       | Pourquoi les moustiques nous piquent ?            | ✅ 63 (2 min 31)                  |
 | La matière   | Pourquoi le pain gonfle ?                         | ✅ 64 (2 min 46, refait le 28/12) |
 | La matière   | Pourquoi le fromage a des trous ?                 | ✅ 65 (2 min 42, refait le 28/12) |
@@ -586,6 +586,7 @@ Décision de l'utilisateur (25/12/2026) : refaire, du plus faible au moins faibl
 | 67      | Pourquoi les feuilles tombent en automne ?        | 1 min 53       | **3 min 19**   | refait, envoyé |
 | 66      | Pourquoi le soda fait des bulles ?                | 2 min 00       | **2 min 56**   | refait, envoyé |
 | 64      | Pourquoi le pain gonfle ?                         | 2 min 10       | **2 min 46**   | refait, envoyé |
+| 62      | Pourquoi les bulles de savon sont rondes ?        | 2 min 21       | **2 min 44**   | refait, envoyé |
 
 ### Épisode 71, l'escargot (refait)
 
@@ -847,6 +848,26 @@ Décision de l'utilisateur (25/12/2026) : refaire, du plus faible au moins faibl
   Pasteur porte la blouse blanche de la pièce `savant()` et des lunettes, pas un habit de 1860 ; les dix décors
   d'origine n'ont pas été retouchés.
 
+### Épisode 62, les bulles de savon (refait)
+
+- **Histoire** : 26 répliques et 434 mots (20 répliques et 362 mots avant). Les 20 anciennes répliques sont
+  gardées, 6 nouvelles s'y ajoutent : deux bulles qui se collent partagent un mur (tout plat si elles ont la même
+  taille), la bulle qui gèle par grand froid, et la plus grosse bulle du monde.
+- **Faits vérifiés le 28/12/2026** : la plus grosse bulle de savon libre mesurait 96,27 mètres cubes (Gary
+  Pearlman, Cleveland, 2015 ; Guinness World Records), soit une boule d'environ 5,70 m de large : « assez grande
+  pour avaler une voiture ». Tenus pour sûrs sans nouvelle recherche (physique de base des films de savon) : le
+  mur plat entre deux bulles de même taille, et la bulle qui gèle en cristaux par grand froid.
+- **Image** : 3 décors ajoutés aux 6 d'origine (les deux bulles collées, leur mur et la règle qui le vérifie ; la
+  bulle sur laquelle poussent des étoiles de glace ; le parc où la bulle géante avale une voiture). 13 plans,
+  1 363 papiers.
+- **Contrôles** : `hyperframes check` sans erreur ; 164,2 s ; −14,1 LUFS, pic −1,0 dB ; texte entendu conforme à
+  0,991 ; aucun silence de plus de 0,7 s ; aucune image figée plus d'une demi-seconde ; bandes de chaque nouveau
+  décor, deux bandes à 10 images/s tirées de la vidéo finie.
+- **Ce qui reste perfectible** : c'est la refonte la plus légère de la séance (l'épisode durait déjà 2 min 21) ;
+  les deux bulles collées sont deux disques qui se chevauchent, la partie commune n'est pas vraiment retirée ;
+  l'ancienne réplique « Un sandwich à l'eau ? Sans moi ! » est toujours mal reconnue par la transcription
+  automatique, à écouter ; les six décors d'origine n'ont pas été retouchés.
+
 ### Résumé de la séance spéciale (dimanche 27/12 au soir, jusqu'au lundi 28/12/2026)
 
 **Épisodes refaits** (aucun nouveau sujet commencé, comme demandé) :
@@ -861,6 +882,7 @@ Décision de l'utilisateur (25/12/2026) : refaire, du plus faible au moins faibl
 | 67      | Pourquoi les feuilles tombent en automne ?        | 1 min 53 | **3 min 19** | oui                  |
 | 66      | Pourquoi le soda fait des bulles ?                | 2 min 00 | **2 min 56** | oui                  |
 | 64      | Pourquoi le pain gonfle ?                         | 2 min 10 | **2 min 46** | oui                  |
+| 62      | Pourquoi les bulles de savon sont rondes ?        | 2 min 21 | **2 min 44** | oui                  |
 
 Chaque vidéo a été envoyée à l'utilisateur, sa fiche et sa miniature sont refaites dans `chaine/publication/`, rien
 n'est publié.
@@ -890,12 +912,10 @@ n'est publié.
 - Ces cinq épisodes ont été faits en une seule séance : un regard neuf jeudi sur chacun (une planche, deux bandes)
   reste utile avant publication.
 
-**Épisode en cours** (lundi 28/12, à la demande de l'utilisateur : continuer jusqu'au bout) : le 60 (Mars), en
-cours de rendu. Les dialogues allongés du 62 et du 61 sont écrits et leurs voix enregistrées ; leurs nouveaux décors
-restent à faire.
+**Épisode en cours** (lundi 28/12, à la demande de l'utilisateur : continuer jusqu'au bout) : le 60 (Mars) et le 61
+(les oiseaux), tous deux en cours de rendu.
 
-**Pour le jeudi suivant**, dans cet ordre : d'abord les refontes restantes (60 Mars, 62 bulles,
-61 oiseaux), une par une, en ne passant à la suivante que lorsque la précédente est bonne. Ensuite
+**Pour le jeudi suivant**, dans cet ordre : d'abord les refontes restantes (60 Mars, 61 oiseaux), une par une, en ne passant à la suivante que lorsque la précédente est bonne. Ensuite
 seulement, les sujets proposés et encore à valider : « Pourquoi les étoiles filantes filent ? », « Pourquoi on
 éternue ? », « Comment le hérisson se met en boule ? », « Pourquoi les chiens remuent la queue ? », « Pourquoi les
 arcs-en-ciel sont ronds ? ».
