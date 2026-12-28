@@ -49,8 +49,8 @@ const path = require("node:path");
     const page = await browser.newPage({ viewport: { width: 1920, height: 1080 } });
     const errs = [];
     page.on("pageerror", (e) => errs.push(e.message));
-    await page.goto(pathToFileURL("index.html").href);
-    await page.waitForLoadState("networkidle");
+    await page.goto(pathToFileURL("index.html").href, { timeout: 600000 }); // machine lente : chargement long
+    await page.waitForLoadState("networkidle", { timeout: 600000 });
     await page.evaluate(() => document.fonts.ready);
     if (errs.length) throw new Error("erreur dans la page : " + errs.join(" | "));
     for (;;) {
