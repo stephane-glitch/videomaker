@@ -1,5 +1,8 @@
 # Publication sur YouTube par l'API officielle (YouTube Data API v3).
-# Le jeton d'accès n'est jamais dans ce fichier : il est ajouté aux requêtes par le proxy de la session.
+# Le jeton d'accès n'est jamais dans ce fichier. Deux cas :
+#   - session cloud : le proxy de la session ajoute le jeton aux requêtes ;
+#   - mini PC : la variable KIDI_YT_IDENTIFIANTS désigne un fichier JSON hors du dépôt (client_id, client_secret, refresh_token) ;
+#     le script en tire lui-même un jeton d'accès d'une heure et le renouvelle quand il expire.
 #   python3 -I publier.py verifier   → montre la chaîne reconnue par le jeton
 #   python3 -I publier.py envoyer [ep28 ep29 …] → envoie les vidéos EN PRIVÉ (celles déjà en ligne sont seulement mises à jour, visibilité inchangée), avec titre, description, « conçue pour les enfants », miniature, sous-titres, playlist
 #   python3 -I publier.py publier ep22 ep23 … → passe en public les vidéos déjà envoyées
@@ -9,29 +12,51 @@
 #   python3 -I publier.py completer  → pour ces vidéos : miniature, fiche, passage en public, playlist, puis sous-titres
 # Quota : environ 600 unités par vidéo (dont 400 pour les sous-titres), sur 10 000 par jour : relancer le lendemain si besoin.
 # L'avancement est noté dans publication/etat.json : relancer une commande reprend là où elle s'était arrêtée.
-import glob, json, os, re, subprocess, sys, tempfile
+import glob, json, os, re, subprocess, sys, tempfile, time, urllib.error, urllib.parse, urllib.request
 
 API, UP = "https://www.googleapis.com/youtube/v3", "https://www.googleapis.com/upload/youtube/v3"
 ETAT = "publication/etat.json"
-etat = json.load(open(ETAT)) if os.path.exists(ETAT) else {"videos": {}}
-def save(): json.dump(etat, open(ETAT, "w"), ensure_ascii=False, indent=1)
+etat = json.load(open(ETAT, encoding="utf-8")) if os.path.exists(ETAT) else {"videos": {}}
+def save(): json.dump(etat, open(ETAT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
-def call(method, url, body=None, headers=(), data_file=None, want_headers=False):
-    with tempfile.NamedTemporaryFile(suffix=".hdr") as h:
-        cmd = ["curl", "-sS", "-X", method, url, "-D", h.name, "--max-time", "1800"]
+IDENTIFIANTS = os.environ.get("KIDI_YT_IDENTIFIANTS")
+jeton = {"valeur": None, "fin": 0}
+
+def jeton_acces(neuf=False):
+    # jeton d'accès tiré du jeton de rafraîchissement, gardé jusqu'à une minute avant son expiration
+    if not neuf and jeton["valeur"] and time.time() < jeton["fin"] - 60: return jeton["valeur"]
+    ids = json.load(open(os.path.expanduser(IDENTIFIANTS), encoding="utf-8"))
+    corps = urllib.parse.urlencode({"grant_type": "refresh_token", "client_id": ids["client_id"], "client_secret": ids["client_secret"], "refresh_token": ids["refresh_token"]}).encode()
+    try:
+        with urllib.request.urlopen(urllib.request.Request("https://oauth2.googleapis.com/token", data=corps), timeout=60) as r: js = json.load(r)
+    except urllib.error.HTTPError as e:
+        sys.exit(f"ÉCHEC renouvellement du jeton → {e.code} : {e.read().decode(errors='replace')[:300]}")
+    jeton.update(valeur=js["access_token"], fin=time.time() + int(js.get("expires_in", 3600)))
+    return jeton["valeur"]
+
+def call(method, url, body=None, headers=(), data_file=None, want_headers=False, essai=0):
+    fd, hname = tempfile.mkstemp(suffix=".hdr"); os.close(fd)  # fichier fermé : curl peut y écrire, aussi sous Windows
+    try:
+        cmd = ["curl", "-sS", "-X", method, url, "-D", hname, "--max-time", "1800"]
         for k in headers: cmd += ["-H", k]
         if body is not None: cmd += ["-H", "Content-Type: application/json; charset=UTF-8", "--data-binary", json.dumps(body, ensure_ascii=False)]
         if data_file: cmd += ["--data-binary", "@" + data_file]
-        out = subprocess.run(cmd, capture_output=True, text=True).stdout
-        hdr = open(h.name).read()
+        conf = None
+        if IDENTIFIANTS:  # le jeton passe par l'entrée standard de curl, pas par la ligne de commande
+            cmd += ["-K", "-"]; conf = f'header = "Authorization: Bearer {jeton_acces(neuf=essai > 0)}"\n'
+        out = subprocess.run(cmd, input=conf, capture_output=True, text=True, encoding="utf-8").stdout
+        hdr = open(hname, encoding="utf-8", errors="replace").read()
+    finally: os.remove(hname)
     code = int(re.findall(r"HTTP/\S+ (\d+)", hdr)[-1]) if hdr else 0
     try: js = json.loads(out) if out.strip() else {}
     except ValueError: js = {"raw": out[:300]}
+    if code == 401 and IDENTIFIANTS and essai == 0:
+        return call(method, url, body, headers, data_file, want_headers, essai=1)
     if code >= 300:
         sys.exit(f"ÉCHEC {method} {url.split('?')[0]} → {code} : {js.get('error', {}).get('message', js)}")
     return (js, hdr) if want_headers else js
 
-def metas(): return [json.load(open(f)) | {"dir": os.path.dirname(f)} for f in sorted(glob.glob("publication/ep*/meta.json"))]
+def metas(): return [json.load(open(f, encoding="utf-8")) | {"dir": os.path.dirname(f)} for f in sorted(glob.glob("publication/ep*/meta.json"))]
 
 def verifier():
     c = call("GET", f"{API}/channels?part=snippet,status&mine=true")["items"][0]
@@ -164,7 +189,7 @@ def ordonner():
 
 def chaine():
     c = call("GET", f"{API}/channels?part=brandingSettings&mine=true")["items"][0]
-    txt = open("DESCRIPTION.md").read()
+    txt = open("DESCRIPTION.md", encoding="utf-8").read()
     desc = re.search(r"## Description de la chaîne.*?```text\n(.*?)```", txt, re.S).group(1).strip()
     keys = re.search(r"## Mots-clés de la chaîne.*?```text\n(.*?)```", txt, re.S).group(1).strip()
     bs = c.get("brandingSettings", {}); ch = bs.setdefault("channel", {})
