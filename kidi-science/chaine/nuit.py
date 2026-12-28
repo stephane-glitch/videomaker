@@ -32,13 +32,17 @@ def lancer(cmd, cwd, env=None, garder=False):
 
 def env_node():
     e = dict(os.environ)
-    npm = shutil.which("npm") or shutil.which("npm.cmd")
+    npm = shutil.which("npm.cmd") or shutil.which("npm")  # sous Windows, « npm » seul est un script bash
     e["NODE_PATH"] = subprocess.run([npm, "root", "-g"], capture_output=True, text=True).stdout.strip()
     return e
 
 def rendre(key, video, mp4):
     env = env_node()
-    for s in ("build.mjs", "bake.cjs"): lancer(["node", os.path.join(SCRIPTS, s)], video, env)
+    # pas de build.mjs : il recalcule le calendrier avec le ffprobe de la machine (une seconde d'écart possible).
+    # index.html est dans le dépôt tel qu'il a été validé ; on copie seulement les fichiers communs, comme build.mjs.
+    for d in ("fonts", "sfx"):
+        shutil.copytree(os.path.join(SCRIPTS, "..", "assets", d), os.path.join(video, "assets", "commun", d), dirs_exist_ok=True)
+    lancer(["node", os.path.join(SCRIPTS, "bake.cjs")], video, env)
     neuf = mp4 + ".neuf.mp4"
     lancer(["node", os.path.join(SCRIPTS, "rendu.cjs"), os.path.relpath(neuf, video)], video, env)
     for i, (t0, t1) in enumerate(GREFFES.get(key, [])):
