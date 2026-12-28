@@ -300,7 +300,7 @@ dans cet ordre. Consigne en plus : viser 2 min 30 à 4 min quand le sujet le per
 | La matière   | Pourquoi le fromage a des trous ?                 | ✅ 65 (1 min 52)                  |
 | La matière   | Pourquoi le soda fait des bulles ?                | ✅ 66 (2 min 00)                  |
 | La vie       | Pourquoi les feuilles tombent en automne ?        | ✅ 67 (1 min 53)                  |
-| La vie       | Pourquoi les flamants roses sont roses ?          | ✅ 68 (1 min 39)                  |
+| La vie       | Pourquoi les flamants roses sont roses ?          | ✅ 68 (2 min 45, refait le 27/12) |
 | La vie       | Pourquoi les manchots n'ont pas froid aux pieds ? | ✅ 69 (1 min 42)                  |
 | La vie       | Pourquoi les zèbres ont des rayures ?             | ✅ 70 (1 min 42)                  |
 | La vie       | Comment l'escargot avance sans pattes ?           | ✅ 71 (3 min 04, refait le 27/12) |
@@ -576,9 +576,10 @@ remuent la queue ? », « Pourquoi les arcs-en-ciel sont ronds ? ». Aucune fin 
 Décision de l'utilisateur (25/12/2026) : refaire, du plus faible au moins faible, les épisodes 71, 68, 69, 70, 65, 67,
 66, 64, 60, 62 et 61. Aucun n'est publié : la vidéo est remplacée dans le même dossier, sous le même numéro.
 
-| Épisode | Titre                                   | Ancienne durée | Nouvelle durée | État           |
-| ------- | --------------------------------------- | -------------- | -------------- | -------------- |
-| 71      | Comment l'escargot avance sans pattes ? | 1 min 36       | **3 min 04**   | refait, envoyé |
+| Épisode | Titre                                    | Ancienne durée | Nouvelle durée | État           |
+| ------- | ---------------------------------------- | -------------- | -------------- | -------------- |
+| 71      | Comment l'escargot avance sans pattes ?  | 1 min 36       | **3 min 04**   | refait, envoyé |
+| 68      | Pourquoi les flamants roses sont roses ? | 1 min 39       | **2 min 45**   | refait, envoyé |
 
 ### Épisode 71, l'escargot (refait)
 
@@ -612,6 +613,36 @@ Décision de l'utilisateur (25/12/2026) : refaire, du plus faible au moins faibl
   image figée plus d'une demi-seconde ; bandes à 10 images/s sur dix moments forts, dont trois tirées de la vidéo finie.
 - **Ce qui reste perfectible** : le corps souple de l'escargot sur le mur et la lame est fait de rondelles (son bord
   est un peu dentelé) ; le fond flou des gros plans de jardin est simple ; la lame de rasoir est montrée par la
-  tranche, avec une carte pour la reconnaître ; le nounours passe de dos à face en une image ; le « lait » des
-  ambiances (pluie, jardin) est posé par tranches de 6 à 7 s ; les voix n'ont toujours pas été écoutées par
+  tranche, avec une carte pour la reconnaître ; le nounours passe de dos à face en une image ; les ambiances
+  (pluie, jardin) sont posées par tranches de 6 à 7 s ; les voix n'ont toujours pas été écoutées par
   l'utilisateur.
+
+### Épisode 68, les flamants roses (refait)
+
+- **Histoire** : 30 répliques et 399 mots (16 répliques et 232 mots avant). Les 16 anciennes répliques sont gardées,
+  14 nouvelles s'y ajoutent. Trois étapes d'explication (le colorant orange passe des algues aux crevettes puis aux
+  plumes ; le bec filtre l'eau comme une passoire, avec des lamelles en peigne et une langue qui pompe ; sans
+  crevettes, le flamant pâlit), deux fausses pistes de Zoé (un coup de soleil, un flamant timide qui rougit), une
+  comparaison (la passoire de la cuisine), deux faits étonnants développés (le lait rouge que les parents donnent au
+  poussin, et qui les fait pâlir ; le « maquillage » des flamants à l'huile rose), et une fin sur le saumon, rose
+  lui aussi grâce aux crevettes.
+- **Faits vérifiés le 27/12/2026** : les deux parents nourrissent le poussin avec un lait rouge fabriqué dans leur
+  gorge, coloré par le même pigment, et ils pâlissent jusqu'à devenir presque blancs pendant l'élevage (Wikipédia en
+  anglais, « Crop milk » ; Smithsonian National Zoo ; Discover Wildlife) ; les flamants étalent sur leurs plumes
+  l'huile rose d'une glande située près de la queue, davantage à la saison des amours, et les plus colorés trouvent
+  un partenaire plus tôt (Amat et collègues, Behavioral Ecology and Sociobiology, 2011 ; Chiale et collègues, 2021).
+  Non revérifié ce jour : la chair rose du saumon vient aussi des crevettes qu'il mange (fait courant) ; la langue
+  qui pompe « plusieurs fois par seconde » est dite sans chiffre.
+- **Image** : 12 lieux (le lac et ses nids, le nuage des idées de Zoé avec la plage et le flamant timide, sous l'eau
+  avec les algues et les crevettes, le bec dans l'eau, la cuisine et sa passoire, les lamelles du bec en très gros
+  plan, la langue en coupe, les plumes de près, le nid et le lait rouge, le zoo, le lac au coucher du soleil avec la
+  parade et le miroir, l'assiette de saumon puis le saumon en mer). 1 538 papiers (583 avant). Le poussin est
+  redessiné (duvet, ailes, bec droit).
+- **Défaut de l'audit corrigé** : les 30 dernières secondes ne restent plus sur le même plan du lac (cinq plans : le
+  lac, le rêve du nounours rose, les plumes, le saumon, la fin).
+- **Contrôles** : `hyperframes check` sans erreur ; 165,3 s ; −14,1 LUFS, pic −1,8 dB ; texte entendu conforme à
+  0,989 (trois homophones) ; aucun silence de plus de 0,7 s ; aucune image figée plus d'une demi-seconde ; bandes à
+  10 images/s sur huit moments, dont deux tirées de la vidéo finie.
+- **Ce qui reste perfectible** : la langue en coupe est très schématique (un piston rose dans un tube) ; les flamants
+  de la parade sont cinq copies du même dessin ; la dernière image (la carotte sur le nez du nounours) bouge peu ;
+  les voix n'ont toujours pas été écoutées par l'utilisateur.
