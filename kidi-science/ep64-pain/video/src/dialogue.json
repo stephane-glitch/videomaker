@@ -3,120 +3,210 @@
     "id": "a-1",
     "scene": "a",
     "who": "zoe",
-    "text": "Max, regarde ! Ce matin, ma boule de pâte était toute petite. Et maintenant… elle déborde du saladier ! Qui l'a gonflée ?"
+    "text": "Max, regarde ! Ce matin, ma boule de pâte était toute petite. Et maintenant… elle déborde du saladier ! Qui l'a gonflée ?",
+    "volume": 0.7
+  },
+  {
+    "id": "f-1",
+    "scene": "b",
+    "who": "zoe",
+    "text": "Avoue : tu as soufflé dedans avec la pompe à vélo !",
+    "volume": 1
+  },
+  {
+    "id": "f-2",
+    "scene": "b",
+    "who": "max",
+    "text": "Pas du tout ! Les coupables sont bien plus petits.",
+    "volume": 0.87
   },
   {
     "id": "b-1",
     "scene": "b",
     "who": "max",
-    "text": "Des milliards de petits cuisiniers invisibles : les levures."
+    "text": "Des milliards de petits cuisiniers invisibles : les levures.",
+    "volume": 1
   },
   {
     "id": "b-2",
     "scene": "b",
     "who": "zoe",
-    "text": "Des levures ? C'est quoi, des bêtes ?"
+    "text": "Des levures ? C'est quoi, des bêtes ?",
+    "volume": 0.77
   },
   {
     "id": "b-3",
     "scene": "b",
     "who": "max",
-    "text": "Des champignons minuscules ! Dans un petit cube de levure, il y en a des milliards. Au frais, elles dorment. Mais dès qu'on les mélange à la farine et à l'eau tiède, elles se réveillent… et elles ont faim."
+    "text": "Des champignons minuscules ! Dans un petit cube de levure, il y en a des milliards. Au frais, elles dorment. Mais dès qu'on les mélange à la farine et à l'eau tiède, elles se réveillent… et elles ont faim.",
+    "volume": 0.95
+  },
+  {
+    "id": "n-1",
+    "scene": "b",
+    "who": "zoe",
+    "text": "Des milliards, dans un si petit cube ?",
+    "volume": 0.8
+  },
+  {
+    "id": "n-2",
+    "scene": "b",
+    "who": "max",
+    "text": "Cinquante fois plus que d'humains sur toute la Terre !",
+    "volume": 0.87
   },
   {
     "id": "b-4",
     "scene": "b",
     "who": "zoe",
-    "text": "Et elles mangent quoi ?"
+    "text": "Et elles mangent quoi ?",
+    "volume": 0.69
   },
   {
     "id": "b-5",
     "scene": "b",
     "who": "max",
-    "text": "Le sucre caché dans la farine. Et quand elles ont bien mangé, elles rejettent un gaz : le gaz carbonique. Le même que dans ton souffle !"
+    "text": "Le sucre caché dans la farine. Et quand elles ont bien mangé, elles rejettent un gaz : le gaz carbonique. Le même que dans ton souffle !",
+    "volume": 0.87
   },
   {
     "id": "c-1",
     "scene": "c",
     "who": "zoe",
-    "text": "Donc mon pain est plein de… rots de champignons ?"
+    "text": "Donc mon pain est plein de… rots de champignons ?",
+    "volume": 1
   },
   {
     "id": "c-2",
     "scene": "c",
     "who": "max",
-    "text": "On peut dire ça ! Ces bulles de gaz voudraient s'échapper. Mais la pâte les retient : quand on la pétrit, il se forme un filet élastique, le gluten. Chaque bulle est prise au piège, comme dans un petit ballon."
+    "text": "On peut dire ça ! Ces bulles de gaz voudraient s'échapper. Mais la pâte les retient : quand on la pétrit, il se forme un filet élastique, le gluten. Chaque bulle est prise au piège, comme dans un petit ballon.",
+    "volume": 0.92
   },
   {
     "id": "c-3",
     "scene": "c",
     "who": "zoe",
-    "text": "Et des milliards de petits ballons, ça fait gonfler la pâte !"
+    "text": "Et des milliards de petits ballons, ça fait gonfler la pâte !",
+    "volume": 0.82
   },
   {
     "id": "c-4",
     "scene": "c",
     "who": "max",
-    "text": "Voilà. En une heure ou deux, elle double de taille. À condition d'être au chaud : au froid, les levures travaillent au ralenti."
+    "text": "Voilà. En une heure ou deux, elle double de taille. À condition d'être au chaud : au froid, les levures travaillent au ralenti.",
+    "volume": 0.79
+  },
+  {
+    "id": "p-1",
+    "scene": "p",
+    "who": "zoe",
+    "text": "Et qui a inventé ça ?",
+    "volume": 0.86
+  },
+  {
+    "id": "p-2",
+    "scene": "p",
+    "who": "max",
+    "text": "Personne ne le sait ! Il y a plus de trois mille ans, les Égyptiens faisaient déjà lever leur pain. Sans comprendre pourquoi.",
+    "volume": 0.81
+  },
+  {
+    "id": "p-3",
+    "scene": "p",
+    "who": "zoe",
+    "text": "Trois mille ans sans comprendre ?",
+    "volume": 0.91
+  },
+  {
+    "id": "p-4",
+    "scene": "p",
+    "who": "max",
+    "text": "Oui ! C'est Louis Pasteur qui a trouvé, vers 1860 : la levure est vivante.",
+    "volume": 0.88
   },
   {
     "id": "d-1",
     "scene": "d",
     "who": "zoe",
-    "text": "Et dans le four, elles continuent ?"
+    "text": "Et dans le four, elles continuent ?",
+    "volume": 1
   },
   {
     "id": "d-2",
     "scene": "d",
     "who": "max",
-    "text": "Au début, oui. La chaleur dilate le gaz : les bulles grossissent encore, et le pain gonfle d'un coup. Puis il fait trop chaud pour les levures, la pâte durcit, et la croûte dore."
+    "text": "Au début, oui. La chaleur dilate le gaz : les bulles grossissent encore, et le pain gonfle d'un coup. Puis il fait trop chaud pour les levures, la pâte durcit, et la croûte dore.",
+    "volume": 0.95
   },
   {
     "id": "d-3",
     "scene": "d",
     "who": "zoe",
-    "text": "Alors les trous dans la mie…"
+    "text": "Alors les trous dans la mie…",
+    "volume": 1
   },
   {
     "id": "d-4",
     "scene": "d",
     "who": "max",
-    "text": "Ce sont les bulles ! Elles restent là, figées, comme des empreintes."
+    "text": "Ce sont les bulles ! Elles restent là, figées, comme des empreintes.",
+    "volume": 0.82
   },
   {
     "id": "e-1",
     "scene": "e",
     "who": "zoe",
-    "text": "Et si on oublie la levure ?"
+    "text": "Et si on oublie la levure ?",
+    "volume": 0.86
   },
   {
     "id": "e-2",
     "scene": "e",
     "who": "max",
-    "text": "Tu obtiens une galette toute plate. C'est bon aussi !"
+    "text": "Tu obtiens une galette toute plate. C'est bon aussi !",
+    "volume": 1
   },
   {
     "id": "e-3",
     "scene": "e",
     "who": "zoe",
-    "text": "Je peux voir le gaz, pour de vrai ?"
+    "text": "Je peux voir le gaz, pour de vrai ?",
+    "volume": 0.87
   },
   {
     "id": "e-4",
     "scene": "e",
     "who": "max",
-    "text": "Oui ! Dans une bouteille, verse de l'eau tiède, du sucre et de la levure. Pose un ballon sur le goulot, et attends : il se gonfle tout seul !"
+    "text": "Oui ! Dans une bouteille, verse de l'eau tiède, du sucre et de la levure. Pose un ballon sur le goulot, et attends : il se gonfle tout seul !",
+    "volume": 0.86
+  },
+  {
+    "id": "x-1",
+    "scene": "e",
+    "who": "zoe",
+    "text": "Et si je ne mets pas de sucre ?",
+    "volume": 0.95
+  },
+  {
+    "id": "x-2",
+    "scene": "e",
+    "who": "max",
+    "text": "Essaie avec deux bouteilles ! Sans sucre, les levures n'ont rien à manger : le ballon reste tout plat.",
+    "volume": 0.76
   },
   {
     "id": "z-1",
     "scene": "z",
     "who": "zoe",
-    "text": "Trop fort ! Et les trous du fromage, alors ? C'est des levures aussi ?"
+    "text": "Trop fort ! Et les trous du fromage, alors ? C'est des levures aussi ?",
+    "volume": 0.75
   },
   {
     "id": "z-2",
     "scene": "z",
     "who": "max",
-    "text": "Ça, c'est pour la prochaine fois."
+    "text": "Ça, c'est pour la prochaine fois.",
+    "volume": 1
   }
 ]
