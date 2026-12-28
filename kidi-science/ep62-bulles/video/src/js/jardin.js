@@ -10,6 +10,9 @@ const COUPE = {
   COUL1: T("e"), // les couleurs
   JAR3: T("f"), // le jardin : « ça n'existe pas »
   TABLE1: cue("f-2", "Fabrique") - 0.3, // la table et le cube en pailles
+  DEUX1: cue("g-1", "Et") - 0.3, // deux bulles collées
+  GEL1: cue("h-1", "Et") - 0.3, // la bulle gelée
+  REC1: cue("r-1", "Et") - 0.3, // la plus grosse bulle du monde
 };
 // Décor J : le jardin. Le nounours, sa baguette carrée et la bassine d'eau savonneuse ; trois autres baguettes
 //           (étoile, triangle, cœur) ; plus loin, la table où l'on fabrique le cube en pailles.

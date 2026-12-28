@@ -3,120 +3,182 @@
     "id": "a-1",
     "scene": "a",
     "who": "zoe",
-    "text": "Max ! J'ai fabriqué une baguette carrée. Attention : voici la toute première bulle carrée du monde ! … Hé ! Elle est ronde !"
+    "text": "Max ! J'ai fabriqué une baguette carrée. Attention : voici la toute première bulle carrée du monde ! … Hé ! Elle est ronde !",
+    "volume": 0.9
   },
   {
     "id": "b-1",
     "scene": "b",
     "who": "max",
-    "text": "Essaie avec une étoile, un triangle, un cœur : tu auras toujours une boule."
+    "text": "Essaie avec une étoile, un triangle, un cœur : tu auras toujours une boule.",
+    "volume": 0.84
   },
   {
     "id": "b-2",
     "scene": "b",
     "who": "zoe",
-    "text": "Mais pourquoi ? C'est la baguette qui décide, non ?"
+    "text": "Mais pourquoi ? C'est la baguette qui décide, non ?",
+    "volume": 0.78
   },
   {
     "id": "b-3",
     "scene": "b",
     "who": "max",
-    "text": "Non, c'est l'eau qui décide. Les tout petits grains d'eau, les molécules, s'accrochent les uns aux autres. À la surface, ils se tiennent si fort que l'eau a comme une peau élastique."
+    "text": "Non, c'est l'eau qui décide. Les tout petits grains d'eau, les molécules, s'accrochent les uns aux autres. À la surface, ils se tiennent si fort que l'eau a comme une peau élastique.",
+    "volume": 0.9
   },
   {
     "id": "b-4",
     "scene": "b",
     "who": "zoe",
-    "text": "Une peau ? Sur l'eau ?"
+    "text": "Une peau ? Sur l'eau ?",
+    "volume": 0.75
   },
   {
     "id": "b-5",
     "scene": "b",
     "who": "max",
-    "text": "Oui ! Le gerris, un insecte des mares, marche dessus sans se mouiller les pattes. Et c'est cette peau qui met une goutte de pluie en boule."
+    "text": "Oui ! Le gerris, un insecte des mares, marche dessus sans se mouiller les pattes. Et c'est cette peau qui met une goutte de pluie en boule.",
+    "volume": 0.76
   },
   {
     "id": "c-1",
     "scene": "c",
     "who": "zoe",
-    "text": "Alors pourquoi il faut du savon ? De l'eau, ça suffit !"
+    "text": "Alors pourquoi il faut du savon ? De l'eau, ça suffit !",
+    "volume": 0.86
   },
   {
     "id": "c-2",
     "scene": "c",
     "who": "max",
-    "text": "Avec de l'eau toute seule, la peau tire trop fort : la bulle éclate tout de suite. Le savon la détend. Regarde de très près : une bulle, c'est un sandwich. Une couche de savon, une couche d'eau, une couche de savon. Et dedans, de l'air."
+    "text": "Avec de l'eau toute seule, la peau tire trop fort : la bulle éclate tout de suite. Le savon la détend. Regarde de très près : une bulle, c'est un sandwich. Une couche de savon, une couche d'eau, une couche de savon. Et dedans, de l'air.",
+    "volume": 1
   },
   {
     "id": "c-3",
     "scene": "c",
     "who": "zoe",
-    "text": "Un sandwich à l'eau ? Sans moi !"
+    "text": "Un sandwich à l'eau ? Sans moi !",
+    "volume": 0.97
   },
   {
     "id": "d-1",
     "scene": "d",
     "who": "max",
-    "text": "Cette peau se resserre tant qu'elle peut, comme un ballon qu'on gonfle. Or la forme qui enferme l'air avec le moins de peau possible, c'est la boule."
+    "text": "Cette peau se resserre tant qu'elle peut, comme un ballon qu'on gonfle. Or la forme qui enferme l'air avec le moins de peau possible, c'est la boule.",
+    "volume": 1
   },
   {
     "id": "d-2",
     "scene": "d",
     "who": "zoe",
-    "text": "Donc la bulle est ronde parce qu'elle est… radine ?"
+    "text": "Donc la bulle est ronde parce qu'elle est… radine ?",
+    "volume": 0.95
   },
   {
     "id": "d-3",
     "scene": "d",
     "who": "max",
-    "text": "Économe ! Pour le même air, un cube demanderait un quart de peau en plus."
+    "text": "Économe ! Pour le même air, un cube demanderait un quart de peau en plus.",
+    "volume": 0.81
+  },
+  {
+    "id": "g-1",
+    "scene": "d",
+    "who": "zoe",
+    "text": "Et si deux bulles se collent ?",
+    "volume": 0.65
+  },
+  {
+    "id": "g-2",
+    "scene": "d",
+    "who": "max",
+    "text": "Elles partagent un mur, pour économiser encore de la peau. Et si elles ont la même taille, ce mur est tout plat !",
+    "volume": 1
   },
   {
     "id": "e-1",
     "scene": "e",
     "who": "zoe",
-    "text": "Et ces couleurs ? Il y a de la peinture dans le savon ?"
+    "text": "Et ces couleurs ? Il y a de la peinture dans le savon ?",
+    "volume": 1
   },
   {
     "id": "e-2",
     "scene": "e",
     "who": "max",
-    "text": "Pas du tout. La peau de la bulle est cent fois plus fine qu'un cheveu. La lumière rebondit sur le dessus de cette peau, et aussi sur le dessous. Les deux reflets se mélangent, et selon l'épaisseur, on voit du rose, du vert ou du bleu."
+    "text": "Pas du tout. La peau de la bulle est cent fois plus fine qu'un cheveu. La lumière rebondit sur le dessus de cette peau, et aussi sur le dessous. Les deux reflets se mélangent, et selon l'épaisseur, on voit du rose, du vert ou du bleu.",
+    "volume": 0.83
   },
   {
     "id": "e-3",
     "scene": "e",
     "who": "zoe",
-    "text": "Et pourquoi elle finit toujours par éclater ?"
+    "text": "Et pourquoi elle finit toujours par éclater ?",
+    "volume": 0.81
   },
   {
     "id": "e-4",
     "scene": "e",
     "who": "max",
-    "text": "Son eau coule vers le bas, et elle s'évapore. La peau devient trop fine, et pop ! Mais avec un doigt mouillé, tu peux la toucher sans la crever."
+    "text": "Son eau coule vers le bas, et elle s'évapore. La peau devient trop fine, et pop ! Mais avec un doigt mouillé, tu peux la toucher sans la crever.",
+    "volume": 1
+  },
+  {
+    "id": "h-1",
+    "scene": "e",
+    "who": "zoe",
+    "text": "Et l'hiver, quand il gèle ?",
+    "volume": 0.9
+  },
+  {
+    "id": "h-2",
+    "scene": "e",
+    "who": "max",
+    "text": "Par grand froid, la bulle gèle : des étoiles de glace poussent sur sa peau, et elle devient une boule de givre.",
+    "volume": 1
+  },
+  {
+    "id": "r-1",
+    "scene": "e",
+    "who": "zoe",
+    "text": "Et la plus grosse bulle du monde, elle est comment ?",
+    "volume": 0.67
+  },
+  {
+    "id": "r-2",
+    "scene": "e",
+    "who": "max",
+    "text": "Géante ! Assez grande pour avaler une voiture entière.",
+    "volume": 0.81
   },
   {
     "id": "f-1",
     "scene": "f",
     "who": "zoe",
-    "text": "Bon. Alors une bulle carrée, ça n'existe pas."
+    "text": "Bon. Alors une bulle carrée, ça n'existe pas.",
+    "volume": 1
   },
   {
     "id": "f-2",
     "scene": "f",
     "who": "max",
-    "text": "Presque pas ! Fabrique un cube avec des pailles. Trempe-le dans l'eau savonneuse, puis souffle une petite bulle au milieu : coincée entre les parois de savon, elle devient un cube !"
+    "text": "Presque pas ! Fabrique un cube avec des pailles. Trempe-le dans l'eau savonneuse, puis souffle une petite bulle au milieu : coincée entre les parois de savon, elle devient un cube !",
+    "volume": 0.81
   },
   {
     "id": "z-1",
     "scene": "z",
     "who": "zoe",
-    "text": "Une bulle carrée ! J'ai réussi ! Aïe ! Un moustique ! Max, pourquoi les moustiques nous piquent ?"
+    "text": "Une bulle carrée ! J'ai réussi ! Aïe ! Un moustique ! Max, pourquoi les moustiques nous piquent ?",
+    "volume": 0.88
   },
   {
     "id": "z-2",
     "scene": "z",
     "who": "max",
-    "text": "Ça, c'est pour la prochaine fois."
+    "text": "Ça, c'est pour la prochaine fois.",
+    "volume": 0.89
   }
 ]

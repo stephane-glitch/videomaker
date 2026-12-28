@@ -26,7 +26,7 @@
     tPour = cue("d-3", "Pour"),
     tCube = cue("d-3", "cube"),
     tQuart = cue("d-3", "quart"),
-    FIN = COUPE.COUL1,
+    FIN = COUPE.DEUX1,
     Z2 = tOr - 0.15,
     X = 3200;
   // le cahier : une grande feuille quadrillée, une marge rouge

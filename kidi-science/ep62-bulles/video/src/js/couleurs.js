@@ -44,7 +44,7 @@
     tMouille = cue("e-4", "mouillé"),
     tToucher = cue("e-4", "toucher"),
     tCrever = cue("e-4", "crever"),
-    FIN = COUPE.JAR3,
+    FIN = COUPE.GEL1,
     ZB = tPeau - 0.35, // vers le cheveu
     ZC = tLum - 0.5, // vers la lumière
     ZA = tE3 - 0.3, // retour à la grande bulle
