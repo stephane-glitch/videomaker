@@ -3,96 +3,259 @@
     "id": "a-1",
     "scene": "a",
     "who": "zoe",
-    "text": "Max ! Je ratisse depuis une heure, et il en tombe encore ! Pourquoi l'arbre jette toutes ses feuilles ?"
+    "text": "Max ! Je ratisse depuis une heure, et il en tombe encore ! Pourquoi l'arbre jette toutes ses feuilles ?",
+    "volume": 0.66
   },
   {
     "id": "b-1",
     "scene": "b",
     "who": "max",
-    "text": "Parce que l'hiver arrive. Une feuille, c'est une petite usine : avec la lumière du soleil, de l'eau et de l'air, elle fabrique le sucre qui nourrit l'arbre."
+    "text": "Parce que l'hiver arrive. Une feuille, c'est une petite usine : avec la lumière du soleil, de l'eau et de l'air, elle fabrique le sucre qui nourrit l'arbre.",
+    "volume": 0.89
   },
   {
     "id": "b-2",
     "scene": "b",
     "who": "zoe",
-    "text": "Une usine toute verte, alors !"
+    "text": "Une usine toute verte, alors !",
+    "volume": 0.74
   },
   {
     "id": "b-3",
     "scene": "b",
     "who": "max",
-    "text": "Verte grâce à la chlorophylle. C'est elle qui attrape la lumière. Et il y en a tellement qu'elle cache les autres couleurs de la feuille : du jaune et de l'orange."
+    "text": "Verte grâce à la chlorophylle. C'est elle qui attrape la lumière. Et il y en a tellement qu'elle cache les autres couleurs de la feuille : du jaune et de l'orange.",
+    "volume": 0.92
   },
   {
     "id": "b-4",
     "scene": "b",
     "who": "zoe",
-    "text": "Elles sont là tout l'été, et on ne les voit jamais ?"
+    "text": "Elles sont là tout l'été, et on ne les voit jamais ?",
+    "volume": 0.73
   },
   {
     "id": "c-1",
-    "scene": "c",
+    "scene": "b",
     "who": "max",
-    "text": "Jamais ! Mais en automne, les jours raccourcissent. Moins de lumière : l'arbre arrête de fabriquer la chlorophylle. Le vert s'efface… et le jaune et l'orange apparaissent enfin."
+    "text": "Jamais ! Mais en automne, les jours raccourcissent. Moins de lumière : l'arbre arrête de fabriquer la chlorophylle. Le vert s'efface… et le jaune et l'orange apparaissent enfin.",
+    "volume": 0.87
+  },
+  {
+    "id": "x-1",
+    "scene": "x",
+    "who": "zoe",
+    "text": "Cachées sous le vert ? J'ai du mal à te croire.",
+    "volume": 0.84
+  },
+  {
+    "id": "x-2",
+    "scene": "x",
+    "who": "max",
+    "text": "Alors vérifie ! Écrase une feuille bien verte dans un verre, avec un peu d'alcool de la pharmacie. Demande à un adulte de t'aider.",
+    "volume": 0.94
+  },
+  {
+    "id": "x-3",
+    "scene": "x",
+    "who": "zoe",
+    "text": "Et après ?",
+    "volume": 1
+  },
+  {
+    "id": "x-4",
+    "scene": "x",
+    "who": "max",
+    "text": "Trempe une bande de filtre à café. L'alcool grimpe dans le papier, et il emporte les couleurs. Une heure plus tard…",
+    "volume": 0.99
+  },
+  {
+    "id": "x-5",
+    "scene": "x",
+    "who": "zoe",
+    "text": "Une bande verte… et une bande jaune ! Elle était bien là !",
+    "volume": 1
   },
   {
     "id": "c-2",
-    "scene": "c",
+    "scene": "r",
     "who": "zoe",
-    "text": "Et le rouge ? Mon érable est tout rouge !"
+    "text": "Et le rouge ? Mon érable est tout rouge !",
+    "volume": 0.65
   },
   {
     "id": "c-3",
-    "scene": "c",
+    "scene": "r",
     "who": "max",
-    "text": "Le rouge, lui, est tout neuf. Certains arbres le fabriquent en automne, surtout quand il fait beau le jour et frais la nuit."
+    "text": "Le rouge, lui, est tout neuf. Certains arbres le fabriquent en automne, surtout quand il fait beau le jour et frais la nuit.",
+    "volume": 0.95
+  },
+  {
+    "id": "r-1",
+    "scene": "r",
+    "who": "zoe",
+    "text": "Du rouge tout neuf ? Il le fabrique avec quoi ?",
+    "volume": 0.86
+  },
+  {
+    "id": "r-2",
+    "scene": "r",
+    "who": "max",
+    "text": "Avec le sucre resté coincé dans la feuille. Et ce rouge la protège peut-être du soleil, comme une crème solaire.",
+    "volume": 0.83
   },
   {
     "id": "d-1",
     "scene": "d",
     "who": "zoe",
-    "text": "D'accord pour les couleurs. Mais pourquoi elles tombent ?"
+    "text": "D'accord pour les couleurs. Mais pourquoi elles tombent ?",
+    "volume": 1
   },
   {
-    "id": "d-2",
+    "id": "v-1",
     "scene": "d",
     "who": "max",
-    "text": "En hiver, l'eau gèle dans le sol, et les feuilles en perdent beaucoup. Alors l'arbre récupère ce qu'il peut, puis il fabrique un petit bouchon de liège, juste au pied de chaque feuille. Plus rien ne passe. Un coup de vent… et elle se détache."
+    "text": "À ton avis ?",
+    "volume": 0.83
+  },
+  {
+    "id": "v-2",
+    "scene": "d",
+    "who": "zoe",
+    "text": "Facile ! C'est le vent qui les arrache.",
+    "volume": 0.86
+  },
+  {
+    "id": "v-3",
+    "scene": "d",
+    "who": "max",
+    "text": "Raté ! En été, le vent souffle aussi, et elles tiennent bon. Le vrai souci, c'est l'eau.",
+    "volume": 0.85
+  },
+  {
+    "id": "w-1",
+    "scene": "w",
+    "who": "zoe",
+    "text": "L'eau ?",
+    "volume": 0.95
+  },
+  {
+    "id": "w-2",
+    "scene": "w",
+    "who": "max",
+    "text": "Les feuilles en laissent échapper énormément. En un an, un grand chêne en perd cent cinquante mille litres !",
+    "volume": 0.85
+  },
+  {
+    "id": "w-3",
+    "scene": "w",
+    "who": "zoe",
+    "text": "Une piscine entière !",
+    "volume": 0.81
+  },
+  {
+    "id": "w-4",
+    "scene": "w",
+    "who": "max",
+    "text": "Or en hiver, l'eau gèle dans le sol. Impossible de boire. Avec ses feuilles, l'arbre mourrait de soif.",
+    "volume": 0.85
+  },
+  {
+    "id": "w-5",
+    "scene": "w",
+    "who": "zoe",
+    "text": "Alors il les jette. Quel gâchis !",
+    "volume": 0.92
+  },
+  {
+    "id": "n-1",
+    "scene": "n",
+    "who": "max",
+    "text": "Pas si vite ! D'abord, il les vide. Plus de la moitié de leurs bonnes choses repartent dans les branches.",
+    "volume": 0.93
+  },
+  {
+    "id": "n-2",
+    "scene": "n",
+    "who": "zoe",
+    "text": "Et ensuite ?",
+    "volume": 1
+  },
+  {
+    "id": "n-3",
+    "scene": "n",
+    "who": "max",
+    "text": "Il fabrique un petit bouchon de liège, juste au pied de chaque feuille. Plus rien ne passe. Un coup de vent… et elle se détache.",
+    "volume": 1
+  },
+  {
+    "id": "n-4",
+    "scene": "n",
+    "who": "zoe",
+    "text": "Donc le vent ne fait que le dernier geste !",
+    "volume": 0.97
+  },
+  {
+    "id": "m-1",
+    "scene": "n",
+    "who": "max",
+    "text": "Oui. La preuve : le jeune chêne. Son bouchon reste inachevé, alors ses feuilles mortes s'accrochent tout l'hiver.",
+    "volume": 1
   },
   {
     "id": "d-3",
-    "scene": "d",
+    "scene": "s",
     "who": "zoe",
-    "text": "Mais le sapin, lui, il garde les siennes !"
+    "text": "Mais le sapin, lui, il garde les siennes !",
+    "volume": 0.79
   },
   {
     "id": "d-4",
-    "scene": "d",
+    "scene": "s",
     "who": "max",
-    "text": "Ses aiguilles sont fines et couvertes de cire : elles perdent très peu d'eau. Il les change quand même, mais petit à petit."
+    "text": "Ses aiguilles sont fines et couvertes de cire : elles perdent très peu d'eau. Il les change quand même, mais petit à petit.",
+    "volume": 1
+  },
+  {
+    "id": "l-1",
+    "scene": "s",
+    "who": "zoe",
+    "text": "Tous les arbres à aiguilles font pareil ?",
+    "volume": 0.77
+  },
+  {
+    "id": "l-2",
+    "scene": "s",
+    "who": "max",
+    "text": "Presque. Le mélèze, lui, devient tout doré, et il perd toutes ses aiguilles en automne.",
+    "volume": 0.87
   },
   {
     "id": "e-1",
     "scene": "e",
     "who": "zoe",
-    "text": "Bon. Je finis de ratisser, alors."
+    "text": "Bon. Je finis de ratisser, alors.",
+    "volume": 1
   },
   {
     "id": "e-2",
     "scene": "e",
     "who": "max",
-    "text": "Laisses-en un peu ! Les vers de terre et les champignons vont les transformer en terre toute neuve. Au printemps, l'arbre s'en servira pour refaire ses feuilles."
+    "text": "Laisses-en un peu ! Les vers de terre et les champignons vont les transformer en terre toute neuve. Au printemps, l'arbre s'en servira pour refaire ses feuilles.",
+    "volume": 0.93
   },
   {
     "id": "z-1",
     "scene": "z",
     "who": "zoe",
-    "text": "Alors mon tas de feuilles, c'est le repas de l'année prochaine ?"
+    "text": "Alors mon tas de feuilles, c'est le repas de l'année prochaine ?",
+    "volume": 0.72
   },
   {
     "id": "z-2",
     "scene": "z",
     "who": "max",
-    "text": "Exactement. Et un lit douillet pour le hérisson."
+    "text": "Exactement. Et un lit douillet pour le hérisson.",
+    "volume": 0.84
   }
 ]

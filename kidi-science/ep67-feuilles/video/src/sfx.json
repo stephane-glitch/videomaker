@@ -1,5 +1,99 @@
 [
-  { "file": "fond", "at": 0, "loop": 41.74, "volume": 0.12 },
-  { "file": "whoosh", "at": ["@g", "start"], "offset": -0.25, "volume": 0.35 },
-  { "file": "jingle", "at": ["@g", "start"], "offset": 0.05, "volume": 0.42, "dur": 2.6 }
+  {
+    "file": "fond",
+    "at": 0,
+    "loop": 41.74,
+    "volume": 0.1
+  },
+  {
+    "file": "whoosh",
+    "at": ["@g", "start"],
+    "offset": -0.25,
+    "volume": 0.35
+  },
+  {
+    "file": "jingle",
+    "at": ["@g", "start"],
+    "offset": 0.05,
+    "volume": 0.42,
+    "dur": 2.6
+  },
+  {
+    "file": "jardin",
+    "at": 0.1,
+    "volume": 0.3,
+    "dur": 6.17
+  },
+  {
+    "file": "jardin",
+    "at": 9.07,
+    "volume": 0.3,
+    "dur": 1.36
+  },
+  {
+    "file": "jardin",
+    "at": 94.11,
+    "volume": 0.3,
+    "dur": 7.8
+  },
+  {
+    "file": "jardin",
+    "at": 126.76,
+    "volume": 0.3,
+    "dur": 4.5
+  },
+  {
+    "file": "jardin",
+    "at": 147.22,
+    "volume": 0.3,
+    "dur": 3.71
+  },
+  {
+    "file": "jardin",
+    "at": 158.14,
+    "volume": 0.3,
+    "dur": 2.85
+  },
+  {
+    "file": "jardin",
+    "at": 177.21,
+    "volume": 0.3,
+    "dur": 3.8
+  },
+  {
+    "file": "jardin",
+    "at": 189.27,
+    "volume": 0.3,
+    "dur": 7.8
+  },
+  {
+    "file": "jardin",
+    "at": 196.82,
+    "volume": 0.3,
+    "dur": 2.21
+  },
+  {
+    "file": "pre",
+    "at": 111.95,
+    "volume": 0.22,
+    "dur": 6.8
+  },
+  {
+    "file": "pre",
+    "at": 118.5,
+    "volume": 0.22,
+    "dur": 0.57
+  },
+  {
+    "file": "vent",
+    "at": 119.17,
+    "volume": 0.14,
+    "dur": 4.0
+  },
+  {
+    "file": "vent",
+    "at": 122.92,
+    "volume": 0.14,
+    "dur": 3.64
+  }
 ]

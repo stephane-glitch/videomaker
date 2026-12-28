@@ -47,11 +47,13 @@ function neige(x0, w, n, show) {
   );
   const C = COUPE,
     H0 = C.HIVER1,
-    tGele = cue("d-2", "gèle"),
-    tSol = cue("d-2", "sol"),
-    tFeu = cue("d-2", "feuilles"),
-    tPerd = cue("d-2", "perdent"),
-    tBcp = cue("d-2", "beaucoup"),
+    tGele = cue("w-4", "gèle"),
+    tSol = cue("w-4", "sol"),
+    tFeu = cue("w-4", "feuilles"),
+    tPerd = cue("w-4", "l'arbre"),
+    tBcp = cue("w-4", "soif"),
+    tImp = cue("w-4", "Impossible"),
+    tTous = cue("l-1", "Tous"),
     A0 = C.AIG1,
     tFines = cue("d-4", "fines"),
     tCire = cue("d-4", "cire"),
@@ -60,7 +62,7 @@ function neige(x0, w, n, show) {
     tChange = cue("d-4", "change"),
     tPetit = cue("d-4", "petit"),
     tPetit2 = cue("d-4", "petit", 1);
-  const z1 = (t) => t < C.BOUCHON1 + 0.5,
+  const z1 = (t) => t < C.GACHIS1 + 0.5,
     z2 = (t) => t > A0 - 0.5;
   // ---------- zone 1 : le sol gelé ----------
   P({
@@ -151,6 +153,7 @@ function neige(x0, w, n, show) {
     });
     if (i % 2 === 0) sfx(tg, "glacons", 0.2);
   });
+  interdit(640, 820, 130, { tin: tImp, tout: tFeu - 0.3 });
   // la neige au sol
   P({
     pts: band(-500, 2200, 520, 600, 5, 12, 120),
@@ -277,7 +280,7 @@ function neige(x0, w, n, show) {
   const jauge = {
     layer: "hud",
     tin: tFeu - 0.3,
-    tout: C.BOUCHON1 + 0.3,
+    tout: C.GACHIS1 + 0.3,
     from: [120, 0, 0],
     jmp: 0,
   };
@@ -417,6 +420,21 @@ function neige(x0, w, n, show) {
     },
   });
   neige(X2 - 100, 2100, 12, z2);
+  P({
+    layer: "hud",
+    pts: oval(1600, 240, 90, 90, 18),
+    smooth: true,
+    fill: "#ffd84a",
+    stock: "sugar",
+    lift: 8,
+    jmp: 0,
+    tin: tTous + 0.2,
+    from: [0, 60, -20],
+    snd: "pop",
+    anim: (t) => ({ r: 8 * Math.sin(t * 5) }),
+    over: (w, h) =>
+      `<text x="${w / 2}" y="${h / 2 + 44}" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="130" fill="${INK}">?</text>`,
+  });
   label(110, 90, "DE LA CIRE", { tin: tCire - 0.05, tout: tPerd2 - 0.3 });
   // la comparaison, fixe à l'écran : la feuille perd six gouttes, l'aiguille une seule
   const gouttes = (n, w, y) =>
@@ -460,7 +478,7 @@ function neige(x0, w, n, show) {
     [tFeu + 0.1, { x: 1060, y: 330, z: 1.5 }, "io"],
     [tPerd, { x: 1070, y: 320, z: 1.54 }, "lin"],
     [tPerd + 0.6, { x: 960, y: 480, z: 1.0 }, "io"],
-    [C.BOUCHON1 + 0.3, { x: 960, y: 476, z: 1.04 }, "lin"],
+    [C.GACHIS1 + 0.3, { x: 960, y: 476, z: 1.04 }, "lin"],
     [A0 - 0.2, { x: X2 + 960, y: 520, z: 1.0 }, "hold"],
     [tFines - 0.2, { x: X2 + 960, y: 516, z: 1.05 }, "lin"],
     [tFines + 0.2, { x: X2 + 760, y: 440, z: 1.5 }, "io"],
@@ -472,7 +490,9 @@ function neige(x0, w, n, show) {
     [tChange, { x: X2 + 820, y: 440, z: 1.4 }, "io"],
     [tPetit - 0.2, { x: X2 + 830, y: 440, z: 1.44 }, "lin"],
     [tPetit2, { x: X2 + 1300, y: 760, z: 1.4 }, "io"],
-    [C.RATEAU1 + 0.3, { x: X2 + 1310, y: 760, z: 1.44 }, "lin"],
+    [tTous - 0.2, { x: X2 + 1310, y: 760, z: 1.44 }, "lin"],
+    [tTous + 0.3, { x: X2 + 960, y: 520, z: 1.0 }, "io"],
+    [C.MELEZE1 + 0.3, { x: X2 + 960, y: 510, z: 1.05 }, "lin"],
   ]);
 }
 // ===== Décor B : au pied de la feuille, le bouchon de liège =====
@@ -480,15 +500,15 @@ function neige(x0, w, n, show) {
   const S = set("B", [["world", 1]], { res: 1.5 });
   const C = COUPE,
     B0 = C.BOUCHON1,
-    tRecup = cue("d-2", "récupère"),
-    tPeut = cue("d-2", "peut"),
-    tFab = cue("d-2", "fabrique"),
-    tBouchon = cue("d-2", "bouchon"),
-    tPied = cue("d-2", "pied"),
-    tPlus = cue("d-2", "Plus"),
-    tPasse = cue("d-2", "passe"),
-    tVent = cue("d-2", "vent"),
-    tDet = cue("d-2", "détache");
+    tRecup = B0 - 1.2,
+    tPeut = B0 + 0.3,
+    tFab = cue("n-3", "fabrique"),
+    tBouchon = cue("n-3", "bouchon"),
+    tPied = cue("n-3", "pied"),
+    tPlus = cue("n-3", "Plus"),
+    tPasse = cue("n-3", "passe"),
+    tVent = cue("n-3", "vent"),
+    tDet = cue("n-3", "détache");
   P({
     pts: rect(-500, -600, 3400, 2300),
     fill: "#d9ecf2",
@@ -594,9 +614,6 @@ function neige(x0, w, n, show) {
         P({ jmp: 0, pts: rrect(16, -4, 26, 20, 4, 2), fill: "#a8552a", stock: "kraft", lift: 2 }),
     });
   }
-  sfx(tRecup, "tic", 0.26);
-  sfx(tRecup + 0.5, "tic", 0.22);
-  sfx(tPeut, "tic", 0.22);
   // le bouchon de liège : cinq briques, posées en travers de la tige
   for (let k = 0; k < 5; k++) {
     const c = pos(0.13),
@@ -679,9 +696,7 @@ function neige(x0, w, n, show) {
     });
   S.cam = camKeys([
     [B0 - 0.2, { x: 1040, y: 520, z: 1.0 }],
-    [tRecup - 0.3, { x: 1040, y: 524, z: 1.04 }, "lin"],
-    [tRecup + 0.3, { x: 1000, y: 620, z: 1.4 }, "io"],
-    [tFab - 0.2, { x: 900, y: 680, z: 1.46 }, "lin"],
+    [tFab - 0.2, { x: 1020, y: 560, z: 1.1 }, "lin"],
     [tFab + 0.3, { x: 820, y: 760, z: 1.8 }, "io"],
     [tPlus - 0.5, { x: 810, y: 764, z: 1.86 }, "lin"],
     [tPlus, { x: 700, y: 820, z: 1.8 }, "io"],
@@ -689,7 +704,7 @@ function neige(x0, w, n, show) {
     [tVent, { x: 1040, y: 540, z: 1.0 }, "io"],
     [tDet, { x: 1040, y: 540, z: 1.03 }, "lin"],
     [tDet + 0.9, { x: 1200, y: 560, z: 1.0 }, "io"],
-    [C.SAPIN1 + 0.3, { x: 1000, y: 700, z: 1.3 }, "io"],
+    [C.GESTE1 + 0.3, { x: 1100, y: 600, z: 1.1 }, "io"],
   ]);
 }
 // ===== Décor S : sous les feuilles, les vers de terre et les champignons =====

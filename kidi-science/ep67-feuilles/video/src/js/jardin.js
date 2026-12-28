@@ -3,12 +3,26 @@
 // Les instants de coupe (communs à tous les décors)
 const COUPE = {
   USINE1: cue("b-1", "Une") - 0.3, // dans la feuille : l'usine verte
+  LOUPE1: cue("b-2", "Une") - 0.3, // la loupe : une usine toute verte
+  CHLORO1: cue("b-3", "Verte") - 0.3, // dans la feuille : la chlorophylle
+  LOUPE2: cue("b-4", "Elles") - 0.3, // la loupe : on ne les voit jamais
+  JOURS1: cue("c-1", "Jamais") - 0.3, // les jours raccourcissent
+  FANE1: cue("c-1", "l'arbre") - 0.3, // dans la feuille : le vert s'efface
+  EXPE1: cue("x-1", "Cachées") - 0.3, // la cuisine : l'expérience du filtre à café
   ROUGE1: cue("c-2", "Et") - 0.3, // l'érable : le rouge
+  SUCRE1: cue("r-2", "Avec") - 0.3, // la feuille rouge : le sucre coincé, la crème solaire
   TOMBE1: cue("d-1", "D'accord") - 0.2, // le jardin : pourquoi elles tombent
-  HIVER1: cue("d-2", "En") - 0.3, // l'hiver : l'eau gèle dans le sol
-  BOUCHON1: cue("d-2", "Alors") - 0.3, // au pied de la feuille : le bouchon de liège
+  ETE1: cue("v-3", "En") - 0.3, // l'été : le vent souffle, les feuilles tiennent
+  EAU1: cue("w-1", "L'eau") - 0.3, // l'eau qui s'échappe des feuilles
+  HIVER1: cue("w-4", "Or") - 0.3, // l'hiver : l'eau gèle dans le sol
+  GACHIS1: cue("w-5", "Alors") - 0.3, // le jardin : quel gâchis
+  VIDE1: cue("n-1", "D'abord") - 0.3, // la branche : l'arbre vide ses feuilles
+  BOUCHON1: cue("n-2", "Et") - 0.3, // au pied de la feuille : le bouchon de liège
+  GESTE1: cue("n-4", "Donc") - 0.3, // le jardin : le vent ne fait que le dernier geste
+  CHENE1: cue("m-1", "La") - 0.3, // l'hiver : le jeune chêne garde ses feuilles mortes
   SAPIN1: cue("d-3", "Mais") - 0.25, // le jardin : le sapin
   AIG1: cue("d-4", "Ses") - 0.3, // les aiguilles de très près
+  MELEZE1: cue("l-2", "Presque") - 0.3, // la montagne : le mélèze doré
   RATEAU1: cue("e-1", "Bon") - 0.3, // le jardin : on ratisse
   SOL1: cue("e-2", "Les") - 0.3, // sous les feuilles : vers de terre et champignons
   FIN1: cue("z-1", "Alors") - 0.3, // le jardin : le tas de feuilles et le hérisson
@@ -118,6 +132,32 @@ function fondJardin(x0, w, gy) {
       ).join(""),
   });
 }
+// des traits de vent qui traversent l'image de gauche à droite, entre t0 et t1
+// o : n, x0, w, y0, dy, v (vitesse), layer
+function coupDeVent(t0, t1, o = {}) {
+  const n = o.n ?? 7,
+    x0 = o.x0 ?? -500,
+    w = o.w ?? 2900;
+  for (let i = 0; i < n; i++)
+    P({
+      layer: o.layer,
+      pts: rrect(0, 0, 360 - (i % 3) * 80, 14, 7, 2),
+      fill: "#ffffff",
+      stock: "none",
+      lift: 0,
+      jmp: 0,
+      flow: true,
+      show: (t) => t > t0 - 0.2 && t < t1,
+      anim: (t) => {
+        const u = modulo((t - t0) * (o.v ?? 1.1) + i / n, 1);
+        return {
+          x: x0 + w * u,
+          y: (o.y0 ?? 120) + i * (o.dy ?? 100) + 30 * Math.sin(u * 9 + i),
+          a: 0.8 * Math.sin(Math.PI * u),
+        };
+      },
+    });
+}
 // ===== Décor J : le jardin en automne =====
 {
   const S = set(
@@ -140,6 +180,15 @@ function fondJardin(x0, w, gy) {
     tHiver = cue("b-1", "l'hiver"),
     tCoul = cue("d-1", "couleurs"),
     tPq = cue("d-1", "pourquoi"),
+    tAvis = cue("v-1", "avis"),
+    tFacile = cue("v-2", "Facile"),
+    tVentJ = cue("v-2", "vent"),
+    tRate = cue("v-3", "Raté"),
+    tJette2 = cue("w-5", "jette"),
+    tGachis = cue("w-5", "gâchis"),
+    tVite = cue("n-1", "Pas"),
+    tDonc = cue("n-4", "Donc"),
+    tDernier = cue("n-4", "dernier"),
     tSapin = cue("d-3", "sapin"),
     tGarde = cue("d-3", "garde"),
     tFinis = cue("e-1", "finis"),
@@ -153,7 +202,9 @@ function fondJardin(x0, w, gy) {
     NX = 1340, // le nounours
     TX = 960; // le tas de feuilles
   const debut = (t) => t < C.USINE1 + 0.5,
-    tombe = (t) => t > C.TOMBE1 - 0.5 && t < C.HIVER1 + 0.5,
+    tombe = (t) => t > C.TOMBE1 - 0.5 && t < C.ETE1 + 0.5,
+    gachis = (t) => t > C.GACHIS1 - 0.5 && t < C.VIDE1 + 0.5,
+    geste = (t) => t > C.GESTE1 - 0.5 && t < C.CHENE1 + 0.5,
     sapinT = (t) => t > C.SAPIN1 - 0.5 && t < C.AIG1 + 0.5,
     rateau = (t) => t > C.RATEAU1 - 0.5 && t < C.SOL1 + 0.5,
     fin = (t) => t > C.FIN1 - 0.5,
@@ -285,7 +336,13 @@ function fondJardin(x0, w, gy) {
       s: 0.5 + 0.2 * rnd(i + 5),
       fill: AUTOMNE[i % 6],
       lift: 3,
-      show: (t) => !nu(t) && (!fort || (debut(t) && t > tPourquoi) || (tombe(t) && t > tPq - 0.3)),
+      show: (t) =>
+        !nu(t) &&
+        (!fort ||
+          (debut(t) && t > tPourquoi) ||
+          (tombe(t) && t > tPq - 0.3) ||
+          gachis(t) ||
+          geste(t)),
       anim: (t) => {
         const u = modulo(t / per + ph, 1);
         return {
@@ -406,13 +463,19 @@ function fondJardin(x0, w, gy) {
             : 14
           : sapinT(t)
             ? 150
-            : 14,
-    peur: (t) => debut(t) && t > tEncore && t < tJette + 0.3,
+            : gachis(t)
+              ? kf(t, [
+                  [tVite - 0.1, 14],
+                  [tVite + 0.15, 150],
+                ])
+              : 14,
+    peur: (t) => (debut(t) && t > tEncore && t < tJette + 0.3) || (tombe(t) && t > tVentJ),
     anim: (t) => ({
       y:
         -40 * (gros(t) - 1) * 3 -
         26 * wob(t, tEncore, 4, 6) +
-        (sapinT(t) ? -14 * Math.abs(Math.sin((t - C.SAPIN1) * 6)) : 0),
+        (sapinT(t) ? -14 * Math.abs(Math.sin((t - C.SAPIN1) * 6)) : 0) -
+        40 * wob(t, tVite, 4, 6),
       x: sapinT(t) ? 420 : fin(t) ? 110 : 0,
     }),
   });
@@ -430,12 +493,19 @@ function fondJardin(x0, w, gy) {
               [tCoul, 60],
               [tPq, 60],
               [tPq + 0.3, 140],
+              [tAvis, 140],
+              [tAvis + 0.3, 60],
             ])
-          : rateau(t)
-            ? 70 + 24 * ratisse(t) + 70 * E(t, tLaisse, tLaisse + 0.2)
-            : fin(t)
-              ? 40
-              : 30;
+          : gachis(t)
+            ? kf(t, [
+                [tGachis - 0.1, 60],
+                [tGachis + 0.15, 150],
+              ])
+            : rateau(t)
+              ? 70 + 24 * ratisse(t) + 70 * E(t, tLaisse, tLaisse + 0.2)
+              : fin(t)
+                ? 40
+                : 30;
     return debut(t)
       ? kf(t, [
           [tPourquoi, 14],
@@ -446,23 +516,52 @@ function fondJardin(x0, w, gy) {
         ? kf(t, [
             [tPq, 14],
             [tPq + 0.3, 140],
+            [tAvis, 140],
+            [tAvis + 0.3, 14],
+            [tFacile - 0.1, 14],
+            [tFacile + 0.15, 150],
+            [tRate, 150],
+            [tRate + 0.3, 14],
           ])
-        : fin(t)
+        : gachis(t)
           ? kf(t, [
-              [tHerisson, 14],
-              [tHerisson + 0.3, 110],
+              [tJette2 - 0.1, 14],
+              [tJette2 + 0.2, 110],
+              [tGachis - 0.1, 110],
+              [tGachis + 0.15, 150],
             ])
-          : 14;
+          : geste(t)
+            ? kf(t, [
+                [tDonc, 14],
+                [tDonc + 0.3, 120],
+                [tDernier, 120],
+                [tDernier + 0.2, 150],
+              ])
+            : fin(t)
+              ? kf(t, [
+                  [tHerisson, 14],
+                  [tHerisson + 0.3, 110],
+                ])
+              : 14;
   };
   nounours(NX, GY + 30, {
     s: 2,
     bras,
     peur: (t) =>
       (debut(t) && t > tEncore + 0.2 && t < tHiver) ||
-      (tombe(t) && t > tPq) ||
+      (tombe(t) && t > tPq && t < tAvis) ||
+      (tombe(t) && t > tRate) ||
+      (gachis(t) && t > tGachis) ||
       (rateau(t) && t > tLaisse) ||
       (fin(t) && t > tLit && t < tHerisson + 1),
-    anim: (t) => ({ r: 2 * ratisse(t), y: -16 * wob(t, tLaisse, 4, 6) }),
+    anim: (t) => ({
+      r: 2 * ratisse(t),
+      y:
+        -16 * wob(t, tLaisse, 4, 6) -
+        30 * wob(t, tFacile, 4, 6) -
+        30 * wob(t, tGachis, 4, 6) -
+        24 * wob(t, tDernier, 4, 6),
+    }),
   });
   // le râteau suit la patte gauche
   group(
@@ -530,7 +629,7 @@ function fondJardin(x0, w, gy) {
     anim: (t) => ({ r: 8 * Math.sin(t * 3) }),
   });
   for (const [x, y, ta, tb] of [
-    [NX + 250, GY - 620, tPq + 0.1, C.HIVER1 + 0.5],
+    [NX + 250, GY - 620, tPq + 0.1, tAvis + 0.7],
     [NX + 60, GY - 660, tPourquoi + 0.1, G0 + 0.4],
   ])
     P({
@@ -567,6 +666,29 @@ function fondJardin(x0, w, gy) {
   sfx(C.RATEAU1 + 0.4, "gratte", 0.3);
   sfx(C.RATEAU1 + 1.3, "gratte", 0.3);
   sfx(tPq - 0.2, "vent", 0.3);
+  // « C'est le vent ! » : un coup de vent traverse le jardin… et Max dit non
+  coupDeVent(tVentJ - 0.2, C.ETE1 + 0.5, { y0: 200, dy: 90 });
+  sfx(tVentJ - 0.3, "vent", 0.4);
+  verdict(NX - 330, GY - 560, false, { r: 90, tin: tRate - 0.05, tout: C.ETE1 + 0.5 });
+  // le dernier geste : encore un coup de vent, tout léger
+  coupDeVent(tDernier - 0.4, C.CHENE1 + 0.5, { y0: 160, dy: 110, n: 5, v: 0.8 });
+  sfx(tDernier - 0.4, "vent", 0.3);
+  // quel gâchis : un gros point d'exclamation
+  P({
+    pts: oval(NX + 260, GY - 640, 62, 62, 16),
+    smooth: true,
+    fill: "#e4572e",
+    stock: "sugar",
+    lift: 8,
+    jmp: 0,
+    tin: tGachis,
+    tout: C.VIDE1 + 0.5,
+    from: [0, 60, -20],
+    snd: "pop",
+    anim: (t) => ({ r: 8 * Math.sin(t * 5) }),
+    over: (w, h) =>
+      `<text x="${w / 2}" y="${h / 2 + 30}" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="88" fill="#fff">!</text>`,
+  });
   // ===== la caméra =====
   S.cam = (t) =>
     t < G0 + 0.5
@@ -585,37 +707,57 @@ function fondJardin(x0, w, gy) {
             [C.USINE1 - 0.15, { x: 560, y: 260, z: 2.4 }, "lin"],
             [C.USINE1 + 0.05, { x: 520, y: 200, z: 5 }, "in"],
           ])(t)
-        : t < C.HIVER1 + 0.5
+        : t < C.ETE1 + 0.5
           ? camKeys([
               [C.TOMBE1 - 0.2, { x: 1240, y: 520, z: 1.6 }],
               [tCoul + 0.6, { x: 1220, y: 520, z: 1.66 }, "lin"],
               [tPq + 0.2, { x: 940, y: 470, z: 1.06 }, "io"],
-              [C.HIVER1 + 0.3, { x: 930, y: 460, z: 1.1 }, "lin"],
+              [tFacile - 0.2, { x: 930, y: 460, z: 1.1 }, "lin"],
+              [tFacile + 0.2, { x: 1240, y: 500, z: 1.6 }, "io"],
+              [tVentJ - 0.2, { x: 1230, y: 500, z: 1.64 }, "lin"],
+              [tVentJ + 0.3, { x: 860, y: 440, z: 1.1 }, "io"],
+              [C.ETE1 + 0.3, { x: 840, y: 430, z: 1.16 }, "lin"],
             ])(t)
-          : t < C.AIG1 + 0.5
+          : t < C.VIDE1 + 0.5
             ? camKeys([
-                [C.SAPIN1 - 0.2, { x: 1100, y: 480, z: 1.06 }],
-                [tSapin + 0.2, { x: 1480, y: 440, z: 1.5 }, "io"],
-                [tGarde + 0.5, { x: 1500, y: 420, z: 1.6 }, "lin"],
-                [C.AIG1 - 0.15, { x: 1600, y: 380, z: 2.2 }, "lin"],
-                [C.AIG1 + 0.05, { x: FXs, y: 300, z: 5 }, "in"],
+                [C.GACHIS1 - 0.2, { x: 1000, y: 520, z: 1.2 }],
+                [tGachis - 0.2, { x: 1010, y: 520, z: 1.26 }, "lin"],
+                [tGachis + 0.2, { x: 1260, y: 500, z: 1.7 }, "io"],
+                [tVite, { x: 1260, y: 500, z: 1.74 }, "lin"],
+                [tVite + 0.3, { x: 1120, y: 620, z: 1.9 }, "io"],
+                [C.VIDE1 + 0.3, { x: 1110, y: 620, z: 1.96 }, "lin"],
               ])(t)
-            : t < C.SOL1 + 0.5
+            : t < C.CHENE1 + 0.5
               ? camKeys([
-                  [C.RATEAU1 - 0.2, { x: 1160, y: 600, z: 1.4 }],
-                  [tLaisse - 0.1, { x: 1140, y: 600, z: 1.5 }, "lin"],
-                  [tLaisse + 0.2, { x: 1040, y: 560, z: 1.3 }, "out"],
-                  [C.SOL1 - 0.2, { x: 1000, y: 640, z: 1.6 }, "lin"],
-                  [C.SOL1 + 0.05, { x: TX, y: GY - 40, z: 4 }, "in"],
+                  [C.GESTE1 - 0.2, { x: 1200, y: 520, z: 1.5 }],
+                  [tDernier - 0.3, { x: 1180, y: 520, z: 1.56 }, "lin"],
+                  [tDernier + 0.3, { x: 820, y: 440, z: 1.12 }, "io"],
+                  [C.CHENE1 + 0.3, { x: 800, y: 430, z: 1.18 }, "lin"],
                 ])(t)
-              : camKeys([
-                  [C.FIN1 - 0.2, { x: 960, y: 640, z: 1.7 }],
-                  [tRepas, { x: 960, y: 620, z: 1.6 }, "lin"],
-                  [tRepas + 0.6, { x: 900, y: 460, z: 1.06 }, "io"],
-                  [tLit - 0.3, { x: 900, y: 450, z: 1.1 }, "lin"],
-                  [tLit + 0.2, { x: 960, y: 640, z: 1.9 }, "io"],
-                  [tHerisson + 1.2, { x: 960, y: 640, z: 2.0 }, "lin"],
-                  [END + 1, { x: 1000, y: 520, z: 1.2 }, "io"],
-                ])(t);
+              : t < C.AIG1 + 0.5
+                ? camKeys([
+                    [C.SAPIN1 - 0.2, { x: 1100, y: 480, z: 1.06 }],
+                    [tSapin + 0.2, { x: 1480, y: 440, z: 1.5 }, "io"],
+                    [tGarde + 0.5, { x: 1500, y: 420, z: 1.6 }, "lin"],
+                    [C.AIG1 - 0.15, { x: 1600, y: 380, z: 2.2 }, "lin"],
+                    [C.AIG1 + 0.05, { x: FXs, y: 300, z: 5 }, "in"],
+                  ])(t)
+                : t < C.SOL1 + 0.5
+                  ? camKeys([
+                      [C.RATEAU1 - 0.2, { x: 1160, y: 600, z: 1.4 }],
+                      [tLaisse - 0.1, { x: 1140, y: 600, z: 1.5 }, "lin"],
+                      [tLaisse + 0.2, { x: 1040, y: 560, z: 1.3 }, "out"],
+                      [C.SOL1 - 0.2, { x: 1000, y: 640, z: 1.6 }, "lin"],
+                      [C.SOL1 + 0.05, { x: TX, y: GY - 40, z: 4 }, "in"],
+                    ])(t)
+                  : camKeys([
+                      [C.FIN1 - 0.2, { x: 960, y: 640, z: 1.7 }],
+                      [tRepas, { x: 960, y: 620, z: 1.6 }, "lin"],
+                      [tRepas + 0.6, { x: 900, y: 460, z: 1.06 }, "io"],
+                      [tLit - 0.3, { x: 900, y: 450, z: 1.1 }, "lin"],
+                      [tLit + 0.2, { x: 960, y: 640, z: 1.9 }, "io"],
+                      [tHerisson + 1.2, { x: 960, y: 640, z: 2.0 }, "lin"],
+                      [END + 1, { x: 1000, y: 520, z: 1.2 }, "io"],
+                    ])(t);
   S.ones = (t) => t < tTombe || (t > C.RATEAU1 && t < tLaisse + 0.4);
 }

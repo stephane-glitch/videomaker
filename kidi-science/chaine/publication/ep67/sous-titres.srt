@@ -19,101 +19,221 @@ c'est une petite usine : avec la lumière du soleil,
 de l'eau et de l'air, elle fabrique le sucre qui nourrit l'arbre.
 
 6
-00:00:19,320 --> 00:00:21,410
+00:00:19,320 --> 00:00:21,060
 Une usine toute verte, alors !
 
 7
-00:00:21,960 --> 00:00:25,890
+00:00:21,620 --> 00:00:25,550
 Verte grâce à la chlorophylle. C'est elle qui attrape la lumière.
 
 8
-00:00:26,000 --> 00:00:29,360
+00:00:25,660 --> 00:00:29,020
 Et il y en a tellement qu'elle cache les autres couleurs de la feuille
 
 9
-00:00:29,580 --> 00:00:31,450
+00:00:29,240 --> 00:00:31,110
 : du jaune et de l'orange.
 
 10
-00:00:32,010 --> 00:00:34,500
+00:00:31,670 --> 00:00:34,160
 Elles sont là tout l'été, et on ne les voit jamais ?
 
 11
-00:00:35,750 --> 00:00:39,300
+00:00:34,870 --> 00:00:38,150
 Jamais ! Mais en automne, les jours raccourcissent.
 
 12
-00:00:39,440 --> 00:00:42,860
+00:00:38,300 --> 00:00:41,720
 Moins de lumière : l'arbre arrête de fabriquer la chlorophylle.
 
 13
-00:00:43,070 --> 00:00:47,390
+00:00:41,920 --> 00:00:46,240
 Le vert s'efface… et le jaune et l'orange apparaissent enfin.
 
 14
-00:00:47,970 --> 00:00:50,700
-Et le rouge ? Mon érable est tout rouge !
+00:00:47,300 --> 00:00:49,900
+Cachées sous le vert ? J'ai du mal à te croire.
 
 15
-00:00:51,250 --> 00:00:55,970
-Le rouge, lui, est tout neuf. Certains arbres le fabriquent en automne,
+00:00:50,420 --> 00:00:54,430
+Alors vérifie ! Écrase une feuille bien verte dans un verre,
 
 16
-00:00:56,010 --> 00:00:58,580
-surtout quand il fait beau le jour et frais la nuit.
+00:00:54,480 --> 00:00:58,330
+avec un peu d'alcool de la pharmacie. Demande à un adulte de t'aider.
 
 17
-00:00:59,610 --> 00:01:03,170
-D'accord pour les couleurs. Mais pourquoi elles tombent ?
+00:00:58,740 --> 00:00:59,540
+Et après ?
 
 18
-00:01:03,670 --> 00:01:08,380
-En hiver, l'eau gèle dans le sol, et les feuilles en perdent beaucoup.
+00:00:59,920 --> 00:01:03,800
+Trempe une bande de filtre à café. L'alcool grimpe dans le papier,
 
 19
-00:01:08,410 --> 00:01:11,600
-Alors l'arbre récupère ce qu'il peut, puis il fabrique un petit bouchon
+00:01:03,830 --> 00:01:06,580
+et il emporte les couleurs. Une heure plus tard…
 
 20
-00:01:11,630 --> 00:01:14,070
-de liège, juste au pied de chaque feuille.
+00:01:07,660 --> 00:01:11,240
+Une bande verte… et une bande jaune ! Elle était bien là !
 
 21
-00:01:14,150 --> 00:01:18,990
-Plus rien ne passe. Un coup de vent… et elle se détache.
+00:01:12,530 --> 00:01:15,260
+Et le rouge ? Mon érable est tout rouge !
 
 22
-00:01:19,420 --> 00:01:21,830
-Mais le sapin, lui, il garde les siennes !
+00:01:15,810 --> 00:01:20,340
+Le rouge, lui, est tout neuf. Certains arbres le fabriquent en automne,
 
 23
-00:01:22,420 --> 00:01:25,150
-Ses aiguilles sont fines et couvertes de cire :
+00:01:20,380 --> 00:01:22,940
+surtout quand il fait beau le jour et frais la nuit.
 
 24
-00:01:25,180 --> 00:01:28,280
-elles perdent très peu d'eau. Il les change quand même,
+00:01:23,460 --> 00:01:26,330
+Du rouge tout neuf ? Il le fabrique avec quoi ?
 
 25
-00:01:28,310 --> 00:01:29,490
-mais petit à petit.
+00:01:26,940 --> 00:01:29,300
+Avec le sucre resté coincé dans la feuille.
 
 26
-00:01:30,680 --> 00:01:32,780
-Bon. Je finis de ratisser, alors.
+00:01:29,400 --> 00:01:32,120
+Et ce rouge la protège peut-être du soleil,
 
 27
-00:01:33,240 --> 00:01:36,650
-Laisses-en un peu ! Les vers de terre et les champignons vont les transformer
+00:01:32,170 --> 00:01:33,250
+comme une crème solaire.
 
 28
-00:01:36,680 --> 00:01:41,690
-en terre toute neuve. Au printemps, l'arbre s'en servira pour refaire ses feuilles.
+00:01:34,310 --> 00:01:36,860
+D'accord pour les couleurs. Mais pourquoi elles tombent ?
 
 29
-00:01:42,900 --> 00:01:45,870
-Alors mon tas de feuilles, c'est le repas de l'année prochaine ?
+00:01:37,280 --> 00:01:38,090
+À ton avis ?
 
 30
-00:01:46,700 --> 00:01:49,340
+00:01:38,940 --> 00:01:41,000
+Facile ! C'est le vent qui les arrache.
+
+31
+00:01:41,570 --> 00:01:45,670
+Raté ! En été, le vent souffle aussi, et elles tiennent bon.
+
+32
+00:01:45,730 --> 00:01:47,230
+Le vrai souci, c'est l'eau.
+
+33
+00:01:48,520 --> 00:01:49,320
+L'eau ?
+
+34
+00:01:49,450 --> 00:01:51,600
+Les feuilles en laissent échapper énormément.
+
+35
+00:01:51,780 --> 00:01:56,050
+En un an, un grand chêne en perd cent cinquante mille litres !
+
+36
+00:01:56,670 --> 00:01:58,850
+Une piscine entière !
+
+37
+00:01:59,470 --> 00:02:03,100
+Or en hiver, l'eau gèle dans le sol. Impossible de boire.
+
+38
+00:02:03,230 --> 00:02:05,990
+Avec ses feuilles, l'arbre mourrait de soif.
+
+39
+00:02:07,060 --> 00:02:09,300
+Alors il les jette. Quel gâchis !
+
+40
+00:02:10,490 --> 00:02:14,920
+Pas si vite ! D'abord, il les vide. Plus de la moitié de leurs bonnes choses
+
+41
+00:02:14,980 --> 00:02:16,310
+repartent dans les branches.
+
+42
+00:02:16,800 --> 00:02:17,950
+Et ensuite ?
+
+43
+00:02:18,470 --> 00:02:20,660
+Il fabrique un petit bouchon de liège,
+
+44
+00:02:20,730 --> 00:02:23,970
+juste au pied de chaque feuille. Plus rien ne passe.
+
+45
+00:02:23,970 --> 00:02:26,920
+Un coup de vent… et elle se détache.
+
+46
+00:02:27,520 --> 00:02:30,330
+Donc le vent ne fait que le dernier geste !
+
+47
+00:02:30,790 --> 00:02:35,150
+Oui. La preuve : le jeune chêne. Son bouchon reste inachevé,
+
+48
+00:02:35,200 --> 00:02:37,330
+alors ses feuilles mortes s'accrochent tout l'hiver.
+
+49
+00:02:38,390 --> 00:02:40,800
+Mais le sapin, lui, il garde les siennes !
+
+50
+00:02:41,390 --> 00:02:44,120
+Ses aiguilles sont fines et couvertes de cire :
+
+51
+00:02:44,150 --> 00:02:47,250
+elles perdent très peu d'eau. Il les change quand même,
+
+52
+00:02:47,280 --> 00:02:48,460
+mais petit à petit.
+
+53
+00:02:49,020 --> 00:02:50,550
+Tous les arbres à aiguilles font pareil ?
+
+54
+00:02:51,170 --> 00:02:54,400
+Presque. Le mélèze, lui, devient tout doré,
+
+55
+00:02:54,430 --> 00:02:56,310
+et il perd toutes ses aiguilles en automne.
+
+56
+00:02:57,510 --> 00:02:59,610
+Bon. Je finis de ratisser, alors.
+
+57
+00:03:00,070 --> 00:03:03,480
+Laisses-en un peu ! Les vers de terre et les champignons vont les transformer
+
+58
+00:03:03,510 --> 00:03:08,320
+en terre toute neuve. Au printemps, l'arbre s'en servira pour refaire ses feuilles.
+
+59
+00:03:09,570 --> 00:03:12,540
+Alors mon tas de feuilles, c'est le repas de l'année prochaine ?
+
+60
+00:03:13,370 --> 00:03:16,010
 Exactement. Et un lit douillet pour le hérisson.

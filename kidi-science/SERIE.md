@@ -299,7 +299,7 @@ dans cet ordre. Consigne en plus : viser 2 min 30 à 4 min quand le sujet le per
 | La matière   | Pourquoi le pain gonfle ?                         | ✅ 64 (2 min 10)                  |
 | La matière   | Pourquoi le fromage a des trous ?                 | ✅ 65 (2 min 42, refait le 28/12) |
 | La matière   | Pourquoi le soda fait des bulles ?                | ✅ 66 (2 min 00)                  |
-| La vie       | Pourquoi les feuilles tombent en automne ?        | ✅ 67 (1 min 53)                  |
+| La vie       | Pourquoi les feuilles tombent en automne ?        | ✅ 67 (3 min 19, refait le 28/12) |
 | La vie       | Pourquoi les flamants roses sont roses ?          | ✅ 68 (2 min 45, refait le 27/12) |
 | La vie       | Pourquoi les manchots n'ont pas froid aux pieds ? | ✅ 69 (3 min 31, refait le 28/12) |
 | La vie       | Pourquoi les zèbres ont des rayures ?             | ✅ 70 (2 min 52, refait le 28/12) |
@@ -583,6 +583,7 @@ Décision de l'utilisateur (25/12/2026) : refaire, du plus faible au moins faibl
 | 69      | Pourquoi les manchots n'ont pas froid aux pieds ? | 1 min 42       | **3 min 31**   | refait, envoyé |
 | 70      | Pourquoi les zèbres ont des rayures ?             | 1 min 42       | **2 min 52**   | refait, envoyé |
 | 65      | Pourquoi le fromage a des trous ?                 | 1 min 52       | **2 min 42**   | refait, envoyé |
+| 67      | Pourquoi les feuilles tombent en automne ?        | 1 min 53       | **3 min 19**   | refait, envoyé |
 
 ### Épisode 71, l'escargot (refait)
 
@@ -752,6 +753,43 @@ Décision de l'utilisateur (25/12/2026) : refaire, du plus faible au moins faibl
   (fromagerie, laboratoire, étable) n'ont pas été retouchés ; la meule reste encore 10 secondes en coupe pendant
   « le gaz est coincé » ; l'entrée du tampon « INNOCENTE » n'a pas été revue image par image.
 
+### Épisode 67, les feuilles d'automne (refait)
+
+- **Histoire** : 37 répliques et 532 mots (16 répliques et 281 mots avant). 15 anciennes répliques sont gardées,
+  une est remplacée (la longue explication de la chute, coupée en répliques courtes), 21 nouvelles s'y ajoutent :
+  une expérience racontée jusqu'au bout (la feuille écrasée dans l'alcool et la bande de filtre à café, qui fait
+  apparaître le jaune caché), d'où vient le rouge (le sucre resté dans la feuille) et à quoi il sert peut-être (une
+  crème solaire), une fausse piste (« c'est le vent qui les arrache »), le vrai souci (l'eau que perdent les
+  feuilles), ce que l'arbre récupère avant de les lâcher, le jeune chêne qui garde ses feuilles mortes, et le mélèze.
+- **Faits vérifiés le 28/12/2026** : un grand chêne rejette environ 151 000 litres d'eau par an par ses feuilles
+  (USGS, Water Science School, page « Evapotranspiration and the Water Cycle ») ; avant la chute, les arbres
+  reprennent en moyenne 62 % de l'azote et 65 % du phosphore de leurs feuilles (Vergutz et al., 2012, cité dans un
+  article de 2024), d'où « plus de la moitié » ; les jeunes chênes gardent leurs feuilles mortes en hiver parce que
+  la couche de séparation reste incomplète (fiches des universités de l'Illinois et de Clemson sur la marcescence) ;
+  le mélèze est le seul résineux de nos régions à perdre ses aiguilles en automne (INRAE, RTBF) ; l'expérience du
+  filtre à café demande 30 à 90 minutes (Science Buddies), d'où « une heure plus tard ». Le rôle de crème solaire
+  du rouge est une hypothèse encore discutée (Hoch et al., 2001, pour ; une prépublication de 2021, contre) : Max
+  dit « peut-être ».
+- **Non vérifié, donc retiré** : le nombre de feuilles d'un grand chêne (aucune source trouvée) et l'ordre exact
+  des bandes sur le filtre (l'image montre le jaune au-dessus du vert, le dialogue ne dit pas lequel est en haut).
+- **Image** : 9 décors ajoutés aux 7 d'origine (la loupe sur la feuille, les jours qui raccourcissent avec le
+  calendrier et la nuit qui gagne, la cuisine de l'expérience, la feuille rouge à lunettes de soleil, l'arbre
+  d'été dans le vent, le dessous de la feuille puis le grand chêne, son compteur et la piscine, la branche où les
+  réserves repartent valise à la main, le jeune chêne sous la neige, le mélèze à la montagne). 27 plans, 1 211
+  papiers (653 avant). Trois pièces nouvelles dans l'épisode : la feuille de chêne, le soleil à frimousse, le
+  coup de vent.
+- **Défaut de l'audit corrigé** : les 32 secondes sur la grille de grains verts sont coupées en trois passages de
+  7 à 13 secondes, séparés par la loupe et par le décor des jours qui raccourcissent.
+- **Contrôles** : `hyperframes check` sans erreur ni avertissement ; 199,3 s ; −14,1 LUFS, pic −1,6 dB ; texte
+  entendu conforme à 0,990 (« cent cinquante mille » transcrit en chiffres) ; aucun silence de plus de 0,7 s ;
+  aucune image figée plus d'une demi-seconde ; planches à 2,5 images/s et bandes de chaque nouveau décor, plus
+  deux bandes à 10 images/s tirées de la vidéo finie.
+- **Ce qui reste perfectible** : le manche de la loupe ne touche pas tout à fait la patte du nounours ; les
+  feuilles brunes du jeune chêne ont une texture tressée qui fait un peu « pomme de pin » ; la crème solaire
+  n'a qu'une seconde et demie à l'écran ; « une piscine entière » est un ordre de grandeur (150 mètres cubes,
+  soit deux à trois piscines de jardin) ; les décors d'origine (sol gelé, aiguilles, sous-sol) n'ont pas été
+  retouchés.
+
 ### Résumé de la séance spéciale (dimanche 27/12 au soir, jusqu'au lundi 28/12/2026)
 
 **Épisodes refaits** (aucun nouveau sujet commencé, comme demandé) :
@@ -763,6 +801,7 @@ Décision de l'utilisateur (25/12/2026) : refaire, du plus faible au moins faibl
 | 69      | Pourquoi les manchots n'ont pas froid aux pieds ? | 1 min 42 | **3 min 31** | oui                  |
 | 70      | Pourquoi les zèbres ont des rayures ?             | 1 min 42 | **2 min 52** | oui                  |
 | 65      | Pourquoi le fromage a des trous ?                 | 1 min 52 | **2 min 42** | oui                  |
+| 67      | Pourquoi les feuilles tombent en automne ?        | 1 min 53 | **3 min 19** | oui                  |
 
 Chaque vidéo a été envoyée à l'utilisateur, sa fiche et sa miniature sont refaites dans `chaine/publication/`, rien
 n'est publié.
@@ -792,9 +831,9 @@ n'est publié.
 - Ces cinq épisodes ont été faits en une seule séance : un regard neuf jeudi sur chacun (une planche, deux bandes)
   reste utile avant publication.
 
-**Épisode en cours** : aucun. Le 67 (les feuilles) n'est pas commencé.
+**Épisode en cours** (lundi 28/12, à la demande de l'utilisateur : continuer jusqu'au bout) : le 66 (le soda). Son nouveau dialogue est écrit et ses voix sont enregistrées ; les décors restent à faire.
 
-**Pour le jeudi suivant**, dans cet ordre : d'abord les refontes restantes (67 feuilles, 66 soda, 64 pain, 60 Mars,
+**Pour le jeudi suivant**, dans cet ordre : d'abord les refontes restantes (66 soda, 64 pain, 60 Mars,
 62 bulles, 61 oiseaux), une par une, en ne passant à la suivante que lorsque la précédente est bonne. Ensuite
 seulement, les sujets proposés et encore à valider : « Pourquoi les étoiles filantes filent ? », « Pourquoi on
 éternue ? », « Comment le hérisson se met en boule ? », « Pourquoi les chiens remuent la queue ? », « Pourquoi les

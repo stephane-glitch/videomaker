@@ -270,44 +270,6 @@ const erablePts = (cx, cy, s = 1, rot = 0) =>
     });
   sfx(tSucre, "tic", 0.3);
   label(600, 110, "LA CHLOROPHYLLE", { tin: tChloro - 0.1, tout: tTellement - 0.5 });
-  // --- les jours raccourcissent : une barre « jour / nuit », fixe à l'écran ---
-  const hudOn = { tin: tJours - 0.2, tout: tVert - 0.2, from: [0, -160, 0], snd: false };
-  P({
-    layer: "hud",
-    pts: rrect(560, 60, 800, 80, 30, 4),
-    fill: "#2c3a66",
-    stock: "sugar",
-    lift: 7,
-    jmp: 0,
-    ...hudOn,
-  });
-  P({
-    layer: "hud",
-    pts: rrect(560, 60, 800, 80, 30, 4),
-    fill: "#ffd84a",
-    stock: "sugar",
-    lift: 1,
-    jmp: 0,
-    ...hudOn,
-    pivot: [560, 100],
-    flow: true,
-    anim: (t) => ({ sx: 0.64 - 0.3 * E(t, tJours, tMoins + 0.6) }),
-  });
-  for (const [x, txt] of [
-    [450, "JOUR"],
-    [1470, "NUIT"],
-  ])
-    P({
-      layer: "hud",
-      pts: rect(x - 90, 70, 180, 60, 3, 2),
-      fill: "#fbf8f0",
-      stock: "sugar",
-      lift: 6,
-      jmp: 0,
-      ...hudOn,
-      over: (w, h) =>
-        `<text x="${w / 2}" y="${h * 0.74}" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="42" fill="${INK}">${txt}</text>`,
-    });
   S.cam = camKeys([
     [F0 - 0.1, { x: 960, y: 620, z: 2.4 }],
     [F0 + 0.5, { x: 940, y: 610, z: 1.15 }, "out"],
@@ -319,22 +281,23 @@ const erablePts = (cx, cy, s = 1, rot = 0) =>
     [tAir + 0.1, { x: 1400, y: 520, z: 1.5 }, "io"],
     [tSucre - 0.2, { x: 1400, y: 530, z: 1.54 }, "lin"],
     [tSucre + 0.2, { x: 1100, y: 780, z: 1.4 }, "io"],
-    [tVerte - 0.3, { x: 1200, y: 780, z: 1.44 }, "lin"],
-    [tVerte + 0.2, { x: 940, y: 610, z: 1.15 }, "io"],
-    [tChloro - 0.2, { x: 940, y: 606, z: 1.19 }, "lin"],
-    [tChloro + 0.2, { x: 960, y: 700, z: 1.5 }, "io"],
+    [C.LOUPE1 + 0.3, { x: 1260, y: 780, z: 1.46 }, "lin"],
+    // la chlorophylle, de près
+    [C.CHLORO1 - 0.1, { x: 960, y: 690, z: 2.2 }, "hold"],
+    [C.CHLORO1 + 0.5, { x: 960, y: 700, z: 1.5 }, "out"],
     [tAttrape, { x: 960, y: 700, z: 1.54 }, "lin"],
     [tAttrape + 0.4, { x: 900, y: 540, z: 1.2 }, "io"],
     [tCache - 0.2, { x: 900, y: 540, z: 1.24 }, "lin"],
     [tCache + 0.3, { x: 960, y: 600, z: 1.6 }, "io"],
-    [tJamais, { x: 960, y: 590, z: 1.7 }, "lin"],
-    [tAutomne, { x: 940, y: 610, z: 1.15 }, "io"],
+    [C.LOUPE2 + 0.3, { x: 960, y: 590, z: 1.7 }, "lin"],
+    // l'automne : le vert s'en va
+    [C.FANE1 - 0.1, { x: 940, y: 610, z: 1.15 }, "hold"],
     [tArrete, { x: 940, y: 606, z: 1.19 }, "lin"],
     [tArrete + 0.5, { x: 960, y: 700, z: 1.3 }, "io"],
     [tVert, { x: 960, y: 700, z: 1.34 }, "lin"],
     [tJaune2, { x: 960, y: 600, z: 1.1 }, "io"],
     [tApp, { x: 960, y: 640, z: 1.4 }, "io"],
-    [C.ROUGE1 + 0.3, { x: 960, y: 640, z: 1.46 }, "lin"],
+    [C.EXPE1 + 0.3, { x: 960, y: 640, z: 1.46 }, "lin"],
   ]);
 }
 // ===== Décor R : l'érable, et le rouge tout neuf =====
@@ -353,7 +316,9 @@ const erablePts = (cx, cy, s = 1, rot = 0) =>
     tNeuf = cue("c-3", "neuf"),
     tFab = cue("c-3", "fabriquent"),
     tBeau = cue("c-3", "beau"),
-    tFrais = cue("c-3", "frais");
+    tFrais = cue("c-3", "frais"),
+    tDuRouge = cue("r-1", "Du"),
+    tAvecQuoi = cue("r-1", "quoi");
   P({
     pts: rect(-500, -500, 2920, 2100),
     fill: "#d6ebf2",
@@ -473,6 +438,21 @@ const erablePts = (cx, cy, s = 1, rot = 0) =>
     over: (w, h) =>
       `<text x="${w / 2}" y="${h / 2 + 30}" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="88" fill="${INK}">?</text>`,
   });
+  // « Il le fabrique avec quoi ? »
+  P({
+    pts: oval(1780, 840, 70, 70, 16),
+    smooth: true,
+    fill: "#ffd84a",
+    stock: "sugar",
+    lift: 8,
+    jmp: 0,
+    tin: tAvecQuoi - 0.3,
+    from: [0, 60, -20],
+    snd: "pop",
+    anim: (t) => ({ r: 8 * Math.sin(t * 5) }),
+    over: (w, h) =>
+      `<text x="${w / 2}" y="${h / 2 + 34}" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="100" fill="${INK}">?</text>`,
+  });
   // beau le jour, frais la nuit : deux cartes fixes à l'écran
   P({
     layer: "hud",
@@ -483,6 +463,7 @@ const erablePts = (cx, cy, s = 1, rot = 0) =>
     jmp: 0,
     rot: -4,
     tin: tBeau - 0.15,
+    tout: tDuRouge - 0.1,
     from: [-80, -60, -10],
     over: (w, h) =>
       `<circle cx="${w / 2}" cy="${h * 0.42}" r="70" fill="#ffd84a"/><text x="${w / 2}" y="${h * 0.9}" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="44" fill="${INK}">LE JOUR</text>`,
@@ -496,6 +477,7 @@ const erablePts = (cx, cy, s = 1, rot = 0) =>
     jmp: 0,
     rot: 4,
     tin: tFrais - 0.15,
+    tout: tDuRouge - 0.1,
     from: [80, -60, 10],
     over: (w, h) =>
       `<circle cx="${w / 2}" cy="${h * 0.42}" r="64" fill="#fff6d0"/><circle cx="${w / 2 + 28}" cy="${h * 0.36}" r="56" fill="#2c3a66"/><path d="M${w * 0.2} ${h * 0.24}l10 22l22 10l-22 10l-10 22l-10 -22l-22 -10l22 -10Z" fill="#bfe0ff"/><text x="${w / 2}" y="${h * 0.9}" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="44" fill="#fff">LA NUIT</text>`,
@@ -510,6 +492,10 @@ const erablePts = (cx, cy, s = 1, rot = 0) =>
     [tFab, { x: 1400, y: 560, z: 1.3 }, "io"],
     [tBeau - 0.3, { x: 1460, y: 500, z: 1.34 }, "lin"],
     [tBeau + 0.2, { x: 960, y: 540, z: 1.0 }, "io"],
-    [C.TOMBE1 + 0.3, { x: 960, y: 536, z: 1.04 }, "lin"],
+    [tDuRouge - 0.2, { x: 960, y: 536, z: 1.04 }, "lin"],
+    [tDuRouge + 0.3, { x: 1500, y: 820, z: 1.5 }, "io"],
+    [tAvecQuoi, { x: 1500, y: 810, z: 1.56 }, "lin"],
+    [tAvecQuoi + 0.4, { x: 1200, y: 600, z: 1.25 }, "io"],
+    [C.SUCRE1 + 0.3, { x: 1190, y: 600, z: 1.3 }, "lin"],
   ]);
 }
