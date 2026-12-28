@@ -21,7 +21,7 @@
     tPersonne = cue("d-3", "Personne"),
     tSait = cue("d-3", "sait"),
     tEncore = cue("d-3", "encore"),
-    FIN = COUPE.SOL4;
+    FIN = COUPE.TUB1;
   const bump = (t, a, b) => E(t, a, a + (b - a) * 0.4) - E(t, b - (b - a) * 0.4, b);
   // --- le mur ---
   P({

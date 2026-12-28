@@ -292,7 +292,7 @@ dans cet ordre. Consigne en plus : viser 2 min 30 à 4 min quand le sujet le per
 | La Terre     | Pourquoi la Terre tremble ?                       | ✅ 57 (2 min 22)                  |
 | La vie       | Comment l'araignée tisse sa toile ?               | ✅ 58 (1 min 46)                  |
 | La matière   | Pourquoi le fer rouille ?                         | ✅ 59 (1 min 44)                  |
-| L'espace     | Y a-t-il de la vie sur Mars ?                     | ✅ 60 (2 min 16)                  |
+| L'espace     | Y a-t-il de la vie sur Mars ?                     | ✅ 60 (2 min 48, refait le 28/12) |
 | La vie       | Pourquoi les oiseaux migrent ?                    | ✅ 61 (2 min 27)                  |
 | La matière   | Pourquoi les bulles de savon sont rondes ?        | ✅ 62 (2 min 44, refait le 28/12) |
 | La vie       | Pourquoi les moustiques nous piquent ?            | ✅ 63 (2 min 31)                  |
@@ -587,6 +587,7 @@ Décision de l'utilisateur (25/12/2026) : refaire, du plus faible au moins faibl
 | 66      | Pourquoi le soda fait des bulles ?                | 2 min 00       | **2 min 56**   | refait, envoyé |
 | 64      | Pourquoi le pain gonfle ?                         | 2 min 10       | **2 min 46**   | refait, envoyé |
 | 62      | Pourquoi les bulles de savon sont rondes ?        | 2 min 21       | **2 min 44**   | refait, envoyé |
+| 60      | Y a-t-il de la vie sur Mars ?                     | 2 min 16       | **2 min 48**   | refait, envoyé |
 
 ### Épisode 71, l'escargot (refait)
 
@@ -868,6 +869,29 @@ Décision de l'utilisateur (25/12/2026) : refaire, du plus faible au moins faibl
   l'ancienne réplique « Un sandwich à l'eau ? Sans moi ! » est toujours mal reconnue par la transcription
   automatique, à écouter ; les six décors d'origine n'ont pas été retouchés.
 
+### Épisode 60, la vie sur Mars (refait)
+
+- **Histoire** : 25 répliques et 439 mots (17 répliques et 345 mots avant). Les 17 anciennes répliques sont
+  gardées, 8 nouvelles s'y ajoutent : pourquoi Mars est rouge (elle est rouillée), la fausse piste des canaux
+  creusés par des Martiens, les tubes d'échantillons qui attendent une autre fusée, et le petit hélicoptère.
+- **Faits vérifiés le 28/12/2026** : l'hélicoptère Ingenuity devait faire 5 vols d'essai et en a fait 72, jusqu'en
+  janvier 2024 (NASA, Jet Propulsion Laboratory). Les « canaux » de Mars : Giovanni Schiaparelli les dessine en
+  1877, Percival Lowell y voit l'œuvre de Martiens, et les photos des sondes montrent qu'il s'agissait d'une
+  illusion d'optique. Les tubes de Perseverance ne reviendront sur Terre qu'avec une autre mission, pas encore
+  lancée. Tenu pour sûr sans nouvelle recherche : la couleur rouge vient de l'oxyde de fer (la rouille) de la
+  poussière.
+- **Image** : 4 décors ajoutés (le clou qui rouille à côté de la planète ; l'observatoire, sa carte des canaux et
+  les Martiens imaginés ; les tubes posés au sol et la fusée attendue ; l'hélicoptère avec son compteur de vols).
+  20 plans.
+- **Défaut corrigé avant l'envoi** : au premier rendu, le compteur de vols montait d'un coup à 72 sans s'arrêter
+  sur 5. Corrigé, puis vidéo rendue une deuxième fois ; seule la bonne version a été envoyée.
+- **Contrôles** : `hyperframes check` sans erreur ; 167,6 s ; −14,1 LUFS, pic −1,6 dB ; texte entendu conforme à
+  0,985 (les écarts sont des nombres écrits en chiffres par la transcription) ; aucun silence de plus de 0,7 s ;
+  aucune image figée plus d'une demi-seconde ; deux bandes tirées de la vidéo finie.
+- **Ce qui reste perfectible** : dans l'observatoire, le savant bouge peu pendant deux secondes ; les décors
+  d'origine n'ont pas été retouchés ; le retour des tubes dépend d'une mission dont le calendrier change souvent,
+  la réplique reste donc vague exprès (« une autre fusée devra venir les chercher »).
+
 ### Résumé de la séance spéciale (dimanche 27/12 au soir, jusqu'au lundi 28/12/2026)
 
 **Épisodes refaits** (aucun nouveau sujet commencé, comme demandé) :
@@ -883,6 +907,7 @@ Décision de l'utilisateur (25/12/2026) : refaire, du plus faible au moins faibl
 | 66      | Pourquoi le soda fait des bulles ?                | 2 min 00 | **2 min 56** | oui                  |
 | 64      | Pourquoi le pain gonfle ?                         | 2 min 10 | **2 min 46** | oui                  |
 | 62      | Pourquoi les bulles de savon sont rondes ?        | 2 min 21 | **2 min 44** | oui                  |
+| 60      | Y a-t-il de la vie sur Mars ?                     | 2 min 16 | **2 min 48** | oui                  |
 
 Chaque vidéo a été envoyée à l'utilisateur, sa fiche et sa miniature sont refaites dans `chaine/publication/`, rien
 n'est publié.
@@ -912,10 +937,10 @@ n'est publié.
 - Ces cinq épisodes ont été faits en une seule séance : un regard neuf jeudi sur chacun (une planche, deux bandes)
   reste utile avant publication.
 
-**Épisode en cours** (lundi 28/12, à la demande de l'utilisateur : continuer jusqu'au bout) : le 60 (Mars) et le 61
-(les oiseaux), tous deux en cours de rendu.
+**Épisode en cours** (lundi 28/12, à la demande de l'utilisateur : continuer jusqu'au bout) : le 61 (les oiseaux),
+en cours de rendu. C'est le dernier de la liste.
 
-**Pour le jeudi suivant**, dans cet ordre : d'abord les refontes restantes (60 Mars, 61 oiseaux), une par une, en ne passant à la suivante que lorsque la précédente est bonne. Ensuite
+**Pour le jeudi suivant**, dans cet ordre : d'abord la refonte restante (61 oiseaux), une par une, en ne passant à la suivante que lorsque la précédente est bonne. Ensuite
 seulement, les sujets proposés et encore à valider : « Pourquoi les étoiles filantes filent ? », « Pourquoi on
 éternue ? », « Comment le hérisson se met en boule ? », « Pourquoi les chiens remuent la queue ? », « Pourquoi les
 arcs-en-ciel sont ronds ? ».
