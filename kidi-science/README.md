@@ -39,6 +39,12 @@ confirmées.
 
 Chaque épisode dure **au moins 2 min 30** (décision de l'utilisateur, 25/12/2026), jusqu'à 5 min si le sujet le mérite. En dessous, l'épisode n'est pas terminé : l'enrichir (histoire, expérience, fait étonnant), sans remplissage.
 
+## Publication YouTube (décision du 28/12/2026)
+
+- Ne plus demander l'accord pour publier : une vidéo terminée (2 min 30 minimum) est envoyée puis passée en public directement. Les épisodes 1 à 7 ne changent jamais de visibilité.
+- Le jeton YouTube dure une heure. Quand un jeton neuf arrive, tout faire dans l'heure : envoyer les vidéos prêtes, les publier, remettre la playlist dans l'ordre (`publier.py ordonner`).
+- Si le jeton est périmé, attendre que les dernières vidéos soient finies, puis tout faire en une fois au jeton suivant.
+
 ## Branche
 
 Tout le travail se fait directement sur `main` (décision de l'utilisateur, 20/12/2026) : pas de branche, pas de pull request.
