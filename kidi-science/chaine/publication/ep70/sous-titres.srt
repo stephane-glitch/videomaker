@@ -3,109 +3,197 @@
 Max ! Un cheval en pyjama ! Ah non… un zèbre.
 
 2
-00:00:05,290 --> 00:00:07,690
+00:00:05,290 --> 00:00:07,090
 Mais pourquoi il a des rayures ?
 
 3
-00:00:10,910 --> 00:00:13,900
+00:00:10,380 --> 00:00:13,370
 Les savants se posent la question depuis plus de cent ans.
 
 4
-00:00:14,060 --> 00:00:17,120
+00:00:13,500 --> 00:00:16,010
 Première idée : pour se cacher des lions.
 
 5
-00:00:17,690 --> 00:00:21,460
+00:00:16,590 --> 00:00:20,010
 Se cacher ? En noir et blanc, dans l'herbe jaune ?
 
 6
-00:00:22,260 --> 00:00:26,030
+00:00:20,810 --> 00:00:23,840
 Tu as raison, ça ne marche pas. De loin,
 
 7
-00:00:26,090 --> 00:00:31,590
+00:00:23,900 --> 00:00:27,970
 le lion voit une grande forme grise, et il la repère très bien.
 
 8
-00:00:32,160 --> 00:00:33,770
-Alors, la deuxième idée ?
+00:00:28,510 --> 00:00:31,070
+Une forme grise ? Mais il est rayé !
 
 9
-00:00:34,890 --> 00:00:37,990
-Les mouches ! Dans la savane, de grosses mouches,
+00:00:31,680 --> 00:00:34,870
+Le lion voit moins net que toi. À plus de cinquante mètres,
 
 10
-00:00:38,040 --> 00:00:41,470
-les taons, piquent très fort et donnent des maladies.
+00:00:34,900 --> 00:00:38,290
+le noir et le blanc se mélangent, et ça donne du gris.
 
 11
-00:00:41,500 --> 00:00:43,730
-Et les taons se posent très mal sur les rayures.
+00:00:38,560 --> 00:00:39,550
+N'importe quoi !
 
 12
-00:00:44,310 --> 00:00:45,110
-Comment on le sait ?
+00:00:40,190 --> 00:00:44,730
+Essaie. Sur une feuille, trace des traits noirs très fins et très serrés.
 
 13
-00:00:45,730 --> 00:00:50,010
-Des chercheurs ont habillé des chevaux avec des manteaux rayés.
+00:00:44,800 --> 00:00:47,420
+Pose-la au fond du couloir, et recule.
 
 14
-00:00:50,030 --> 00:00:54,920
-Les taons arrivaient, s'approchaient… et rataient leur atterrissage.
+00:00:47,840 --> 00:00:53,600
+Je recule… je recule… Oh ! La feuille est devenue toute grise !
 
 15
-00:00:55,040 --> 00:00:57,570
-Sur un manteau tout noir ou tout blanc,
+00:00:54,050 --> 00:00:56,830
+Tu vois. La cachette, c'est raté.
 
 16
-00:00:57,600 --> 00:00:59,230
-ils se posaient sans problème.
+00:00:57,750 --> 00:00:59,360
+Alors, la deuxième idée ?
 
 17
-00:01:00,390 --> 00:01:02,720
-Les rayures les embrouillent !
+00:00:59,880 --> 00:01:03,770
+Se rafraîchir. Au soleil, le noir chauffe plus que le blanc.
 
 18
-00:01:03,200 --> 00:01:06,010
-Oui. Ils arrivent trop vite, ne freinent pas à temps,
+00:01:03,850 --> 00:01:06,460
+Entre les deux, ça ferait un petit courant d'air.
 
 19
-00:01:06,180 --> 00:01:07,490
-et ils rebondissent.
+00:01:07,030 --> 00:01:08,720
+Un zèbre climatisé !
 
 20
-00:01:08,560 --> 00:01:11,460
-Et tous les zèbres ont les mêmes rayures ?
+00:01:09,260 --> 00:01:12,770
+Des chercheurs ont testé, avec des tonneaux pleins d'eau :
 
 21
-00:01:11,980 --> 00:01:14,760
-Aucun ! Chaque zèbre a son dessin à lui,
+00:01:12,800 --> 00:01:17,380
+un noir, un blanc, un gris, un rayé. En plein soleil,
 
 22
-00:01:14,860 --> 00:01:18,500
-comme tes empreintes digitales. Et sous ses poils,
+00:01:17,430 --> 00:01:19,200
+le rayé n'est pas resté plus frais.
 
 23
-00:01:18,580 --> 00:01:20,060
-sa peau est toute noire.
+00:01:19,950 --> 00:01:22,790
+Encore raté ! Et la troisième idée ?
 
 24
-00:01:21,090 --> 00:01:25,420
-Alors je mets mon pyjama rayé, et plus un seul moustique ne me pique !
+00:01:23,660 --> 00:01:26,760
+Les mouches ! Dans la savane, de grosses mouches,
 
 25
-00:01:26,010 --> 00:01:28,980
-Contre les taons, ça marche. Contre les moustiques,
+00:01:26,810 --> 00:01:30,000
+les taons, piquent très fort et donnent des maladies.
 
 26
-00:01:29,120 --> 00:01:31,150
-rien n'est prouvé.
+00:01:30,030 --> 00:01:32,260
+Et les taons se posent très mal sur les rayures.
 
 27
-00:01:32,320 --> 00:01:35,450
-Alors j'essaie ce soir. Pour la science !
+00:01:32,840 --> 00:01:33,640
+Comment on le sait ?
 
 28
-00:01:35,980 --> 00:01:38,150
+00:01:34,260 --> 00:01:38,540
+Des chercheurs ont habillé des chevaux avec des manteaux rayés.
+
+29
+00:01:38,560 --> 00:01:43,200
+Les taons arrivaient, s'approchaient… et rataient leur atterrissage.
+
+30
+00:01:43,320 --> 00:01:45,850
+Sur un manteau tout noir ou tout blanc,
+
+31
+00:01:45,870 --> 00:01:47,500
+ils se posaient sans problème.
+
+32
+00:01:48,450 --> 00:01:50,460
+Les rayures les embrouillent !
+
+33
+00:01:50,950 --> 00:01:53,760
+Oui. Ils arrivent trop vite, ne freinent pas à temps,
+
+34
+00:01:53,930 --> 00:01:55,240
+et ils rebondissent.
+
+35
+00:01:56,370 --> 00:01:58,720
+Alors des rayures, ça marcherait sur n'importe qui ?
+
+36
+00:01:59,280 --> 00:02:02,950
+Au Japon, des chercheurs ont peint des rayures blanches sur des vaches
+
+37
+00:02:03,010 --> 00:02:06,600
+noires. Résultat : deux fois moins de mouches sur elles.
+
+38
+00:02:07,100 --> 00:02:11,450
+Des vaches déguisées en zèbres ! Les autres vaches ont dû bien rire.
+
+39
+00:02:13,040 --> 00:02:15,050
+Et tous les zèbres ont les mêmes rayures ?
+
+40
+00:02:15,570 --> 00:02:18,350
+Aucun ! Chaque zèbre a son dessin à lui,
+
+41
+00:02:18,450 --> 00:02:22,090
+comme tes empreintes digitales. Et sous ses poils,
+
+42
+00:02:22,170 --> 00:02:23,650
+sa peau est toute noire.
+
+43
+00:02:24,070 --> 00:02:25,260
+Comme un code-barres !
+
+44
+00:02:26,080 --> 00:02:28,690
+Exactement. Des chercheurs photographient les zèbres,
+
+45
+00:02:28,720 --> 00:02:31,790
+et un ordinateur reconnaît chacun à ses rayures.
+
+46
+00:02:32,740 --> 00:02:37,070
+Alors je mets mon pyjama rayé, et plus un seul moustique ne me pique !
+
+47
+00:02:37,660 --> 00:02:40,630
+Contre les taons, ça marche. Contre les moustiques,
+
+48
+00:02:40,770 --> 00:02:41,960
+rien n'est prouvé.
+
+49
+00:02:43,040 --> 00:02:46,170
+Alors j'essaie ce soir. Pour la science !
+
+50
+00:02:46,700 --> 00:02:48,190
 Bonne nuit, petit zèbre.

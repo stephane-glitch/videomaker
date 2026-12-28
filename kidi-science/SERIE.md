@@ -302,7 +302,7 @@ dans cet ordre. Consigne en plus : viser 2 min 30 à 4 min quand le sujet le per
 | La vie       | Pourquoi les feuilles tombent en automne ?        | ✅ 67 (1 min 53)                  |
 | La vie       | Pourquoi les flamants roses sont roses ?          | ✅ 68 (2 min 45, refait le 27/12) |
 | La vie       | Pourquoi les manchots n'ont pas froid aux pieds ? | ✅ 69 (3 min 31, refait le 28/12) |
-| La vie       | Pourquoi les zèbres ont des rayures ?             | ✅ 70 (1 min 42)                  |
+| La vie       | Pourquoi les zèbres ont des rayures ?             | ✅ 70 (2 min 52, refait le 28/12) |
 | La vie       | Comment l'escargot avance sans pattes ?           | ✅ 71 (3 min 04, refait le 27/12) |
 
 Autres idées : à choisir (les fins des 66 à 71 n'annoncent pas de sujet).
@@ -581,6 +581,7 @@ Décision de l'utilisateur (25/12/2026) : refaire, du plus faible au moins faibl
 | 71      | Comment l'escargot avance sans pattes ?           | 1 min 36       | **3 min 04**   | refait, envoyé |
 | 68      | Pourquoi les flamants roses sont roses ?          | 1 min 39       | **2 min 45**   | refait, envoyé |
 | 69      | Pourquoi les manchots n'ont pas froid aux pieds ? | 1 min 42       | **3 min 31**   | refait, envoyé |
+| 70      | Pourquoi les zèbres ont des rayures ?             | 1 min 42       | **2 min 52**   | refait, envoyé |
 
 ### Épisode 71, l'escargot (refait)
 
@@ -689,3 +690,82 @@ Décision de l'utilisateur (25/12/2026) : refaire, du plus faible au moins faibl
   la vague de petits pas est discrète ; les pattes du nounours dans le saladier sont deux planches arrondies ; le
   pingouin posé sur la glace du nord est peu lisible avant son envol ; la maman se relève en trois images ; l'image
   de la miniature coupe un peu la tête du manchot ; les voix n'ont toujours pas été écoutées par l'utilisateur.
+
+### Épisode 70, les zèbres (refait)
+
+- **Histoire** : 31 répliques et 396 mots (16 répliques et 212 mots avant). Les 16 anciennes répliques sont gardées,
+  15 nouvelles s'y ajoutent. L'épisode devient une enquête à trois idées, sur un tableau où l'on barre celles qui ne
+  marchent pas : se cacher des lions (raté), se rafraîchir (raté, c'est l'idée ajoutée), les mouches (la bonne).
+  Deux expériences racontées jusqu'au bout (la feuille de traits très fins qui devient grise au fond du couloir, à
+  faire chez soi ; les tonneaux d'eau au soleil), un chiffre étonnant (au-delà de cinquante mètres, le lion ne voit
+  plus les rayures), un fait drôle (les vaches noires peintes en zèbres au Japon), et les rayures lues comme un
+  code-barres par un ordinateur.
+- **Faits vérifiés le 28/12/2026** : au-delà d'environ 50 m en plein jour, les rayures sont difficiles à distinguer
+  pour l'œil d'un lion ou d'une hyène, pas pour l'œil humain (Melin et collègues, PLoS ONE, 2016 : un calcul d'après
+  la vue des prédateurs, pas une observation de chasse) ; des tonneaux remplis d'eau et couverts de robes noire,
+  blanche, grise ou rayée : le rayé n'est pas resté plus frais (Horváth et collègues, Scientific Reports, 2018) ; des
+  chevaux en manteau rayé : presque aucun taon ne se pose, ils arrivent trop vite et ne freinent pas (Caro et
+  collègues, PLoS ONE, 2019 ; résumé de l'université de Californie à Davis) ; six vaches noires japonaises peintes
+  de rayures blanches : environ moitié moins de mouches piqueuses (Kojima et collègues, PLoS ONE, 2019 : 40 contre 87
+  sur les pattes d'après le tableau corrigé) ; un logiciel reconnaît chaque zèbre à ses rayures sur une photo de son
+  flanc, comme un code-barres (StripeSpotter, Lahiri et collègues, 2011). Les chiffres « 8 » et « 4 » posés
+  au-dessus des vaches comptent les mouches dessinées : ils illustrent « deux fois moins », ce ne sont pas les
+  chiffres de l'étude.
+- **Image** : 17 lieux (la savane, la vue du lion, le flanc rayé de près, la piste et ses piquets à 10, 30 et 50 m, le
+  bureau et la feuille, le couloir, le tableau des idées, le pelage au soleil, le zèbre « climatisé », le pré aux
+  tonneaux, les taons sous l'acacia, le pré aux chevaux, le ralenti, la ferme du Japon, les trois zèbres et leurs
+  codes-barres, la photo et l'écran de l'ordinateur, la chambre). 1 344 papiers (712 avant). Une pièce nouvelle : la
+  vache, noire ou peinte.
+- **Ce qui reste perfectible** : les deux thermomètres plantés dans le pelage (deuxième idée) portent une étiquette
+  « 0° » inutile ; le pré aux chevaux et le ralenti sont ceux de la première version (corrects, mais moins riches
+  que les nouveaux décors) ; les mouches du Japon sont petites ; la fiche « ZÈBRE N° 27 » est inventée pour
+  l'image ; les voix n'ont toujours pas été écoutées par l'utilisateur.
+- **Contrôles** : `hyperframes check` sans erreur ; 172,2 s ; −14,1 LUFS, pic −1,7 dB ; texte entendu conforme à
+  0,990 (deux nombres transcrits en chiffres, « oui » entendu « ouais ») ; aucun silence de plus de 0,7 s ; aucune
+  image figée plus d'une demi-seconde ; bandes à 10 images/s sur cinq moments, dont deux tirées de la vidéo finie.
+
+### Résumé de la séance spéciale (dimanche 27/12 au soir, jusqu'au lundi 28/12/2026)
+
+**Épisodes refaits** (aucun nouveau sujet commencé, comme demandé) :
+
+| Épisode | Titre                                             | Avant    | Après        | 2 min 30 atteintes ? |
+| ------- | ------------------------------------------------- | -------- | ------------ | -------------------- |
+| 71      | Comment l'escargot avance sans pattes ?           | 1 min 36 | **3 min 04** | oui                  |
+| 68      | Pourquoi les flamants roses sont roses ?          | 1 min 39 | **2 min 45** | oui                  |
+| 69      | Pourquoi les manchots n'ont pas froid aux pieds ? | 1 min 42 | **3 min 31** | oui                  |
+| 70      | Pourquoi les zèbres ont des rayures ?             | 1 min 42 | **2 min 52** | oui                  |
+
+Chaque vidéo a été envoyée à l'utilisateur, sa fiche et sa miniature sont refaites dans `chaine/publication/`, rien
+n'est publié.
+
+**Ce qui s'est amélioré**
+
+- Les histoires ont doublé (212 à 235 mots avant, 396 à 532 après) sans remplissage : chaque épisode a maintenant une
+  deuxième étape d'explication, une fausse piste, une expérience racontée jusqu'au bout et au moins un fait étonnant
+  vérifié le jour même, avec sa source notée plus haut.
+- L'image change de cadrage ou de décor toutes les 2 à 9 secondes : 12 à 17 lieux par épisode (4 à 7 avant), 1 267 à
+  2 389 papiers (313 à 712 avant).
+- Les défauts de l'audit du 25/12 sont corrigés pour ces quatre épisodes (l'escargot qui ne touchait pas le mur, les
+  30 secondes sur le même plan du lac, la tortue en tas de pions, les traits de vent en rayures).
+- Les voix nouvelles se fondent avec les anciennes : silences coupés, volumes égalisés (deux outils ajoutés au moteur
+  commun, `trimvo.py` et `egalvo.py`).
+- Une erreur de l'ancien épisode 71 est retirée (« un centimètre par seconde »).
+
+**Ce qui reste perfectible**
+
+- Les voix n'ont toujours pas été écoutées par l'utilisateur.
+- 69 : « ses pieds restent tout près de zéro » est une ancienne réplique gardée, discutable (voir « À revoir » plus
+  haut). La tortue vue de dessus s'ouvre un peu trop pendant les échanges.
+- 70 : le pré aux chevaux et le ralenti sont restés ceux de la première version.
+- 68 : la langue en coupe est très schématique.
+- 71 : le corps souple de l'escargot a un bord un peu dentelé.
+- Ces quatre épisodes ont été faits en une seule séance : un regard neuf jeudi sur chacun (une planche, deux bandes)
+  reste utile avant publication.
+
+**Épisode en cours** : aucun. Le 65 (le fromage) n'est pas commencé : seul son dialogue a été relu.
+
+**Pour le jeudi suivant**, dans cet ordre : d'abord les refontes restantes (65 fromage, 67 feuilles, 66 soda, 64 pain,
+60 Mars, 62 bulles, 61 oiseaux), une par une, en ne passant à la suivante que lorsque la précédente est bonne. Ensuite
+seulement, les sujets proposés et encore à valider : « Pourquoi les étoiles filantes filent ? », « Pourquoi on
+éternue ? », « Comment le hérisson se met en boule ? », « Pourquoi les chiens remuent la queue ? », « Pourquoi les
+arcs-en-ciel sont ronds ? ».
