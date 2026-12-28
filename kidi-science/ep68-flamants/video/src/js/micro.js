@@ -155,6 +155,60 @@ function crevette(x, y, o = {}) {
     });
   bubbles(200, 100, 300, 800, 5, { r: 10 });
   bubbles(1400, 100, 300, 800, 5, { r: 10, seed: 4 });
+  // au fond, les pattes des flamants plantées dans l'eau, et des herbes
+  for (const [px, k] of [
+    [140, 1],
+    [230, 1],
+    [1700, 0.9],
+    [1790, 0.9],
+    [1010, 0.6],
+    [1060, 0.6],
+  ]) {
+    P({
+      pts: rect(px - 11 * k, -700, 22 * k, 1650),
+      fill: "#e9909c",
+      alpha: 0.55,
+      stock: "sugar",
+      lift: 0,
+      jmp: 0,
+      flow: true,
+      pivot: [px, -700],
+      anim: (t) => ({ r: 0.4 * Math.sin(t * 0.8 + px) }),
+    });
+    P({
+      pts: oval(px, 300 + 200 * k, 20 * k, 20 * k, 10),
+      smooth: true,
+      fill: "#e9909c",
+      alpha: 0.55,
+      stock: "sugar",
+      lift: 0,
+      jmp: 0,
+    });
+  }
+  for (let i = 0; i < 9; i++)
+    P({
+      pts: strip(
+        curve(
+          [
+            [60 + i * 230, 960],
+            [90 + i * 230, 820],
+            [50 + i * 230, 700 - (i % 3) * 50],
+          ],
+          6,
+        ),
+        30,
+        8,
+      ),
+      smooth: true,
+      fill: i % 2 ? "#5fa888" : "#4f9878",
+      alpha: 0.8,
+      stock: "roche",
+      lift: 1,
+      jmp: 0,
+      pivot: [60 + i * 230, 960],
+      flow: true,
+      anim: (t) => ({ r: 6 * Math.sin(t * 1.2 + i) }),
+    });
   // les algues : vertes, puis pleines de colorant orange
   const ALG = [
     [330, 360],
@@ -515,7 +569,7 @@ function crevette(x, y, o = {}) {
     });
   sfx(tRessort, "goutte", 0.3);
   sfx(tRestent, "pop", 0.3);
-  label(120, 110, "IL FILTRE", { tin: tFiltre - 0.05, tout: C.PLUME1 - 0.2 });
+  label(120, 110, "IL FILTRE", { tin: tFiltre - 0.05, tout: C.PASSOIRE - 0.1 });
   S.cam = camKeys([
     [B0 - 0.2, { x: 960, y: 420, z: 1.0 }],
     [tPlonge + 0.4, { x: 960, y: 440, z: 1.05 }, "lin"],

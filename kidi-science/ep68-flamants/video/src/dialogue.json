@@ -3,96 +3,210 @@
     "id": "a-1",
     "scene": "a",
     "who": "zoe",
-    "text": "Max ! Regarde ce flamant : il est rose bonbon ! Il est né comme ça ?"
+    "text": "Max ! Regarde ce flamant : il est rose bonbon ! Il est né comme ça ?",
+    "volume": 0.7
   },
   {
     "id": "b-1",
     "scene": "b",
     "who": "max",
-    "text": "Pas du tout ! À la naissance, un flamant est gris et blanc. Une petite boule de duvet."
+    "text": "Pas du tout ! À la naissance, un flamant est gris et blanc. Une petite boule de duvet.",
+    "volume": 0.83
   },
   {
     "id": "b-2",
     "scene": "b",
     "who": "zoe",
-    "text": "Gris ? Alors qui l'a peint en rose ?"
+    "text": "Gris ? Alors qui l'a peint en rose ?",
+    "volume": 0.72
+  },
+  {
+    "id": "b-6",
+    "scene": "b",
+    "who": "max",
+    "text": "Devine !",
+    "volume": 0.87
+  },
+  {
+    "id": "b-7",
+    "scene": "b",
+    "who": "zoe",
+    "text": "Un coup de soleil ? Non… Alors il rougit, parce qu'il est timide !",
+    "volume": 0.92
   },
   {
     "id": "b-3",
     "scene": "b",
     "who": "max",
-    "text": "Son repas ! Dans les lacs salés vivent des algues minuscules. Elles fabriquent un colorant orange, le même que celui des carottes."
+    "text": "Son repas ! Dans les lacs salés vivent des algues minuscules. Elles fabriquent un colorant orange, le même que celui des carottes.",
+    "volume": 0.87
   },
   {
     "id": "b-4",
     "scene": "b",
     "who": "zoe",
-    "text": "Le flamant mange des algues ?"
+    "text": "Le flamant mange des algues ?",
+    "volume": 0.73
   },
   {
     "id": "c-1",
     "scene": "c",
     "who": "max",
-    "text": "Des algues, et surtout de toutes petites crevettes, qui en avalent du matin au soir. Le flamant plonge son bec dans l'eau, la tête à l'envers, et il filtre : l'eau ressort, les crevettes restent."
+    "text": "Des algues, et surtout de toutes petites crevettes, qui en avalent du matin au soir. Le flamant plonge son bec dans l'eau, la tête à l'envers, et il filtre : l'eau ressort, les crevettes restent.",
+    "volume": 1.0
+  },
+  {
+    "id": "c-4",
+    "scene": "c",
+    "who": "zoe",
+    "text": "La tête à l'envers ? Il mange avec une passoire !",
+    "volume": 0.76
+  },
+  {
+    "id": "c-5",
+    "scene": "c",
+    "who": "max",
+    "text": "Presque ! Son bec est garni de petites lamelles, comme un peigne. Et sa langue fait la pompe : elle aspire, elle recrache, plusieurs fois par seconde.",
+    "volume": 0.88
   },
   {
     "id": "c-2",
-    "scene": "c",
+    "scene": "p",
     "who": "zoe",
-    "text": "Et le colorant, il va où ?"
+    "text": "Et le colorant, il va où ?",
+    "volume": 0.79
   },
   {
     "id": "c-3",
-    "scene": "c",
+    "scene": "p",
     "who": "max",
-    "text": "Son corps le range dans ses plumes, pendant qu'elles poussent. Plume après plume, le gris devient rose. Il lui faut deux ou trois ans."
+    "text": "Son corps le range dans ses plumes, pendant qu'elles poussent. Plume après plume, le gris devient rose. Il lui faut deux ou trois ans.",
+    "volume": 0.94
+  },
+  {
+    "id": "f-1",
+    "scene": "f",
+    "who": "zoe",
+    "text": "Mais le poussin, il ne sait pas filtrer ! Il mange quoi ?",
+    "volume": 0.74
+  },
+  {
+    "id": "f-2",
+    "scene": "f",
+    "who": "max",
+    "text": "Ses parents le nourrissent avec une sorte de lait… tout rouge ! Ils y mettent leur propre colorant.",
+    "volume": 0.91
+  },
+  {
+    "id": "f-3",
+    "scene": "f",
+    "who": "zoe",
+    "text": "Du lait rouge ? Et les parents, alors ?",
+    "volume": 0.77
+  },
+  {
+    "id": "f-4",
+    "scene": "f",
+    "who": "max",
+    "text": "Ils pâlissent ! À la fin de la saison, ils sont presque blancs. Des parents épuisés, quoi.",
+    "volume": 0.9
   },
   {
     "id": "d-1",
     "scene": "d",
     "who": "zoe",
-    "text": "Et s'il arrête de manger des crevettes ?"
+    "text": "Et s'il arrête de manger des crevettes ?",
+    "volume": 0.89
   },
   {
     "id": "d-2",
     "scene": "d",
     "who": "max",
-    "text": "Il pâlit ! Ses nouvelles plumes poussent presque blanches. Au zoo, on ajoute donc du colorant dans son repas."
+    "text": "Il pâlit ! Ses nouvelles plumes poussent presque blanches. Au zoo, on ajoute donc du colorant dans son repas.",
+    "volume": 0.97
+  },
+  {
+    "id": "m-1",
+    "scene": "m",
+    "who": "zoe",
+    "text": "Donc, plus il est rose, mieux il a mangé ?",
+    "volume": 0.84
+  },
+  {
+    "id": "m-2",
+    "scene": "m",
+    "who": "max",
+    "text": "Oui ! Un flamant bien rose est un flamant en pleine forme. Et pour séduire, certains en rajoutent : ils frottent leurs plumes avec une huile rose qu'ils fabriquent eux-mêmes.",
+    "volume": 0.88
+  },
+  {
+    "id": "m-3",
+    "scene": "m",
+    "who": "zoe",
+    "text": "Ils se maquillent ?",
+    "volume": 0.91
+  },
+  {
+    "id": "m-4",
+    "scene": "m",
+    "who": "max",
+    "text": "Parfaitement. Même les savants appellent ça du maquillage.",
+    "volume": 0.89
   },
   {
     "id": "d-3",
-    "scene": "d",
+    "scene": "e",
     "who": "zoe",
-    "text": "Et moi ? Si je mange plein de carottes, je deviens orange ?"
+    "text": "Et moi ? Si je mange plein de carottes, je deviens orange ?",
+    "volume": 0.68
   },
   {
     "id": "d-4",
-    "scene": "d",
+    "scene": "e",
     "who": "max",
-    "text": "Un peu, oui ! Avec vraiment beaucoup de carottes, la peau devient un peu orange, surtout les mains et le nez. Ça ne fait pas mal, et ça repart quand on arrête."
+    "text": "Un peu, oui ! Avec vraiment beaucoup de carottes, la peau devient un peu orange, surtout les mains et le nez. Ça ne fait pas mal, et ça repart quand on arrête.",
+    "volume": 0.85
   },
   {
     "id": "e-1",
     "scene": "e",
     "who": "zoe",
-    "text": "Génial ! Alors je mange des crevettes : je veux être rose !"
+    "text": "Génial ! Alors je mange des crevettes : je veux être rose !",
+    "volume": 0.7
   },
   {
     "id": "e-2",
     "scene": "e",
     "who": "max",
-    "text": "Raté. Toi, tu n'as pas de plumes pour ranger le colorant."
+    "text": "Raté. Toi, tu n'as pas de plumes pour ranger le colorant.",
+    "volume": 0.81
+  },
+  {
+    "id": "e-3",
+    "scene": "e",
+    "who": "zoe",
+    "text": "C'est pas juste.",
+    "volume": 0.81
+  },
+  {
+    "id": "e-4",
+    "scene": "e",
+    "who": "max",
+    "text": "Console-toi : le saumon de ton assiette est rose pour la même raison. Lui aussi, il mange des crevettes.",
+    "volume": 0.99
   },
   {
     "id": "z-1",
     "scene": "z",
     "who": "zoe",
-    "text": "Bon. Des carottes, alors. Orange, c'est bien aussi."
+    "text": "Bon. Des carottes, alors. Orange, c'est bien aussi.",
+    "volume": 0.89
   },
   {
     "id": "z-2",
     "scene": "z",
     "who": "max",
-    "text": "Demain, tu auras un nez de bonhomme de neige."
+    "text": "Demain, tu auras un nez de bonhomme de neige.",
+    "volume": 0.8
   }
 ]

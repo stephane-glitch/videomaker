@@ -1,5 +1,201 @@
 [
-  { "file": "fond", "at": 0, "loop": 41.74, "volume": 0.12 },
-  { "file": "whoosh", "at": ["@g", "start"], "offset": -0.25, "volume": 0.35 },
-  { "file": "jingle", "at": ["@g", "start"], "offset": 0.05, "volume": 0.42, "dur": 2.6 }
+  {
+    "file": "fond",
+    "at": 0,
+    "loop": 41.74,
+    "volume": 0.08
+  },
+  {
+    "file": "whoosh",
+    "at": ["@g", "start"],
+    "offset": -0.25,
+    "volume": 0.35
+  },
+  {
+    "file": "jingle",
+    "at": ["@g", "start"],
+    "offset": 0.05,
+    "volume": 0.42,
+    "dur": 2.6
+  },
+  {
+    "file": "mer",
+    "at": 0,
+    "volume": 0.2,
+    "dur": 3.93
+  },
+  {
+    "file": "mer",
+    "at": 6.73,
+    "volume": 0.2,
+    "dur": 6.0
+  },
+  {
+    "file": "mer",
+    "at": 12.48,
+    "volume": 0.2,
+    "dur": 4.48
+  },
+  {
+    "file": "mer",
+    "at": 72.83,
+    "volume": 0.2,
+    "dur": 6.0
+  },
+  {
+    "file": "mer",
+    "at": 78.58,
+    "volume": 0.2,
+    "dur": 6.0
+  },
+  {
+    "file": "mer",
+    "at": 84.33,
+    "volume": 0.2,
+    "dur": 6.0
+  },
+  {
+    "file": "mer",
+    "at": 90.08,
+    "volume": 0.2,
+    "dur": 2.85
+  },
+  {
+    "file": "mer",
+    "at": 106.92,
+    "volume": 0.2,
+    "dur": 6.0
+  },
+  {
+    "file": "mer",
+    "at": 112.67,
+    "volume": 0.2,
+    "dur": 6.0
+  },
+  {
+    "file": "mer",
+    "at": 118.42,
+    "volume": 0.2,
+    "dur": 6.0
+  },
+  {
+    "file": "mer",
+    "at": 124.17,
+    "volume": 0.2,
+    "dur": 6.0
+  },
+  {
+    "file": "mer",
+    "at": 129.92,
+    "volume": 0.2,
+    "dur": 6.0
+  },
+  {
+    "file": "mer",
+    "at": 135.67,
+    "volume": 0.2,
+    "dur": 5.22
+  },
+  {
+    "file": "mer",
+    "at": 154.47,
+    "volume": 0.2,
+    "dur": 6.0
+  },
+  {
+    "file": "mer",
+    "at": 160.22,
+    "volume": 0.2,
+    "dur": 4.75
+  },
+  {
+    "file": "bulles",
+    "at": 23.14,
+    "volume": 0.14,
+    "dur": 3.0
+  },
+  {
+    "file": "bulles",
+    "at": 25.89,
+    "volume": 0.14,
+    "dur": 3.0
+  },
+  {
+    "file": "bulles",
+    "at": 28.64,
+    "volume": 0.14,
+    "dur": 3.0
+  },
+  {
+    "file": "bulles",
+    "at": 31.39,
+    "volume": 0.14,
+    "dur": 3.0
+  },
+  {
+    "file": "bulles",
+    "at": 34.14,
+    "volume": 0.14,
+    "dur": 3.0
+  },
+  {
+    "file": "bulles",
+    "at": 36.89,
+    "volume": 0.14,
+    "dur": 3.0
+  },
+  {
+    "file": "bulles",
+    "at": 39.64,
+    "volume": 0.14,
+    "dur": 3.0
+  },
+  {
+    "file": "bulles",
+    "at": 42.39,
+    "volume": 0.14,
+    "dur": 3.0
+  },
+  {
+    "file": "bulles",
+    "at": 45.14,
+    "volume": 0.14,
+    "dur": 3.0
+  },
+  {
+    "file": "bulles",
+    "at": 47.89,
+    "volume": 0.14,
+    "dur": 1.19
+  },
+  {
+    "file": "bulles",
+    "at": 51.24,
+    "volume": 0.14,
+    "dur": 3.0
+  },
+  {
+    "file": "bulles",
+    "at": 53.99,
+    "volume": 0.14,
+    "dur": 3.0
+  },
+  {
+    "file": "bulles",
+    "at": 56.74,
+    "volume": 0.14,
+    "dur": 3.0
+  },
+  {
+    "file": "bulles",
+    "at": 59.49,
+    "volume": 0.14,
+    "dur": 1.61
+  },
+  {
+    "file": "bulles",
+    "at": 152.04,
+    "volume": 0.14,
+    "dur": 2.43
+  }
 ]
