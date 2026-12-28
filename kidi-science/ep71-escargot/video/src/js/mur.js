@@ -424,7 +424,7 @@
     4,
   );
   const Dtip = 190 + 195 + 350 + 151;
-  escargotChemin(lame, (t) => Dtip - 30 + 78 * (t - COUPE.LAME), {
+  escargotChemin(lame, (t) => Dtip - 16 + 46 * (t - COUPE.LAME), {
     s: 0.78,
     show: (t) => t > COUPE.LAME - 0.5,
   });

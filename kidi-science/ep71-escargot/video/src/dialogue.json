@@ -3,204 +3,238 @@
     "id": "a-1",
     "scene": "a",
     "who": "zoe",
-    "text": "Max ! Un escargot grimpe sur la vitre ! Mais il n'a pas de pattes… Comment il avance ?"
+    "text": "Max ! Un escargot grimpe sur la vitre ! Mais il n'a pas de pattes… Comment il avance ?",
+    "volume": 0.68
   },
   {
     "id": "b-1",
     "scene": "b",
     "who": "max",
-    "text": "Il a un pied. Un seul, très large et tout plat : c'est tout le dessous de son corps."
+    "text": "Il a un pied. Un seul, très large et tout plat : c'est tout le dessous de son corps.",
+    "volume": 1.0
   },
   {
     "id": "b-2",
     "scene": "b",
     "who": "zoe",
-    "text": "Un pied sans orteils ?"
+    "text": "Un pied sans orteils ?",
+    "volume": 0.85
   },
   {
     "id": "b-3",
     "scene": "b",
     "who": "max",
-    "text": "Sans orteils, mais plein de muscles. Regarde par-dessous : des vagues courent le long du pied, de l'arrière vers l'avant. Chaque vague le pousse un tout petit peu."
+    "text": "Sans orteils, mais plein de muscles. Regarde par-dessous : des vagues courent le long du pied, de l'arrière vers l'avant. Chaque vague le pousse un tout petit peu.",
+    "volume": 0.94
   },
   {
     "id": "b-5",
     "scene": "b",
     "who": "zoe",
-    "text": "Des vagues ? Alors il se tortille, comme un serpent !"
+    "text": "Des vagues ? Alors il se tortille, comme un serpent !",
+    "volume": 0.89
   },
   {
     "id": "b-6",
     "scene": "b",
     "who": "max",
-    "text": "Raté ! Le serpent ondule de gauche à droite. L'escargot, lui, file tout droit, comme un train. Ses vagues restent cachées sous le pied."
+    "text": "Raté ! Le serpent ondule de gauche à droite. L'escargot, lui, file tout droit, comme un train. Ses vagues restent cachées sous le pied.",
+    "volume": 0.9
   },
   {
     "id": "b-7",
     "scene": "t",
     "who": "zoe",
-    "text": "Mais comment une vague peut pousser quelqu'un ?"
+    "text": "Mais comment une vague peut pousser quelqu'un ?",
+    "volume": 0.71
   },
   {
     "id": "b-8",
     "scene": "t",
     "who": "max",
-    "text": "Essaie avec ton tapis. Fais un pli tout au bout, et pousse ce pli jusqu'à l'autre bout."
+    "text": "Essaie avec ton tapis. Fais un pli tout au bout, et pousse ce pli jusqu'à l'autre bout.",
+    "volume": 0.93
   },
   {
     "id": "b-9",
     "scene": "t",
     "who": "zoe",
-    "text": "Oh ! Le tapis a avancé ! D'un tout petit peu."
+    "text": "Oh ! Le tapis a avancé ! D'un tout petit peu.",
+    "volume": 0.65
   },
   {
     "id": "b-10",
     "scene": "t",
     "who": "max",
-    "text": "Voilà. Chaque vague de l'escargot est un pli comme celui-là. Et il en envoie sans arrêt, l'une derrière l'autre."
+    "text": "Voilà. Chaque vague de l'escargot est un pli comme celui-là. Et il en envoie sans arrêt, l'une derrière l'autre.",
+    "volume": 0.81
   },
   {
     "id": "b-4",
     "scene": "c",
     "who": "zoe",
-    "text": "Et la bave, elle sert à quoi ?"
+    "text": "Et la bave, elle sert à quoi ?",
+    "volume": 0.92
   },
   {
     "id": "c-5",
     "scene": "c",
     "who": "max",
-    "text": "C'est une colle très spéciale. Sous chaque vague, elle devient liquide : ça glisse. Partout ailleurs, elle reste épaisse : ça colle."
+    "text": "C'est une colle très spéciale. Sous chaque vague, elle devient liquide : ça glisse. Partout ailleurs, elle reste épaisse : ça colle.",
+    "volume": 1.0
   },
   {
     "id": "c-6",
     "scene": "c",
     "who": "zoe",
-    "text": "Il glisse et il colle en même temps ? Le tricheur !"
+    "text": "Il glisse et il colle en même temps ? Le tricheur !",
+    "volume": 0.77
   },
   {
     "id": "c-7",
     "scene": "c",
     "who": "max",
-    "text": "Grâce à elle, il grimpe aux murs, il marche au plafond, et il passe même sur une lame de rasoir sans se couper."
+    "text": "Grâce à elle, il grimpe aux murs, il marche au plafond, et il passe même sur une lame de rasoir sans se couper.",
+    "volume": 0.83
   },
   {
     "id": "c-8",
     "scene": "s",
     "who": "zoe",
-    "text": "Et pourquoi je le vois seulement quand il pleut ?"
+    "text": "Et pourquoi je le vois seulement quand il pleut ?",
+    "volume": 1.0
   },
   {
     "id": "c-9",
     "scene": "s",
     "who": "max",
-    "text": "Parce que sa bave, c'est presque uniquement de l'eau. Quand il fait trop sec, il rentre dans sa coquille et il ferme la porte… avec un bouchon de bave séchée."
+    "text": "Parce que sa bave, c'est presque uniquement de l'eau. Quand il fait trop sec, il rentre dans sa coquille et il ferme la porte… avec un bouchon de bave séchée.",
+    "volume": 0.88
   },
   {
     "id": "c-10",
     "scene": "s",
     "who": "zoe",
-    "text": "Une porte en bave ? Beurk… mais c'est malin !"
+    "text": "Une porte en bave ? Beurk… mais c'est malin !",
+    "volume": 0.74
   },
   {
     "id": "c-2",
     "scene": "v",
     "who": "zoe",
-    "text": "Trop fort ! Et il va vite ?"
+    "text": "Trop fort ! Et il va vite ?",
+    "volume": 0.68
   },
   {
     "id": "v-1",
     "scene": "v",
     "who": "max",
-    "text": "En Angleterre, il existe un championnat du monde de course d'escargots. Le départ se donne en criant : à vos marques… prêts… lentement !"
+    "text": "En Angleterre, il existe un championnat du monde de course d'escargots. Le départ se donne en criant : à vos marques… prêts… lentement !",
+    "volume": 0.81
   },
   {
     "id": "v-2",
     "scene": "v",
     "who": "zoe",
-    "text": "Et le record du monde ?"
+    "text": "Et le record du monde ?",
+    "volume": 0.87
   },
   {
     "id": "v-3",
     "scene": "v",
     "who": "max",
-    "text": "Il appartient à un escargot nommé Archie : trente-trois centimètres en deux minutes."
+    "text": "Il appartient à un escargot nommé Archie : trente-trois centimètres en deux minutes.",
+    "volume": 0.81
   },
   {
     "id": "v-4",
     "scene": "v",
     "who": "zoe",
-    "text": "Deux minutes pour faire la longueur de ma règle ?"
+    "text": "Deux minutes pour faire la longueur de ma règle ?",
+    "volume": 0.75
   },
   {
     "id": "v-5",
     "scene": "v",
     "who": "max",
-    "text": "Et lui, c'est le champion ! Pour traverser ta chambre, il lui faudrait presque une demi-heure."
+    "text": "Et lui, c'est le champion ! Pour traverser ta chambre, il lui faudrait presque une demi-heure.",
+    "volume": 0.8
   },
   {
     "id": "d-1",
     "scene": "d",
     "who": "zoe",
-    "text": "Et ses yeux, ils sont où ?"
+    "text": "Et ses yeux, ils sont où ?",
+    "volume": 0.85
   },
   {
     "id": "d-2",
     "scene": "d",
     "who": "max",
-    "text": "Au bout des deux grandes antennes. Si tu les frôles, il les rentre comme un doigt de gant. Les deux petites, en bas, servent à sentir et à goûter."
+    "text": "Au bout des deux grandes antennes. Si tu les frôles, il les rentre comme un doigt de gant. Les deux petites, en bas, servent à sentir et à goûter.",
+    "volume": 0.89
   },
   {
     "id": "d-5",
     "scene": "d",
     "who": "zoe",
-    "text": "Et de là-haut, il voit bien ?"
+    "text": "Et de là-haut, il voit bien ?",
+    "volume": 0.62
   },
   {
     "id": "d-6",
     "scene": "d",
     "who": "max",
-    "text": "Pas du tout ! Il voit tout flou : le clair, le sombre, et c'est à peu près tout. Pour trouver son repas, il suit les odeurs."
+    "text": "Pas du tout ! Il voit tout flou : le clair, le sombre, et c'est à peu près tout. Pour trouver son repas, il suit les odeurs.",
+    "volume": 0.8
   },
   {
     "id": "d-3",
     "scene": "e",
     "who": "zoe",
-    "text": "Et il mange avec quoi ?"
+    "text": "Et il mange avec quoi ?",
+    "volume": 0.94
   },
   {
     "id": "d-4",
     "scene": "e",
     "who": "max",
-    "text": "Avec sa langue ! Elle est couverte de milliers de dents minuscules, comme une râpe à fromage. Il râpe les feuilles."
+    "text": "Avec sa langue ! Elle est couverte de milliers de dents minuscules, comme une râpe à fromage. Il râpe les feuilles.",
+    "volume": 0.86
   },
   {
     "id": "e-1",
     "scene": "e",
     "who": "zoe",
-    "text": "Des milliers de dents ! Et il ne les brosse jamais ?"
+    "text": "Des milliers de dents ! Et il ne les brosse jamais ?",
+    "volume": 0.67
   },
   {
     "id": "e-2",
     "scene": "e",
     "who": "max",
-    "text": "Pas besoin. Elles s'usent, et d'autres poussent juste derrière."
+    "text": "Pas besoin. Elles s'usent, et d'autres poussent juste derrière.",
+    "volume": 1.0
   },
   {
     "id": "z-1",
     "scene": "z",
     "who": "zoe",
-    "text": "Et maintenant, il va où ?"
+    "text": "Et maintenant, il va où ?",
+    "volume": 0.85
   },
   {
     "id": "z-2",
     "scene": "z",
     "who": "max",
-    "text": "Vers tes salades. Tu as quelques minutes pour les sauver."
+    "text": "Vers tes salades. Tu as quelques minutes pour les sauver.",
+    "volume": 0.95
   },
   {
     "id": "z-3",
     "scene": "z",
     "who": "zoe",
-    "text": "Quelques minutes ? À sa vitesse, j'ai même le temps de prendre mon goûter !"
+    "text": "Quelques minutes ? À sa vitesse, j'ai même le temps de prendre mon goûter !",
+    "volume": 0.87
   }
 ]

@@ -570,7 +570,7 @@
   cri("LENTEMENT !", tLent - 0.05, tGo + 0.9, "#d9482f");
   label(130, 90, "ARCHIE", { tin: tArchie - 0.05, tout: tTrente - 0.3 });
   label(130, 90, "33 CM EN 2 MINUTES", { tin: tDeux - 0.1, tout: tLong - 0.3, fs: 50 });
-  sfx(tLent + 0.2, "claquement", 0.3);
+  sfx(tGo, "pop-gros", 0.3);
   sfx(tArrive, "chime", 0.34);
   sfx(tArrive + 0.1, "foule", 0.34);
   S.cam = camKeys([

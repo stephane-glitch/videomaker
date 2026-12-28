@@ -3,105 +3,221 @@
 Max ! Un escargot grimpe sur la vitre !
 
 2
-00:00:03,350 --> 00:00:06,760
+00:00:03,350 --> 00:00:05,640
 Mais il n'a pas de pattes… Comment il avance ?
 
 3
-00:00:09,950 --> 00:00:14,070
+00:00:08,950 --> 00:00:13,070
 Il a un pied. Un seul, très large et tout plat :
 
 4
-00:00:14,110 --> 00:00:16,330
+00:00:13,110 --> 00:00:14,850
 c'est tout le dessous de son corps.
 
 5
-00:00:17,090 --> 00:00:18,620
+00:00:15,350 --> 00:00:16,880
 Un pied sans orteils ?
 
 6
-00:00:19,250 --> 00:00:22,500
+00:00:17,520 --> 00:00:20,770
 Sans orteils, mais plein de muscles. Regarde par-dessous :
 
 7
-00:00:22,520 --> 00:00:25,980
+00:00:20,790 --> 00:00:24,250
 des vagues courent le long du pied, de l'arrière vers l'avant.
 
 8
-00:00:26,180 --> 00:00:28,930
+00:00:24,450 --> 00:00:27,200
 Chaque vague le pousse un tout petit peu.
 
 9
-00:00:29,500 --> 00:00:30,940
-Et la bave, elle sert à quoi ?
+00:00:27,720 --> 00:00:31,210
+Des vagues ? Alors il se tortille, comme un serpent !
 
 10
-00:00:31,990 --> 00:00:34,990
-C'est son tapis ! Elle glisse quand il avance,
+00:00:31,800 --> 00:00:34,680
+Raté ! Le serpent ondule de gauche à droite.
 
 11
-00:00:35,020 --> 00:00:38,120
-et elle colle quand il s'arrête. Grâce à elle,
+00:00:34,850 --> 00:00:37,640
+L'escargot, lui, file tout droit, comme un train.
 
 12
-00:00:38,150 --> 00:00:40,820
-il grimpe aux murs, il marche au plafond,
+00:00:37,790 --> 00:00:39,970
+Ses vagues restent cachées sous le pied.
 
 13
-00:00:40,850 --> 00:00:43,600
-et il passe même sur une lame de rasoir sans se couper.
+00:00:40,690 --> 00:00:42,860
+Mais comment une vague peut pousser quelqu'un ?
 
 14
-00:00:44,150 --> 00:00:46,170
-Trop fort ! Et il va vite ?
+00:00:43,440 --> 00:00:46,170
+Essaie avec ton tapis. Fais un pli tout au bout,
 
 15
-00:00:46,820 --> 00:00:50,710
-Un escargot pressé fait à peu près un centimètre par seconde.
+00:00:46,410 --> 00:00:49,070
+et pousse ce pli jusqu'à l'autre bout.
 
 16
-00:00:50,730 --> 00:00:53,760
-Pour traverser ta chambre, il lui faut plusieurs minutes.
+00:00:50,000 --> 00:00:53,370
+Oh ! Le tapis a avancé ! D'un tout petit peu.
 
 17
-00:00:54,800 --> 00:00:56,240
-Et ses yeux, ils sont où ?
+00:00:54,000 --> 00:00:57,880
+Voilà. Chaque vague de l'escargot est un pli comme celui-là.
 
 18
-00:00:56,800 --> 00:00:59,350
-Au bout des deux grandes antennes. Si tu les frôles,
+00:00:58,010 --> 00:01:00,800
+Et il en envoie sans arrêt, l'une derrière l'autre.
 
 19
-00:00:59,410 --> 00:01:02,570
-il les rentre comme un doigt de gant. Les deux petites,
+00:01:01,480 --> 00:01:02,930
+Et la bave, elle sert à quoi ?
 
 20
-00:01:02,630 --> 00:01:05,260
-en bas, servent à sentir et à goûter.
+00:01:03,490 --> 00:01:06,470
+C'est une colle très spéciale. Sous chaque vague,
 
 21
-00:01:06,550 --> 00:01:08,790
-Et il mange avec quoi ?
+00:01:06,500 --> 00:01:10,120
+elle devient liquide : ça glisse. Partout ailleurs,
 
 22
-00:01:09,450 --> 00:01:13,760
-Avec sa langue ! Elle est couverte de milliers de dents minuscules,
+00:01:10,160 --> 00:01:12,300
+elle reste épaisse : ça colle.
 
 23
-00:01:13,790 --> 00:01:16,630
-comme une râpe à fromage. Il râpe les feuilles.
+00:01:12,810 --> 00:01:15,770
+Il glisse et il colle en même temps ? Le tricheur !
 
 24
-00:01:17,820 --> 00:01:20,470
-Des milliers de dents ! Et il ne les brosse jamais ?
+00:01:16,380 --> 00:01:19,200
+Grâce à elle, il grimpe aux murs, il marche au plafond,
 
 25
-00:01:20,930 --> 00:01:25,660
-Pas besoin. Elles s'usent, et d'autres poussent juste derrière.
+00:01:19,230 --> 00:01:22,190
+et il passe même sur une lame de rasoir sans se couper.
 
 26
-00:01:26,850 --> 00:01:27,970
-Et maintenant, il va où ?
+00:01:23,100 --> 00:01:25,150
+Et pourquoi je le vois seulement quand il pleut ?
 
 27
-00:01:28,710 --> 00:01:32,480
+00:01:25,650 --> 00:01:28,800
+Parce que sa bave, c'est presque uniquement de l'eau.
+
+28
+00:01:28,900 --> 00:01:33,970
+Quand il fait trop sec, il rentre dans sa coquille et il ferme la porte…
+
+29
+00:01:34,040 --> 00:01:36,230
+avec un bouchon de bave séchée.
+
+30
+00:01:36,770 --> 00:01:40,050
+Une porte en bave ? Beurk… mais c'est malin !
+
+31
+00:01:41,130 --> 00:01:43,150
+Trop fort ! Et il va vite ?
+
+32
+00:01:43,690 --> 00:01:48,060
+En Angleterre, il existe un championnat du monde de course d'escargots.
+
+33
+00:01:48,200 --> 00:01:51,790
+Le départ se donne en criant : à vos marques…
+
+34
+00:01:51,880 --> 00:01:54,580
+prêts… lentement !
+
+35
+00:01:55,070 --> 00:01:56,990
+Et le record du monde ?
+
+36
+00:01:57,460 --> 00:02:00,100
+Il appartient à un escargot nommé Archie :
+
+37
+00:02:00,150 --> 00:02:02,450
+trente-trois centimètres en deux minutes.
+
+38
+00:02:02,940 --> 00:02:04,870
+Deux minutes pour faire la longueur de ma règle ?
+
+39
+00:02:05,520 --> 00:02:08,660
+Et lui, c'est le champion ! Pour traverser ta chambre,
+
+40
+00:02:08,690 --> 00:02:10,600
+il lui faudrait presque une demi-heure.
+
+41
+00:02:11,520 --> 00:02:12,960
+Et ses yeux, ils sont où ?
+
+42
+00:02:13,520 --> 00:02:16,070
+Au bout des deux grandes antennes. Si tu les frôles,
+
+43
+00:02:16,130 --> 00:02:19,290
+il les rentre comme un doigt de gant. Les deux petites,
+
+44
+00:02:19,350 --> 00:02:21,980
+en bas, servent à sentir et à goûter.
+
+45
+00:02:22,410 --> 00:02:23,930
+Et de là-haut, il voit bien ?
+
+46
+00:02:24,490 --> 00:02:27,650
+Pas du tout ! Il voit tout flou : le clair,
+
+47
+00:02:27,680 --> 00:02:31,300
+le sombre, et c'est à peu près tout. Pour trouver son repas,
+
+48
+00:02:31,360 --> 00:02:32,340
+il suit les odeurs.
+
+49
+00:02:33,170 --> 00:02:34,280
+Et il mange avec quoi ?
+
+50
+00:02:34,970 --> 00:02:39,280
+Avec sa langue ! Elle est couverte de milliers de dents minuscules,
+
+51
+00:02:39,310 --> 00:02:42,150
+comme une râpe à fromage. Il râpe les feuilles.
+
+52
+00:02:42,750 --> 00:02:45,400
+Des milliers de dents ! Et il ne les brosse jamais ?
+
+53
+00:02:45,860 --> 00:02:49,940
+Pas besoin. Elles s'usent, et d'autres poussent juste derrière.
+
+54
+00:02:51,100 --> 00:02:52,220
+Et maintenant, il va où ?
+
+55
+00:02:52,960 --> 00:02:56,170
 Vers tes salades. Tu as quelques minutes pour les sauver.
+
+56
+00:02:56,790 --> 00:03:00,000
+Quelques minutes ? À sa vitesse, j'ai même le temps de prendre mon goûter !

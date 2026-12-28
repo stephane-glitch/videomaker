@@ -479,13 +479,13 @@
       [0, 1, 2].forEach((k) =>
         P({
           pts: rrect(NX - 176, NY - 110, 104, 84, 24, 3),
-          fill: "#e2b36a",
+          fill: "#d9a25a",
           stock: "kraft",
           lift: 8,
           jmp: 0,
           show: (t) => (t < tGouter + 0.9 ? 0 : t < tGouter + 2.5 ? 1 : 2) === k,
           extra: (w, h) =>
-            `<rect x="9" y="9" width="${w - 18}" height="${h - 18}" rx="18" fill="#c0392b" opacity=".9"/>` +
+            `<rect x="8" y="8" width="${w - 16}" height="${h - 16}" rx="18" fill="#f6e3b4"/><path d="M${w * 0.2} ${h * 0.5}Q${w * 0.3} ${h * 0.2} ${w * 0.52} ${h * 0.3}T${w * 0.8} ${h * 0.5}Q${w * 0.76} ${h * 0.8} ${w * 0.5} ${h * 0.72}T${w * 0.2} ${h * 0.5}Z" fill="#c0392b"/>` +
             (k > 0 ? `<circle cx="${w - 4}" cy="${h * 0.2}" r="30" fill="#f1d7a8"/>` : "") +
             (k > 1 ? `<circle cx="${w - 10}" cy="${h * 0.72}" r="32" fill="#f1d7a8"/>` : ""),
         }),

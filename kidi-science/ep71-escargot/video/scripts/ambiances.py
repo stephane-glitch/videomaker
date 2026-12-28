@@ -7,7 +7,7 @@ def cue(i, frag, n=0):
     hits = [w for w in S["lines"][i]["words"] if frag.lower() in w[0].lower()]
     return hits[n][1]
 out = [
-    {"file": "fond", "at": 0, "loop": 41.74, "volume": 0.1},
+    {"file": "fond", "at": 0, "loop": 41.74, "volume": 0.08},
     {"file": "whoosh", "at": ["@g", "start"], "offset": -0.25, "volume": 0.35},
     {"file": "jingle", "at": ["@g", "start"], "offset": 0.05, "volume": 0.42, "dur": 2.6},
 ]

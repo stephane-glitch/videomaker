@@ -279,31 +279,31 @@ Les dix-huit sujets validés le 27/11/2026 étant tous produits (épisodes 31 à
 sujets choisis par elle (« scientifiques et intéressants », comme le prévoit la section « Production automatique »),
 dans cet ordre. Consigne en plus : viser 2 min 30 à 4 min quand le sujet le permet, avec plus de mise en scène.
 
-| Série        | Question de Zoé                                   | Épisode          |
-| ------------ | ------------------------------------------------- | ---------------- |
-| Le corps     | Pourquoi on pleure en épluchant un oignon ?       | ✅ 49 (2 min 33) |
-| La Terre     | Comment se forme la neige ?                       | ✅ 50 (2 min 42) |
-| L'espace     | Comment décolle une fusée ?                       | ✅ 51 (2 min 48) |
-| La vie       | Pourquoi le caméléon change de couleur ?          | ✅ 52 (2 min 26) |
-| Les machines | Comment marche un micro-ondes ?                   | ✅ 53 (2 min 38) |
-| Le corps     | Pourquoi les dents de lait tombent ?              | ✅ 54 (2 min 17) |
-| Le corps     | D'où viennent les bleus ?                         | ✅ 55 (2 min 00) |
-| Les machines | Pourquoi un vélo tient debout ?                   | ✅ 56 (1 min 55) |
-| La Terre     | Pourquoi la Terre tremble ?                       | ✅ 57 (2 min 22) |
-| La vie       | Comment l'araignée tisse sa toile ?               | ✅ 58 (1 min 46) |
-| La matière   | Pourquoi le fer rouille ?                         | ✅ 59 (1 min 44) |
-| L'espace     | Y a-t-il de la vie sur Mars ?                     | ✅ 60 (2 min 16) |
-| La vie       | Pourquoi les oiseaux migrent ?                    | ✅ 61 (2 min 27) |
-| La matière   | Pourquoi les bulles de savon sont rondes ?        | ✅ 62 (2 min 21) |
-| La vie       | Pourquoi les moustiques nous piquent ?            | ✅ 63 (2 min 31) |
-| La matière   | Pourquoi le pain gonfle ?                         | ✅ 64 (2 min 10) |
-| La matière   | Pourquoi le fromage a des trous ?                 | ✅ 65 (1 min 52) |
-| La matière   | Pourquoi le soda fait des bulles ?                | ✅ 66 (2 min 00) |
-| La vie       | Pourquoi les feuilles tombent en automne ?        | ✅ 67 (1 min 53) |
-| La vie       | Pourquoi les flamants roses sont roses ?          | ✅ 68 (1 min 39) |
-| La vie       | Pourquoi les manchots n'ont pas froid aux pieds ? | ✅ 69 (1 min 42) |
-| La vie       | Pourquoi les zèbres ont des rayures ?             | ✅ 70 (1 min 42) |
-| La vie       | Comment l'escargot avance sans pattes ?           | ✅ 71 (1 min 36) |
+| Série        | Question de Zoé                                   | Épisode                           |
+| ------------ | ------------------------------------------------- | --------------------------------- |
+| Le corps     | Pourquoi on pleure en épluchant un oignon ?       | ✅ 49 (2 min 33)                  |
+| La Terre     | Comment se forme la neige ?                       | ✅ 50 (2 min 42)                  |
+| L'espace     | Comment décolle une fusée ?                       | ✅ 51 (2 min 48)                  |
+| La vie       | Pourquoi le caméléon change de couleur ?          | ✅ 52 (2 min 26)                  |
+| Les machines | Comment marche un micro-ondes ?                   | ✅ 53 (2 min 38)                  |
+| Le corps     | Pourquoi les dents de lait tombent ?              | ✅ 54 (2 min 17)                  |
+| Le corps     | D'où viennent les bleus ?                         | ✅ 55 (2 min 00)                  |
+| Les machines | Pourquoi un vélo tient debout ?                   | ✅ 56 (1 min 55)                  |
+| La Terre     | Pourquoi la Terre tremble ?                       | ✅ 57 (2 min 22)                  |
+| La vie       | Comment l'araignée tisse sa toile ?               | ✅ 58 (1 min 46)                  |
+| La matière   | Pourquoi le fer rouille ?                         | ✅ 59 (1 min 44)                  |
+| L'espace     | Y a-t-il de la vie sur Mars ?                     | ✅ 60 (2 min 16)                  |
+| La vie       | Pourquoi les oiseaux migrent ?                    | ✅ 61 (2 min 27)                  |
+| La matière   | Pourquoi les bulles de savon sont rondes ?        | ✅ 62 (2 min 21)                  |
+| La vie       | Pourquoi les moustiques nous piquent ?            | ✅ 63 (2 min 31)                  |
+| La matière   | Pourquoi le pain gonfle ?                         | ✅ 64 (2 min 10)                  |
+| La matière   | Pourquoi le fromage a des trous ?                 | ✅ 65 (1 min 52)                  |
+| La matière   | Pourquoi le soda fait des bulles ?                | ✅ 66 (2 min 00)                  |
+| La vie       | Pourquoi les feuilles tombent en automne ?        | ✅ 67 (1 min 53)                  |
+| La vie       | Pourquoi les flamants roses sont roses ?          | ✅ 68 (1 min 39)                  |
+| La vie       | Pourquoi les manchots n'ont pas froid aux pieds ? | ✅ 69 (1 min 42)                  |
+| La vie       | Pourquoi les zèbres ont des rayures ?             | ✅ 70 (1 min 42)                  |
+| La vie       | Comment l'escargot avance sans pattes ?           | ✅ 71 (3 min 04, refait le 27/12) |
 
 Autres idées : à choisir (les fins des 66 à 71 n'annoncent pas de sujet).
 
@@ -570,3 +570,48 @@ Sujets prévus pour le jeudi suivant : la liste des sujets validés est épuisé
 choisis pendant la nuit, sans validation préalable. Propositions pour la suite, à valider : « Pourquoi les étoiles
 filantes filent ? », « Pourquoi on éternue ? », « Comment le hérisson se met en boule ? », « Pourquoi les chiens
 remuent la queue ? », « Pourquoi les arcs-en-ciel sont ronds ? ». Aucune fin d'épisode n'annonce le sujet suivant.
+
+## Séance spéciale du dimanche 27/12/2026 : refonte des épisodes de moins de 2 min 30
+
+Décision de l'utilisateur (25/12/2026) : refaire, du plus faible au moins faible, les épisodes 71, 68, 69, 70, 65, 67,
+66, 64, 60, 62 et 61. Aucun n'est publié : la vidéo est remplacée dans le même dossier, sous le même numéro.
+
+| Épisode | Titre                                   | Ancienne durée | Nouvelle durée | État           |
+| ------- | --------------------------------------- | -------------- | -------------- | -------------- |
+| 71      | Comment l'escargot avance sans pattes ? | 1 min 36       | **3 min 04**   | refait, envoyé |
+
+### Épisode 71, l'escargot (refait)
+
+- **Histoire** : 34 répliques et 463 mots (16 répliques et 229 mots avant). Trois étapes d'explication (un seul pied
+  et ses vagues ; chaque vague est un pli, comme celui qu'on pousse d'un bout à l'autre d'un tapis ; la bave devient
+  liquide sous la vague et reste épaisse ailleurs), une fausse piste (« il se tortille comme un serpent ? »), une
+  expérience (le pli du tapis et les dominos), deux faits étonnants développés (la porte en bave séchée quand il fait
+  sec ; le championnat du monde de course d'escargots), et une fin qui boucle sur la vitre et les salades, avec le
+  dernier mot pour Zoé.
+- **Faits vérifiés le 27/12/2026** : la bave se comporte comme un solide tant qu'on la pousse peu et comme un liquide
+  quand on la pousse fort, et les vagues du pied s'en servent (Mark Denny, Nature, 1980 ; modèle de Chan, Balmforth et
+  Hosoi, 2005) ; l'escargot de jardin ferme sa coquille avec une membrane de bave séchée par temps sec ou froid
+  (Wikipédia en anglais, « Cornu aspersum ») ; le record du championnat de Congham (Angleterre) appartient à Archie,
+  1995, sur un parcours de 13 pouces, soit 33 cm : 2 minutes selon le Guinness, 2 min 20 selon National Geographic et
+  The Week (Max dit « deux minutes ») ; le départ se donne au cri de « Ready, steady, slow ! » (The Week) ; les yeux
+  de l'escargot ne font pas la mise au point et donnent une image floue, surtout le clair et le sombre (revue de
+  Zieger et Meyer-Rochow ; Muséum d'histoire naturelle de Londres).
+- **Corrigé** : l'ancien épisode disait « un centimètre par seconde » pour un escargot pressé. Le champion du monde
+  fait moins de trois millimètres par seconde : la phrase a été retirée. « Elle glisse quand il avance, elle colle
+  quand il s'arrête » était approximatif : remplacé par la vraie explication.
+- **Image** : 14 lieux (la chambre et sa fenêtre, le bureau et la planche, le pied à travers la vitre, l'allée vue de
+  dessus, la chambre et son tapis, le pied en coupe, le mur et le dessous du toit, l'établi et la lame, le potager
+  sous la pluie puis au soleil, le village anglais, la table de course vue de dessus, la tête en gros plan, la vue
+  floue de l'escargot, la salade, la langue de très près, la cuisine et sa râpe). 2 389 papiers (408 avant).
+  Un changement de cadrage ou de décor toutes les 2 à 8 secondes.
+- **Défauts de l'audit corrigés** : l'escargot touche le mur, le plafond et la lame (corps souple qui suit un chemin) ;
+  vu par-dessous, on reconnaît un escargot (coquille en spirale à côté du pied, antennes, bouche) ; plus de long
+  passage sur la langue (quatre plans courts, dont la râpe de la cuisine) ; aucun texte coupé.
+- **Contrôles** : `hyperframes check` sans erreur ; 184,2 s ; −14,1 LUFS, pic −1,8 dB ; texte entendu conforme à
+  0,993 (« aux murs » entendu « au mur », « trente-trois » écrit « 33 ») ; aucun silence de plus de 0,7 s ; aucune
+  image figée plus d'une demi-seconde ; bandes à 10 images/s sur dix moments forts, dont trois tirées de la vidéo finie.
+- **Ce qui reste perfectible** : le corps souple de l'escargot sur le mur et la lame est fait de rondelles (son bord
+  est un peu dentelé) ; le fond flou des gros plans de jardin est simple ; la lame de rasoir est montrée par la
+  tranche, avec une carte pour la reconnaître ; le nounours passe de dos à face en une image ; le « lait » des
+  ambiances (pluie, jardin) est posé par tranches de 6 à 7 s ; les voix n'ont toujours pas été écoutées par
+  l'utilisateur.
