@@ -15,6 +15,8 @@ SCRIPTS = os.path.abspath(os.path.join(ICI, "..", "papier", "scripts"))
 DUREE_MIN = 150
 # tronçons à rendre à part puis greffer (défaut du rendu long, voir SERIE.md, « Épisode 61 (refait) »)
 GREFFES = {"ep61": [(131.17, 144.17)]}
+# navigateurs en parallèle pour le rendu (2 sur le mini PC, qui n'a que 8 Go de mémoire)
+NAVIGATEURS = os.environ.get("KIDI_NAVIGATEURS", "4")
 
 JOURNAL = os.path.expanduser("~/.kidi-science/nuit.log")
 os.makedirs(os.path.dirname(JOURNAL), exist_ok=True)
@@ -44,10 +46,10 @@ def rendre(key, video, mp4):
         shutil.copytree(os.path.join(SCRIPTS, "..", "assets", d), os.path.join(video, "assets", "commun", d), dirs_exist_ok=True)
     lancer(["node", os.path.join(SCRIPTS, "bake.cjs")], video, env)
     neuf = mp4 + ".neuf.mp4"
-    lancer(["node", os.path.join(SCRIPTS, "rendu.cjs"), os.path.relpath(neuf, video)], video, env)
+    lancer(["node", os.path.join(SCRIPTS, "rendu.cjs"), os.path.relpath(neuf, video), "--workers", NAVIGATEURS], video, env)
     for i, (t0, t1) in enumerate(GREFFES.get(key, [])):
         bout = os.path.relpath(f"{mp4}.bout{i}.mp4", video)
-        lancer(["node", os.path.join(SCRIPTS, "rendu.cjs"), bout, str(t0), str(t1)], video, env)
+        lancer(["node", os.path.join(SCRIPTS, "rendu.cjs"), bout, str(t0), str(t1), "--workers", NAVIGATEURS], video, env)
         f0, f1 = round(t0 * 30), round(t1 * 30)
         greffe = mp4 + ".greffe.mp4"
         graphe = (f"[0:v]trim=end_frame={f0},setpts=PTS-STARTPTS[a];[1:v]setpts=PTS-STARTPTS[b];"
