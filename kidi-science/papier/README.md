@@ -41,6 +41,30 @@ Il vient de l'essai `ep31-hoquet/essai`, corrigé le 10/12/2026 : **l'image ne t
   (« Et » trouve « assiette », « En » trouve « commencé », « Un » trouve « un »). Choisir un fragment sans
   ambiguïté ou donner le rang : `cue("e-1", "Un", 1)`.
 
+## Améliorations du 27/12/2026 (refonte de l'épisode 69, les manchots)
+
+- **Une foule vue de dessus qui bouge sans se chevaucher** (`ep69/tortue.js`, décor U) : les places forment un nid
+  d'abeilles dans un disque ; chaque manchot est un seul papier (corps, tête, bec, ailerons dans `over`). Deux
+  mouvements se superposent : des **échanges** (un manchot du bord et un du centre changent de place en suivant deux
+  arcs ; les voisins s'écartent sur leur passage, puis reviennent) et une **vague** (chacun fait un pas quand le
+  front passe sur lui, avec un petit gonflement). Une centaine de papiers suffit.
+- **Deux files qui se croisent** (l'escalier du 69) : la position de chaque souris est une fonction d'un numéro de
+  marche qui avance dans le temps ; l'objet passé de l'une à l'autre suit la première, puis la seconde, avec un
+  mélange au moment du croisement.
+- **Faire tourner tout un décor** (le globe du 69) : un `group` qui tourne autour du centre contient la mer, les
+  continents et les personnages ; un personnage « la tête en bas » est posé dans un groupe tourné de 180°.
+- **Couper un mot au début d'une réplique gardée** : on coupe le mp3 à l'instant du premier caractère voulu (lu dans
+  le `.json`), on décale l'horodatage et on retire les caractères coupés (l'ancienne c-3 du 69, sans « Exactement. »).
+- **Dégradé propre à un papier** : option `defs` (`<linearGradient id="…">`), puis `extra` qui remplit avec
+  `url(#…)` (le mur de l'escalier, chaud en haut et froid en bas).
+- **Pièges notés** :
+  - `stock: "board"` remplit tout le rectangle qui entoure le papier : à garder pour les rectangles. Pour un
+    escalier ou une forme découpée, prendre `"kraft"`.
+  - Un sac ou un gant plongé dans l'eau doit dépasser de l'eau, sinon l'image dit le contraire de l'expérience.
+  - Une chute calée entre deux mots proches peut se faire en une image : lui donner au moins une demi-seconde.
+- **Pièces de l'épisode** : `manchotProfil` (penche, ventre plein, neige), `pingouin` (posé ou en vol),
+  `cadreNuages`, `chaleurB`, `fondTempete`. **Bruitages** : `colonie`, `appel`.
+
 ## Améliorations du 27/12/2026 (refonte de l'épisode 71, l'escargot)
 
 - **Couper les silences des voix** : `python3 -I ../../papier/scripts/trimvo.py <réplique> [silence maximal au milieu]`

@@ -301,7 +301,7 @@ dans cet ordre. Consigne en plus : viser 2 min 30 à 4 min quand le sujet le per
 | La matière   | Pourquoi le soda fait des bulles ?                | ✅ 66 (2 min 00)                  |
 | La vie       | Pourquoi les feuilles tombent en automne ?        | ✅ 67 (1 min 53)                  |
 | La vie       | Pourquoi les flamants roses sont roses ?          | ✅ 68 (2 min 45, refait le 27/12) |
-| La vie       | Pourquoi les manchots n'ont pas froid aux pieds ? | ✅ 69 (1 min 42)                  |
+| La vie       | Pourquoi les manchots n'ont pas froid aux pieds ? | ✅ 69 (3 min 31, refait le 28/12) |
 | La vie       | Pourquoi les zèbres ont des rayures ?             | ✅ 70 (1 min 42)                  |
 | La vie       | Comment l'escargot avance sans pattes ?           | ✅ 71 (3 min 04, refait le 27/12) |
 
@@ -576,10 +576,11 @@ remuent la queue ? », « Pourquoi les arcs-en-ciel sont ronds ? ». Aucune fin 
 Décision de l'utilisateur (25/12/2026) : refaire, du plus faible au moins faible, les épisodes 71, 68, 69, 70, 65, 67,
 66, 64, 60, 62 et 61. Aucun n'est publié : la vidéo est remplacée dans le même dossier, sous le même numéro.
 
-| Épisode | Titre                                    | Ancienne durée | Nouvelle durée | État           |
-| ------- | ---------------------------------------- | -------------- | -------------- | -------------- |
-| 71      | Comment l'escargot avance sans pattes ?  | 1 min 36       | **3 min 04**   | refait, envoyé |
-| 68      | Pourquoi les flamants roses sont roses ? | 1 min 39       | **2 min 45**   | refait, envoyé |
+| Épisode | Titre                                             | Ancienne durée | Nouvelle durée | État           |
+| ------- | ------------------------------------------------- | -------------- | -------------- | -------------- |
+| 71      | Comment l'escargot avance sans pattes ?           | 1 min 36       | **3 min 04**   | refait, envoyé |
+| 68      | Pourquoi les flamants roses sont roses ?          | 1 min 39       | **2 min 45**   | refait, envoyé |
+| 69      | Pourquoi les manchots n'ont pas froid aux pieds ? | 1 min 42       | **3 min 31**   | refait, envoyé |
 
 ### Épisode 71, l'escargot (refait)
 
@@ -646,3 +647,45 @@ Décision de l'utilisateur (25/12/2026) : refaire, du plus faible au moins faibl
 - **Ce qui reste perfectible** : la langue en coupe est très schématique (un piston rose dans un tube) ; les flamants
   de la parade sont cinq copies du même dessin ; la dernière image (la carotte sur le nez du nounours) bouge peu ;
   les voix n'ont toujours pas été écoutées par l'utilisateur.
+
+### Épisode 69, les manchots (refait)
+
+- **Histoire** : 38 répliques et 532 mots (16 répliques et 235 mots avant). 15 anciennes répliques gardées telles
+  quelles, une coupée (« Exactement. » retiré de l'ancienne c-3), 22 nouvelles. Trois étapes d'explication (des pieds
+  froids exprès ; l'échange de chaleur entre le sang qui descend et le sang qui remonte ; la graisse et les plumes),
+  une fausse piste (des pieds bien chauds : la glace fond et toute la chaleur s'en va, comme une main sur une vitre
+  gelée), une comparaison (l'escalier où ceux qui descendent passent leur bouillotte à ceux qui remontent), une
+  expérience racontée jusqu'au bout (une main nue dans l'eau glacée, l'autre dans un sac de beurre), des faits
+  étonnants (il se tient sur les talons et la queue ; la neige ne fond pas sur son dos ; trente-sept degrés au milieu
+  de la tortue ; la vague de petits pas ; la maman retrouve le papa à la voix), et une fin avec le dernier mot pour
+  Zoé.
+- **Faits vérifiés le 28/12/2026** : au repos, le manchot empereur se tient sur les talons et la queue, les doigts
+  relevés (Le Maho, cité par Animal Diversity Web ; McCafferty et collègues, Biology Letters, 2013 : 15 % de chaleur
+  perdue en moins par les pieds) ; le dessus de son plumage est plus froid que l'air d'environ 4 °C et reste sous
+  zéro, seuls les yeux dépassent zéro (McCafferty 2013 ; communiqué de l'université de Glasgow) ; au cœur d'une
+  tortue serrée, l'air monte jusqu'à 37,5 °C (Gilbert et collègues, Physiology & Behavior, 2006 ; un communiqué de
+  2007 dit 35 °C) ; une vague de petits pas traverse la tortue toutes les 30 à 60 secondes (Zitterbart et collègues,
+  PLoS ONE, 2011) ; le mâle jeûne jusqu'à quatre mois en comptant la parade (Le Maho, 1976), dont environ deux mois
+  de couvaison (« deux mois sans manger » reste vrai).
+- **À revoir** : « ses pieds restent très froids, tout près de zéro » est la formule courante pour l'intérieur du
+  pied. Mais McCafferty 2013 mesure la _surface_ des pieds à −17 °C par un air à −18 °C. La phrase de Max (ancienne
+  réplique gardée) simplifie : à corriger si on réenregistre. Non revérifiés ce jour : le pingouin torda vole et vit
+  au nord ; l'expérience du sac de graisse (classique des écoles) ; la mer « à des dizaines de kilomètres » ; la
+  reconnaissance à la voix (Aubin et Jouventin).
+- **Image** : 17 lieux (la banquise, le globe, les pieds chauds dans le nuage des idées, la vitre gelée, la patte en
+  coupe, l'escalier, le manchot de profil, le manteau en coupe, la cuisine, le saladier de près, la tempête vue de
+  côté, la tortue vue de dessus, le milieu de la tortue, le bord de la tortue, la nuit polaire et l'œuf, la mer sous
+  la glace, le retour de la maman, la colonie). 1 267 papiers (313 avant). Un changement de cadrage ou de décor
+  toutes les 2 à 9 secondes.
+- **Défauts de l'audit corrigés** : les 30 premières secondes ne restent plus sur la banquise avec un seul manchot
+  (le globe à 10 s, puis la fausse piste) ; la tortue n'est plus un tas de pions qui se chevauchent (onze manchots
+  détaillés vus de côté, puis une centaine vus de dessus, chacun à sa place) ; plus de traits blancs devant les
+  manchots (la neige vole en flocons).
+- **Contrôles** : `hyperframes check` sans erreur ; 211,4 s ; −14,1 LUFS, pic −1,8 dB ; texte entendu conforme à
+  0,986 (les nombres sont transcrits en chiffres, « Brrr » entendu « beuh ») ; aucun silence de plus de 0,7 s ;
+  aucune image figée plus d'une demi-seconde ; bandes à 10 images/s sur douze moments, dont quatre tirées de la vidéo
+  finie.
+- **Ce qui reste perfectible** : pendant les échanges bord-centre, des trous s'ouvrent dans la tortue vue de dessus ;
+  la vague de petits pas est discrète ; les pattes du nounours dans le saladier sont deux planches arrondies ; le
+  pingouin posé sur la glace du nord est peu lisible avant son envol ; la maman se relève en trois images ; l'image
+  de la miniature coupe un peu la tête du manchot ; les voix n'ont toujours pas été écoutées par l'utilisateur.
