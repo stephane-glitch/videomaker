@@ -2,10 +2,32 @@
 // Épisode 69 : pourquoi les manchots n'ont pas froid aux pieds ?
 // Les instants de coupe (communs à tous les décors)
 const COUPE = {
+  GLOBE: cue("b-1", "pingouin") - 0.35, // le globe : le pingouin au nord, le manchot au sud
+  BANQ2: cue("b-2", "Moins") - 0.3, // retour sur la banquise : pieds nus par moins quarante
+  CHAUD: cue("f-1", "Imagine") - 0.3, // la fausse piste : des pieds bien chauds
+  VITRE: cue("f-3", "Comme") - 0.3, // la main sur la vitre gelée
+  EXPRES: cue("f-4", "Alors") - 0.3, // retour sur la banquise : des pieds froids exprès
   PATTE1: cue("c-1", "Oui") - 0.3, // la patte en coupe : le sang chaud et le sang froid
-  MANTEAU1: cue("c-3", "reste") - 0.5, // le manteau en coupe : la graisse et les plumes
-  TORTUE1: cue("d-1", "Et") - 0.3, // la tempête : la tortue
+  ESCALIER: cue("c-5", "Imagine") - 0.3, // l'escalier et les bouillottes
+  PATTE2: cue("c-2", "Donc") - 0.3, // retour à la patte
+  TALONS: cue("t-1", "Et") - 0.25, // de profil : sur les talons et la queue
+  MANTEAU1: cue("m-1", "Et") - 0.3, // le manteau en coupe : la graisse et les plumes
+  BEURRE: cue("m-3", "Essaie") - 0.3, // la cuisine : l'eau glacée et le sac de beurre
+  PATTES: cue("m-4", "main") - 0.5, // le saladier de près
+  AIE: cue("m-4", "aïe") - 0.15, // la tête du nounours
+  AUTRE: cue("m-4", "autre") - 0.5, // la patte dans le beurre
+  NEIGE: cue("m-5", "plumes") - 0.6, // la neige reste sur son dos
+  TORTUE1: cue("d-1", "Et") - 0.3, // la tempête : ils se serrent
+  DESSUS: cue("d-2", "On") - 0.3, // la tortue vue de dessus
+  THERMO: cue("w-1", "Bien") - 0.3, // au milieu de la tortue : trente-sept degrés
+  DEHORS: cue("w-2", "Dehors") - 0.3, // au bord : moins quarante
+  DEDANS: cue("w-2", "milieu") - 0.6, // au milieu, avec le nounours
+  VAGUE: cue("w-3", "Et") - 0.3, // la vague, vue de dessus
+  OLA: cue("w-5", "Une") - 0.25, // la ola
   OEUF1: cue("d-3", "Et") - 0.3, // la nuit polaire : l'œuf sur les pieds
+  MER: cue("e-4", "Elle") - 0.3, // la maman pêche en mer
+  RETOUR: cue("e-4", "revient") - 0.6, // elle revient sur le ventre
+  CHANT: cue("e-5", "Et") - 0.3, // la colonie : tous pareils
   FIN1: cue("z-1", "Bon") - 0.3, // la banquise : les chaussettes
 };
 // ===== pièces communes à l'épisode =====
@@ -265,6 +287,9 @@ function rafales(x0, w, n, show, force = 1) {
     tZero = cue("b-3", "zéro"),
     tAstuce = cue("b-3", "astuce"),
     tAstuce2 = cue("b-4", "astuce"),
+    tExpres = cue("f-4", "exprès"),
+    tBord = cue("z-3", "bord"),
+    tAccord = cue("z-3", "accord"),
     Z1 = C.FIN1,
     tChauss = cue("z-1", "chaussettes"),
     tPaires = cue("z-2", "paires"),
@@ -302,7 +327,7 @@ function rafales(x0, w, n, show, force = 1) {
   manchot(HX, GY + 20, {
     s: 1.0,
     ailes: (t, e) => 8 + 5 * Math.sin(t * 2) + 70 * pose(t) + 40 * wob(t, tNus, 3, 5),
-    tete: (t) => 4 * Math.sin(t * 1.4) - 12 * pose(t),
+    tete: (t) => 4 * Math.sin(t * 1.4) - 12 * pose(t) + 14 * wob(t, tExpres, 3, 4),
     anim: (t) => ({
       r: 3 * Math.sin(t * 3) * (debut(t) ? 1 : 0.4),
       y: -30 * wob(t, tManchot, 4, 6),
@@ -325,11 +350,21 @@ function rafales(x0, w, n, show, force = 1) {
   burst(HX + 250, GY - 150, 76, { tin: tAstuce - 0.05, tout: tAstuce + 1.4, fill: "#ffd84a" });
   sfx(tAstuce, "chime", 0.3);
   // ----- la souris et le nounours -----
-  const tremble = (t) => (debut(t) && t < tComment ? 1 : 0) + (fin(t) && t < tChauss ? 0.7 : 0);
+  const tremble = (t) =>
+    (debut(t) && t < tComment ? 1 : 0) +
+    (fin(t) && t < tChauss ? 0.7 : 0) +
+    (t > tBord + 0.3 && t < tBord + 2.3 ? 0.8 : 0);
+  // z-3 : tout le monde se décale, le nounours se retrouve au bord… puis on revient se coller à lui
+  const GR = (t) => -170 * E(t, tBord - 0.3, tBord + 0.3) + 160 * E(t, tBord + 2.2, tBord + 2.8);
   souris(NX + 250, GY + 40, {
     s: 0.9,
     bras: (t, d) => 14 + 10 * Math.sin(t * 2),
-    anim: (t) => ({ x: -150 * E(t, tSerre, tSerre + 0.5), y: -20 * wob(t, tSerre + 0.5, 4, 6) }),
+    anim: (t) => ({
+      x: -150 * E(t, tSerre, tSerre + 0.5) - 360 * E(t, tBord - 0.2, tBord + 0.3) + GR(t),
+      y:
+        -20 * wob(t, tSerre + 0.5, 4, 6) -
+        70 * Math.sin(Math.PI * lin(t, tBord - 0.2, tBord + 0.3)),
+    }),
   });
   nounours(NX, GY + 30, {
     s: 2,
@@ -347,7 +382,8 @@ function rafales(x0, w, n, show, force = 1) {
     peur: (t) =>
       (debut(t) && t < tComment - 0.3) ||
       (t > tMoins - 0.1 && t < tPresque) ||
-      (fin(t) && t > tPaires - 0.2 && t < tSerre),
+      (fin(t) && t > tPaires - 0.2 && t < tSerre) ||
+      (t > tBord && t < tBord + 2.4),
     anim: (t) => ({ x: 6 * Math.sin(t * 44) * tremble(t), y: -18 * wob(t, tChauss, 4, 6) }),
   });
   // les pieds gelés du nounours : deux glaçons… puis des chaussettes
@@ -413,9 +449,13 @@ function rafales(x0, w, n, show, force = 1) {
       anim: (t) => ({
         x:
           (d > 0 ? -900 : 900) * (1 - E(t, tSerre - 0.2 + dt, tSerre + 0.5 + dt)) +
-          d * (300 - i * 10) * E(t, tNounours, tNounours + 0.6),
+          d * (300 - i * 10) * E(t, tNounours, tNounours + 0.6) +
+          GR(t) -
+          (i > 1 ? 720 + (i - 2) * 270 : 0) * E(t, tBord - 0.2 + dt, tBord + 0.4 + dt),
         r: 5 * Math.sin(t * 5 + i),
-        y: -14 * Math.abs(Math.sin(t * 5 + i)),
+        y:
+          -14 * Math.abs(Math.sin(t * 5 + i)) -
+          (i > 1 ? 130 * Math.sin(Math.PI * lin(t, tBord - 0.2 + dt, tBord + 0.4 + dt)) : 0),
       }),
     }),
   );
@@ -423,8 +463,29 @@ function rafales(x0, w, n, show, force = 1) {
     a: 0.6,
     flow: true,
     show: (t) => t > tNounours,
-    anim: (t) => ({ a: E(t, tNounours, tTortue + 0.6) }),
+    anim: (t) => ({
+      a: E(t, tNounours, tTortue + 0.6),
+      x: -330 * E(t, tBord - 0.3, tBord + 0.3) + 300 * E(t, tBord + 2.2, tBord + 2.8),
+    }),
   });
+  // au bord, la neige se pose sur la tête du nounours
+  P({
+    pts: blob(NX, GY - 478, 120, 44, 12, 5, 0.16),
+    smooth: true,
+    fill: "#ffffff",
+    stock: "coton",
+    lift: 6,
+    jmp: 0,
+    flow: true,
+    pivot: [NX, GY - 440],
+    show: (t) => t > tBord + 0.3,
+    anim: (t) => ({
+      s: E(t, tBord + 0.3, tBord + 1.2),
+      x: 6 * Math.sin(t * 44) * tremble(t),
+    }),
+  });
+  sfx(tBord, "boing", 0.3);
+  sfx(tBord + 2.3, "pop", 0.3);
   sfx(tNounours + 0.5, "boing", 0.3);
   // le « ? » de Zoé
   P({
@@ -442,18 +503,6 @@ function rafales(x0, w, n, show, force = 1) {
       `<text x="${w / 2}" y="${h / 2 + 32}" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="94" fill="${INK}">?</text>`,
   });
   // ----- les cartes fixes à l'écran -----
-  // le pingouin du nord : il vole
-  carteTxt(1380, 70, 440, 330, "AU NORD", {
-    tin: tPing2 - 0.1,
-    tout: tEmp - 0.3,
-    rot: 3,
-    from: [80, -60, 10],
-    ty: 0.9,
-    fs: 60,
-    dessin: (W, H) =>
-      `<rect x="20" y="20" width="${W - 40}" height="${H * 0.62}" fill="#cfe3f2"/><ellipse cx="${W / 2}" cy="${H * 0.36}" rx="70" ry="30" fill="${NOIRM}"/><ellipse cx="${W / 2 + 6}" cy="${H * 0.4}" rx="50" ry="16" fill="#fff"/><path d="M${W / 2 - 20} ${H * 0.3}l-70 -70l110 50Z" fill="${NOIRM}"/><path d="M${W / 2 + 60} ${H * 0.34}l44 -4l-40 16Z" fill="${NOIRM}"/><circle cx="${W / 2 + 44}" cy="${H * 0.33}" r="5" fill="#fff"/>`,
-  });
-  label(120, 100, "LE MANCHOT EMPEREUR", { tin: tEmp - 0.1, tout: tQuar - 0.4 });
   carteTxt(1400, 80, 420, 240, "−40 °C", {
     tin: tQuar - 0.3,
     tout: tGlacons - 0.3,
@@ -464,7 +513,7 @@ function rafales(x0, w, n, show, force = 1) {
   });
   carteTxt(110, 620, 380, 220, "0 °C", {
     tin: tZero - 0.25,
-    tout: C.PATTE1,
+    tout: C.CHAUD,
     ink: "#2c5fa8",
     fs: 110,
   });
@@ -477,19 +526,21 @@ function rafales(x0, w, n, show, force = 1) {
     [tNus, { x: HX + 40, y: 700, z: 1.6 }, "io"],
     [T("g") + 0.3, { x: HX + 40, y: 710, z: 1.7 }, "lin"],
     [B0 - 0.2, { x: HX + 100, y: 520, z: 1.3 }, "hold"],
-    [tPing2 - 0.3, { x: HX + 110, y: 520, z: 1.34 }, "lin"],
-    [tPing2 + 0.2, { x: 960, y: 540, z: 1.0 }, "io"],
-    [tEmp - 0.3, { x: 960, y: 536, z: 1.04 }, "lin"],
-    [tEmp + 0.2, { x: HX + 160, y: 500, z: 1.4 }, "io"],
-    [tQuar - 0.3, { x: HX + 170, y: 500, z: 1.44 }, "lin"],
-    [tQuar + 0.2, { x: 900, y: 540, z: 1.05 }, "io"],
-    [tMoins, { x: 900, y: 540, z: 1.08 }, "lin"],
+    [C.GLOBE + 0.3, { x: HX + 110, y: 520, z: 1.4 }, "lin"],
+    [C.BANQ2 - 0.1, { x: 900, y: 540, z: 1.05 }, "hold"],
+    [tMoins + 0.3, { x: 900, y: 540, z: 1.08 }, "lin"],
     [tGlacons, { x: HX + 60, y: 760, z: 1.9 }, "io"],
     [tPresque + 0.3, { x: HX + 60, y: 756, z: 1.96 }, "lin"],
     [tFroids, { x: HX + 100, y: 640, z: 1.4 }, "io"],
     [tAstuce, { x: HX + 100, y: 640, z: 1.44 }, "lin"],
     [tAstuce + 0.4, { x: HX + 60, y: 760, z: 1.8 }, "io"],
-    [C.PATTE1 + 0.3, { x: HX + 60, y: 770, z: 2.0 }, "lin"],
+    [tAstuce2, { x: HX + 60, y: 764, z: 1.86 }, "lin"],
+    [tAstuce2 + 0.5, { x: HX + 200, y: 560, z: 1.25 }, "io"],
+    [C.CHAUD + 0.3, { x: HX + 210, y: 560, z: 1.3 }, "lin"],
+    [C.EXPRES - 0.1, { x: HX + 60, y: 800, z: 2.1 }, "hold"],
+    [tExpres - 0.3, { x: HX + 60, y: 796, z: 2.16 }, "lin"],
+    [tExpres + 0.3, { x: HX + 80, y: 470, z: 1.7 }, "io"],
+    [C.PATTE1 + 0.3, { x: HX + 80, y: 466, z: 1.76 }, "lin"],
     [Z1 - 0.2, { x: NX - 40, y: 640, z: 1.4 }, "hold"],
     [tChauss, { x: NX - 40, y: 660, z: 1.46 }, "lin"],
     [tChauss + 0.4, { x: NX, y: 800, z: 1.8 }, "io"],
@@ -499,6 +550,10 @@ function rafales(x0, w, n, show, force = 1) {
     [tSerre + 0.5, { x: NX - 60, y: 560, z: 1.05 }, "io"],
     [tTortue, { x: NX - 60, y: 560, z: 1.1 }, "lin"],
     [tTortue + 0.8, { x: NX, y: 600, z: 1.3 }, "io"],
-    [SCHED.total, { x: NX, y: 596, z: 1.36 }, "lin"],
+    [tAccord, { x: NX, y: 596, z: 1.34 }, "lin"],
+    [tBord, { x: NX - 180, y: 580, z: 1.12 }, "io"],
+    [tBord + 2.0, { x: NX - 170, y: 580, z: 1.16 }, "lin"],
+    [tBord + 2.8, { x: NX - 100, y: 590, z: 1.3 }, "io"],
+    [SCHED.total, { x: NX - 100, y: 586, z: 1.36 }, "lin"],
   ]);
 }

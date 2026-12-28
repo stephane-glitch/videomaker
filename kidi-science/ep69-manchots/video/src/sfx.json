@@ -1,5 +1,315 @@
 [
-  { "file": "fond", "at": 0, "loop": 41.74, "volume": 0.12 },
-  { "file": "whoosh", "at": ["@g", "start"], "offset": -0.25, "volume": 0.35 },
-  { "file": "jingle", "at": ["@g", "start"], "offset": 0.05, "volume": 0.42, "dur": 2.6 }
+  {
+    "file": "fond",
+    "at": 0,
+    "loop": 41.74,
+    "volume": 0.08
+  },
+  {
+    "file": "whoosh",
+    "at": ["@g", "start"],
+    "offset": -0.25,
+    "volume": 0.35
+  },
+  {
+    "file": "jingle",
+    "at": ["@g", "start"],
+    "offset": 0.05,
+    "volume": 0.42,
+    "dur": 2.6
+  },
+  {
+    "file": "vent",
+    "at": 0,
+    "volume": 0.1,
+    "dur": 3.03
+  },
+  {
+    "file": "vent",
+    "at": 2.78,
+    "volume": 0.1,
+    "dur": 3.03
+  },
+  {
+    "file": "vent",
+    "at": 5.56,
+    "volume": 0.1,
+    "dur": 0.81
+  },
+  {
+    "file": "vent",
+    "at": 9.17,
+    "volume": 0.1,
+    "dur": 1.2
+  },
+  {
+    "file": "vent",
+    "at": 18.58,
+    "volume": 0.1,
+    "dur": 3.03
+  },
+  {
+    "file": "vent",
+    "at": 21.36,
+    "volume": 0.1,
+    "dur": 3.03
+  },
+  {
+    "file": "vent",
+    "at": 24.14,
+    "volume": 0.1,
+    "dur": 3.03
+  },
+  {
+    "file": "vent",
+    "at": 26.92,
+    "volume": 0.1,
+    "dur": 2.95
+  },
+  {
+    "file": "vent",
+    "at": 46.31,
+    "volume": 0.1,
+    "dur": 2.64
+  },
+  {
+    "file": "vent",
+    "at": 77.57,
+    "volume": 0.1,
+    "dur": 3.03
+  },
+  {
+    "file": "vent",
+    "at": 80.35,
+    "volume": 0.1,
+    "dur": 3.03
+  },
+  {
+    "file": "vent",
+    "at": 83.13,
+    "volume": 0.1,
+    "dur": 3.03
+  },
+  {
+    "file": "vent",
+    "at": 85.91,
+    "volume": 0.1,
+    "dur": 3.03
+  },
+  {
+    "file": "vent",
+    "at": 88.69,
+    "volume": 0.1,
+    "dur": 2.03
+  },
+  {
+    "file": "vent",
+    "at": 116.97,
+    "volume": 0.12,
+    "dur": 3.03
+  },
+  {
+    "file": "vent",
+    "at": 119.75,
+    "volume": 0.12,
+    "dur": 2.05
+  },
+  {
+    "file": "vent",
+    "at": 122,
+    "volume": 0.22,
+    "dur": 3.03
+  },
+  {
+    "file": "vent",
+    "at": 124.78,
+    "volume": 0.22,
+    "dur": 3.03
+  },
+  {
+    "file": "vent",
+    "at": 127.56,
+    "volume": 0.22,
+    "dur": 3.03
+  },
+  {
+    "file": "vent",
+    "at": 130.34,
+    "volume": 0.22,
+    "dur": 3.03
+  },
+  {
+    "file": "vent",
+    "at": 133.12,
+    "volume": 0.22,
+    "dur": 3.03
+  },
+  {
+    "file": "vent",
+    "at": 135.9,
+    "volume": 0.22,
+    "dur": 0.61
+  },
+  {
+    "file": "vent",
+    "at": 139.55,
+    "volume": 0.26,
+    "dur": 2.47
+  },
+  {
+    "file": "vent",
+    "at": 145.18,
+    "volume": 0.18,
+    "dur": 3.03
+  },
+  {
+    "file": "vent",
+    "at": 147.96,
+    "volume": 0.18,
+    "dur": 3.03
+  },
+  {
+    "file": "vent",
+    "at": 150.74,
+    "volume": 0.18,
+    "dur": 3.03
+  },
+  {
+    "file": "vent",
+    "at": 153.52,
+    "volume": 0.18,
+    "dur": 3.03
+  },
+  {
+    "file": "vent",
+    "at": 156.3,
+    "volume": 0.18,
+    "dur": 3.03
+  },
+  {
+    "file": "vent",
+    "at": 159.08,
+    "volume": 0.18,
+    "dur": 1.85
+  },
+  {
+    "file": "vent",
+    "at": 161.13,
+    "volume": 0.1,
+    "dur": 3.03
+  },
+  {
+    "file": "vent",
+    "at": 163.91,
+    "volume": 0.1,
+    "dur": 3.03
+  },
+  {
+    "file": "vent",
+    "at": 166.69,
+    "volume": 0.1,
+    "dur": 3.03
+  },
+  {
+    "file": "vent",
+    "at": 169.47,
+    "volume": 0.1,
+    "dur": 3.03
+  },
+  {
+    "file": "vent",
+    "at": 172.25,
+    "volume": 0.1,
+    "dur": 3.03
+  },
+  {
+    "file": "vent",
+    "at": 175.03,
+    "volume": 0.1,
+    "dur": 3.03
+  },
+  {
+    "file": "vent",
+    "at": 177.81,
+    "volume": 0.1,
+    "dur": 2.88
+  },
+  {
+    "file": "vent",
+    "at": 183.97,
+    "volume": 0.1,
+    "dur": 3.03
+  },
+  {
+    "file": "vent",
+    "at": 186.75,
+    "volume": 0.1,
+    "dur": 1.31
+  },
+  {
+    "file": "vent",
+    "at": 196.1,
+    "volume": 0.1,
+    "dur": 3.03
+  },
+  {
+    "file": "vent",
+    "at": 198.88,
+    "volume": 0.1,
+    "dur": 3.03
+  },
+  {
+    "file": "vent",
+    "at": 201.66,
+    "volume": 0.1,
+    "dur": 3.03
+  },
+  {
+    "file": "vent",
+    "at": 204.44,
+    "volume": 0.1,
+    "dur": 3.03
+  },
+  {
+    "file": "vent",
+    "at": 207.22,
+    "volume": 0.1,
+    "dur": 3.03
+  },
+  {
+    "file": "vent",
+    "at": 210.0,
+    "volume": 0.1,
+    "dur": 1.1
+  },
+  {
+    "file": "bulles",
+    "at": 180.79,
+    "volume": 0.16,
+    "dur": 3.03
+  },
+  {
+    "file": "bulles",
+    "at": 106.06,
+    "volume": 0.08,
+    "dur": 1.43
+  },
+  {
+    "file": "colonie",
+    "at": 188.16,
+    "volume": 0.16,
+    "dur": 6.0
+  },
+  {
+    "file": "colonie",
+    "at": 193.91,
+    "volume": 0.16,
+    "dur": 1.99
+  },
+  {
+    "file": "colonie",
+    "at": 122,
+    "volume": 0.08,
+    "dur": 5.54
+  }
 ]

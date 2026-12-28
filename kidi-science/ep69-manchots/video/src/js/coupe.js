@@ -38,7 +38,9 @@ const chaleurP = (o = {}) =>
     tDonc = cue("c-2", "Donc"),
     tVolent = cue("c-2", "volent"),
     tChaleur = cue("c-2", "chaleur"),
-    tExact = cue("c-3", "Exactement"),
+    tExact = cue("t-1", "Exactement"),
+    tAtt = cue("c-4", "Attends"),
+    tComment = cue("c-4", "Comment"),
     Y0 = 60, // le haut des tuyaux (le corps)
     Y1 = 800, // le bas (le pied)
     XA = 850, // le sang chaud qui descend
@@ -235,19 +237,19 @@ const chaleurP = (o = {}) =>
       };
     },
   });
-  interdit(930, 930, 90, { tin: tGlace - 0.2, tout: tDonc + 0.2 });
+  interdit(930, 930, 90, { tin: tGlace - 0.2, tout: tAtt - 0.1 });
   label(120, 100, "LE SANG CHAUD", { tin: tChaud - 0.2, tout: tFroid - 0.5, fill: "#ffd9d2" });
   label(1240, 100, "LE SANG FROID", { tin: tFroid - 0.2, tout: tDonne - 0.3, fill: "#d6e6fa" });
   // les deux températures, fixes à l'écran
   carteTxt(110, 80, 360, 210, "38 °C", {
     tin: tRetourne - 0.1,
-    tout: tExact + 0.3,
+    tout: C.TALONS,
     ink: "#c0392b",
     fs: 100,
   });
   carteTxt(110, 800, 360, 210, "0 °C", {
     tin: tDonc + 0.1,
-    tout: tExact + 0.3,
+    tout: C.TALONS,
     ink: "#2c5fa8",
     fs: 100,
     rot: 3,
@@ -265,11 +267,15 @@ const chaleurP = (o = {}) =>
     [tRetourne + 0.3, { x: 930, y: 330, z: 1.2 }, "io"],
     [tFuir - 0.3, { x: 930, y: 326, z: 1.24 }, "lin"],
     [tFuir + 0.2, { x: 930, y: 800, z: 1.6 }, "io"],
-    [tDonc, { x: 930, y: 800, z: 1.66 }, "lin"],
-    [tDonc + 0.5, { x: 930, y: 540, z: 1.0 }, "io"],
+    [tAtt, { x: 930, y: 800, z: 1.66 }, "lin"],
+    [tAtt + 0.5, { x: 930, y: 440, z: 1.7 }, "io"],
+    [tComment, { x: 930, y: 436, z: 1.76 }, "lin"],
+    [tComment + 0.3, { x: 930, y: 420, z: 2.1 }, "io"],
+    [C.ESCALIER + 0.3, { x: 930, y: 420, z: 2.16 }, "lin"],
+    [C.PATTE2 - 0.1, { x: 930, y: 540, z: 1.0 }, "hold"],
     [tVolent, { x: 930, y: 540, z: 1.03 }, "lin"],
     [tChaleur, { x: 1040, y: 860, z: 1.6 }, "io"],
-    [C.MANTEAU1 + 0.3, { x: 1050, y: 860, z: 1.7 }, "lin"],
+    [C.TALONS + 0.3, { x: 1050, y: 860, z: 1.7 }, "lin"],
   ]);
 }
 // ===== Décor C : le manteau en coupe, la graisse et les plumes =====
@@ -284,11 +290,13 @@ const chaleurP = (o = {}) =>
   );
   const C = COUPE,
     C0 = C.MANTEAU1,
-    tEmballe = cue("c-3", "emballé"),
-    tGraisse = cue("c-3", "graisse"),
-    tPlumes = cue("c-3", "plumes"),
-    tSerrees = cue("c-3", "serrées"),
-    tTuiles = cue("c-3", "tuiles");
+    tEmballe = cue("m-1", "emballé"),
+    tGraisse = cue("m-1", "graisse"),
+    tPlumes = cue("m-1", "plumes"),
+    tSerrees = cue("m-1", "serrées"),
+    tTuiles = cue("m-1", "tuiles"),
+    tGraisse2 = cue("m-2", "graisse"),
+    tTient = cue("m-2", "tient");
   // le froid dehors (en haut)
   P({
     pts: rect(-500, -700, 2920, 1400),
@@ -410,8 +418,25 @@ const chaleurP = (o = {}) =>
     });
   label(120, 760, "LA GRAISSE", { tin: tGraisse - 0.1, tout: tPlumes - 0.3 });
   // serrées comme des tuiles : le toit, fixe à l'écran
+  // « De la graisse ? » : le doute de Zoé
+  P({
+    layer: "hud",
+    pts: oval(1500, 760, 70, 70, 16),
+    smooth: true,
+    fill: "#ffd84a",
+    stock: "sugar",
+    lift: 8,
+    jmp: 0,
+    tin: tGraisse2,
+    tout: C.BEURRE,
+    from: [0, 60, -20],
+    anim: (t) => ({ r: 8 * Math.sin(t * 5) }),
+    over: (w, h) =>
+      `<text x="${w / 2}" y="${h / 2 + 34}" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="100" fill="${INK}">?</text>`,
+  });
   carteTxt(1400, 80, 420, 330, "", {
     tin: tTuiles - 0.4,
+    tout: tGraisse2 - 0.3,
     rot: 3,
     from: [80, -60, 10],
     dessin: (W, H) =>
@@ -435,139 +460,9 @@ const chaleurP = (o = {}) =>
     [tPlumes + 0.2, { x: 1000, y: 420, z: 1.6 }, "io"],
     [tTuiles, { x: 1040, y: 410, z: 1.66 }, "lin"],
     [tTuiles + 0.5, { x: 960, y: 520, z: 1.05 }, "io"],
-    [C.TORTUE1 + 0.3, { x: 960, y: 516, z: 1.1 }, "lin"],
-  ]);
-}
-// ===== Décor T : la tempête, et la tortue =====
-{
-  const S = set("T", [["world", 1]], { res: 1.5 });
-  const C = COUPE,
-    T0 = C.TORTUE1,
-    tVent = cue("d-1", "vent"),
-    tFort = cue("d-1", "fort"),
-    tSerrent = cue("d-2", "serrent"),
-    tMilliers = cue("d-2", "milliers"),
-    tTortue = cue("d-2", "tortue"),
-    tMilieu = cue("d-2", "milieu"),
-    tChaud = cue("d-2", "chaud"),
-    tTour = cue("d-2", "tour"),
-    tBord = cue("d-2", "bord"),
-    tCentre = cue("d-2", "centre"),
-    CX = 960,
-    CY = 700;
-  fondBanquise(-900, 3700, 620);
-  P({
-    pts: rect(-900, -900, 3700, 2400),
-    fill: "#8fa8c6",
-    alpha: 0.35,
-    stock: "none",
-    lift: 0,
-    pad: 0,
-    jmp: 0,
-  });
-  // la chaleur du milieu
-  lueur(CX, CY - 60, 520, 330, "#ff9a5a", {
-    a: 0.85,
-    flow: true,
-    show: (t) => t > tMilieu - 0.2,
-    anim: (t) => ({ a: E(t, tMilieu - 0.2, tChaud + 0.4) }),
-  });
-  // les manchots : éparpillés, puis serrés en rond, et qui tournent lentement
-  const N = 44,
-    serre = (t) => E(t, tSerrent - 0.3, tMilliers + 0.4);
-  const ordre = Array.from({ length: N }, (_, i) => i).sort(
-    (a, b) => rnd(a * 3 + 1) - rnd(b * 3 + 1),
-  );
-  ordre.forEach((i, rang) => {
-    // la place dans la tortue : une spirale ; rang 0 = tout derrière
-    const k = i / N,
-      rr = Math.sqrt(k),
-      ang0 = i * 2.4,
-      x0 = CX + (rnd(i * 5 + 2) - 0.5) * 2300,
-      y0 = 560 + rnd(i * 7 + 3) * 420,
-      vedette = i === N - 1; // celui du bord, au bonnet rouge
-    const place = (t) => {
-      const tourne = t > tTour ? (t - tTour) * 0.12 : 0,
-        entre = vedette ? E(t, tBord + 0.2, tCentre + 0.8) : 0,
-        r = (vedette ? lerp(1.02, 0.12, entre) : rr) * 1,
-        a = ang0 + tourne;
-      return [CX + Math.cos(a) * r * 430, CY - 60 + Math.sin(a) * r * 200];
-    };
-    mini(0, 0, {
-      s: 0.86,
-      d: i % 2 ? 1 : -1,
-      anim: (t) => {
-        const p = place(t),
-          g = serre(t);
-        return {
-          x: lerp(x0, p[0], g) + 14 * Math.sin(t * 3 + i) * (1 - g),
-          y: lerp(y0, p[1], g) - 10 * Math.abs(Math.sin(t * 5 + i)) * (g > 0 && g < 1 ? 1 : 0.3),
-          r: 5 * Math.sin(t * 4 + i) + 8 * (1 - g) * Math.sin(t * 9 + i),
-        };
-      },
-      more: vedette
-        ? () =>
-            P({
-              jmp: 0,
-              pts: [
-                [-36, -150],
-                [0, -214],
-                [36, -150],
-              ],
-              smooth: true,
-              fill: "#e0473a",
-              stock: "coton",
-              lift: 4,
-            })
-        : undefined,
-    });
-  });
-  // la flèche : du bord vers le centre
-  P({
-    jmp: 0,
-    pts: arrowPts(CX + 560, CY - 200, 240, 160, 36),
-    fill: "#e0473a",
-    stock: "sugar",
-    lift: 6,
-    tin: tBord,
-    tout: tCentre + 1.2,
-    from: [120, -60, 0],
-    snd: false,
-  });
-  sfx(tBord + 0.2, "pop", 0.3);
-  // le vent et la neige
-  for (let i = 0; i < 8; i++)
-    P({
-      pts: rrect(0, 0, 420 - (i % 3) * 90, 16, 8, 2),
-      fill: "#ffffff",
-      stock: "none",
-      lift: 0,
-      jmp: 0,
-      flow: true,
-      anim: (t) => {
-        const u = modulo(t * 1.3 + i / 8, 1);
-        return {
-          x: -700 + 3300 * u,
-          y: 60 + i * 120 + 30 * Math.sin(u * 9 + i),
-          a: 0.85 * Math.sin(Math.PI * u),
-        };
-      },
-    });
-  rafales(-600, 3100, 26, () => true, 3);
-  sfx(T0 + 0.1, "vent", 0.4);
-  sfx(tSerrent, "vent", 0.3);
-  sfx(tChaud, "chime", 0.3);
-  label(120, 100, "LA TORTUE", { tin: tTortue - 0.1, tout: tTour - 0.2 });
-  S.cam = camKeys([
-    [T0 - 0.2, { x: 960, y: 560, z: 1.1 }],
-    [tSerrent - 0.3, { x: 980, y: 560, z: 1.16 }, "lin"],
-    [tSerrent + 0.4, { x: 960, y: 580, z: 1.0 }, "io"],
-    [tTortue, { x: 960, y: 580, z: 1.04 }, "lin"],
-    [tMilieu, { x: 960, y: 620, z: 1.5 }, "io"],
-    [tTour - 0.2, { x: 960, y: 620, z: 1.56 }, "lin"],
-    [tTour + 0.4, { x: 1040, y: 600, z: 1.25 }, "io"],
-    [tCentre + 0.6, { x: 1000, y: 620, z: 1.4 }, "lin"],
-    [C.OEUF1 + 0.3, { x: 980, y: 630, z: 1.5 }, "lin"],
+    [tGraisse2 - 0.3, { x: 960, y: 516, z: 1.1 }, "lin"],
+    [tGraisse2 + 0.2, { x: 900, y: 740, z: 1.6 }, "io"],
+    [C.BEURRE + 0.3, { x: 920, y: 740, z: 1.72 }, "lin"],
   ]);
 }
 // ===== Décor O : la nuit polaire, l'œuf sur les pieds du papa =====
@@ -595,11 +490,12 @@ const chaleurP = (o = {}) =>
     tDeux = cue("d-4", "deux"),
     tMois = cue("d-4", "mois"),
     tManger = cue("d-4", "manger"),
-    E0 = T("e"),
+    E0 = cue("e-1", "Deux") - 0.3,
     tDebout = cue("e-1", "debout"),
     tManger2 = cue("e-1", "manger"),
     tPieds2 = cue("e-1", "pieds"),
-    tTomber = cue("e-2", "tomber");
+    tTomber = cue("e-2", "tomber"),
+    tMaman = cue("e-3", "maman");
   fondBanquise(-900, 3700, GY, { nuit: true });
   // les étoiles et l'aurore
   P({
@@ -826,6 +722,8 @@ const chaleurP = (o = {}) =>
     [tPieds2 + 0.2, { x: NX + 20, y: 700, z: 1.6 }, "io"],
     [tTomber - 0.2, { x: NX + 20, y: 704, z: 1.66 }, "lin"],
     [tTomber + 0.6, { x: 1160, y: 620, z: 1.2 }, "io"],
-    [C.FIN1 + 0.3, { x: 1160, y: 616, z: 1.26 }, "lin"],
+    [tMaman - 0.3, { x: 1160, y: 616, z: 1.26 }, "lin"],
+    [tMaman + 0.3, { x: PX + 80, y: 520, z: 1.45 }, "io"],
+    [C.MER + 0.3, { x: PX + 80, y: 516, z: 1.52 }, "lin"],
   ]);
 }

@@ -3,96 +3,266 @@
     "id": "a-1",
     "scene": "a",
     "who": "zoe",
-    "text": "Brrr ! Max, j'ai les pieds gelés ! Comment il fait, le pingouin, pieds nus sur la glace ?"
+    "text": "Brrr ! Max, j'ai les pieds gelés ! Comment il fait, le pingouin, pieds nus sur la glace ?",
+    "volume": 0.82
   },
   {
     "id": "b-1",
     "scene": "b",
     "who": "max",
-    "text": "Le manchot ! Le pingouin, lui, vit au nord, et il vole. Le manchot empereur vit en Antarctique, où il fait jusqu'à moins quarante."
+    "text": "Le manchot ! Le pingouin, lui, vit au nord, et il vole. Le manchot empereur vit en Antarctique, où il fait jusqu'à moins quarante.",
+    "volume": 0.93
   },
   {
     "id": "b-2",
     "scene": "b",
     "who": "zoe",
-    "text": "Moins quarante, pieds nus ? Ses pieds sont des glaçons !"
+    "text": "Moins quarante, pieds nus ? Ses pieds sont des glaçons !",
+    "volume": 0.89
   },
   {
     "id": "b-3",
     "scene": "b",
     "who": "max",
-    "text": "Presque ! Ses pieds restent très froids, tout près de zéro. Et c'est justement son astuce."
+    "text": "Presque ! Ses pieds restent très froids, tout près de zéro. Et c'est justement son astuce.",
+    "volume": 0.88
   },
   {
     "id": "b-4",
     "scene": "b",
     "who": "zoe",
-    "text": "Avoir froid aux pieds, c'est une astuce ?"
+    "text": "Avoir froid aux pieds, c'est une astuce ?",
+    "volume": 0.88
+  },
+  {
+    "id": "f-1",
+    "scene": "f",
+    "who": "max",
+    "text": "Imagine le contraire : des pieds bien chauds, posés sur la glace.",
+    "volume": 1
+  },
+  {
+    "id": "f-2",
+    "scene": "f",
+    "who": "zoe",
+    "text": "Ça ferait fondre la glace ! Il aurait les pieds dans une flaque.",
+    "volume": 0.79
+  },
+  {
+    "id": "f-3",
+    "scene": "f",
+    "who": "max",
+    "text": "Et toute sa chaleur partirait dans la glace. Comme ta main sur une vitre gelée : c'est ta main qui se refroidit.",
+    "volume": 1
+  },
+  {
+    "id": "f-4",
+    "scene": "f",
+    "who": "zoe",
+    "text": "Alors il garde ses pieds froids exprès ?",
+    "volume": 0.91
   },
   {
     "id": "c-1",
     "scene": "c",
     "who": "max",
-    "text": "Oui ! Dans ses pattes, le sang chaud qui descend frôle le sang froid qui remonte, et lui donne sa chaleur au passage. La chaleur retourne dans le corps, au lieu de fuir dans la glace."
+    "text": "Oui ! Dans ses pattes, le sang chaud qui descend frôle le sang froid qui remonte, et lui donne sa chaleur au passage. La chaleur retourne dans le corps, au lieu de fuir dans la glace.",
+    "volume": 0.88
+  },
+  {
+    "id": "c-4",
+    "scene": "c",
+    "who": "zoe",
+    "text": "Attends. Le sang chaud donne sa chaleur au sang froid ? Comment ?",
+    "volume": 0.92
+  },
+  {
+    "id": "c-5",
+    "scene": "c",
+    "who": "max",
+    "text": "Imagine un escalier. Ceux qui descendent portent une bouillotte. Ils la passent à ceux qui remontent. La bouillotte n'arrive jamais en bas.",
+    "volume": 0.92
   },
   {
     "id": "c-2",
     "scene": "c",
     "who": "zoe",
-    "text": "Donc ses pieds froids ne lui volent presque pas de chaleur !"
+    "text": "Donc ses pieds froids ne lui volent presque pas de chaleur !",
+    "volume": 0.8
   },
   {
-    "id": "c-3",
-    "scene": "c",
+    "id": "t-1",
+    "scene": "t",
     "who": "max",
-    "text": "Exactement. Et le reste du corps est bien emballé : une couche de graisse, et des plumes serrées comme des tuiles."
+    "text": "Exactement. Et il triche encore : il se balance en arrière, sur les talons et sur la queue. Ses doigts ne touchent même plus la glace.",
+    "volume": 0.82
+  },
+  {
+    "id": "t-2",
+    "scene": "t",
+    "who": "zoe",
+    "text": "Il s'assoit sur sa queue, comme sur un tabouret ! Nounours, essaie… Raté.",
+    "volume": 0.84
+  },
+  {
+    "id": "m-1",
+    "scene": "m",
+    "who": "max",
+    "text": "Et le reste du corps est bien emballé : une couche de graisse, et des plumes serrées comme des tuiles.",
+    "volume": 1
+  },
+  {
+    "id": "m-2",
+    "scene": "m",
+    "who": "zoe",
+    "text": "De la graisse ? Ça tient chaud, ça ?",
+    "volume": 0.87
+  },
+  {
+    "id": "m-3",
+    "scene": "m",
+    "who": "max",
+    "text": "Essaie. Un saladier d'eau glacée. Une main toute nue, et l'autre dans un sac rempli de beurre.",
+    "volume": 1
+  },
+  {
+    "id": "m-4",
+    "scene": "m",
+    "who": "zoe",
+    "text": "La main nue… aïe, aïe, ça pique ! Et l'autre… rien du tout. Elle est bien au chaud, dans le beurre !",
+    "volume": 0.88
+  },
+  {
+    "id": "m-5",
+    "scene": "m",
+    "who": "max",
+    "text": "La graisse arrête le froid. Et les plumes, encore mieux : la neige ne fond même pas sur son dos.",
+    "volume": 1
   },
   {
     "id": "d-1",
     "scene": "d",
     "who": "zoe",
-    "text": "Et quand le vent souffle très fort ?"
+    "text": "Et quand le vent souffle très fort ?",
+    "volume": 0.84
   },
   {
     "id": "d-2",
     "scene": "d",
     "who": "max",
-    "text": "Ils se serrent tous ensemble, par milliers. On appelle ça la tortue. Au milieu, il fait bien chaud. Et chacun son tour : ceux du bord passent au centre."
+    "text": "Ils se serrent tous ensemble, par milliers. On appelle ça la tortue. Au milieu, il fait bien chaud. Et chacun son tour : ceux du bord passent au centre.",
+    "volume": 0.89
+  },
+  {
+    "id": "w-1",
+    "scene": "d",
+    "who": "zoe",
+    "text": "Bien chaud… comment ?",
+    "volume": 0.81
+  },
+  {
+    "id": "w-2",
+    "scene": "d",
+    "who": "max",
+    "text": "Jusqu'à trente-sept degrés. Dehors, moins quarante. Au milieu, la température de ton corps.",
+    "volume": 1
+  },
+  {
+    "id": "w-3",
+    "scene": "d",
+    "who": "zoe",
+    "text": "Et pour changer de place, ils se bousculent ?",
+    "volume": 0.9
+  },
+  {
+    "id": "w-4",
+    "scene": "d",
+    "who": "max",
+    "text": "Non. Un manchot fait un tout petit pas. Son voisin suit, puis le voisin du voisin. Toutes les trente à soixante secondes, une vague traverse la tortue.",
+    "volume": 1
+  },
+  {
+    "id": "w-5",
+    "scene": "d",
+    "who": "zoe",
+    "text": "Une ola de manchots !",
+    "volume": 0.79
   },
   {
     "id": "d-3",
-    "scene": "d",
+    "scene": "e",
     "who": "zoe",
-    "text": "Et leur œuf ? Il est posé sur la glace ?"
+    "text": "Et leur œuf ? Il est posé sur la glace ?",
+    "volume": 0.99
   },
   {
     "id": "d-4",
-    "scene": "d",
+    "scene": "e",
     "who": "max",
-    "text": "Jamais ! Le papa le garde sur ses pieds, sous un pli de peau bien chaud, pendant deux mois. Sans manger."
+    "text": "Jamais ! Le papa le garde sur ses pieds, sous un pli de peau bien chaud, pendant deux mois. Sans manger.",
+    "volume": 0.94
   },
   {
     "id": "e-1",
     "scene": "e",
     "who": "zoe",
-    "text": "Deux mois debout, sans manger, avec un œuf sur les pieds ?"
+    "text": "Deux mois debout, sans manger, avec un œuf sur les pieds ?",
+    "volume": 0.91
   },
   {
     "id": "e-2",
     "scene": "e",
     "who": "max",
-    "text": "Et sans le faire tomber."
+    "text": "Et sans le faire tomber.",
+    "volume": 1
+  },
+  {
+    "id": "e-3",
+    "scene": "e",
+    "who": "zoe",
+    "text": "Et la maman, elle fait quoi ?",
+    "volume": 0.88
+  },
+  {
+    "id": "e-4",
+    "scene": "e",
+    "who": "max",
+    "text": "Elle est partie pêcher en mer, à des dizaines de kilomètres. Elle revient le ventre plein, juste pour la naissance du poussin.",
+    "volume": 0.85
+  },
+  {
+    "id": "e-5",
+    "scene": "e",
+    "who": "zoe",
+    "text": "Et elle retrouve le papa, au milieu de milliers de manchots tous pareils ?",
+    "volume": 0.99
+  },
+  {
+    "id": "e-6",
+    "scene": "e",
+    "who": "max",
+    "text": "À la voix. Chaque manchot a son chant à lui.",
+    "volume": 0.99
   },
   {
     "id": "z-1",
     "scene": "z",
     "who": "zoe",
-    "text": "Bon. Moi, je garde mes chaussettes."
+    "text": "Bon. Moi, je garde mes chaussettes.",
+    "volume": 0.72
   },
   {
     "id": "z-2",
     "scene": "z",
     "who": "max",
-    "text": "Mets-en deux paires. Et serre-toi contre le nounours : ça s'appelle faire la tortue."
+    "text": "Mets-en deux paires. Et serre-toi contre le nounours : ça s'appelle faire la tortue.",
+    "volume": 0.95
+  },
+  {
+    "id": "z-3",
+    "scene": "z",
+    "who": "zoe",
+    "text": "D'accord. Mais c'est lui qui prend le bord !",
+    "volume": 1
   }
 ]
