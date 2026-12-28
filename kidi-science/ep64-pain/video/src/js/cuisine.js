@@ -24,6 +24,13 @@ const COUPE = {
   GAL1: cue("e-2", "Tu") - 0.2, // la cuisine : la galette
   EXP1: cue("e-3", "Je") - 0.25, // l'expérience de la bouteille
   FROM1: cue("z-1", "Et") - 0.3, // la cuisine : le fromage
+  B1: cue("b-1", "Des") - 0.3, // la cuisine : les vrais coupables
+  CUBE1: cue("n-1", "Des") - 0.3, // le cube de levure et les cinquante Terres
+  MANGE1: cue("b-4", "Et") - 0.3, // dans la pâte : elles mangent quoi ?
+  EGYPTE1: cue("p-1", "Et") - 0.3, // l'Égypte, il y a plus de trois mille ans
+  PASTEUR1: cue("p-4", "C'est") - 0.3, // le laboratoire de Pasteur, 1860
+  SANS1: cue("x-2", "Essaie") - 0.3, // les deux bouteilles : avec sucre, sans sucre
+  TROP1: cue("z-1", "Trop") - 0.3, // retour à la bouteille : trop fort
 };
 // ===== pièces communes à l'épisode =====
 // pendule : heure(t) → heure en nombre (8,5 = 8 h 30) ; les deux aiguilles suivent
@@ -1481,8 +1488,8 @@ function painRond(x, y, o = {}) {
         ])(t)
       : t < C.LEV1 + 0.5
         ? camKeys([
-            [B0 - 0.2, { x: 940, y: 470, z: 1.4 }],
-            [B0 + 0.5, { x: 920, y: 470, z: 1.5 }, "lin"],
+            [C.B1 - 0.2, { x: 940, y: 470, z: 1.4 }],
+            [C.B1 + 0.4, { x: 920, y: 470, z: 1.5 }, "lin"],
             [C.LEV1 + 0.05, { x: 860, y: 520, z: 6 }, "in"],
           ])(t)
         : t < C.CHAMP1 + 0.5

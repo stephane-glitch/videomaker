@@ -680,6 +680,8 @@
     tGonf = cue("e-4", "gonfle"),
     tSeul = cue("e-4", "seul"),
     tTrop = cue("z-1", "Trop"),
+    tSiJe = cue("x-1", "si"),
+    tPasSucre = cue("x-1", "sucre"),
     GY = 820,
     BX = 900, // la bouteille
     COL = BX,
@@ -982,6 +984,21 @@
     }
     sfx(tSucre + 0.15, "tic", 0.28);
   }
+  P({
+    pts: oval(250, GY - 290, 70, 70, 16),
+    smooth: true,
+    fill: "#ffd84a",
+    stock: "sugar",
+    lift: 8,
+    jmp: 0,
+    tin: tPasSucre - 0.3,
+    tout: C.SANS1 + 0.5,
+    from: [0, 50, -20],
+    snd: "pop",
+    anim: (t) => ({ r: 8 * Math.sin(t * 5) }),
+    over: (w, h) =>
+      `<text x="${w / 2}" y="${h / 2 + 34}" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="100" fill="${INK}">?</text>`,
+  });
   // --- la levure : le cube, ses miettes ---
   cubeLevure(BX + 300, GY, {
     s: 1.0,
@@ -1131,6 +1148,10 @@
     [tAtt, { x: 920, y: 400, z: 1.74 }, "lin"],
     [tAtt + 0.5, { x: 1160, y: 440, z: 1.16 }, "io"],
     [tSeul + 0.3, { x: 1150, y: 400, z: 1.12 }, "lin"],
+    [tSiJe - 0.2, { x: 1150, y: 396, z: 1.14 }, "lin"],
+    [tSiJe + 0.3, { x: 640, y: 560, z: 1.5 }, "io"],
+    [C.SANS1 + 0.3, { x: 620, y: 560, z: 1.56 }, "lin"],
+    [C.TROP1 - 0.1, { x: 1150, y: 400, z: 1.12 }, "hold"],
     [C.FROM1 + 0.3, { x: 1140, y: 380, z: 1.2 }, "lin"],
   ]);
 }

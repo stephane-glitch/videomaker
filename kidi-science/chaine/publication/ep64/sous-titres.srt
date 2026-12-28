@@ -3,157 +3,213 @@
 Max, regarde ! Ce matin, ma boule de pâte était toute petite.
 
 2
-00:00:04,280 --> 00:00:07,000
+00:00:04,280 --> 00:00:06,830
 Et maintenant… elle déborde du saladier !
 
 3
-00:00:07,140 --> 00:00:08,200
+00:00:06,970 --> 00:00:08,030
 Qui l'a gonflée ?
 
 4
-00:00:11,500 --> 00:00:15,270
-Des milliards de petits cuisiniers invisibles :
+00:00:11,830 --> 00:00:14,500
+Avoue : tu as soufflé dedans avec la pompe à vélo !
 
 5
-00:00:15,290 --> 00:00:16,140
-les levures.
+00:00:15,060 --> 00:00:18,380
+Pas du tout ! Les coupables sont bien plus petits.
 
 6
-00:00:16,570 --> 00:00:19,380
-Des levures ? C'est quoi, des bêtes ?
+00:00:18,980 --> 00:00:22,750
+Des milliards de petits cuisiniers invisibles :
 
 7
-00:00:19,960 --> 00:00:24,290
-Des champignons minuscules ! Dans un petit cube de levure,
+00:00:22,770 --> 00:00:23,620
+les levures.
 
 8
-00:00:24,340 --> 00:00:28,720
-il y en a des milliards. Au frais, elles dorment.
+00:00:24,060 --> 00:00:25,930
+Des levures ? C'est quoi, des bêtes ?
 
 9
-00:00:28,740 --> 00:00:31,770
-Mais dès qu'on les mélange à la farine et à l'eau tiède,
+00:00:26,530 --> 00:00:30,860
+Des champignons minuscules ! Dans un petit cube de levure,
 
 10
-00:00:31,810 --> 00:00:34,200
-elles se réveillent… et elles ont faim.
+00:00:30,910 --> 00:00:35,020
+il y en a des milliards. Au frais, elles dorment.
 
 11
-00:00:35,470 --> 00:00:36,280
-Et elles mangent quoi ?
+00:00:35,040 --> 00:00:38,070
+Mais dès qu'on les mélange à la farine et à l'eau tiède,
 
 12
-00:00:36,750 --> 00:00:40,770
-Le sucre caché dans la farine. Et quand elles ont bien mangé,
+00:00:38,110 --> 00:00:40,500
+elles se réveillent… et elles ont faim.
 
 13
-00:00:40,800 --> 00:00:43,860
-elles rejettent un gaz : le gaz carbonique.
+00:00:41,140 --> 00:00:43,390
+Des milliards, dans un si petit cube ?
 
 14
-00:00:43,960 --> 00:00:45,290
-Le même que dans ton souffle !
+00:00:44,030 --> 00:00:47,090
+Cinquante fois plus que d'humains sur toute la Terre !
 
 15
-00:00:46,690 --> 00:00:51,370
-Donc mon pain est plein de… rots de champignons ?
+00:00:48,330 --> 00:00:49,140
+Et elles mangent quoi ?
 
 16
-00:00:51,860 --> 00:00:55,880
-On peut dire ça ! Ces bulles de gaz voudraient s'échapper.
+00:00:49,620 --> 00:00:53,640
+Le sucre caché dans la farine. Et quand elles ont bien mangé,
 
 17
-00:00:55,910 --> 00:00:58,750
-Mais la pâte les retient : quand on la pétrit,
+00:00:53,670 --> 00:00:56,730
+elles rejettent un gaz : le gaz carbonique.
 
 18
-00:00:58,780 --> 00:01:01,700
-il se forme un filet élastique, le gluten.
+00:00:56,830 --> 00:00:58,160
+Le même que dans ton souffle !
 
 19
-00:01:01,850 --> 00:01:05,100
-Chaque bulle est prise au piège, comme dans un petit ballon.
+00:00:59,550 --> 00:01:04,230
+Donc mon pain est plein de… rots de champignons ?
 
 20
-00:01:05,610 --> 00:01:09,220
-Et des milliards de petits ballons, ça fait gonfler la pâte !
+00:01:04,720 --> 00:01:08,580
+On peut dire ça ! Ces bulles de gaz voudraient s'échapper.
 
 21
-00:01:09,730 --> 00:01:12,610
-Voilà. En une heure ou deux, elle double de taille.
+00:01:08,610 --> 00:01:11,450
+Mais la pâte les retient : quand on la pétrit,
 
 22
-00:01:12,830 --> 00:01:15,130
-À condition d'être au chaud : au froid,
+00:01:11,480 --> 00:01:14,400
+il se forme un filet élastique, le gluten.
 
 23
-00:01:15,160 --> 00:01:16,610
-les levures travaillent au ralenti.
+00:01:14,550 --> 00:01:17,800
+Chaque bulle est prise au piège, comme dans un petit ballon.
 
 24
-00:01:17,780 --> 00:01:19,880
-Et dans le four, elles continuent ?
+00:01:18,290 --> 00:01:21,900
+Et des milliards de petits ballons, ça fait gonfler la pâte !
 
 25
-00:01:20,330 --> 00:01:22,970
-Au début, oui. La chaleur dilate le gaz :
+00:01:22,420 --> 00:01:25,300
+Voilà. En une heure ou deux, elle double de taille.
 
 26
-00:01:23,020 --> 00:01:26,020
-les bulles grossissent encore, et le pain gonfle d'un coup.
+00:01:25,520 --> 00:01:27,820
+À condition d'être au chaud : au froid,
 
 27
-00:01:26,360 --> 00:01:28,800
-Puis il fait trop chaud pour les levures,
+00:01:27,850 --> 00:01:29,300
+les levures travaillent au ralenti.
 
 28
-00:01:28,860 --> 00:01:31,580
-la pâte durcit, et la croûte dore.
+00:01:30,800 --> 00:01:32,060
+Et qui a inventé ça ?
 
 29
-00:01:32,260 --> 00:01:34,190
-Alors les trous dans la mie…
+00:01:32,760 --> 00:01:35,430
+Personne ne le sait ! Il y a plus de trois mille ans,
 
 30
-00:01:34,650 --> 00:01:37,060
-Ce sont les bulles ! Elles restent là,
+00:01:35,470 --> 00:01:37,860
+les Égyptiens faisaient déjà lever leur pain.
 
 31
-00:01:37,150 --> 00:01:39,670
-figées, comme des empreintes.
+00:01:38,000 --> 00:01:39,430
+Sans comprendre pourquoi.
 
 32
-00:01:40,780 --> 00:01:43,180
-Et si on oublie la levure ?
+00:01:39,960 --> 00:01:41,390
+Trois mille ans sans comprendre ?
 
 33
-00:01:43,740 --> 00:01:47,070
-Tu obtiens une galette toute plate. C'est bon aussi !
+00:01:41,860 --> 00:01:44,410
+Oui ! C'est Louis Pasteur qui a trouvé,
 
 34
-00:01:47,540 --> 00:01:49,380
-Je peux voir le gaz, pour de vrai ?
+00:01:44,460 --> 00:01:47,690
+vers 1860 : la levure est vivante.
 
 35
-00:01:49,850 --> 00:01:53,090
-Oui ! Dans une bouteille, verse de l'eau tiède,
+00:01:48,880 --> 00:01:50,980
+Et dans le four, elles continuent ?
 
 36
-00:01:53,210 --> 00:01:57,350
-du sucre et de la levure. Pose un ballon sur le goulot,
+00:01:51,430 --> 00:01:54,070
+Au début, oui. La chaleur dilate le gaz :
 
 37
-00:01:57,380 --> 00:01:59,440
-et attends : il se gonfle tout seul !
+00:01:54,120 --> 00:01:57,120
+les bulles grossissent encore, et le pain gonfle d'un coup.
 
 38
-00:02:00,710 --> 00:02:03,290
-Trop fort ! Et les trous du fromage, alors ?
+00:01:57,280 --> 00:01:59,720
+Puis il fait trop chaud pour les levures,
 
 39
-00:02:03,330 --> 00:02:04,250
-C'est des levures aussi ?
+00:01:59,770 --> 00:02:02,500
+la pâte durcit, et la croûte dore.
 
 40
-00:02:04,800 --> 00:02:06,970
+00:02:03,170 --> 00:02:05,100
+Alors les trous dans la mie…
+
+41
+00:02:05,570 --> 00:02:07,980
+Ce sont les bulles ! Elles restent là,
+
+42
+00:02:08,070 --> 00:02:09,870
+figées, comme des empreintes.
+
+43
+00:02:11,020 --> 00:02:13,000
+Et si on oublie la levure ?
+
+44
+00:02:13,530 --> 00:02:16,680
+Tu obtiens une galette toute plate. C'est bon aussi !
+
+45
+00:02:17,150 --> 00:02:18,750
+Je peux voir le gaz, pour de vrai ?
+
+46
+00:02:19,220 --> 00:02:22,460
+Oui ! Dans une bouteille, verse de l'eau tiède,
+
+47
+00:02:22,580 --> 00:02:26,720
+du sucre et de la levure. Pose un ballon sur le goulot,
+
+48
+00:02:26,750 --> 00:02:28,810
+et attends : il se gonfle tout seul !
+
+49
+00:02:29,340 --> 00:02:30,780
+Et si je ne mets pas de sucre ?
+
+50
+00:02:31,310 --> 00:02:33,460
+Essaie avec deux bouteilles ! Sans sucre,
+
+51
+00:02:33,480 --> 00:02:36,240
+les levures n'ont rien à manger : le ballon reste tout plat.
+
+52
+00:02:37,510 --> 00:02:40,090
+Trop fort ! Et les trous du fromage, alors ?
+
+53
+00:02:40,130 --> 00:02:41,050
+C'est des levures aussi ?
+
+54
+00:02:41,600 --> 00:02:42,990
 Ça, c'est pour la prochaine fois.

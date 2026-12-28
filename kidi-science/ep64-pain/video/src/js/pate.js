@@ -523,12 +523,12 @@ const BALLON_COL = ["#e4572e", "#f2b134", "#3f7fb0", "#3a9d6e", "#d9486e", "#8a5
     jmp: 0,
   });
   label(120, 880, "AU CHAUD", { tin: tChaud - 0.15, tout: tFroid - 0.25, fill: "#ffe2a8" });
-  label(1360, 880, "AU FROID", { tin: tFroid, tout: C.FOUR1 - 0.15, fill: "#d6ecfa" });
+  label(1360, 880, "AU FROID", { tin: tFroid, tout: C.EGYPTE1 - 0.15, fill: "#d6ecfa" });
   S.cam = camKeys([
     [W0 - 0.2, { x: 440, y: 480, z: 1.44 }],
     [tChaud + 0.3, { x: 450, y: 480, z: 1.5 }, "lin"],
     [tFroid + 0.25, { x: 960, y: 540, z: 1.0 }, "io"],
     [tRal, { x: 980, y: 540, z: 1.04 }, "lin"],
-    [C.FOUR1 + 0.3, { x: 1400, y: 500, z: 1.6 }, "io"],
+    [C.EGYPTE1 + 0.3, { x: 1400, y: 500, z: 1.6 }, "io"],
   ]);
 }

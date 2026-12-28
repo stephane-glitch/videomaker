@@ -296,7 +296,7 @@ dans cet ordre. Consigne en plus : viser 2 min 30 à 4 min quand le sujet le per
 | La vie       | Pourquoi les oiseaux migrent ?                    | ✅ 61 (2 min 27)                  |
 | La matière   | Pourquoi les bulles de savon sont rondes ?        | ✅ 62 (2 min 21)                  |
 | La vie       | Pourquoi les moustiques nous piquent ?            | ✅ 63 (2 min 31)                  |
-| La matière   | Pourquoi le pain gonfle ?                         | ✅ 64 (2 min 10)                  |
+| La matière   | Pourquoi le pain gonfle ?                         | ✅ 64 (2 min 46, refait le 28/12) |
 | La matière   | Pourquoi le fromage a des trous ?                 | ✅ 65 (2 min 42, refait le 28/12) |
 | La matière   | Pourquoi le soda fait des bulles ?                | ✅ 66 (2 min 56, refait le 28/12) |
 | La vie       | Pourquoi les feuilles tombent en automne ?        | ✅ 67 (3 min 19, refait le 28/12) |
@@ -585,6 +585,7 @@ Décision de l'utilisateur (25/12/2026) : refaire, du plus faible au moins faibl
 | 65      | Pourquoi le fromage a des trous ?                 | 1 min 52       | **2 min 42**   | refait, envoyé |
 | 67      | Pourquoi les feuilles tombent en automne ?        | 1 min 53       | **3 min 19**   | refait, envoyé |
 | 66      | Pourquoi le soda fait des bulles ?                | 2 min 00       | **2 min 56**   | refait, envoyé |
+| 64      | Pourquoi le pain gonfle ?                         | 2 min 10       | **2 min 46**   | refait, envoyé |
 
 ### Épisode 71, l'escargot (refait)
 
@@ -821,6 +822,31 @@ Décision de l'utilisateur (25/12/2026) : refaire, du plus faible au moins faibl
   verre chaud ; le nounours tapote la canette avec un mouvement de bras assez discret ; les décors d'origine
   (usine, portrait de Priestley, brasserie) n'ont pas été retouchés.
 
+### Épisode 64, le pain qui gonfle (refait)
+
+- **Histoire** : 30 répliques et 409 mots (20 répliques et 305 mots avant). Les 20 anciennes répliques sont
+  gardées, 10 nouvelles s'y ajoutent : une fausse piste (Max aurait gonflé la pâte à la pompe à vélo), un nombre
+  étonnant (dans un cube de levure, cinquante fois plus de levures que d'humains sur la Terre), l'histoire (les
+  Égyptiens faisaient lever leur pain sans comprendre, Pasteur a trouvé vers 1860), et une expérience devenue une
+  vraie comparaison : deux bouteilles, l'une avec du sucre, l'autre sans.
+- **Faits vérifiés le 28/12/2026** : un gramme de levure pressée contient environ 10 milliards de cellules (fiches
+  de fournisseurs ; l'épisode d'origine l'affichait déjà), un cube pèse 42 g, soit environ 420 milliards de
+  cellules pour 8,2 milliards d'humains : « cinquante fois plus » ; des cellules de levure ont été vues au
+  microscope dans des pains égyptiens datés de 2000 à 1200 avant notre ère (Delwen Samuel, Science, 1996) : « il y
+  a plus de trois mille ans » ; Pasteur montre en 1857 que la fermentation est due à la levure vivante et en fait
+  une théorie générale en 1860 (Institut Pasteur, Universalis). Le chiffre de 10 milliards par gramme n'a pas été
+  retrouvé chez un fabricant : c'est un ordre de grandeur.
+- **Image** : 5 décors ajoutés aux 10 d'origine (la pompe à vélo dans le nuage des idées, le cube et les cinquante
+  Terres, l'Égypte avec sa souris boulangère et son chat, le laboratoire de Pasteur et ses levures qui se
+  réveillent, les deux bouteilles). 29 plans, 2 058 papiers.
+- **Contrôles** : `hyperframes check` sans erreur ; 166,4 s ; −14,1 LUFS, pic −1,5 dB ; texte entendu conforme à
+  0,988 ; aucun silence de plus de 0,7 s ; aucune image figée plus d'une demi-seconde ; planches, bandes des
+  nouveaux décors, deux bandes à 10 images/s tirées de la vidéo finie.
+- **Ce qui reste perfectible** : une réplique a été réenregistrée (« Même pas ! » était entendu « N'aime pas ») et
+  dit maintenant « Pas du tout ! » ; dans la bouteille sans sucre, les levures affamées sont pâles sur fond pâle ;
+  Pasteur porte la blouse blanche de la pièce `savant()` et des lunettes, pas un habit de 1860 ; les dix décors
+  d'origine n'ont pas été retouchés.
+
 ### Résumé de la séance spéciale (dimanche 27/12 au soir, jusqu'au lundi 28/12/2026)
 
 **Épisodes refaits** (aucun nouveau sujet commencé, comme demandé) :
@@ -834,6 +860,7 @@ Décision de l'utilisateur (25/12/2026) : refaire, du plus faible au moins faibl
 | 65      | Pourquoi le fromage a des trous ?                 | 1 min 52 | **2 min 42** | oui                  |
 | 67      | Pourquoi les feuilles tombent en automne ?        | 1 min 53 | **3 min 19** | oui                  |
 | 66      | Pourquoi le soda fait des bulles ?                | 2 min 00 | **2 min 56** | oui                  |
+| 64      | Pourquoi le pain gonfle ?                         | 2 min 10 | **2 min 46** | oui                  |
 
 Chaque vidéo a été envoyée à l'utilisateur, sa fiche et sa miniature sont refaites dans `chaine/publication/`, rien
 n'est publié.
@@ -863,12 +890,12 @@ n'est publié.
 - Ces cinq épisodes ont été faits en une seule séance : un regard neuf jeudi sur chacun (une planche, deux bandes)
   reste utile avant publication.
 
-**Épisode en cours** (lundi 28/12, à la demande de l'utilisateur : continuer jusqu'au bout) : le 64 (le pain). Son
-nouveau dialogue est écrit, ses voix sont enregistrées et ses cinq nouveaux décors sont en place ; il reste les
-contrôles et le rendu.
+**Épisode en cours** (lundi 28/12, à la demande de l'utilisateur : continuer jusqu'au bout) : le 60 (Mars), en
+cours de rendu. Les dialogues allongés du 62 et du 61 sont écrits et leurs voix enregistrées ; leurs nouveaux décors
+restent à faire.
 
-**Pour le jeudi suivant**, dans cet ordre : d'abord les refontes restantes (64 pain, 60 Mars,
-62 bulles, 61 oiseaux), une par une, en ne passant à la suivante que lorsque la précédente est bonne. Ensuite
+**Pour le jeudi suivant**, dans cet ordre : d'abord les refontes restantes (60 Mars, 62 bulles,
+61 oiseaux), une par une, en ne passant à la suivante que lorsque la précédente est bonne. Ensuite
 seulement, les sujets proposés et encore à valider : « Pourquoi les étoiles filantes filent ? », « Pourquoi on
 éternue ? », « Comment le hérisson se met en boule ? », « Pourquoi les chiens remuent la queue ? », « Pourquoi les
 arcs-en-ciel sont ronds ? ».
