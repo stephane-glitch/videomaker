@@ -368,7 +368,7 @@
     [tTemps + 0.3, { x: 1000, y: 520, z: 1.2 }, "io"],
     [tRebond, { x: 980, y: 520, z: 1.24 }, "lin"],
     [tRebond + 0.8, { x: 800, y: 480, z: 1.0 }, "io"],
-    [C.DESSIN1 + 0.3, { x: 780, y: 480, z: 1.05 }, "lin"],
+    [C.JAPON + 0.3, { x: 780, y: 480, z: 1.05 }, "lin"],
   ]);
 }
 // ===== Décor D : chaque zèbre a son dessin =====
@@ -392,6 +392,7 @@
     tPoils = cue("d-4", "poils"),
     tPeau = cue("d-4", "peau"),
     tNoire = cue("d-4", "noire"),
+    tCode = cue("i-1", "code"),
     ZS = [
       [360, 2, 3],
       [960, 5, 13],
@@ -418,6 +419,20 @@
       rot: i * 3 - 3,
       tin: tChaque - 0.1 + i * 0.3,
       tout: tPoils - 0.3,
+      from: [0, -80, 10],
+      snd: "tic",
+      extra: (w, h) =>
+        `<g transform="translate(${w * 0.1} ${h * 0.14}) scale(0.8 0.72)">${raies(n, seed, 0.0)(w, h)}</g>`,
+    });
+    // « comme un code-barres ! » : les cartes reviennent
+    P({
+      pts: rect(x - 130, GY - 560, 260, 170, 3, 3),
+      fill: "#fbf8f0",
+      stock: "sugar",
+      lift: 7,
+      jmp: 0,
+      rot: i * 3 - 3,
+      tin: tCode - 0.25 + i * 0.12,
       from: [0, -80, 10],
       snd: "tic",
       extra: (w, h) =>
@@ -457,8 +472,10 @@
     {
       pivot: [960, GY - 170],
       flow: true,
-      show: (t) => t > tPoils - 0.3,
-      anim: (t) => ({ s: E(t, tPoils - 0.3, tPoils) + 0.2 * wob(t, tPoils, 5, 7) }),
+      show: (t) => t > tPoils - 0.3 && t < tCode - 0.2,
+      anim: (t) => ({
+        s: E(t, tPoils - 0.3, tPoils) + 0.2 * wob(t, tPoils, 5, 7) - E(t, tCode - 0.5, tCode - 0.2),
+      }),
     },
     () => {
       P({
@@ -498,7 +515,7 @@
     },
   );
   sfx(tPoils, "pop", 0.3);
-  label(120, 100, "LA PEAU EST NOIRE", { tin: tPeau - 0.1, tout: C.NUIT1 - 0.2 });
+  label(120, 100, "LA PEAU EST NOIRE", { tin: tPeau - 0.1, tout: tCode - 0.4 });
   S.cam = camKeys([
     [D0 - 0.2, { x: 960, y: 520, z: 1.0 }],
     [tAucun, { x: 960, y: 516, z: 1.05 }, "lin"],
@@ -507,7 +524,9 @@
     [tEmpr, { x: 960, y: 520, z: 1.0 }, "io"],
     [tPoils - 0.3, { x: 960, y: 516, z: 1.04 }, "lin"],
     [tPoils + 0.3, { x: 980, y: 660, z: 1.6 }, "io"],
-    [C.NUIT1 + 0.3, { x: 990, y: 660, z: 1.68 }, "lin"],
+    [tCode - 0.4, { x: 990, y: 660, z: 1.68 }, "lin"],
+    [tCode + 0.1, { x: 960, y: 430, z: 1.2 }, "io"],
+    [C.ORDI + 0.3, { x: 960, y: 420, z: 1.28 }, "lin"],
   ]);
 }
 // ===== Décor N : la chambre, le pyjama rayé =====

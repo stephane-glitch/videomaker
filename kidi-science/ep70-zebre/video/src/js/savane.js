@@ -3,10 +3,22 @@
 // Les instants de coupe (communs à tous les décors)
 const COUPE = {
   LION1: cue("b-3", "loin") - 0.5, // ce que voit le lion
+  RAYE: cue("b-5", "forme") - 0.4, // « mais il est rayé ! » : le flanc de près
+  LOIN: cue("b-6", "lion") - 0.5, // à plus de cinquante mètres
+  FEUILLE: cue("b-8", "Essaie") - 0.3, // l'expérience : la feuille de traits fins
+  COULOIR: cue("b-8", "Pose") - 0.3, // au fond du couloir
+  IDEES1: cue("b-10", "Tu") - 0.3, // le tableau des idées : la première est barrée
+  FRAIS: cue("r-1", "rafraîchir") - 0.5, // deuxième idée : se rafraîchir
+  CLIM: cue("r-2", "Un") - 0.25, // le zèbre climatisé
+  TONNEAUX: cue("r-3", "Des") - 0.3, // les tonneaux au soleil
+  IDEES2: cue("r-4", "Encore") - 0.3, // le tableau : la deuxième est barrée
   TAON1: cue("c-1", "mouches") - 0.5, // les taons
   FERME1: cue("c-2", "Comment") - 0.3, // l'expérience : les chevaux en manteau
   RALENTI1: cue("d-1", "rayures") - 0.5, // au ralenti : l'atterrissage raté
+  JAPON: cue("v-1", "Alors") - 0.3, // les vaches peintes
   DESSIN1: cue("d-3", "Et") - 0.3, // chaque zèbre a son dessin
+  ORDI: cue("i-2", "Des") - 0.3, // la photo et l'ordinateur
+  ECRAN: cue("i-2", "ordinateur") - 0.5, // l'écran
   NUIT1: cue("e-1", "Alors") - 0.3, // la chambre : le pyjama rayé
 };
 // ===== pièces communes à l'épisode =====
@@ -538,6 +550,8 @@ function lion(x, y, o = {}) {
     [tSeCacher + 0.5, { x: 900, y: 560, z: 1.1 }, "io"],
     [tHerbe, { x: 880, y: 560, z: 1.14 }, "lin"],
     [C.LION1 + 0.3, { x: ZX + 60, y: 620, z: 1.5 }, "io"],
+    [C.RAYE - 0.1, { x: ZX - 20, y: 610, z: 2.3 }, "hold"],
+    [C.LOIN + 0.3, { x: ZX + 30, y: 600, z: 2.5 }, "lin"],
   ]);
 }
 // ===== Décor V : ce que voit le lion, de loin =====
@@ -556,8 +570,7 @@ function lion(x, y, o = {}) {
     tForme = cue("b-3", "forme"),
     tGrise = cue("b-3", "grise"),
     tRepere = cue("b-3", "repère"),
-    tAlors = cue("b-4", "Alors"),
-    tDeux = cue("b-4", "deuxième");
+    tRaye = cue("b-5", "rayé");
   fondSavane(-900, 3700, 760);
   acacia(300, 700, 1.0);
   acacia(1700, 690, 0.8);
@@ -600,7 +613,7 @@ function lion(x, y, o = {}) {
     lift: 6,
     jmp: 0,
     tin: tRepere - 0.15,
-    tout: tAlors + 0.2,
+    tout: C.RAYE + 0.2,
     from: [0, 0, 40],
     snd: "pop",
     flow: true,
@@ -608,22 +621,11 @@ function lion(x, y, o = {}) {
     anim: (t) => ({ s: 1 + 0.06 * Math.sin(t * 8) }),
   });
   sfx(tRepere, "chime", 0.3);
-  // l'idée 1 est barrée ; voici l'idée 2
-  carteTxt(100, 80, 360, 200, "IDÉE 1", { fs: 84, ty: 0.7, tout: tDeux - 0.3 });
-  interdit(280, 180, 130, { layer: "hud", tin: tAlors - 0.3, tout: tDeux - 0.3 });
-  carteTxt(100, 80, 360, 200, "IDÉE 2", {
-    tin: tDeux - 0.15,
-    fs: 84,
-    ty: 0.7,
-    rot: 3,
-    from: [0, -200, 14],
-  });
   S.cam = camKeys([
     [V0 - 0.2, { x: 960, y: 560, z: 1.0 }],
     [tForme, { x: 960, y: 560, z: 1.1 }, "lin"],
     [tGrise + 0.4, { x: 960, y: 580, z: 1.5 }, "io"],
-    [tAlors, { x: 960, y: 580, z: 1.56 }, "lin"],
-    [C.TAON1 + 0.3, { x: 960, y: 570, z: 1.3 }, "io"],
+    [C.RAYE + 0.3, { x: 960, y: 580, z: 1.6 }, "lin"],
   ]);
 }
 // ===== Décor M : les taons, sur le cheval et sur le zèbre =====

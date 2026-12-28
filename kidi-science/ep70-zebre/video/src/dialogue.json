@@ -3,96 +3,217 @@
     "id": "a-1",
     "scene": "a",
     "who": "zoe",
-    "text": "Max ! Un cheval en pyjama ! Ah non… un zèbre. Mais pourquoi il a des rayures ?"
+    "text": "Max ! Un cheval en pyjama ! Ah non… un zèbre. Mais pourquoi il a des rayures ?",
+    "volume": 0.79
   },
   {
     "id": "b-1",
     "scene": "b",
     "who": "max",
-    "text": "Les savants se posent la question depuis plus de cent ans. Première idée : pour se cacher des lions."
+    "text": "Les savants se posent la question depuis plus de cent ans. Première idée : pour se cacher des lions.",
+    "volume": 0.86
   },
   {
     "id": "b-2",
     "scene": "b",
     "who": "zoe",
-    "text": "Se cacher ? En noir et blanc, dans l'herbe jaune ?"
+    "text": "Se cacher ? En noir et blanc, dans l'herbe jaune ?",
+    "volume": 1
   },
   {
     "id": "b-3",
     "scene": "b",
     "who": "max",
-    "text": "Tu as raison, ça ne marche pas. De loin, le lion voit une grande forme grise, et il la repère très bien."
+    "text": "Tu as raison, ça ne marche pas. De loin, le lion voit une grande forme grise, et il la repère très bien.",
+    "volume": 1
+  },
+  {
+    "id": "b-5",
+    "scene": "b",
+    "who": "zoe",
+    "text": "Une forme grise ? Mais il est rayé !",
+    "volume": 0.64
+  },
+  {
+    "id": "b-6",
+    "scene": "b",
+    "who": "max",
+    "text": "Le lion voit moins net que toi. À plus de cinquante mètres, le noir et le blanc se mélangent, et ça donne du gris.",
+    "volume": 1
+  },
+  {
+    "id": "b-7",
+    "scene": "b",
+    "who": "zoe",
+    "text": "N'importe quoi !",
+    "volume": 0.9
+  },
+  {
+    "id": "b-8",
+    "scene": "b",
+    "who": "max",
+    "text": "Essaie. Sur une feuille, trace des traits noirs très fins et très serrés. Pose-la au fond du couloir, et recule.",
+    "volume": 0.99
+  },
+  {
+    "id": "b-9",
+    "scene": "b",
+    "who": "zoe",
+    "text": "Je recule… je recule… Oh ! La feuille est devenue toute grise !",
+    "volume": 0.68
+  },
+  {
+    "id": "b-10",
+    "scene": "b",
+    "who": "max",
+    "text": "Tu vois. La cachette, c'est raté.",
+    "volume": 0.92
   },
   {
     "id": "b-4",
-    "scene": "b",
+    "scene": "r",
     "who": "zoe",
-    "text": "Alors, la deuxième idée ?"
+    "text": "Alors, la deuxième idée ?",
+    "volume": 0.71
+  },
+  {
+    "id": "r-1",
+    "scene": "r",
+    "who": "max",
+    "text": "Se rafraîchir. Au soleil, le noir chauffe plus que le blanc. Entre les deux, ça ferait un petit courant d'air.",
+    "volume": 0.86
+  },
+  {
+    "id": "r-2",
+    "scene": "r",
+    "who": "zoe",
+    "text": "Un zèbre climatisé !",
+    "volume": 0.86
+  },
+  {
+    "id": "r-3",
+    "scene": "r",
+    "who": "max",
+    "text": "Des chercheurs ont testé, avec des tonneaux pleins d'eau : un noir, un blanc, un gris, un rayé. En plein soleil, le rayé n'est pas resté plus frais.",
+    "volume": 0.98
+  },
+  {
+    "id": "r-4",
+    "scene": "r",
+    "who": "zoe",
+    "text": "Encore raté ! Et la troisième idée ?",
+    "volume": 0.76
   },
   {
     "id": "c-1",
     "scene": "c",
     "who": "max",
-    "text": "Les mouches ! Dans la savane, de grosses mouches, les taons, piquent très fort et donnent des maladies. Et les taons se posent très mal sur les rayures."
+    "text": "Les mouches ! Dans la savane, de grosses mouches, les taons, piquent très fort et donnent des maladies. Et les taons se posent très mal sur les rayures.",
+    "volume": 0.91
   },
   {
     "id": "c-2",
     "scene": "c",
     "who": "zoe",
-    "text": "Comment on le sait ?"
+    "text": "Comment on le sait ?",
+    "volume": 0.77
   },
   {
     "id": "c-3",
     "scene": "c",
     "who": "max",
-    "text": "Des chercheurs ont habillé des chevaux avec des manteaux rayés. Les taons arrivaient, s'approchaient… et rataient leur atterrissage. Sur un manteau tout noir ou tout blanc, ils se posaient sans problème."
+    "text": "Des chercheurs ont habillé des chevaux avec des manteaux rayés. Les taons arrivaient, s'approchaient… et rataient leur atterrissage. Sur un manteau tout noir ou tout blanc, ils se posaient sans problème.",
+    "volume": 0.92
   },
   {
     "id": "d-1",
     "scene": "d",
     "who": "zoe",
-    "text": "Les rayures les embrouillent !"
+    "text": "Les rayures les embrouillent !",
+    "volume": 0.7
   },
   {
     "id": "d-2",
     "scene": "d",
     "who": "max",
-    "text": "Oui. Ils arrivent trop vite, ne freinent pas à temps, et ils rebondissent."
+    "text": "Oui. Ils arrivent trop vite, ne freinent pas à temps, et ils rebondissent.",
+    "volume": 0.95
+  },
+  {
+    "id": "v-1",
+    "scene": "v",
+    "who": "zoe",
+    "text": "Alors des rayures, ça marcherait sur n'importe qui ?",
+    "volume": 1
+  },
+  {
+    "id": "v-2",
+    "scene": "v",
+    "who": "max",
+    "text": "Au Japon, des chercheurs ont peint des rayures blanches sur des vaches noires. Résultat : deux fois moins de mouches sur elles.",
+    "volume": 0.92
+  },
+  {
+    "id": "v-3",
+    "scene": "v",
+    "who": "zoe",
+    "text": "Des vaches déguisées en zèbres ! Les autres vaches ont dû bien rire.",
+    "volume": 0.82
   },
   {
     "id": "d-3",
-    "scene": "d",
+    "scene": "i",
     "who": "zoe",
-    "text": "Et tous les zèbres ont les mêmes rayures ?"
+    "text": "Et tous les zèbres ont les mêmes rayures ?",
+    "volume": 0.86
   },
   {
     "id": "d-4",
-    "scene": "d",
+    "scene": "i",
     "who": "max",
-    "text": "Aucun ! Chaque zèbre a son dessin à lui, comme tes empreintes digitales. Et sous ses poils, sa peau est toute noire."
+    "text": "Aucun ! Chaque zèbre a son dessin à lui, comme tes empreintes digitales. Et sous ses poils, sa peau est toute noire.",
+    "volume": 0.86
+  },
+  {
+    "id": "i-1",
+    "scene": "i",
+    "who": "zoe",
+    "text": "Comme un code-barres !",
+    "volume": 0.58
+  },
+  {
+    "id": "i-2",
+    "scene": "i",
+    "who": "max",
+    "text": "Exactement. Des chercheurs photographient les zèbres, et un ordinateur reconnaît chacun à ses rayures.",
+    "volume": 0.98
   },
   {
     "id": "e-1",
     "scene": "e",
     "who": "zoe",
-    "text": "Alors je mets mon pyjama rayé, et plus un seul moustique ne me pique !"
+    "text": "Alors je mets mon pyjama rayé, et plus un seul moustique ne me pique !",
+    "volume": 1
   },
   {
     "id": "e-2",
     "scene": "e",
     "who": "max",
-    "text": "Contre les taons, ça marche. Contre les moustiques, rien n'est prouvé."
+    "text": "Contre les taons, ça marche. Contre les moustiques, rien n'est prouvé.",
+    "volume": 0.94
   },
   {
     "id": "z-1",
     "scene": "z",
     "who": "zoe",
-    "text": "Alors j'essaie ce soir. Pour la science !"
+    "text": "Alors j'essaie ce soir. Pour la science !",
+    "volume": 0.79
   },
   {
     "id": "z-2",
     "scene": "z",
     "who": "max",
-    "text": "Bonne nuit, petit zèbre."
+    "text": "Bonne nuit, petit zèbre.",
+    "volume": 0.82
   }
 ]

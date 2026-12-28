@@ -1,5 +1,188 @@
 [
-  { "file": "fond", "at": 0, "loop": 41.74, "volume": 0.12 },
-  { "file": "whoosh", "at": ["@g", "start"], "offset": -0.25, "volume": 0.35 },
-  { "file": "jingle", "at": ["@g", "start"], "offset": 0.05, "volume": 0.42, "dur": 2.6 }
+  {
+    "file": "fond",
+    "at": 0,
+    "loop": 41.74,
+    "volume": 0.08
+  },
+  {
+    "file": "whoosh",
+    "at": ["@g", "start"],
+    "offset": -0.25,
+    "volume": 0.35
+  },
+  {
+    "file": "jingle",
+    "at": ["@g", "start"],
+    "offset": 0.05,
+    "volume": 0.42,
+    "dur": 2.6
+  },
+  {
+    "file": "savane",
+    "at": 0,
+    "volume": 0.1,
+    "dur": 6.0
+  },
+  {
+    "file": "savane",
+    "at": 5.75,
+    "volume": 0.1,
+    "dur": 1.42
+  },
+  {
+    "file": "savane",
+    "at": 9.97,
+    "volume": 0.1,
+    "dur": 6.0
+  },
+  {
+    "file": "savane",
+    "at": 15.72,
+    "volume": 0.1,
+    "dur": 6.0
+  },
+  {
+    "file": "savane",
+    "at": 21.47,
+    "volume": 0.1,
+    "dur": 6.0
+  },
+  {
+    "file": "savane",
+    "at": 27.22,
+    "volume": 0.1,
+    "dur": 6.0
+  },
+  {
+    "file": "savane",
+    "at": 32.97,
+    "volume": 0.1,
+    "dur": 6.0
+  },
+  {
+    "file": "savane",
+    "at": 38.72,
+    "volume": 0.1,
+    "dur": 1.07
+  },
+  {
+    "file": "savane",
+    "at": 59.53,
+    "volume": 0.1,
+    "dur": 6.0
+  },
+  {
+    "file": "savane",
+    "at": 65.28,
+    "volume": 0.1,
+    "dur": 3.58
+  },
+  {
+    "file": "savane",
+    "at": 83.31,
+    "volume": 0.1,
+    "dur": 6.0
+  },
+  {
+    "file": "savane",
+    "at": 89.06,
+    "volume": 0.1,
+    "dur": 3.38
+  },
+  {
+    "file": "savane",
+    "at": 132.74,
+    "volume": 0.1,
+    "dur": 6.0
+  },
+  {
+    "file": "savane",
+    "at": 138.49,
+    "volume": 0.1,
+    "dur": 6.0
+  },
+  {
+    "file": "savane",
+    "at": 144.24,
+    "volume": 0.1,
+    "dur": 4.16
+  },
+  {
+    "file": "pre",
+    "at": 68.96,
+    "volume": 0.14,
+    "dur": 6.0
+  },
+  {
+    "file": "pre",
+    "at": 74.71,
+    "volume": 0.14,
+    "dur": 4.84
+  },
+  {
+    "file": "pre",
+    "at": 92.54,
+    "volume": 0.14,
+    "dur": 6.0
+  },
+  {
+    "file": "pre",
+    "at": 98.29,
+    "volume": 0.14,
+    "dur": 6.0
+  },
+  {
+    "file": "pre",
+    "at": 104.04,
+    "volume": 0.14,
+    "dur": 3.9
+  },
+  {
+    "file": "pre",
+    "at": 116.07,
+    "volume": 0.14,
+    "dur": 6.0
+  },
+  {
+    "file": "pre",
+    "at": 121.82,
+    "volume": 0.14,
+    "dur": 6.0
+  },
+  {
+    "file": "pre",
+    "at": 127.57,
+    "volume": 0.14,
+    "dur": 5.07
+  },
+  {
+    "file": "grillons",
+    "at": 152.0,
+    "volume": 0.08,
+    "dur": 6.0
+  },
+  {
+    "file": "grillons",
+    "at": 157.75,
+    "volume": 0.08,
+    "dur": 6.0
+  },
+  {
+    "file": "grillons",
+    "at": 163.5,
+    "volume": 0.08,
+    "dur": 6.0
+  },
+  {
+    "file": "grillons",
+    "at": 169.25,
+    "volume": 0.08,
+    "dur": 2.65
+  },
+  {
+    "file": "meuh",
+    "at": 129.86,
+    "volume": 0.3
+  }
 ]
