@@ -22,7 +22,7 @@
     tOnze = cue("e-3", "onze"),
     tSans = cue("e-3", "sans"),
     tFois = cue("e-3", "fois"),
-    FIN = COUPE.SAV2,
+    FIN = COUPE.AVANT1,
     Z2 = tCest - 0.1,
     OX = 9000;
   // ===== le ciel (pour l'océan) =====

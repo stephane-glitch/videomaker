@@ -293,7 +293,7 @@ dans cet ordre. Consigne en plus : viser 2 min 30 à 4 min quand le sujet le per
 | La vie       | Comment l'araignée tisse sa toile ?               | ✅ 58 (1 min 46)                  |
 | La matière   | Pourquoi le fer rouille ?                         | ✅ 59 (1 min 44)                  |
 | L'espace     | Y a-t-il de la vie sur Mars ?                     | ✅ 60 (2 min 48, refait le 28/12) |
-| La vie       | Pourquoi les oiseaux migrent ?                    | ✅ 61 (2 min 27)                  |
+| La vie       | Pourquoi les oiseaux migrent ?                    | ✅ 61 (2 min 48, refait le 28/12) |
 | La matière   | Pourquoi les bulles de savon sont rondes ?        | ✅ 62 (2 min 44, refait le 28/12) |
 | La vie       | Pourquoi les moustiques nous piquent ?            | ✅ 63 (2 min 31)                  |
 | La matière   | Pourquoi le pain gonfle ?                         | ✅ 64 (2 min 46, refait le 28/12) |
@@ -588,6 +588,7 @@ Décision de l'utilisateur (25/12/2026) : refaire, du plus faible au moins faibl
 | 64      | Pourquoi le pain gonfle ?                         | 2 min 10       | **2 min 46**   | refait, envoyé |
 | 62      | Pourquoi les bulles de savon sont rondes ?        | 2 min 21       | **2 min 44**   | refait, envoyé |
 | 60      | Y a-t-il de la vie sur Mars ?                     | 2 min 16       | **2 min 48**   | refait, envoyé |
+| 61      | Pourquoi les oiseaux migrent ?                    | 2 min 27       | **2 min 48**   | refait, envoyé |
 
 ### Épisode 71, l'escargot (refait)
 
@@ -892,9 +893,38 @@ Décision de l'utilisateur (25/12/2026) : refaire, du plus faible au moins faibl
   d'origine n'ont pas été retouchés ; le retour des tubes dépend d'une mission dont le calendrier change souvent,
   la réplique reste donc vague exprès (« une autre fusée devra venir les chercher »).
 
+### Épisode 61, les oiseaux migrateurs (refait)
+
+- **Histoire** : 26 répliques et 447 mots (21 répliques et 381 mots avant). Les 21 anciennes répliques sont
+  gardées, 5 nouvelles s'y ajoutent : les réserves avant le départ, et comment on a su que les oiseaux partaient
+  (la fausse croyance des hirondelles endormies au fond des étangs, puis la cigogne à la flèche).
+- **Faits vérifiés le 28/12/2026** : en mai 1822, une cigogne blanche est abattue près de Klütz, en Allemagne,
+  avec une flèche d'Afrique centrale plantée dans le cou ; elle est conservée à l'université de Rostock (la
+  « Pfeilstorch »). Avant cela, on a longtemps cru que les hirondelles passaient l'hiver endormies au fond des
+  étangs. Tenu pour sûr sans nouvelle recherche : certains migrateurs doublent presque de poids avant le départ ;
+  la réplique dit « certains », pas « les hirondelles ».
+- **Image** : 2 décors ajoutés (la balance où l'hirondelle grossit en gobant des moucherons, avec la valise ;
+  l'étang gelé vu en coupe avec le savant et les hirondelles endormies, puis le village de 1822 où la cigogne
+  vient se poser sur son nid). 2 385 papiers.
+- **Défauts corrigés avant l'envoi** : le village restait presque immobile près de 2 secondes avant l'arrivée de
+  la cigogne (elle entre maintenant dans l'image dès la coupe, en passant sous l'étiquette) ; le « ! » de
+  « PREUVE ! » était coupé par le bord de l'image (mot réduit et décalé) ; trois images montraient un rectangle
+  beige parasite juste après la coupe, un reste d'un décor précédent laissé par le rendu long.
+- **Comment le rectangle parasite a été retiré** : l'aperçu et un rendu court du même passage étaient propres.
+  Le tronçon de 131,17 s à 144,17 s (390 images, entre deux images clés) a été rendu à part avec les mêmes
+  réglages, puis greffé dans la vidéo sans réencoder le reste. À surveiller dans les prochains épisodes : ce
+  défaut ne se voit que sur la vidéo finie, image par image, juste après une coupe où un groupe apparaît.
+- **Contrôles** (sur la vidéo greffée) : `hyperframes check` sans erreur ; 168,4 s, 5 052 images ; −14,1 LUFS,
+  pic −1,4 dB ; texte entendu conforme à 0,980 (nombres écrits en chiffres, accords) ; aucun silence de plus de
+  0,7 s ; aucune image figée plus d'une demi-seconde ; les deux raccords et le passage de la cigogne regardés
+  image par image.
+- **Ce qui reste perfectible** : la cigogne passe devant la maison en vol, ses pattes croisent le toit ; les
+  décors d'origine n'ont pas été retouchés ; l'avertissement connu du bruitage « compteur » en double à 158 s
+  reste (inaudible).
+
 ### Résumé de la séance spéciale (dimanche 27/12 au soir, jusqu'au lundi 28/12/2026)
 
-**Épisodes refaits** (aucun nouveau sujet commencé, comme demandé) :
+**Épisodes refaits** : les onze de la liste (aucun nouveau sujet commencé, comme demandé).
 
 | Épisode | Titre                                             | Avant    | Après        | 2 min 30 atteintes ? |
 | ------- | ------------------------------------------------- | -------- | ------------ | -------------------- |
@@ -906,44 +936,52 @@ Décision de l'utilisateur (25/12/2026) : refaire, du plus faible au moins faibl
 | 67      | Pourquoi les feuilles tombent en automne ?        | 1 min 53 | **3 min 19** | oui                  |
 | 66      | Pourquoi le soda fait des bulles ?                | 2 min 00 | **2 min 56** | oui                  |
 | 64      | Pourquoi le pain gonfle ?                         | 2 min 10 | **2 min 46** | oui                  |
-| 62      | Pourquoi les bulles de savon sont rondes ?        | 2 min 21 | **2 min 44** | oui                  |
 | 60      | Y a-t-il de la vie sur Mars ?                     | 2 min 16 | **2 min 48** | oui                  |
+| 62      | Pourquoi les bulles de savon sont rondes ?        | 2 min 21 | **2 min 44** | oui                  |
+| 61      | Pourquoi les oiseaux migrent ?                    | 2 min 27 | **2 min 48** | oui                  |
 
-Chaque vidéo a été envoyée à l'utilisateur, sa fiche et sa miniature sont refaites dans `chaine/publication/`, rien
-n'est publié.
+Chaque vidéo a été envoyée à l'utilisateur, sa fiche et sa miniature sont refaites dans `chaine/publication/`.
+Cette séance n'a rien publié. Les onze fichiers s'appellent `renders/kidi-science-epNN-…-v1.mp4` (le champ
+« fichier » des fiches les désigne) ; ils ne sont pas dans le dépôt et n'existent que sur la machine de la séance
+et dans les envois à l'utilisateur.
+
+**À savoir pour la mise en ligne** : pendant cette séance, une autre séance a envoyé les épisodes 71 et 68 sur
+YouTube en privé (commits `c466764` et `1e1bca4`, `chaine/publication/etat.json`). À vérifier avant de publier :
+que les vidéos en ligne sont bien les versions refaites (71 : 3 min 04 ; 68 : 2 min 45). Le jeton YouTube doit passer par le formulaire sécurisé, jamais par la
+discussion.
 
 **Ce qui s'est amélioré**
 
-- Les histoires ont beaucoup grandi (212 à 269 mots avant, 396 à 532 après) sans remplissage : chaque épisode a maintenant une
-  deuxième étape d'explication, une fausse piste, une expérience racontée jusqu'au bout et au moins un fait étonnant
-  vérifié le jour même, avec sa source notée plus haut.
-- L'image change de cadrage ou de décor toutes les 2 à 9 secondes : 12 à 17 lieux par épisode (4 à 7 avant), 1 267 à
-  2 389 papiers (313 à 895 avant).
-- Les défauts de l'audit du 25/12 sont corrigés pour ces cinq épisodes (l'escargot qui ne touchait pas le mur, les
-  30 secondes sur le même plan du lac, la tortue en tas de pions, les traits de vent en rayures).
-- Les voix nouvelles se fondent avec les anciennes : silences coupés, volumes égalisés (deux outils ajoutés au moteur
-  commun, `trimvo.py` et `egalvo.py`).
+- Les histoires ont grandi (212 à 381 mots avant, 396 à 532 après) sans remplissage : chaque épisode a une
+  deuxième étape d'explication ou une fausse piste de plus, et au moins un fait étonnant vérifié le jour même,
+  avec sa source notée plus haut.
+- L'image change de cadrage ou de décor toutes les 2 à 9 secondes ; 2 à 9 décors ajoutés par épisode.
+- Les défauts de l'audit du 25/12 sont corrigés (l'escargot qui ne touchait pas le mur, les 30 secondes sur le
+  même plan du lac, la tortue en tas de pions, les traits de vent en rayures, les textes coupés du soda).
+- Les voix nouvelles se fondent avec les anciennes : silences coupés, volumes égalisés (deux outils ajoutés au
+  moteur commun, `trimvo.py` et `egalvo.py`).
 - Une erreur de l'ancien épisode 71 est retirée (« un centimètre par seconde »).
 
 **Ce qui reste perfectible**
 
 - Les voix n'ont toujours pas été écoutées par l'utilisateur.
+- Les refontes des épisodes déjà longs (60, 61, 62, 64) sont plus légères : les anciennes répliques et les
+  anciens décors sont gardés, seuls des passages sont ajoutés.
 - 69 : « ses pieds restent tout près de zéro » est une ancienne réplique gardée, discutable (voir « À revoir » plus
   haut). La tortue vue de dessus s'ouvre un peu trop pendant les échanges.
 - 70 : le pré aux chevaux et le ralenti sont restés ceux de la première version.
 - 68 : la langue en coupe est très schématique.
 - 71 : le corps souple de l'escargot a un bord un peu dentelé.
-- 65 : les décors d'origine n'ont pas été retouchés, seuls cinq décors ont été ajoutés.
-- Ces cinq épisodes ont été faits en une seule séance : un regard neuf jeudi sur chacun (une planche, deux bandes)
-  reste utile avant publication.
+- Le détail par épisode est dans chaque section « (refait) » ci-dessus.
+- Tout a été fait en une seule longue séance : un regard neuf sur chaque vidéo reste utile avant publication.
 
-**Épisode en cours** (lundi 28/12, à la demande de l'utilisateur : continuer jusqu'au bout) : le 61 (les oiseaux),
-en cours de rendu. C'est le dernier de la liste.
+**Épisode en cours** : aucun. Les onze refontes demandées sont terminées, contrôlées, envoyées et poussées sur
+`main`.
 
-**Pour le jeudi suivant**, dans cet ordre : d'abord la refonte restante (61 oiseaux), une par une, en ne passant à la suivante que lorsque la précédente est bonne. Ensuite
-seulement, les sujets proposés et encore à valider : « Pourquoi les étoiles filantes filent ? », « Pourquoi on
-éternue ? », « Comment le hérisson se met en boule ? », « Pourquoi les chiens remuent la queue ? », « Pourquoi les
-arcs-en-ciel sont ronds ? ».
+**Pour le jeudi suivant** : l'ordre est dans `production-jeudi.md` (voir aussi « Sujets ajoutés par l'utilisateur »
+ci-dessous). Sujets proposés et encore à valider : « Pourquoi les étoiles filantes filent ? »,
+« Pourquoi on éternue ? », « Comment le hérisson se met en boule ? », « Pourquoi les chiens remuent la queue ? »,
+« Pourquoi les arcs-en-ciel sont ronds ? ».
 
 ## Sujets ajoutés par l'utilisateur (28/12/2026)
 

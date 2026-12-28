@@ -7,7 +7,9 @@ const COUPE = {
   PRE1: cue("b-3", "Leur", 1) - 0.2, // le pré : le garde-manger
   SAV1: cue("b-5", "Afrique") - 0.6, // la savane
   CAR1: T("c"), // la carte du voyage
-  CIE1: T("c") + 10.85, // le ciel : comment trouver le chemin
+  CIE1: cue("c-2", "Sans") - 0.45, // le ciel : comment trouver le chemin
+  RES1: cue("w-1", "Elles") - 0.3, // les réserves avant le départ
+  AVANT1: cue("q-1", "Et") - 0.3, // avant les balises : l'étang, puis la cigogne de 1822
   V1: T("d"), // le vol en V
   TOUR1: cue("d-3", "Comme") - 0.2, // les cyclistes
   GLO1: T("e"), // la Terre et la Lune

@@ -20,7 +20,7 @@
     tSahara = cue("c-1", "Sahara"),
     tMois = cue("c-1", "mois"),
     tAiles = cue("c-1", "d'ailes"),
-    FIN = COUPE.CIE1;
+    FIN = COUPE.RES1;
   const bump = (t, a, b) => E(t, a, a + (b - a) * 0.4) - E(t, b - (b - a) * 0.4, b);
   // --- la mer ---
   P({
