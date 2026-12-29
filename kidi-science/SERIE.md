@@ -988,6 +988,7 @@ ci-dessous). Sujets proposés et encore à valider : « Pourquoi les étoiles fi
 - « Comment marchent nos neurones ? » (pas encore traité dans la série).
 - « Que fait la cigarette à notre corps ? » (goudron dans les poumons, cils des bronches, monoxyde de carbone, nicotine).
 - « Que fait l'alcool à notre corps ? » (messages entre neurones perturbés, foie, neurones et connexions abîmés).
+- « Comment marche une brosse à dents électrique ? » (ajouté le 29/12/2026 : moteur, recharge sans fil, vibrations, plaque dentaire, minuteur de 2 minutes).
 
 Cigarette et alcool : ton factuel, jamais moralisateur, et au moins quatre épisodes entre les deux. L'ordre complet est dans
 `production-jeudi.md` (point 5).
