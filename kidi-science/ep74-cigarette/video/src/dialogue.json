@@ -1,0 +1,247 @@
+[
+  {
+    "id": "a-1",
+    "scene": "a",
+    "who": "zoe",
+    "text": "Max, regarde ! Le monsieur sur le banc : il souffle de la fumée par le nez. C'est un dragon ?",
+    "volume": 0.84
+  },
+  {
+    "id": "b-1",
+    "scene": "b",
+    "who": "max",
+    "text": "Non. C'est un monsieur qui fume une cigarette.",
+    "volume": 0.82
+  },
+  {
+    "id": "b-2",
+    "scene": "b",
+    "who": "zoe",
+    "text": "Et la fumée, elle va où, dans son corps ?",
+    "volume": 0.87
+  },
+  {
+    "id": "b-3",
+    "scene": "b",
+    "who": "max",
+    "text": "Dans ses poumons. Elle descend par un gros tuyau, qui se divise en tuyaux de plus en plus fins, comme les branches d'un arbre à l'envers. Tout au bout, il y a des centaines de millions de petits sacs. C'est là que l'air passe dans le sang.",
+    "volume": 0.97
+  },
+  {
+    "id": "b-4",
+    "scene": "b",
+    "who": "zoe",
+    "text": "Mais la fumée, c'est juste de l'air gris, non ?",
+    "volume": 0.91
+  },
+  {
+    "id": "b-5",
+    "scene": "b",
+    "who": "max",
+    "text": "Pas du tout. Dans cette fumée, il y a plus de sept mille produits différents. Dont un qui colle : le goudron.",
+    "volume": 0.94
+  },
+  {
+    "id": "b-6",
+    "scene": "b",
+    "who": "zoe",
+    "text": "Du goudron ? Comme sur la route ?",
+    "volume": 0.73
+  },
+  {
+    "id": "b-7",
+    "scene": "b",
+    "who": "max",
+    "text": "Il lui ressemble : noir et collant. À chaque bouffée, il s'en dépose un peu dans les poumons. Des poumons, c'est rose. Après des années de cigarettes, ils deviennent gris, avec des taches noires.",
+    "volume": 1
+  },
+  {
+    "id": "c-1",
+    "scene": "c",
+    "who": "zoe",
+    "text": "Et personne ne fait le ménage, là-dedans ?",
+    "volume": 0.93
+  },
+  {
+    "id": "c-2",
+    "scene": "c",
+    "who": "max",
+    "text": "Si ! Tes tuyaux sont tapissés de cils : des poils minuscules, qui battent plusieurs fois par seconde. Ils poussent les saletés vers le haut, comme un tapis roulant. Jour et nuit.",
+    "volume": 1
+  },
+  {
+    "id": "c-3",
+    "scene": "c",
+    "who": "zoe",
+    "text": "J'ai des balais dans les poumons ? Trop bien !",
+    "volume": 0.86
+  },
+  {
+    "id": "c-4",
+    "scene": "c",
+    "who": "max",
+    "text": "Des millions. Mais la fumée les endort. Ils balaient moins bien, puis plus du tout. Et les saletés restent en bas.",
+    "volume": 1
+  },
+  {
+    "id": "c-5",
+    "scene": "c",
+    "who": "zoe",
+    "text": "Alors comment elles sortent ?",
+    "volume": 0.88
+  },
+  {
+    "id": "c-6",
+    "scene": "c",
+    "who": "max",
+    "text": "De force : en toussant. La toux du matin, chez les fumeurs, c'est ça. Pendant la nuit, les cils se sont un peu réveillés, et le corps essaie de tout chasser d'un coup.",
+    "volume": 0.98
+  },
+  {
+    "id": "d-1",
+    "scene": "d",
+    "who": "zoe",
+    "text": "Et à part le goudron, il y a quoi, dans cette fumée ?",
+    "volume": 0.87
+  },
+  {
+    "id": "d-2",
+    "scene": "d",
+    "who": "max",
+    "text": "Un gaz invisible : le monoxyde de carbone. Dans ton sang, les globules rouges sont de petits camions. Ils ont des sièges réservés à l'oxygène, celui que tes muscles attendent.",
+    "volume": 0.85
+  },
+  {
+    "id": "d-3",
+    "scene": "d",
+    "who": "zoe",
+    "text": "Et le gaz, il fait quoi ?",
+    "volume": 0.84
+  },
+  {
+    "id": "d-4",
+    "scene": "d",
+    "who": "max",
+    "text": "Il vole les sièges ! Il s'y accroche deux cents fois plus fort que l'oxygène. Résultat : des camions pleins, mais moins d'oxygène à livrer.",
+    "volume": 0.85
+  },
+  {
+    "id": "d-5",
+    "scene": "d",
+    "who": "zoe",
+    "text": "C'est pour ça que les fumeurs sont essoufflés dans les escaliers ?",
+    "volume": 0.86
+  },
+  {
+    "id": "d-6",
+    "scene": "d",
+    "who": "max",
+    "text": "En partie, oui. Leurs muscles reçoivent moins d'oxygène.",
+    "volume": 1
+  },
+  {
+    "id": "e-1",
+    "scene": "e",
+    "who": "zoe",
+    "text": "Mais alors, pourquoi il continue, le monsieur ?",
+    "volume": 0.68
+  },
+  {
+    "id": "e-2",
+    "scene": "e",
+    "who": "max",
+    "text": "À cause d'un autre produit : la nicotine. Elle monte au cerveau en dix secondes. Tu te souviens des clés et des serrures, entre les neurones ?",
+    "volume": 1
+  },
+  {
+    "id": "e-3",
+    "scene": "e",
+    "who": "zoe",
+    "text": "Oui ! Les messagers qui s'emboîtent.",
+    "volume": 0.8
+  },
+  {
+    "id": "e-4",
+    "scene": "e",
+    "who": "max",
+    "text": "La nicotine est une fausse clé. Elle ouvre des serrures qui donnent une petite sensation agréable. Le cerveau s'y habitue. Il fabrique même des serrures en plus. Et quand la nicotine manque, il réclame.",
+    "volume": 0.85
+  },
+  {
+    "id": "e-5",
+    "scene": "e",
+    "who": "zoe",
+    "text": "Donc ce n'est pas qu'il ne veut pas arrêter. C'est son cerveau qui en redemande.",
+    "volume": 0.97
+  },
+  {
+    "id": "e-6",
+    "scene": "e",
+    "who": "max",
+    "text": "Voilà. On appelle ça la dépendance. C'est pour ça qu'arrêter est si difficile.",
+    "volume": 0.98
+  },
+  {
+    "id": "f-1",
+    "scene": "f",
+    "who": "zoe",
+    "text": "Et s'il arrête quand même ?",
+    "volume": 0.81
+  },
+  {
+    "id": "f-2",
+    "scene": "f",
+    "who": "max",
+    "text": "Alors son corps se met au travail. En quelques jours, le gaz voleur de sièges a quitté son sang. En quelques mois, les cils se remettent à balayer.",
+    "volume": 0.92
+  },
+  {
+    "id": "f-3",
+    "scene": "f",
+    "who": "zoe",
+    "text": "Et ses poumons redeviennent roses ?",
+    "volume": 0.73
+  },
+  {
+    "id": "f-4",
+    "scene": "f",
+    "who": "max",
+    "text": "Pas complètement : des traces restent. Mais le souffle revient, et le cœur va mieux d'année en année.",
+    "volume": 1
+  },
+  {
+    "id": "z-1",
+    "scene": "z",
+    "who": "zoe",
+    "text": "Attends. Moi, j'ai des millions de petits balais qui travaillent jour et nuit, gratuitement ?",
+    "volume": 0.94
+  },
+  {
+    "id": "z-2",
+    "scene": "z",
+    "who": "max",
+    "text": "Oui.",
+    "volume": 1
+  },
+  {
+    "id": "z-3",
+    "scene": "z",
+    "who": "zoe",
+    "text": "Alors je les garde. J'en ai besoin pour te battre à la course.",
+    "volume": 0.89
+  },
+  {
+    "id": "z-4",
+    "scene": "z",
+    "who": "max",
+    "text": "Tu ne me bats pas à la course.",
+    "volume": 0.94
+  },
+  {
+    "id": "z-5",
+    "scene": "z",
+    "who": "zoe",
+    "text": "Dans les escaliers, si. Chiche ?",
+    "volume": 0.82
+  }
+]
