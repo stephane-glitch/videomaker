@@ -1,0 +1,212 @@
+[
+  {
+    "id": "a-1",
+    "scene": "a",
+    "who": "zoe",
+    "text": "Oh ! Une étoile filante ! Vite, un vœu ! … Max, elle est tombée où, mon étoile ?",
+    "volume": 0.69
+  },
+  {
+    "id": "b-1",
+    "scene": "b",
+    "who": "max",
+    "text": "Nulle part. Et ce n'était même pas une étoile.",
+    "volume": 0.93
+  },
+  {
+    "id": "b-2",
+    "scene": "b",
+    "who": "zoe",
+    "text": "Quoi ? Pas une étoile ?",
+    "volume": 0.88
+  },
+  {
+    "id": "b-3",
+    "scene": "b",
+    "who": "max",
+    "text": "Une vraie étoile, c'est un soleil : énorme, et très, très loin. Ce que tu as vu, c'est un grain de poussière, pas plus gros qu'un grain de sable. Il est passé à cent kilomètres au-dessus de ta tête.",
+    "volume": 0.94
+  },
+  {
+    "id": "b-4",
+    "scene": "b",
+    "who": "zoe",
+    "text": "Un grain de sable ? Mais je l'ai vu depuis ma fenêtre !",
+    "volume": 0.79
+  },
+  {
+    "id": "c-1",
+    "scene": "c",
+    "who": "max",
+    "text": "Parce qu'il fonçait. Ces grains-là filent jusqu'à soixante-dix kilomètres par seconde. Paris, Marseille : dix secondes !",
+    "volume": 0.81
+  },
+  {
+    "id": "c-2",
+    "scene": "c",
+    "who": "zoe",
+    "text": "Et c'est en frottant contre l'air qu'il s'allume, comme une allumette ?",
+    "volume": 1
+  },
+  {
+    "id": "c-3",
+    "scene": "c",
+    "who": "max",
+    "text": "Bien essayé, mais non. Il va si vite que l'air, devant lui, n'a pas le temps de s'écarter. L'air se retrouve écrasé. Et de l'air qu'on écrase, ça chauffe.",
+    "volume": 0.9
+  },
+  {
+    "id": "c-4",
+    "scene": "c",
+    "who": "zoe",
+    "text": "Ça chauffe, de l'air écrasé ?",
+    "volume": 0.72
+  },
+  {
+    "id": "c-5",
+    "scene": "c",
+    "who": "max",
+    "text": "Prends une pompe à vélo, bouche le trou, et pompe fort : le bout devient chaud. Là-haut, c'est pareil, en mille fois pire. L'air monte à des milliers de degrés et se met à briller.",
+    "volume": 0.84
+  },
+  {
+    "id": "c-6",
+    "scene": "c",
+    "who": "zoe",
+    "text": "Donc le trait de lumière, c'est de l'air qui brille ?",
+    "volume": 0.79
+  },
+  {
+    "id": "c-7",
+    "scene": "c",
+    "who": "max",
+    "text": "De l'air, et le grain qui s'évapore dedans. Tout est fini en une seconde.",
+    "volume": 1
+  },
+  {
+    "id": "d-1",
+    "scene": "d",
+    "who": "zoe",
+    "text": "Et il venait d'où, mon grain de sable ?",
+    "volume": 0.83
+  },
+  {
+    "id": "d-2",
+    "scene": "d",
+    "who": "max",
+    "text": "D'une comète : une grosse boule de glace sale, qui tourne autour du Soleil. Quand elle s'en approche, sa glace s'évapore, et elle sème de la poussière tout le long de sa route.",
+    "volume": 0.84
+  },
+  {
+    "id": "d-3",
+    "scene": "d",
+    "who": "zoe",
+    "text": "Comme un camion de sable qui fuit !",
+    "volume": 0.98
+  },
+  {
+    "id": "d-4",
+    "scene": "d",
+    "who": "max",
+    "text": "Voilà. Et chaque année, à la même date, la Terre traverse cette route pleine de poussière. Résultat : une pluie d'étoiles filantes. La plus connue tombe en août. Par ciel bien noir, on en voit jusqu'à cent à l'heure !",
+    "volume": 0.91
+  },
+  {
+    "id": "d-5",
+    "scene": "d",
+    "who": "zoe",
+    "text": "Cent vœux à l'heure ! Je prépare ma liste.",
+    "volume": 0.83
+  },
+  {
+    "id": "e-1",
+    "scene": "e",
+    "who": "zoe",
+    "text": "Et si le caillou est plus gros qu'un grain de sable ?",
+    "volume": 1
+  },
+  {
+    "id": "e-2",
+    "scene": "e",
+    "who": "max",
+    "text": "Alors il fait une boule de feu. Et s'il n'a pas le temps de s'évaporer en entier, un morceau arrive jusqu'au sol : c'est une météorite.",
+    "volume": 0.81
+  },
+  {
+    "id": "e-3",
+    "scene": "e",
+    "who": "zoe",
+    "text": "Ça arrive souvent ?",
+    "volume": 0.88
+  },
+  {
+    "id": "e-4",
+    "scene": "e",
+    "who": "max",
+    "text": "Les gros cailloux, rarement. Mais la poussière, tout le temps : chaque jour, il en tombe quarante-quatre tonnes sur la Terre. Le poids de sept éléphants !",
+    "volume": 0.89
+  },
+  {
+    "id": "e-5",
+    "scene": "e",
+    "who": "zoe",
+    "text": "Sept éléphants par jour ? On les verrait tomber !",
+    "volume": 0.61
+  },
+  {
+    "id": "e-6",
+    "scene": "e",
+    "who": "max",
+    "text": "Non : c'est une poussière très fine, qui se pose partout, sans bruit. Des chercheurs en ont même retrouvé dans les gouttières, sur les toits de Paris.",
+    "volume": 1
+  },
+  {
+    "id": "e-7",
+    "scene": "e",
+    "who": "zoe",
+    "text": "Il y a de la poussière d'étoile filante sur mon toit ?",
+    "volume": 0.83
+  },
+  {
+    "id": "e-8",
+    "scene": "e",
+    "who": "max",
+    "text": "Sans doute quelques grains.",
+    "volume": 0.75
+  },
+  {
+    "id": "z-1",
+    "scene": "z",
+    "who": "zoe",
+    "text": "Mais alors, mon vœu, il compte quand même, si ce n'était pas une étoile ?",
+    "volume": 0.83
+  },
+  {
+    "id": "z-2",
+    "scene": "z",
+    "who": "max",
+    "text": "Ça dépend. Tu as demandé quoi ?",
+    "volume": 0.85
+  },
+  {
+    "id": "z-3",
+    "scene": "z",
+    "who": "zoe",
+    "text": "De ne plus jamais marcher sur une brique.",
+    "volume": 0.72
+  },
+  {
+    "id": "z-4",
+    "scene": "z",
+    "who": "max",
+    "text": "Pour ça, pas besoin d'étoile filante. Il suffit de ranger ta chambre.",
+    "volume": 0.9
+  },
+  {
+    "id": "z-5",
+    "scene": "z",
+    "who": "zoe",
+    "text": "Zut. J'aurais dû demander un robot.",
+    "volume": 0.79
+  }
+]

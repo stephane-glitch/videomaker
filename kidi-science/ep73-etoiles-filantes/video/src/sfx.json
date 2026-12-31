@@ -1,0 +1,99 @@
+[
+  {
+    "file": "fond",
+    "at": 0,
+    "loop": 41.74,
+    "volume": 0.08
+  },
+  {
+    "file": "whoosh",
+    "at": ["@g", "start"],
+    "offset": -0.25,
+    "volume": 0.35
+  },
+  {
+    "file": "jingle",
+    "at": ["@g", "start"],
+    "offset": 0.05,
+    "volume": 0.42,
+    "dur": 2.6
+  },
+  {
+    "file": "grillons",
+    "at": 0,
+    "volume": 0.24,
+    "dur": 6.63
+  },
+  {
+    "file": "grillons",
+    "at": 9.33,
+    "volume": 0.24,
+    "dur": 5.31
+  },
+  {
+    "file": "grillons",
+    "at": 66.4,
+    "volume": 0.24,
+    "dur": 3.68
+  },
+  {
+    "file": "grillons",
+    "at": 72.02,
+    "volume": 0.24,
+    "dur": 4.67
+  },
+  {
+    "file": "grillons",
+    "at": 96.96,
+    "volume": 0.24,
+    "dur": 9.04
+  },
+  {
+    "file": "grillons",
+    "at": 105.75,
+    "volume": 0.24,
+    "dur": 2.98
+  },
+  {
+    "file": "grillons",
+    "at": 112.09,
+    "volume": 0.24,
+    "dur": 9.04
+  },
+  {
+    "file": "grillons",
+    "at": 120.88,
+    "volume": 0.24,
+    "dur": 1.24
+  },
+  {
+    "file": "grillons",
+    "at": 133.03,
+    "volume": 0.24,
+    "dur": 5.12
+  },
+  {
+    "file": "ville",
+    "at": 138.15,
+    "volume": 0.3,
+    "dur": 4.8
+  },
+  {
+    "file": "grillons",
+    "at": 142.95,
+    "volume": 0.24,
+    "dur": 9.04
+  },
+  {
+    "file": "grillons",
+    "at": 151.74,
+    "volume": 0.24,
+    "dur": 9.04
+  },
+  {
+    "file": "grillons",
+    "at": 160.53,
+    "volume": 0.24,
+    "dur": 7.07
+  }
+]
