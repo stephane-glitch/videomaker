@@ -988,6 +988,7 @@ ci-dessous). Sujets proposés et encore à valider : « Pourquoi les étoiles fi
 - « Comment marchent nos neurones ? » : **fait le 31/12/2026, épisode 72** (4 min 03).
 - « Pourquoi les étoiles filantes filent ? » (sujet proposé le 28/12) : **fait le 31/12/2026, épisode 73** (2 min 47).
 - « Que fait la cigarette à notre corps ? » (goudron dans les poumons, cils des bronches, monoxyde de carbone, nicotine) : **fait le 31/12/2026, épisode 74** (3 min 19).
+- « Pourquoi on éternue ? » (sujet proposé le 28/12) : **fait le 31/12/2026, épisode 75** (3 min 26).
 - « Que fait l'alcool à notre corps ? » (messages entre neurones perturbés, foie, neurones et connexions abîmés).
 - « Comment marche une brosse à dents électrique ? » (ajouté le 29/12/2026 : moteur, recharge sans fil, vibrations, plaque dentaire, minuteur de 2 minutes).
 
@@ -1158,30 +1159,103 @@ dans l'ordre fixé par l'utilisateur : les neurones d'abord, puis les étoiles f
   du tuyau reste presque vide pendant 0,7 s ; dans le dernier plan, le nounours sort du cadre quand la caméra
   s'approche du dragon ; la miniature montre les poumons et la fumée, sans personnage.
 
+### Épisode 75 : « Pourquoi on éternue ? » (3 min 26)
+
+- **Histoire** : 36 répliques, 521 mots. Dans la cuisine, le nounours (la voix de Zoé) met « juste un tout petit
+  peu de poivre » dans sa soupe et éternue sur la souris (la voix de Max) : « À tes souhaits ! », « Mon
+  souhait : savoir pourquoi mon nez vient d'exploser ». Étapes : le nez fait le ménage (l'air entre avec de la
+  poussière, du pollen, du poivre ; les poils de l'entrée arrêtent les gros grains ; les petits tombent sur la
+  paroi, couverte de capteurs « comme des sonnettes ») ; le message file par un nerf jusqu'au centre de
+  l'éternuement, tout en bas du cerveau, dessiné comme un poste de commande avec son opérateur ; c'est un
+  réflexe (rappel de la brique de l'épisode 72) ; le compte à rebours : trois, on inspire ; deux, la gorge se
+  ferme comme une porte, les yeux aussi, les muscles serrent les poumons, la pression monte (la bouteille de
+  soda qu'on secoue) ; un, la porte s'ouvre et l'air jaillit. Fausse piste 1 : « si je garde les yeux ouverts,
+  ils s'envolent ? » (une légende : les paupières sont branchées sur le même poste). Fausse piste 2 : « plus
+  vite qu'une voiture de course » (on l'a répété longtemps ; des chercheurs ont filmé : entre quinze et
+  cinquante kilomètres à l'heure, « la vitesse d'un vélo ? Je suis déçue »). Puis le nuage de gouttelettes qui
+  flotte jusqu'à sept ou huit mètres (mesuré sur le sol d'une classe), le coude, la main qui touche tout, le
+  soleil (une personne sur quatre, à peu près), la nuit (on se réveille d'abord), et les lycaons qui éternuent
+  pour décider de partir. La fin boucle : « Qui veut un goûter ? », trois éternuements, « c'est de la
+  triche », « ce n'est pas moi, c'est le poivre », la souris éternue à son tour : « Quatre voix. Adopté ! ».
+- **Faits vérifiés le 31/12/2026** : l'éternuement est un réflexe ; les capteurs de la paroi du nez préviennent,
+  par le nerf trijumeau, un centre de l'éternuement situé dans le tronc cérébral, et la fermeture des paupières
+  vient de ce câblage commun (article « Sneeze reflex: facts and fiction », référencé dans PubMed ; mini-revue
+  de 2025 dans la revue Frontiers) ; vitesse mesurée : 4,5 m/s, soit 16 km/h, sur six volontaires filmés (Tang
+  et collègues, PLoS ONE, 2013) et jusqu'à 14 m/s, soit 50 km/h, pour les gouttelettes (Bourouiba et
+  collègues, Journal of Fluid Mechanics, 2014) ; l'ancien chiffre de 100 m/s n'a jamais été mesuré ; le nuage
+  peut aller jusqu'à 7 ou 8 mètres (travaux de Lydia Bourouiba au MIT, repris par Nature et National
+  Geographic) : c'est une borne haute, d'où « jusqu'à » ; l'éternuement au soleil touche entre 10 et 35 % des
+  gens selon les études, et son mécanisme est discuté (PBS, Scientific American, Cleveland Clinic), d'où « une
+  personne sur quatre, à peu près » et « on pense que » ; on n'éternue pas pendant le sommeil profond ni le
+  sommeil paradoxal, on se réveille d'abord (Sleep Foundation, Cleveland Clinic, Science Focus) ; chez les
+  lycaons, plus il y a d'éternuements, plus la meute a de chances de partir, et trois éternuements suffisent
+  quand un dominant lance le mouvement (Walker et collègues, Proceedings of the Royal Society B, 2017).
+- **Simplifications assumées** : « le centre de l'éternuement » est dessiné comme une salle avec un opérateur
+  et un bouton rouge ; les capteurs sont des sonnettes sur tige ; la gorge est une porte de bois (c'est la
+  glotte qui se ferme) ; le nombre de gouttelettes reste vague (« des milliers » : le chiffre de 40 000 qu'on
+  lit partout n'a pas pu être confirmé) ; les chercheurs ne savent pas si les lycaons éternuent exprès, « comme
+  un vote » est une comparaison ; le compte à rebours dure une vingtaine de secondes à l'écran ; en vrai,
+  tout va beaucoup plus vite.
+- **Image** : 10 décors (la cuisine, avec à part la patte et la poignée de porte ; le nez en coupe, les poils
+  de l'entrée et la paroi aux sonnettes ; le poste de commande ; le corps de face ; quatre vignettes dans un
+  cadre de nuages ; le laboratoire, la route et les gouttelettes vues de près ; la salle de classe ; la porte
+  de la maison au soleil ; la chambre la nuit ; la savane), 28 plans de décor, 1 816 papiers. Bruitages faits
+  pour l'épisode : trois éternuements, le moulin à poivre, un lycaon, la savane, une voiture de course, un
+  ressort.
+- **Défauts trouvés sur les images et corrigés avant le rendu** : neuf passages restaient figés de 0,7 à 1,5 s
+  (repérés sur les bandes à 10 images par seconde, chacun a reçu une petite action qui prépare la suivante) ;
+  le moulin passait de la patte à la table en une image, puis disparaissait à la fin (il saute maintenant de
+  la patte et retombe sur la table) ; l'air sortait par le front du personnage vu de face (il sort par la
+  bouche) ; le compteur de mètres arrivait quand le nuage était déjà à 5 m (il part de zéro) ; quatre cadrages
+  coupaient un voisin (le coude, le soleil, les deux derniers gros plans) ; le carton « ATCHOUM ! » de la
+  chambre restait pendant le passage vers la savane ; la revue de toutes les coupes, faite sur les images
+  avant le rendu, a encore trouvé un carton qui restait cinq images sur le plan suivant (la route), un cadran
+  qui arrivait deux images avant sa coupe et le moulin en l'air à une coupe.
+- **Contrôles** : (sur la seconde vidéo) `hyperframes check` sans erreur (un avertissement connu sur la taille du
+  fichier) ; 206,8 s, 6 204 images, 1080p à 30 images/s ; −14,1 LUFS, pic −1,4 dB ; texte entendu conforme à
+  0,996 (seuls écarts : « quinze » et « cinquante » notés en chiffres) ; aucun silence de plus de 0,7 s ; aucune
+  image figée plus d'une demi-seconde ; les 45 coupes regardées image par image ; planche d'une image toutes les
+  3 secondes ; seize bandes à 10 images/s autour des temps forts ; `clignote.py` ne signale plus que des
+  mouvements voulus (la bouteille secouée, le gâteau qui tombe).
+- **Défaut trouvé sur la première vidéo** : la tête du chat manquait sur deux images juste après la coupe sur
+  « une personne sur quatre ». Le défaut ne venait pas de l'animation : un des navigateurs du rendu avait pris sa
+  photo avant que la tête soit peinte. `rendu.cjs` attend maintenant deux images du navigateur avant chaque
+  photo, l'épisode a été rendu une seconde fois, et un nouveau contrôle (`papier/scripts/clignote.py`) cherche
+  ce défaut dans toute la vidéo. Passé sur les épisodes 72, 73 et 74, il n'y trouve que des mouvements voulus.
+- **Ce qui reste perfectible** : le bras plié dans le coude est un long bras dessiné exprès, qui passe devant le bol ; dans
+  le plan des poumons serrés, le bas des deux muscles croise le diaphragme ; le poste de commande revient cinq
+  fois, avec peu de changements d'un passage à l'autre ; le chat et le savant du plan « une personne sur
+  quatre » ne font presque rien ; les homophones de la voix (« ils tombent », « ils sonnent ») n'ont pas pu être
+  vérifiés à l'oreille par la machine ; la cause exacte de l'image mal peinte n'a pas été reproduite hors d'un
+  rendu complet : le correctif a tenu sur ce rendu, `clignote.py` reste à lancer après chaque rendu.
+
 ### Résumé de la soirée du jeudi 31/12/2026
 
 <!-- RESUME-3112 -->
 
 - **Épisodes faits ce soir** (durées mesurées sur les fichiers, toutes au-dessus de 2 min 30) :
   épisode 72 « Comment marchent nos neurones ? » (4 min 03), épisode 73 « Pourquoi les étoiles filantes
-  filent ? » (2 min 47), épisode 74 « Que fait la cigarette à notre corps ? » (3 min 19). Les trois vidéos ont
-  été envoyées. Rien n'est publié sur YouTube ; les fiches (titre, description, chapitres, sous-titres,
-  miniature) sont prêtes dans `chaine/publication/ep72`, `ep73` et `ep74`.
+  filent ? » (2 min 47), épisode 74 « Que fait la cigarette à notre corps ? » (3 min 19), épisode 75 « Pourquoi
+  on éternue ? » (3 min 26). Les quatre vidéos ont été envoyées. Rien n'est publié sur YouTube ; les fiches
+  (titre, description, chapitres, sous-titres, miniature) sont prêtes dans `chaine/publication/ep72` à `ep75`.
 - **Ce qui a été amélioré** : la cause du « rectangle parasite » après une coupe est trouvée et corrigée dans le
   moteur (`coupeNette`) ; `index.html` ne contient plus que les pièces utilisées (il reste sous 500 Ko) ;
   `checkcues.py` signale les repères de voix ambigus ; chaque coupe de chaque épisode est regardée image par
-  image sur la vidéo finie ; les épisodes 73 et 74 ont été rendus deux fois, parce qu'un défaut n'était visible
-  que sur la vidéo ; la bibliothèque a gagné une quinzaine de pièces (étincelle, fil, chemin, carte, brique,
-  cadre de nuages, croissant de lune, veste du savant…) ; les règles tirées de ces trois épisodes sont dans
-  `papier/README.md`.
+  image sur la vidéo finie, et depuis l'épisode 75 aussi avant le rendu (`vues.cjs liste`) ; les bandes à
+  10 images par seconde servent maintenant à chasser les plans figés (neuf trouvés et animés dans l'épisode 75) ; un nouveau contrôle, `clignote.py`, cherche dans la vidéo finie les papiers absents une image, et le
+  rendu attend que chaque image soit peinte avant de la photographier ; les épisodes 73, 74 et 75 ont été
+  rendus deux fois, parce qu'un défaut n'était visible que sur la vidéo ; la bibliothèque a gagné une vingtaine
+  de pièces (étincelle, fil, chemin, carte, brique, cadre de nuages, croissant de lune, bille à visage, souffle,
+  compte à rebours, bâtons de vote…) ; les règles tirées de ces quatre épisodes sont dans `papier/README.md`.
 - **Ce qui reste perfectible** : les personnages n'ont ni coudes ni genoux (un bras tendu, une montée d'escalier
-  à pieds joints) ; l'épisode 73 est le plus court (2 min 47) ; dans l'épisode 72, une plaque de compteur reste
-  deux images dans un passage filé à 3 min 06 ; dans l'épisode 74, une réplique est dite de façon plus
-  familière que le texte ; les miniatures sont tirées d'une image de l'épisode, sans dessin fait exprès.
-- **Épisode en cours** : épisode 75 « Pourquoi on éternue ? » (`ep75-eternuer`). Fait : faits vérifiés, dialogue
-  (36 répliques, 521 mots, 3 min 26), voix coupées, égalisées et vérifiées. Reste : tous les décors, l'animation,
-  les contrôles, le rendu.
-- **Sujets prévus pour jeudi prochain**, dans l'ordre fixé : « Pourquoi on éternue ? », « Comment le hérisson
-  se met en boule ? », « Pourquoi les chiens remuent la queue ? », « Pourquoi les arcs-en-ciel sont ronds ? »,
-  puis « Que fait l'alcool à notre corps ? » (quatre épisodes le séparent de la cigarette), puis « Comment
-  marche une brosse à dents électrique ? ».
+  à pieds joints, un bras plié dessiné exprès) ; l'épisode 73 est le plus court (2 min 47) ; dans l'épisode 72,
+  une plaque de compteur reste deux images dans un passage filé à 3 min 06 ; dans l'épisode 74, une réplique
+  est dite de façon plus familière que le texte ; dans l'épisode 75, le poste de commande revient cinq fois
+  sans beaucoup changer ; les miniatures sont tirées d'une image de l'épisode, sans dessin fait exprès.
+- **Épisode en cours** : aucun. L'épisode suivant (le hérisson) n'a pas été commencé : il ne restait pas assez
+  de soirée pour le finir au même niveau.
+- **Sujets prévus pour jeudi prochain**, dans l'ordre fixé : « Comment le hérisson se met en boule ? »,
+  « Pourquoi les chiens remuent la queue ? », « Pourquoi les arcs-en-ciel sont ronds ? », puis « Que fait
+  l'alcool à notre corps ? » (avec le hérisson, les chiens et les arcs-en-ciel, quatre épisodes le séparent de
+  la cigarette : 75, 76, 77 et 78, l'alcool serait le 79), puis « Comment marche une brosse à dents
+  électrique ? ».

@@ -44,10 +44,10 @@ Il vient de l'essai `ep31-hoquet/essai`, corrigé le 10/12/2026 : **l'image ne t
 ## Améliorations du 31/12/2026 (épisode 75, l'éternuement)
 
 - **Les bandes à 10 images/s servent aussi à trouver les plans figés** : la planche à une image toutes les
-  3 secondes ne les montre pas. Sur cet épisode, sept passages restaient immobiles de 0,7 à 1,5 s (des grains
+  3 secondes ne les montre pas. Sur cet épisode, neuf passages restaient immobiles de 0,7 à 1,5 s (des grains
   posés devant les sonnettes, une porte fermée, un visage avant que les paupières tombent, des poumons avant
-  que les muscles serrent, une patte devant une poignée, une tête avant le gag, deux personnages pendant une
-  réplique). Remède à chaque fois : une petite action qui prépare la suivante (les grains sautillent, l'air
+  que les muscles serrent, une patte devant une poignée, une tête avant le gag, un opérateur avant d'appuyer, un dormeur réveillé, deux
+  personnages pendant une réplique). Remède à chaque fois : une petite action qui prépare la suivante (les grains sautillent, l'air
   cogne sous la porte, les pupilles regardent de côté, les muscles se bandent et prennent de l'élan, la tête
   part en arrière en deux temps avant d'éternuer, le personnage compte les bâtons du vote).
 - **Un objet tenu ne change pas de place en une image** : quand un personnage lâche ce qu'il tient (ici le
