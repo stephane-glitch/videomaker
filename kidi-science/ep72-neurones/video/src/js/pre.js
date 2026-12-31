@@ -213,8 +213,8 @@
   };
   // la trace : elle s'allonge derrière lui pendant le premier passage
   P({
-    pts: rect(XA, CY - 24, XB - XA, 48, 3, 4),
-    fill: "#a6d684",
+    pts: rect(XA, CY - 40, XB - XA, 80, 3, 4),
+    fill: "#b4e08e",
     stock: "coton",
     lift: 1,
     jmp: 0,
@@ -332,7 +332,7 @@
         const k = nt++,
           dy = cote * (thr - 1) * 22 + 6 * (rnd(k) - 0.5),
           xx = x + 30 * (rnd(k * 3) - 0.5),
-          p = Math.min(thr - 1, PASSES.length - 1),
+          p = Math.max(0, thr - 2), // la première fois couche les deux rangs du milieu ; chaque passage suivant, un rang de plus
           tCouche = quand(p, xx),
           tRev = tPousse(thr) + 0.3 * rnd(k * 5);
         touffe(xx, CY + 28 + dy, 1.0, k, {
@@ -673,12 +673,7 @@
   });
   signe(VX + 190, HOR + 110, "?", { tin: tDisparu, tout: H1 + 0.4 });
   // premier plan flou : des herbes hautes
-  for (const [x, c] of [
-    [-300, "#3f8a44"],
-    [2700, "#3f8a44"],
-    [OX - 420, "#3f8a44"],
-    [OX + 1900, "#3f8a44"],
-  ])
+  for (const [x, c] of [[-300, "#3f8a44"]])
     P({
       layer: "front",
       pts: [

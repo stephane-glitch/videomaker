@@ -163,11 +163,50 @@ if (existsSync("src/sfx.json")) {
     .join("\n");
 }
 
-const js = CFG.js
-  .map((n) => {
-    const f = n.startsWith("@") ? join(HERE, "js", n.slice(1) + ".js") : `src/js/${n}.js`;
-    return `      // ===== ${n}.js =====\n` + read(f).trimEnd();
-  })
+// La bibliothèque de pièces grossit à chaque épisode : on n'embarque que les pièces dont l'épisode se sert
+// (et celles dont elles dépendent), pour que index.html reste sous 500 Ko.
+// pieces.js n'a que des déclarations au premier niveau (function, const…) : un morceau par déclaration.
+function elaguer(lib, autres) {
+  const morceaux = [{ noms: [], lignes: [] }];
+  for (const ligne of lib.split("\n")) {
+    const m = ligne.match(/^(?:function\*?|const|let|var)\s+([A-Za-z_$][\w$]*)/);
+    if (m) morceaux.push({ noms: [m[1]], lignes: [] });
+    else {
+      // suite d'une déclaration multiple au premier niveau : « const a = 1,\n  b = 2; »
+      const s2 = ligne.match(/^ {2}([A-Za-z_$][\w$]*) = /);
+      if (s2) morceaux[morceaux.length - 1].noms.push(s2[1]);
+    }
+    morceaux[morceaux.length - 1].lignes.push(ligne);
+  }
+  const parNom = new Map();
+  for (const mc of morceaux) for (const n of mc.noms) parNom.set(n, mc);
+  const mots = (txt) => new Set(txt.match(/[A-Za-z_$][\w$]*/g) ?? []);
+  const garde = new Set([morceaux[0]]);
+  const pile = [...mots(autres)];
+  while (pile.length) {
+    const mc = parNom.get(pile.pop());
+    if (!mc || garde.has(mc)) continue;
+    garde.add(mc);
+    pile.push(...mots(mc.lignes.join("\n")));
+  }
+  return morceaux
+    .filter((mc) => garde.has(mc))
+    .map((mc) => mc.lignes.join("\n"))
+    .join("\n");
+}
+const sources = CFG.js.map((n) => [
+  n,
+  read(n.startsWith("@") ? join(HERE, "js", n.slice(1) + ".js") : `src/js/${n}.js`).trimEnd(),
+]);
+const horsPieces = sources
+  .filter(([n]) => n !== "@pieces")
+  .map(([, c]) => c)
+  .join("\n");
+const js = sources
+  .map(
+    ([n, c]) =>
+      `      // ===== ${n}.js =====\n` + (n === "@pieces" ? elaguer(c, horsPieces).trimEnd() : c),
+  )
   .join("\n\n");
 
 // Garde-fou : chaque repère cue("réplique", "mot"[, n]) utilisé par les décors doit exister.

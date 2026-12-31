@@ -48,7 +48,7 @@
     tLeve = cue("e-3", "lève"),
     tPiedE = cue("e-3", "pied"),
     tReflexe = cue("e-3", "réflexe"),
-    tTon = cue("e-3", "Ton"),
+    tTon = cue("e-3", "Ton", 1), // (le premier « ton » est dans « dans ton dos »)
     tApres = cue("e-3", "après"),
     E4 = COUPE.DOS,
     tDecide = cue("e-4", "décide"),
@@ -74,9 +74,10 @@
   // --- la pose de la jambe (celle qui est près de nous) : cuisse, tibia, pied ---
   const leve = (t) =>
       kf(t, [
-        [tPiedE - 0.12, 0],
-        [tPiedE + 0.16, 1.12, "out"],
-        [tPiedE + 0.36, 1, "io"],
+        [tPiedE - 0.32, 0],
+        [tPiedE - 0.2, -0.07, "io"], // une petite anticipation : la jambe se tasse
+        [tPiedE + 0.22, 1.1, "out"],
+        [tPiedE + 0.5, 1, "io"],
       ]) * (t < R0 ? 1 : 0),
     surBrique = (t) => (t < R0 ? 1 : 0),
     TH = (t) => -24 * surBrique(t) - 38 * leve(t),
@@ -833,7 +834,7 @@
   sfx(tDepart, "zap", 0.25);
   sfx(tChoc + 0.1, "tic", 0.3);
   sfx(tLent + 0.22, "pop-gros", 0.3);
-  carte(1380, 230, "le choc !", {
+  carte(470, 240, "le choc !", {
     layer: "hud",
     res: 1,
     fs: 64,
@@ -842,7 +843,7 @@
     tout: tDouleur - 0.5,
     to: [0, -50, 8],
   });
-  carte(1400, 230, "… et aïe !", {
+  carte(480, 240, "… et aïe !", {
     layer: "hud",
     res: 1,
     fs: 64,
