@@ -17,5 +17,29 @@
     "offset": 0.05,
     "volume": 0.42,
     "dur": 2.6
+  },
+  {
+    "file": "grillons",
+    "at": 160.63,
+    "volume": 0.2,
+    "dur": 3.23
+  },
+  {
+    "file": "grillons",
+    "at": 167.76,
+    "volume": 0.2,
+    "dur": 5.55
+  },
+  {
+    "file": "savane",
+    "at": 173.31,
+    "volume": 0.16,
+    "dur": 8.05
+  },
+  {
+    "file": "savane",
+    "at": 181.11,
+    "volume": 0.16,
+    "dur": 7.66
   }
 ]

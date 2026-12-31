@@ -20,6 +20,16 @@ const SHOTS = [
   { set: "A", at: COUPE.LEGENDE, tr: "down" },
   { set: "C", at: COUPE.FILS, tr: "whip" },
   { set: "I", at: COUPE.COURSE, tr: "up" },
+  { set: "E", at: COUPE.CHERCHEURS, tr: "down" },
+  { set: "H", at: COUPE.CLASSE, tr: "whip" },
+  { set: "A", at: COUPE.COUDE, tr: "whip" },
+  { set: "J", at: COUPE.SOLEIL, tr: "whip" },
+  { set: "C", at: COUPE.DEUXFILS, tr: "cut" },
+  { set: "K", at: COUPE.NUIT, tr: "whip" },
+  { set: "C", at: COUPE.REPOS, tr: "cut" },
+  { set: "K", at: COUPE.REVEIL, tr: "cut" },
+  { set: "L", at: COUPE.ANIMAUX, tr: "whip" },
+  { set: "A", at: COUPE.FIN, tr: "whip" },
 ];
 // un souffle à chaque passage filé
 for (const s of SHOTS)

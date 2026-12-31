@@ -77,7 +77,9 @@
         : t > FN && t < V[2] + 0.4
           ? 112 * E(t, FN + 0.5, FN + 0.8) +
             8 * Math.sin(t * 22) * (t > tVote + 0.4 && t < V[2] ? 1 : 0)
-          : 10,
+          : t > tCoude - 0.6 && t < MA
+            ? -50
+            : 10,
     // l'éclaboussure de soupe : la souris en est couverte jusqu'au générique
     taches = (t) => t > AT1 + 0.2 && t < NZ,
     parapluie = (t) => (t > TE + 0.35 && t < DX) || t > FN - 0.5;
@@ -553,28 +555,33 @@
   sfx(AT2 - 0.02, "tchoum", 0.4);
   // 3. dans le coude : le bras plié monte devant son museau, le nuage s'y arrête
   {
-    const bras = curve(
-      [
-        [BX + 330, BY + 40],
-        [BX + 210, BY - 120 * BS + 30],
-        [BX - 50, BY - 150 * BS + 10],
-      ],
-      8,
-    );
+    // (son vrai bras droit se range derrière la table pendant ce plan : voir `aMoulin`)
+    const EP = [BX + 98, BY - 196], // l'épaule
+      CO2 = [BX + 270, BY - 150], // le coude
+      PA2 = [BX - 36, BY - 262]; // la patte, devant le museau
     group(
       {
-        pivot: [BX + 200, BY],
+        pivot: EP,
         flow: true,
-        show: (t) => t > CD + 0.3 && t < MA,
+        show: (t) => t > tCoude - 0.6 && t < MA,
         anim: (t) => ({
-          y: 500 * (1 - E(t, tCoude - 0.5, tCoude - 0.1)) - 10 * Math.max(0, wob(t, AT3, 3, 6)),
-          r: 3 * Math.max(0, wob(t, AT3, 3, 6)),
+          r: 80 * (1 - E(t, tCoude - 0.55, tCoude - 0.15)) + 3 * Math.max(0, wob(t, AT3, 3, 6)),
+          y: -8 * Math.max(0, wob(t, AT3, 3, 6)),
         }),
       },
       () => {
-        P({ pts: strip(bras, 104, 92), fill: BRUN, stock: "kraft", lift: 8, jmp: 0, smooth: true });
+        P({ pts: strip([EP, CO2], 96, 88), fill: BRUN, stock: "kraft", lift: 6, jmp: 0 });
         P({
-          pts: oval(BX - 60, BY - 150 * BS + 10, 60, 52, 16),
+          pts: oval(CO2[0], CO2[1], 46, 46, 16),
+          smooth: true,
+          fill: BRUN,
+          stock: "kraft",
+          lift: 6,
+          jmp: 0,
+        });
+        P({ pts: strip([CO2, PA2], 90, 84), fill: BRUN, stock: "kraft", lift: 8, jmp: 0 });
+        P({
+          pts: oval(PA2[0], PA2[1], 58, 52, 16),
           smooth: true,
           fill: "#a8743f",
           stock: "kraft",
@@ -835,9 +842,9 @@
     [LE - 0.3, { x: 850, y: 610, z: 1.34 }, "hold"],
     [FI + 0.3, { x: 880, y: 610, z: 1.42 }, "lin"],
     // dans son coude
-    [CD - 0.3, { x: BX + 40, y: BY - 170, z: 1.7 }, "hold"],
-    [AT3, { x: BX + 30, y: BY - 190, z: 1.9 }, "lin"],
-    [MA - 0.02, { x: BX + 30, y: BY - 190, z: 1.94 }, "lin"],
+    [CD - 0.3, { x: BX + 60, y: BY - 190, z: 1.8 }, "hold"],
+    [AT3, { x: BX + 50, y: BY - 200, z: 2.0 }, "lin"],
+    [MA - 0.02, { x: BX + 50, y: BY - 200, z: 2.04 }, "lin"],
     // la main touche tout
     [MA, { x: PX - 60, y: PY, z: 0.94 }, "hold"],
     [SO + 0.3, { x: PX + 60, y: PY, z: 1.08 }, "lin"],
