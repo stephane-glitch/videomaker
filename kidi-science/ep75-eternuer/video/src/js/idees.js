@@ -220,106 +220,138 @@
     jmp: 0,
     res: 0.4,
   });
-  // la tête du nounours, en gros
-  {
-    const cx = X3 + 960,
-      cy = 600;
-    for (const d of [-1, 1])
+  // la tête du nounours, en gros : elle part en arrière (« aah… aah… »), puis elle plonge
+  const elan3 = (t) =>
+    t < tEnvolent
+      ? 0.5 * E(t, tEnvolent - 1.15, tEnvolent - 0.8) + 0.5 * E(t, tEnvolent - 0.6, tEnvolent - 0.2)
+      : 0;
+  group(
+    {
+      pivot: [X3 + 960, 900],
+      flow: true,
+      anim: (t) => ({
+        r: -7 * elan3(t) + 9 * Math.max(0, wob(t, tEnvolent, 3, 5)) + 1.5 * Math.sin(t * 2.2),
+        y: -26 * elan3(t) + 40 * Math.max(0, wob(t, tEnvolent, 3, 5)),
+      }),
+    },
+    () => {
+      const cx = X3 + 960,
+        cy = 600;
+      for (const d of [-1, 1])
+        P({
+          pts: oval(cx + d * 250, cy - 250, 110, 110, 20),
+          smooth: true,
+          fill: BRUN,
+          stock: "kraft",
+          lift: 4,
+          jmp: 0,
+        });
       P({
-        pts: oval(cx + d * 250, cy - 250, 110, 110, 20),
+        pts: oval(cx, cy, 330, 300, 28),
         smooth: true,
         fill: BRUN,
         stock: "kraft",
-        lift: 4,
+        lift: 5,
         jmp: 0,
       });
-    P({
-      pts: oval(cx, cy, 330, 300, 28),
-      smooth: true,
-      fill: BRUN,
-      stock: "kraft",
-      lift: 5,
-      jmp: 0,
-    });
-    P({
-      pts: oval(cx, cy + 120, 150, 110, 20),
-      smooth: true,
-      fill: "#e9c9a0",
-      stock: "kraft",
-      lift: 2,
-      jmp: 0,
-    });
-    P({
-      pts: oval(cx, cy + 70, 40, 30, 12),
-      smooth: true,
-      fill: "#3a2a22",
-      stock: "sugar",
-      lift: 2,
-      jmp: 0,
-    });
-    P({
-      pts: oval(cx, cy + 170, 30, 36, 12),
-      smooth: true,
-      fill: "#7a1f2a",
-      stock: "none",
-      lift: 0,
-      jmp: 0,
-    });
-    for (const d of [-1, 1]) {
-      const ex = cx + d * 120,
-        ey = cy - 70;
-      // l'orbite vide
       P({
-        pts: oval(ex, ey, 56, 56, 16),
+        pts: oval(cx, cy + 120, 150, 110, 20),
         smooth: true,
-        fill: "#6a4526",
+        fill: "#e9c9a0",
+        stock: "kraft",
+        lift: 2,
+        jmp: 0,
+      });
+      P({
+        pts: oval(cx, cy + 70, 40, 30, 12),
+        smooth: true,
+        fill: "#3a2a22",
+        stock: "sugar",
+        lift: 2,
+        jmp: 0,
+      });
+      P({
+        pts: oval(cx, cy + 170, 30, 36, 12),
+        smooth: true,
+        fill: "#7a1f2a",
         stock: "none",
         lift: 0,
         jmp: 0,
+        flow: true,
+        anim: (t) => ({ s: 1 + 0.6 * elan3(t) + 0.5 * Math.max(0, wob(t, tEnvolent, 3, 5)) }),
       });
-      // le ressort, puis l'œil au bout
-      group(
-        {
-          pivot: [ex, ey],
-          flow: true,
-          anim: (t) => ({ r: d * (34 + 6 * Math.sin(t * 5)) * sort(t) }),
-        },
-        () => {
-          P({
-            pts: rect(ex - 30, ey - 300, 60, 300),
-            fill: "none",
-            stock: "none",
-            lift: 0,
-            jmp: 0,
-            rim: false,
-            shade: 0,
+      for (const d of [-1, 1]) {
+        const ex = cx + d * 120,
+          ey = cy - 70;
+        // l'orbite vide
+        P({
+          pts: oval(ex, ey, 56, 56, 16),
+          smooth: true,
+          fill: "#6a4526",
+          stock: "none",
+          lift: 0,
+          jmp: 0,
+        });
+        // le ressort, puis l'œil au bout
+        group(
+          {
             pivot: [ex, ey],
             flow: true,
-            anim: (t) => ({ sy: Math.max(0.02, sort(t)) }),
-            free: `<path d="M${ex} ${ey}${Array.from({ length: 10 }, (_, i) => `L${ex + (i % 2 ? 28 : -28)} ${ey - 15 - i * 30}`).join("")}L${ex} ${ey - 300}" stroke="#9aa3a8" stroke-width="10" fill="none" stroke-linejoin="round"/>`,
-          });
-          group({ pivot: [ex, ey], flow: true, anim: (t) => ({ y: -300 * sort(t) }) }, () => {
+            anim: (t) => ({ r: d * (34 + 6 * Math.sin(t * 5)) * sort(t) }),
+          },
+          () => {
             P({
-              pts: oval(ex, ey, 60, 60, 18),
-              smooth: true,
-              fill: "#fff",
-              stock: "sugar",
-              lift: 4,
-              jmp: 0,
-            });
-            P({
-              pts: oval(ex + d * 8, ey + 6, 26, 26, 12),
-              smooth: true,
-              fill: INK,
+              pts: rect(ex - 30, ey - 300, 60, 300),
+              fill: "none",
               stock: "none",
-              lift: 1,
+              lift: 0,
               jmp: 0,
+              rim: false,
+              shade: 0,
+              pivot: [ex, ey],
+              flow: true,
+              anim: (t) => ({ sy: Math.max(0.02, sort(t)) }),
+              free: `<path d="M${ex} ${ey}${Array.from({ length: 10 }, (_, i) => `L${ex + (i % 2 ? 28 : -28)} ${ey - 15 - i * 30}`).join("")}L${ex} ${ey - 300}" stroke="#9aa3a8" stroke-width="10" fill="none" stroke-linejoin="round"/>`,
             });
-          });
-        },
-      );
-    }
-  }
+            group(
+              {
+                pivot: [ex, ey],
+                flow: true,
+                anim: (t) => ({
+                  y: -300 * sort(t),
+                  s: 1 + 0.22 * elan3(t),
+                  x: 5 * Math.sin(t * 44) * elan3(t),
+                }),
+              },
+              () => {
+                P({
+                  pts: oval(ex, ey, 60, 60, 18),
+                  smooth: true,
+                  fill: "#fff",
+                  stock: "sugar",
+                  lift: 4,
+                  jmp: 0,
+                });
+                P({
+                  pts: oval(ex + d * 8, ey + 6, 26, 26, 12),
+                  smooth: true,
+                  fill: INK,
+                  stock: "none",
+                  lift: 1,
+                  jmp: 0,
+                  flow: true,
+                  anim: (t) => ({
+                    x: t < tEnvolent - 1.15 ? 14 * Math.sin((t - OV) * 5) : 0,
+                    y: -8 * elan3(t),
+                  }),
+                });
+              },
+            );
+          },
+        );
+      }
+    },
+  );
   sfx(tEnvolent, "ressort", 0.5);
   // =====================================================================================
   // 4. PLUS VITE QU'UNE VOITURE DE COURSE ?

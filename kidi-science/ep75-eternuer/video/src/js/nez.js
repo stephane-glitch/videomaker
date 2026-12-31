@@ -380,11 +380,19 @@
             [t0 + 0.6, SOL - 40 - r, "in"],
           ]),
           v = rafale(t) ? lin(t, tSouffle + k * 0.08, tSouffle + 0.9 + k * 0.08) : 0;
+        // en attendant, ils sautillent sur place (tous retombés avant le plan suivant)
+        let saut = 0,
+          pose = t0 + 0.6;
+        for (let h = t0 + 1.35 + k * 0.4; h < SN - 0.6; h += 1.25)
+          if (t >= h) {
+            saut = t < h + 0.4 ? Math.sin((Math.PI * (t - h)) / 0.4) : 0;
+            pose = h + 0.4;
+          }
         return {
-          y: y - 260 * Math.sin(Math.PI * Math.min(1, v)) * (v > 0 ? 1 : 0),
+          y: y - 44 * saut - 260 * Math.sin(Math.PI * Math.min(1, v)) * (v > 0 ? 1 : 0),
           x: -2600 * v * v,
-          r: -700 * v,
-          sy: 1 - 0.2 * Math.max(0, wob(t, t0 + 0.6, 3, 7)),
+          r: -700 * v + 10 * Math.sin(t * 5 + k * 2) * (t > t0 + 0.6 && t < SN ? 1 : 0),
+          sy: 1 - 0.2 * Math.max(0, wob(t, pose, 3, 7)),
         };
       },
     });
@@ -410,7 +418,9 @@
         flow: true,
         anim: (t) => ({
           r:
-            26 * wob(t, ts, 5, 2.4) * (t < PT ? 1 : 0) - 52 * rafale(t) + 3 * Math.sin(t * 1.6 + k),
+            26 * wob(t, ts, 5, 2.4) * (t < PT ? 1 : 0) -
+            52 * rafale(t) +
+            5 * Math.sin(t * 2.6 + k * 1.3),
         }),
       },
       () => {

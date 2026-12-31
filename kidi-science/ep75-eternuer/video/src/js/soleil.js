@@ -142,13 +142,13 @@
     jmp: 0,
   });
   // ---------- les trois autres, déjà sur le trottoir ----------
-  souris(1250, SOL, {
+  souris(1340, SOL, {
     s: 1.0,
     peur: (t) => t > AT2 - 0.05 && t < AT2 + 1,
     bras: (t, d) => 14 + (d < 0 ? 110 * E(t, AT2 + 0.2, AT2 + 0.4) : 0),
     anim: (t) => ({ r: 3 * Math.sin(t * 2.2), y: -20 * Math.max(0, wob(t, AT2 + 0.1, 2.6, 4)) }),
   });
-  savant(1520, SOL + 20, {
+  savant(1600, SOL + 20, {
     s: 0.66,
     pose: (t) => ({
       aL: 14,
@@ -160,7 +160,7 @@
       head: -4,
     }),
   });
-  chat(1800, SOL, { s: 0.8, pose: "assis", tail: (t) => 20 * Math.sin(t * 2) });
+  chat(1870, SOL, { s: 0.8, pose: "assis", tail: (t) => 20 * Math.sin(t * 2) });
   // ---------- le nounours : il sort de la maison, cligne des yeux… ----------
   group(
     {
@@ -210,8 +210,8 @@
     [AT - 0.3, { x: BX - 70, y: SOL - 370, z: 1.7 }, "io"],
     [QU - 0.02, { x: BX - 76, y: SOL - 380, z: 1.74 }, "lin"],
     // un sur quatre
-    [QU, { x: 1250, y: 560, z: 0.94 }, "hold"],
-    [DF + 0.3, { x: 1270, y: 580, z: 1.02 }, "lin"],
+    [QU, { x: 1290, y: 560, z: 0.94 }, "hold"],
+    [DF + 0.3, { x: 1310, y: 580, z: 1.02 }, "lin"],
   ]);
   S.jump = jumpAt([
     [AT, 0.6],

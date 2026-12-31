@@ -218,9 +218,35 @@
   );
   // « sans te demander ton avis » : le nounours, à l'écran, lève la patte… trop tard
   ecran(
-    `<circle cx="960" cy="380" r="70" fill="${BRUN}"/><circle cx="906" cy="322" r="24" fill="${BRUN}"/><circle cx="1014" cy="322" r="24" fill="${BRUN}"/><ellipse cx="960" cy="400" rx="30" ry="24" fill="#e9c9a0"/><circle cx="938" cy="366" r="8" fill="${INK}"/><circle cx="982" cy="366" r="8" fill="${INK}"/><ellipse cx="960" cy="408" rx="9" ry="11" fill="#7a1f2a"/><text x="1080" y="350" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="100" fill="#ffd84a">?</text>`,
+    `<circle cx="960" cy="380" r="70" fill="${BRUN}"/><circle cx="906" cy="322" r="24" fill="${BRUN}"/><circle cx="1014" cy="322" r="24" fill="${BRUN}"/><ellipse cx="960" cy="400" rx="30" ry="24" fill="#e9c9a0"/><circle cx="938" cy="366" r="8" fill="${INK}"/><circle cx="982" cy="366" r="8" fill="${INK}"/><ellipse cx="960" cy="408" rx="9" ry="11" fill="#7a1f2a"/>`,
     (t) => t >= RF && t < QU,
   );
+  // son « ? » se balance au-dessus de lui ; il cligne des yeux
+  P({
+    pts: rect(1030, 262, 100, 110),
+    fill: "none",
+    stock: "none",
+    lift: 0,
+    jmp: 0,
+    rim: false,
+    shade: 0,
+    pivot: [1080, 350],
+    flow: true,
+    show: (t) => t >= RF && t < QU,
+    anim: (t) => ({ r: 14 * Math.sin(t * 5.2), y: -8 * Math.abs(Math.sin(t * 5.2)) }),
+    free: `<text x="1080" y="350" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="100" fill="#ffd84a">?</text>`,
+  });
+  P({
+    pts: rect(924, 354, 72, 24),
+    fill: "none",
+    stock: "none",
+    lift: 0,
+    jmp: 0,
+    rim: false,
+    shade: 0,
+    show: (t) => t >= RF && t < QU && (t * 0.9) % 1 < 0.1,
+    free: `<rect x="926" y="356" width="68" height="20" rx="8" fill="${BRUN}"/>`,
+  });
   // le compte à rebours
   [3, 2, 1].forEach((n, k) =>
     ecran(
@@ -263,7 +289,7 @@
         y:
           SONNE.reduce((s, r) => s - 46 * Math.max(0, wob(t, r + 0.1, 2.6, 4)), 0) -
           30 * Math.max(0, wob(t, tLance, 2.6, 4)),
-        r: nuit(t) ? 14 : 3 * Math.sin(t * 1.8) - 8 * presse(t),
+        r: nuit(t) ? 14 : 5 * Math.sin(t * 3.1) - 8 * presse(t),
         sy: nuit(t) ? 1 + 0.04 * Math.sin(t * 2.4) : 1,
       }),
     },
@@ -426,7 +452,19 @@
       pivot: [OPX - 70, OPY + 30],
       flow: true,
       show: (t) => !nuit(t),
-      anim: (t) => ({ r: 46 * (1 - presse(t)) + 4 * Math.sin(t * 2) }),
+      anim: (t) => ({
+        r:
+          46 * (1 - presse(t)) +
+          4 * Math.sin(t * 2) +
+          PRESSE.reduce(
+            (m, p) =>
+              Math.max(
+                m,
+                t > p - 0.6 && t < p ? 16 * Math.sin(Math.PI * lin(t, p - 0.6, p - 0.1)) : 0,
+              ),
+            0,
+          ),
+      }),
     },
     () => {
       P({

@@ -41,6 +41,7 @@
     FI = COUPE.FILS,
     CD = COUPE.COUDE,
     tCoude = cue("d-5", "coude"),
+    tMainAussi = cue("d-6", "main"),
     AT3 = cue("d-6", "arrête") - 0.15, // dans le coude
     MA = COUPE.MAIN,
     tTouche = cue("d-6", "touche"),
@@ -53,6 +54,13 @@
     tReflexe = cue("z-3", "réflexe"),
     AT4 = lineEnd("z-3") + 0.5, // la souris éternue à son tour
     tAdopte = cue("z-4", "Adopté"),
+    tQuatre = cue("z-4", "Quatre"),
+    tPasMoi = cue("z-3", "pas"),
+    tPoivreZ = cue("z-3", "poivre"),
+    tReflZ = cue("z-3", "réflexe"),
+    // « c'est le poivre » : il montre le moulin ; « c'est un réflexe ! » : il hausse les épaules
+    montre = (t) => E(t, tPoivreZ - 0.4, tPoivreZ - 0.1) * (1 - E(t, tReflZ - 0.35, tReflZ - 0.15)),
+    hausse = (t) => E(t, tReflZ - 0.15, tReflZ + 0.05) * (1 - E(t, AT4 - 0.6, AT4 - 0.35)),
     GOUTER = lineEnd("z-4") + 0.25,
     TOT = SCHED.total,
     // les éternuements du nounours : [instant, élan avant]
@@ -70,16 +78,17 @@
       ];
     },
     // il tient le moulin au début, puis de nouveau à la fin
-    tient = (t) => t < AT1 || (t > FN + 0.6 && t < V[2] + 0.3),
+    tient = (t) => t < AT1 || (t > FN - 0.5 && t < V[2] + 0.3),
+    // quand il éternue, le moulin lui saute de la patte et retombe sur la table
+    LACHE = [AT1, V[2] + 0.3],
     aMoulin = (t) =>
       t < AT1
         ? 112 + 5 * Math.sin(t * 16) * (t > 1.1 && t < lineEnd("a-1") + 0.1 ? 1 : 0)
         : t > FN && t < V[2] + 0.4
-          ? 112 * E(t, FN + 0.5, FN + 0.8) +
-            8 * Math.sin(t * 22) * (t > tVote + 0.4 && t < V[2] ? 1 : 0)
+          ? 112 + 8 * Math.sin(t * 22) * (t > tVote + 0.4 && t < V[2] ? 1 : 0)
           : t > tCoude - 0.6 && t < MA
             ? -50
-            : 10,
+            : 10 + 92 * montre(t) + 6 * Math.sin(t * 20) * montre(t) + 58 * hausse(t),
     // l'éclaboussure de soupe : la souris en est couverte jusqu'au générique
     taches = (t) => t > AT1 + 0.2 && t < NZ,
     parapluie = (t) => (t > TE + 0.35 && t < DX) || t > FN - 0.5;
@@ -215,10 +224,25 @@
             ? aMoulin(t)
             : 12 +
               120 * E(t, tExploser - 0.5, tExploser - 0.3) * (1 - E(t, G - 0.3, G)) +
-              130 * E(t, tAdopte - 0.1, tAdopte + 0.1),
+              130 * E(t, tAdopte - 0.1, tAdopte + 0.1) +
+              58 * hausse(t) +
+              // « ta main aussi… » : il lève l'autre patte et l'agite
+              (t > tMainAussi - 0.4 && t < MA
+                ? 128 * E(t, tMainAussi - 0.35, tMainAussi - 0.05) + 9 * Math.sin(t * 17)
+                : 0),
         anim: (t) => ({
           y: -20 * Math.max(0, wob(t, tMerci, 2.6, 4)) - 34 * Math.max(0, wob(t, tAdopte, 2.6, 4)),
-          r: 2 * Math.sin(t * 1.5),
+          // « quatre voix » : il compte les bâtons, un coup de tête par bâton
+          r:
+            2 * Math.sin(t * 1.5) +
+            (t > tQuatre - 0.1 && t < tQuatre + 0.7
+              ? 5 * Math.sin((t - tQuatre + 0.1) * 31.4)
+              : 0) +
+            // « ce n'est pas moi » : il fait non de la tête
+            (t > tPasMoi - 0.2 && t < tPasMoi + 0.6
+              ? 6 * Math.sin((t - tPasMoi + 0.2) * 23.6)
+              : 0) -
+            5 * hausse(t),
         }),
       });
       // son nez tout rouge, après l'explosion
@@ -291,8 +315,25 @@
       jmp: 0,
     });
   }
-  group({ pivot: [BOLX + 190, TY + 30], show: (t) => !tient(t) && t < MA + 9 }, () =>
-    moulin(BOLX + 190, TY - 20),
+  group(
+    {
+      pivot: [BOLX + 190, TY + 30],
+      flow: true,
+      show: (t) => !tient(t),
+      anim: (t) => {
+        const l = LACHE.find((e) => t >= e && t < e + 0.9);
+        if (l === undefined) return {};
+        const u = lin(t, l, l + 0.45),
+          p = patte(112);
+        return {
+          x: (p[0] - (BOLX + 190)) * (1 - u),
+          y: (p[1] + 10 - (TY - 20)) * (1 - u) - 150 * Math.sin(Math.PI * u),
+          r: -360 * u,
+          sy: 1 - 0.16 * Math.max(0, wob(t, l + 0.45, 3, 7)),
+        };
+      },
+    },
+    () => moulin(BOLX + 190, TY - 20),
   );
   // le bol de soupe, sa cuillère, sa vapeur
   {
@@ -644,7 +685,7 @@
   souffle(AT4, MX + 30, MY - 170 * MS, 10, { n: 4, portee: 220, dur: 0.6, gouttes: 5, s: 0.6 });
   sfx(AT4 - 0.05, "atchi", 0.4);
   onomato("tchi !", AT4, 500, 260, { size: 90, k: 3, dur: 0.8 });
-  batons([...V, AT4 + 0.1], { x: 1480, y: 100 });
+  batons([...V, AT4 + 0.1], { x: 1480, y: 100, compte: tQuatre - 0.1 });
   // le goûter : une assiette de gâteau qui tombe du ciel
   group(
     {
@@ -756,43 +797,42 @@
       [tTouche - 0.35, -400],
       [tTouche + 0.05, 0, "io"],
     ]);
-  group(
-    { pivot: [PX, PY], flow: true, anim: (t) => ({ x: pat(t), y: 6 * Math.sin(t * 3) }) },
-    () => {
+  // elle se balance en attendant (les microbes suivent)
+  const patY = (t) => 16 * Math.sin(t * 5) * (t < tTouche - 0.2 ? 1 : 0) + 5 * Math.sin(t * 3);
+  group({ pivot: [PX, PY], flow: true, anim: (t) => ({ x: pat(t), y: patY(t) }) }, () => {
+    P({
+      pts: rrect(PX - 900, PY - 90, 960, 180, 80, 4),
+      fill: BRUN,
+      stock: "kraft",
+      lift: 8,
+      jmp: 0,
+    });
+    P({
+      pts: oval(PX + 60, PY, 120, 104, 20),
+      smooth: true,
+      fill: BRUN,
+      stock: "kraft",
+      lift: 8,
+      jmp: 0,
+    });
+    P({
+      pts: oval(PX + 70, PY + 10, 60, 52, 16),
+      smooth: true,
+      fill: "#e9c9a0",
+      stock: "kraft",
+      lift: 2,
+      jmp: 0,
+    });
+    for (let k = 0; k < 3; k++)
       P({
-        pts: rrect(PX - 900, PY - 90, 960, 180, 80, 4),
-        fill: BRUN,
-        stock: "kraft",
-        lift: 8,
-        jmp: 0,
-      });
-      P({
-        pts: oval(PX + 60, PY, 120, 104, 20),
-        smooth: true,
-        fill: BRUN,
-        stock: "kraft",
-        lift: 8,
-        jmp: 0,
-      });
-      P({
-        pts: oval(PX + 70, PY + 10, 60, 52, 16),
+        pts: oval(PX + 110 + 26 * Math.cos(k * 0.9 - 0.9), PY - 66 + k * 54, 22, 18, 10),
         smooth: true,
         fill: "#e9c9a0",
         stock: "kraft",
         lift: 2,
         jmp: 0,
       });
-      for (let k = 0; k < 3; k++)
-        P({
-          pts: oval(PX + 110 + 26 * Math.cos(k * 0.9 - 0.9), PY - 66 + k * 54, 22, 18, 10),
-          smooth: true,
-          fill: "#e9c9a0",
-          stock: "kraft",
-          lift: 2,
-          jmp: 0,
-        });
-    },
-  );
+  });
   // les microbes : sur la patte, puis ils sautent sur la poignée
   for (let k = 0; k < 7; k++) {
     const sur = [PX - 40 + 34 * (k % 4), PY - 50 + 46 * (k % 3)],
@@ -807,7 +847,10 @@
           y0 = sur[1];
         return {
           x: lerp(x0, vers[0], u),
-          y: lerp(y0, vers[1], u) - 90 * Math.sin(Math.PI * u) + 4 * Math.sin(t * 5 + k),
+          y:
+            lerp(y0 + patY(t), vers[1], u) -
+            90 * Math.sin(Math.PI * u) -
+            (u <= 0 ? 20 * Math.abs(Math.sin(t * 7 + k * 1.3)) : 4 * Math.sin(t * 5 + k)),
           r: 10 * Math.sin(t * 3 + k),
         };
       },
@@ -842,9 +885,10 @@
     [LE - 0.3, { x: 850, y: 610, z: 1.34 }, "hold"],
     [FI + 0.3, { x: 880, y: 610, z: 1.42 }, "lin"],
     // dans son coude
-    [CD - 0.3, { x: BX + 60, y: BY - 190, z: 1.8 }, "hold"],
-    [AT3, { x: BX + 50, y: BY - 200, z: 2.0 }, "lin"],
-    [MA - 0.02, { x: BX + 50, y: BY - 200, z: 2.04 }, "lin"],
+    [CD - 0.3, { x: BX + 200, y: BY - 190, z: 1.8 }, "hold"],
+    [AT3, { x: BX + 160, y: BY - 200, z: 2.0 }, "lin"],
+    [tMainAussi - 0.4, { x: BX + 150, y: BY - 200, z: 2.04 }, "lin"],
+    [MA - 0.02, { x: BX + 140, y: BY - 214, z: 2.0 }, "io"],
     // la main touche tout
     [MA, { x: PX - 60, y: PY, z: 0.94 }, "hold"],
     [SO + 0.3, { x: PX + 60, y: PY, z: 1.08 }, "lin"],
@@ -853,10 +897,10 @@
     [V[0] - 0.3, { x: 940, y: 590, z: 1.26 }, "lin"],
     [V[0] - 0.28, { x: 900, y: 560, z: 1.0 }, "hold"],
     [TR - 0.02, { x: 890, y: 560, z: 1.04 }, "lin"],
-    [TR, { x: MX - 140, y: MY - 190, z: 1.9 }, "hold"],
-    [PO - 0.02, { x: MX - 136, y: MY - 190, z: 1.96 }, "lin"],
-    [PO, { x: BX - 20, y: BY - 190, z: 1.6 }, "hold"],
-    [AT4 - 0.3, { x: BX - 30, y: BY - 190, z: 1.66 }, "lin"],
+    [TR, { x: 826, y: MY - 200, z: 1.5 }, "hold"],
+    [PO - 0.02, { x: 836, y: MY - 200, z: 1.56 }, "lin"],
+    [PO, { x: BX + 200, y: BY - 200, z: 2.0 }, "hold"],
+    [AT4 - 0.3, { x: BX + 204, y: BY - 200, z: 2.08 }, "lin"],
     [AT4 - 0.28, { x: 880, y: 590, z: 1.16 }, "hold"],
     [GOUTER, { x: 870, y: 590, z: 1.2 }, "lin"],
     [TOT, { x: 870, y: 600, z: 1.3 }, "lin"],

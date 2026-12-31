@@ -26,7 +26,9 @@
     BY = LIT - 110,
     NEZX = BX - 228, // son museau
     NEZY = BY,
-    reveille = (t) => t > tReveilles - 0.1;
+    reveille = (t) => t > tReveilles - 0.1,
+    elanK = (t) =>
+      t < AT ? 0.5 * E(t, AT - 1.15, AT - 0.85) + 0.5 * E(t, AT - 0.6, AT - 0.25) : 0;
   // ---------- le mur, la fenêtre, la lune ----------
   P({
     layer: "sky",
@@ -149,8 +151,12 @@
           -90 +
           3 * Math.max(0, wob(t, tChatouille + 0.3, 5, 3)) +
           12 * Math.max(0, wob(t, tReveilles - 0.1, 3, 4)) +
-          30 * Math.max(0, wob(t, AT, 2.4, 3)),
+          30 * Math.max(0, wob(t, AT, 2.4, 3)) -
+          // l'élan (« aah… aah… ») : la tête part en arrière, en deux temps, et il se soulève
+          11 * elanK(t) +
+          2.5 * Math.sin(t * 9) * (reveille(t) && t < AT ? 1 : 0),
         y:
+          -34 * elanK(t) +
           -3 * Math.sin(t * 1.6) * (reveille(t) ? 0 : 1) -
           40 * Math.max(0, wob(t, tReveilles - 0.1, 2.6, 4)) -
           130 * Math.max(0, wob(t, AT, 2.2, 3)),
@@ -160,7 +166,10 @@
       nounours(BX, BY, {
         s: 1.5,
         visage: (t) => (t >= AT && t < AT + 0.45 ? 2 : t > tReveilles - 0.1 ? 1 : 3),
-        bras: (t, d) => 14 + 120 * E(t, tReveilles - 0.1, tReveilles + 0.1),
+        bras: (t, d) =>
+          14 +
+          120 * E(t, tReveilles - 0.1, tReveilles + 0.1) +
+          (reveille(t) && t < AT ? 14 * Math.sin(t * 8 + d) : 0),
       }),
   );
   // la couverture (elle s'envole au « tchoum »)
@@ -244,7 +253,7 @@
   // le réveil, puis l'éternuement
   signe(NEZX + 150, NEZY - 330, "!", { tin: tReveilles - 0.1, tout: AT - 0.3, r: 54 });
   souffle(AT, NEZX, NEZY - 70, -120, { n: 7, portee: 520, dur: 0.9, gouttes: 10 });
-  onomato("ATCHOUM !", AT, 200, 60, { size: 150, k: 1, dur: 0.95, halo: 1.3 });
+  onomato("ATCHOUM !", AT, 200, 60, { size: 150, k: 1, dur: 0.6, halo: 1.3 });
   sfx(AT - 0.02, "tchoum", 0.42);
   sfx(tReveilles - 0.1, "pop", 0.3);
   // des plumes d'oreiller

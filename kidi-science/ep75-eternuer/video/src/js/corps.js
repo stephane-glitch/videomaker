@@ -56,6 +56,9 @@
         : t >= tOuvre
           ? 1 - E(t, tOuvre, tOuvre + 0.4)
           : 0,
+    // l'air cogne sous la porte fermée
+    COGNE = [0.55, 0.77, 1.05, 1.27].map((d) => tClaque + d),
+    tMuscles = cue("c-4", "muscles"),
     yeuxFermes = (t) => (t > DX - 1 && t < JA + 1 ? E(t, tYeux - 0.2, tYeux) : 0);
   // ---------- le fond ----------
   P({
@@ -114,7 +117,10 @@
       rim: false,
       shade: 0,
       flow: true,
-      anim: (t) => ({ y: t < TE ? -8 : 6 }),
+      anim: (t) => ({
+        y: t < TE ? -8 : 6,
+        x: t > PP - 0.2 && t < tYeux ? 12 * Math.sin((t - PP) * 9) : 0,
+      }),
     });
     // la paupière : elle tombe à « tes yeux aussi »
     P({
@@ -133,7 +139,13 @@
       jmp: 0,
       pivot: [CX + d * 86, 52],
       flow: true,
-      anim: (t) => ({ sy: 0.25 + 1.8 * yeuxFermes(t) }),
+      anim: (t) => ({
+        sy:
+          0.25 +
+          1.8 * yeuxFermes(t) +
+          0.22 * Math.max(0, wob(t, tYeux, 4, 5)) +
+          0.07 * yeuxFermes(t) * Math.sin(t * 24),
+      }),
     });
   }
   P({
@@ -258,7 +270,16 @@
       lift: 3,
       jmp: 0,
       flow: true,
-      anim: (t) => ({ x: -d * (62 * serre(t) - 30 * (vol(t) - 0.86)) }),
+      anim: (t) => ({
+        x:
+          -d *
+          (62 * serre(t) -
+            30 * (vol(t) - 0.86) -
+            26 *
+              Math.sin(Math.PI * lin(t, tSerrent - 0.55, tSerrent - 0.05)) *
+              (t > tSerrent - 0.55 && t < tSerrent - 0.05 ? 1 : 0)),
+        sx: 1 + 0.5 * Math.max(0, wob(t, tMuscles, 3.5, 5)) + 0.12 * serre(t) * Math.sin(t * 30),
+      }),
     });
   }
   // ---------- l'air : de petites billes bleues ----------
@@ -275,25 +296,33 @@
     bille(0, 0, 21, "#8fd3ff", {
       lift: 5,
       visage: (t) => (pression(t) > 0.4 ? 1 : 0),
-      show: (t) => t > t0 && t < t1 + 0.7,
+      show: (t) => t > t0 && t < t1 + 0.6,
       anim: (t) => {
         // elle entre par le haut, descend la trachée, se range dans un poumon
         const u = E(t, t0, t0 + 0.9),
-          v = E(t, t1, t1 + 0.5),
+          v = lin(t, t1, t1 + 0.6),
           enX = u < 0.6 ? CX + 20 * Math.sin(k) : lerp(CX, px, (u - 0.6) / 0.4),
           enY = u < 0.6 ? lerp(-140, 640, u / 0.6) : lerp(640, py, (u - 0.6) / 0.4),
-          k2 = pression(t),
-          // à la fin, elle remonte et sort d'un coup
-          x = v > 0 ? lerp(px, CX + 18 * Math.sin(k * 2), Math.min(1, v * 2.2)) : enX,
-          y = v > 0 ? lerp(py, -400, v * v) : enY;
+          k2 = pression(t);
+        if (v > 0) {
+          // à la fin : elle remonte la trachée, sort par la bouche et jaillit vers nous
+          if (v < 0.2) return { x: lerp(px, CX, v / 0.2), y: lerp(py, 630, v / 0.2), s: 0.86 };
+          if (v < 0.45)
+            return { x: CX + 10 * Math.sin(k * 2), y: lerp(630, 250, (v - 0.2) / 0.25), s: 0.86 };
+          const w = (v - 0.45) / 0.55,
+            ang = k * 2.4;
+          return {
+            x: CX + Math.cos(ang) * 1150 * w,
+            y: 250 + Math.sin(ang) * 820 * w,
+            s: 0.86 + 1.5 * w,
+          };
+        }
         return {
-          x:
-            x +
-            (v > 0 ? 0 : (6 + 10 * k2) * Math.sin(t * (4 + 26 * k2) + k * 1.7) * (u >= 1 ? 1 : 0)),
+          x: enX + (6 + 10 * k2) * Math.sin(t * (4 + 26 * k2) + k * 1.7) * (u >= 1 ? 1 : 0),
           y:
-            y +
-            (v > 0 ? 0 : (5 + 8 * k2) * Math.cos(t * (3 + 22 * k2) + k) * (u >= 1 ? 1 : 0)) -
-            30 * serre(t) * (u >= 1 && v <= 0 ? 0.4 : 0),
+            enY +
+            (5 + 8 * k2) * Math.cos(t * (3 + 22 * k2) + k) * (u >= 1 ? 1 : 0) -
+            30 * serre(t) * (u >= 1 ? 0.4 : 0),
           s: 1 - 0.14 * k2,
         };
       },
@@ -318,18 +347,43 @@
     anim: (t) => ({
       r:
         -84 * (1 - fermee(t)) -
-        6 * Math.max(0, wob(t, tClaque, 4, 6)) +
+        6 * Math.max(0, wob(t, tClaque, 4, 6)) -
+        COGNE.reduce((m, c) => m + 7 * Math.max(0, wob(t, c, 5, 8)), 0) +
         2.5 * pression(t) * Math.sin(t * 46) -
         16 * Math.max(0, wob(t, tOuvre + 0.12, 3, 4)),
     }),
     over: (w, h) => `<circle cx="${w * 0.84}" cy="${h * 0.5}" r="6" fill="#f2c230"/>`,
   });
+  // deux billes d'air remontent et cognent sous la porte fermée (plan serré seulement)
+  [-1, 1].forEach((d, k) => {
+    const c0 = tClaque + 0.2 + k * 0.2,
+      mes = COGNE.filter((_, i) => i % 2 === k);
+    bille(CX + d * 22, 0, 19, "#8fd3ff", {
+      lift: 4,
+      visage: () => 1,
+      show: (t) => t > c0 && t < PP,
+      anim: (t) => {
+        // elle arrive d'en bas, puis elle saute cogner la porte et retombe
+        const saut = mes.reduce(
+          (m, c) => Math.max(m, t < c ? EASES.out(lin(t, c - 0.16, c)) : 1 - lin(t, c, c + 0.2)),
+          0,
+        );
+        return {
+          y: GY + 36 + 62 * (1 - saut) + 160 * (1 - E(t, c0, c0 + 0.3)),
+          x: 4 * Math.sin(t * 7 + k),
+          sy: 1 - 0.18 * mes.reduce((m, c) => Math.max(m, Math.max(0, wob(t, c, 4, 9))), 0),
+        };
+      },
+    });
+  });
+  COGNE.forEach((c) => sfx(c, "poc", 0.16));
   sfx(tClaque, "porte", 0.4);
   sfx(tOuvre, "pop-gros", 0.4);
   sfx(tOuvre + 0.05, "whoosh", 0.4);
   sfx(tInspires - 0.4, "souffle", 0.3);
   // le souffle qui sort par le haut
-  souffle(tOuvre + 0.2, CX, 40, -90, { n: 6, portee: 420, dur: 0.8, gouttes: 6 });
+  souffle(tOuvre + 0.22, CX - 30, 250, 150, { n: 4, portee: 380, dur: 0.7, gouttes: 5 });
+  souffle(tOuvre + 0.22, CX + 30, 250, 30, { n: 4, portee: 380, dur: 0.7, gouttes: 5 });
   // ---------- le compte à rebours ----------
   chiffre(3, { tin: TS + 0.15, tout: TE, fill: "#3a9d6e" });
   chiffre(2, { tin: DX + 0.1, tout: SD, fill: "#f2b134" });

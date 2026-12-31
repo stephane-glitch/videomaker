@@ -286,7 +286,7 @@
     lift: 8,
     jmp: 0,
     res: 1,
-    tin: tFlotter - 0.3,
+    tin: AT + 0.1,
     tout: CD,
     from: [90, 0, 5],
     over: (w, h) =>
@@ -298,9 +298,9 @@
     h: 136,
     fill: "#fff6e0",
     jmp: 0,
-    g: { tin: tFlotter - 0.25, tout: CD, res: 1 },
+    g: { tin: AT + 0.15, tout: CD, res: 1 },
   });
-  sfx(tFlotter - 0.2, "compteur", 0.2);
+  sfx(AT + 0.2, "compteur", 0.2);
   // ---------- la caméra ----------
   S.cam = camKeys([
     [CL, { x: X0 + 340, y: 560, z: 1.16 }],

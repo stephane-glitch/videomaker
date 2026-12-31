@@ -202,6 +202,12 @@ function batons(temps, o = {}) {
       jmp: 0,
       res: 1,
       rot: (k % 2 ? 4 : -5) + (k === 4 ? 60 : 0),
+      // o.compte : à cet instant, on recompte les bâtons (ils sautent l'un après l'autre)
+      flow: o.compte !== undefined,
+      anim:
+        o.compte !== undefined
+          ? (t) => ({ y: -34 * Math.max(0, wob(t, o.compte + k * 0.2, 4, 8)) })
+          : undefined,
       tin: t0,
       tout: o.tout,
       from: [0, -60, 20],
