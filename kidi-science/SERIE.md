@@ -986,6 +986,7 @@ ci-dessous). Sujets proposés et encore à valider : « Pourquoi les étoiles fi
 ## Sujets ajoutés par l'utilisateur (28/12/2026)
 
 - « Comment marchent nos neurones ? » : **fait le 31/12/2026, épisode 72** (4 min 03).
+- « Pourquoi les étoiles filantes filent ? » (sujet proposé le 28/12) : **fait le 31/12/2026, épisode 73** (2 min 47).
 - « Que fait la cigarette à notre corps ? » (goudron dans les poumons, cils des bronches, monoxyde de carbone, nicotine).
 - « Que fait l'alcool à notre corps ? » (messages entre neurones perturbés, foie, neurones et connexions abîmés).
 - « Comment marche une brosse à dents électrique ? » (ajouté le 29/12/2026 : moteur, recharge sans fil, vibrations, plaque dentaire, minuteur de 2 minutes).
@@ -1042,3 +1043,52 @@ dans l'ordre fixé par l'utilisateur : les neurones d'abord, puis les étoiles f
   sombre du grand compteur reste deux images après ses chiffres, dans le flou du raccord ; la transcription
   automatique entend « Raccourci ? » sans « Un » et « gentil » pour « gentille », à écouter ; le fichier est lourd
   (163 Mo) à cause du grain du papier ; tout a été fait en une séance, un regard neuf reste utile avant publication.
+
+### Épisode 73 : « Pourquoi les étoiles filantes filent ? » (2 min 47)
+
+- **Histoire** : 30 répliques, 446 mots. Sur le toit, la nuit, le nounours voit une étoile filante, fait un vœu
+  et cherche aux jumelles où elle est tombée. Étapes : ce n'est pas une étoile (une vraie étoile est un soleil,
+  énorme et très loin) mais un grain de poussière gros comme un grain de sable, à cent kilomètres d'altitude ;
+  il se voit parce qu'il fonce (70 km par seconde, Paris-Marseille en dix secondes) ; fausse piste de Zoé (« il
+  frotte, comme une allumette ? ») corrigée : l'air, devant lui, n'a pas le temps de s'écarter, il est écrasé,
+  et de l'air écrasé chauffe (l'expérience de la pompe à vélo dont on bouche le tuyau) ; là-haut, des milliers de
+  degrés, l'air brille et le grain s'évapore ; d'où vient le grain (la comète, « un camion de sable qui fuit »,
+  la Terre qui traverse cette route chaque année, la pluie d'août, cent à l'heure) ; la boule de feu et la
+  météorite ; les 44 tonnes de poussière par jour (sept éléphants) retrouvées jusque dans les gouttières de
+  Paris. La fin boucle sur le vœu : « ne plus jamais marcher sur une brique » (clin d'œil à l'épisode 72),
+  « il suffit de ranger ta chambre », « j'aurais dû demander un robot », et une nouvelle étoile filante passe.
+- **Faits vérifiés le 31/12/2026** : la lumière vient surtout de l'air comprimé devant le grain (pression
+  dynamique), pas du frottement (Space.com et Popular Science, qui citent la NASA et l'American Meteor Society) ;
+  vitesses d'entrée de 11 à 72 km/s (mêmes sources) ; Paris-Marseille, 660 km à vol d'oiseau, soit 9,4 s à
+  70 km/s ; environ 44 tonnes (48,5 tonnes américaines) de matière météoritique par jour (NASA) ; les Perséides,
+  poussières de la comète Swift-Tuttle, jusqu'à 100 par heure dans un ciel parfait, en août (NASA) ; des
+  micrométéorites retrouvées dans les gouttières des toits de Paris, Oslo et Berlin (Genge, Larsen et collègues,
+  revue Geology, 2017). Tenus pour sûrs sans source retrouvée ce soir : l'altitude d'environ 100 km et la taille
+  d'un grain de sable (valeurs courantes des pages de vulgarisation). Sept éléphants : 44 tonnes divisées par
+  6 tonnes environ pour un éléphant d'Afrique adulte.
+- **Simplifications assumées** : « des milliers de degrés » sans chiffre précis ; l'orbite de la comète est
+  dessinée à plat, dans le même plan que celle de la Terre ; la Terre fait un tour en une seconde et demie
+  pendant que la comète passe ; le grain reste visible un instant à 100 km pour qu'on puisse le montrer.
+- **Image** : 12 décors (le toit la nuit, l'espace avec le soleil et la loupe, la montée jusqu'à 100 km, la
+  vitesse et la carte de France, les idées de Zoé dans un cadre de nuages, l'air écrasé, le garage et la pompe,
+  le système solaire, la nuit d'août à la campagne, la Terre et la balance, les toits de Paris), 26 plans,
+  3 060 papiers. Bruitages faits pour l'épisode : grillons, pompe, boule de feu, camion, matin sur la ville,
+  barrissement, choc sourd, clic de l'aimant.
+- **Défaut trouvé sur la première vidéo, et corrigé dans le moteur** : sur trois coupes franches, une plaque de
+  compteur restait une image de trop (le « rectangle parasite » déjà vu le 28/12). Cause : les papiers sans
+  mouvement ne sont replacés qu'une image sur deux ; si la coupe tombe avant une image impaire, ceux du plan
+  d'avant restent une image. Remède : `coupeNette(t)` (dans `pieces.js`) place chaque coupe juste avant une image
+  paire. L'épisode a été rendu une seconde fois ; les 36 coupes sont nettes.
+- **Autres défauts corrigés avant l'envoi** : la lune ressemblait à une éclipse (vrai croissant) ; les pattes du
+  vœu étaient écartées (jointes sur le ventre) ; les jumelles flottaient (tenues à deux pattes) ; l'échelle des
+  altitudes écrasait la maison sous les nuages (60 px par km, maison minuscule, fenêtre montrée à part) ; la
+  Terre était un polygone vert (vrais continents) ; les éléphants en parachute étaient minuscules ; la gouttière
+  de Paris était hors de portée de l'aimant ; rien ne montrait « le grain qui s'évapore » (plan ajouté) ; un
+  bruitage de la bibliothèque (`claquement`) est muet, il a été remplacé.
+- **Contrôles** (sur la seconde vidéo) : `hyperframes check` sans erreur ni avertissement ; 167,6 s,
+  5 028 images ; −14,1 LUFS, pic −1,4 dB ; texte entendu conforme à 0,960 (nombres en chiffres, élisions) ; aucun
+  silence de plus de 0,7 s ; aucune image figée plus d'une demi-seconde ; les 36 coupes regardées image par
+  image ; dix bandes à 10 images/s autour des temps forts.
+- **Ce qui reste perfectible** : le nounours garde longtemps le même visage étonné pendant le trait de lumière
+  (66 s à 74 s) ; dans le coussin d'air, les visages des molécules du bord sont penchés ; la tour Eiffel est une
+  silhouette simple ; la poussière qui se pose sur le toit reste discrète ; tout a été fait en une séance.

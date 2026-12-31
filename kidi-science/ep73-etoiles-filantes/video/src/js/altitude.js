@@ -20,7 +20,7 @@
     tGrainS = cue("b-4", "sable"),
     tVu = cue("b-4", "vu"),
     tFenetre = cue("b-4", "fenêtre"),
-    PRES = Math.round((tVu - 0.2) * 30) / 30 - 1 / 60, // la coupe vers la fenêtre, entre deux images
+    PRES = coupeNette(tVu - 0.2), // la coupe vers la fenêtre
     H1 = COUPE.VITESSE,
     SOL = 900,
     KM = 60, // pixels par kilomètre

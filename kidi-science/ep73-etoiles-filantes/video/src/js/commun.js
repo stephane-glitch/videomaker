@@ -38,8 +38,8 @@ const COUPE = {
   MONTOIT: lineStart("e-7") - 0.1, // sur mon toit ?
   FIN: T("z"),
 };
-// chaque coupe tombe entre deux images
-for (const k in COUPE) COUPE[k] = (Math.round(COUPE[k] * 30) - 0.5) / 30;
+// chaque coupe tombe juste avant une image paire (voir coupeNette)
+for (const k in COUPE) COUPE[k] = coupeNette(COUPE[k]);
 // ===== la palette =====
 const CIEL = "#141b3d", // le ciel de nuit
   CIEL2 = "#1f2a5c",

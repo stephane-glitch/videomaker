@@ -41,6 +41,29 @@ Il vient de l'essai `ep31-hoquet/essai`, corrigé le 10/12/2026 : **l'image ne t
   (« Et » trouve « assiette », « En » trouve « commencé », « Un » trouve « un »). Choisir un fragment sans
   ambiguïté ou donner le rang : `cue("e-1", "Un", 1)`.
 
+## Améliorations du 31/12/2026 (épisode 73, les étoiles filantes)
+
+- **Le rectangle parasite après une coupe : cause et remède.** `run.js` ne replace les papiers sans `flow` qu'une
+  image sur deux (`t2 = Math.floor(image / 2) / 15`). Si une coupe franche tombe juste avant une image impaire,
+  les papiers du plan d'avant (plaque de compteur, carte, loupe) restent visibles une image, et ceux du plan
+  d'après manquent. Remède : `coupeNette(t)` (bibliothèque) renvoie l'instant le plus proche qui tombe juste
+  avant une image PAIRE. Dans `commun.js` : `for (const k in COUPE) COUPE[k] = coupeNette(COUPE[k]);`, et de même
+  pour toute coupe franche calculée dans un décor (`const PRES = coupeNette(tVu - 0.2)`).
+- **Vérifier une coupe sans tout rendre** : `node ../../papier/scripts/rendu.cjs /chemin/essai.mp4 26.1 26.5` rend
+  quelques images (10 secondes de calcul) ; on les met en planche avec ffmpeg (`scale=400:225,tile=6x2`).
+- **Un papier qui doit disparaître à la coupe** s'arrête à la coupe (`show: (t) => t < Z0`), pas 0,4 s après :
+  sinon son bord peut dépasser dans le cadrage suivant.
+- **Grands fonds unis** : `stock: "none"` (avec `rim: false, shade: 0`). Le grain « coton » d'un papier de
+  plusieurs milliers de pixels laisse voir une bande de raccord quand la caméra le parcourt.
+- **Un personnage ne peut pas plier le bras** : pour un objet tenu, calculer où est la patte (`patte(angle)` dans
+  `pompe.js`, `main(t)` dans `paris.js` et `banc.js`) et y accrocher l'objet par un groupe animé en `x, y`.
+  Pour joindre les pattes du nounours sur son ventre : un angle de bras négatif (−40).
+- **Échelles impossibles** (une maison et 100 km) : ne pas tricher sur le même dessin. Garder la vraie échelle
+  avec une maison minuscule, et montrer le détail à part (un autre coin du décor, coupe franche).
+- **Bruitages** : mesurer chaque son fabriqué (`ffmpeg -af volumedetect`) ; une ambiance sort souvent 20 dB trop
+  bas. `claquement.mp3` de la bibliothèque est muet au début : ne plus l'utiliser.
+- **`savant()`** : option `blouse` (couleur) pour l'habiller d'une veste ou d'un pyjama.
+
 ## Améliorations du 31/12/2026 (épisode 72, les neurones)
 
 - **`index.html` plus léger** : `build.mjs` n'embarque plus toute la bibliothèque `pieces.js`. Il ne garde que les

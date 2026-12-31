@@ -3300,6 +3300,7 @@ function dentLait(x, y, o = {}) {
 //     pose(t) → { aL, aR (bras : 0 = le long du corps, 90 = à l'horizontale), head (tête penchée, en degrés), brows (0..1 : sourcils levés),
 //     eyes: 0 ouverts | 1 fermés | 2 écarquillés, mouth: 0 sourire | 1 « o » | 2 grimace, look: [dx, dy] },
 //     more(q, base) → papiers en plus sur la blouse (poche, tache…) : q(dx, dy) donne un point du corps
+//     blouse (couleur : une veste à la place de la blouse blanche)
 function savant(x, y, o = {}) {
   const s = o.s ?? 1,
     pose = o.pose || (() => null),
@@ -3333,11 +3334,11 @@ function savant(x, y, o = {}) {
       ...base,
       pts: [q(-104, -486), q(104, -486), q(124, -420), q(132, -170), q(-132, -170), q(-124, -420)],
       smooth: false,
-      fill: "#f7f3e8",
+      fill: o.blouse || "#f7f3e8",
       stock: "fine",
       lift: 6,
       over: (w, h) =>
-        `<path d="M${w / 2} ${h * 0.2}V${h}" stroke="#cfc8b4" stroke-width="${4 * s}"/><path d="M${w / 2 - 44 * s} 0L${w / 2} ${h * 0.24}L${w / 2 + 44 * s} 0" fill="#e9e3d2" stroke="#cfc8b4" stroke-width="${4 * s}"/>` +
+        `<path d="M${w / 2} ${h * 0.2}V${h}" stroke="${o.blouse ? "#00000044" : "#cfc8b4"}" stroke-width="${4 * s}"/><path d="M${w / 2 - 44 * s} 0L${w / 2} ${h * 0.24}L${w / 2 + 44 * s} 0" fill="${o.blouse ? "#00000022" : "#e9e3d2"}" stroke="${o.blouse ? "#00000044" : "#cfc8b4"}" stroke-width="${4 * s}"/>` +
         [0.42, 0.6, 0.78]
           .map((k) => `<circle cx="${w / 2 + 14 * s}" cy="${h * k}" r="${6 * s}" fill="#b9b19a"/>`)
           .join(""),
@@ -3369,7 +3370,7 @@ function savant(x, y, o = {}) {
           P({
             ...base,
             pts: R(d * 110 - 30, -486, 60, 250, 28),
-            fill: "#f7f3e8",
+            fill: o.blouse || "#f7f3e8",
             stock: "fine",
             lift: 8,
           });
@@ -5797,3 +5798,6 @@ function cadreNuages(layer = "hud", fill = "#fffdf6") {
     });
   }
 }
+// Une coupe franche (dans un même décor ou entre deux plans) doit tomber juste avant une image PAIRE : les papiers sans
+// `flow` ne sont replacés qu'une image sur deux, et sinon ceux du plan d'avant restent visibles une image après la coupe.
+const coupeNette = (t) => (2 * Math.round(t * 15) - 0.5) / 30;

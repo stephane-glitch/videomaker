@@ -44,8 +44,8 @@
     SOL = 850, // là où ils sont assis
     NX = 820,
     MX = 1130,
-    PRES = Math.round((tConnue - 0.25) * 30) / 30 - 1 / 60, // coupe : on se rapproche des deux amis
-    LARGE = Math.round((tCiel - 0.3) * 30) / 30 - 1 / 60, // coupe : le grand ciel
+    PRES = coupeNette(tConnue - 0.25), // coupe : on se rapproche des deux amis
+    LARGE = coupeNette(tCiel - 0.3), // coupe : le grand ciel
     noir = (t) => E(t, tNoir - 0.5, tNoir + 0.4); // le village s'éteint
   // ---------- le ciel ----------
   P({

@@ -497,7 +497,7 @@
     {
       pivot: [LX, LY],
       flow: true,
-      show: (t) => t > M0 + 0.4 && t < Z0 + 0.4,
+      show: (t) => t > M0 + 0.4 && t < Z0,
       anim: (t) => ({
         s: kf(t, [
           [M0 + 0.4, 0.1],
