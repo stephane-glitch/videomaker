@@ -875,6 +875,214 @@ const board = (layer, fill = "#c4ab88", stock = "board") =>
     pad: 0,
     jmp: 0,
   });
+const brass = (x, y, layer, r = 15) =>
+  P({
+    layer,
+    pts: blob(x, y, r, r, 12, x + y, 0.02),
+    smooth: true,
+    fill: "#d4a640",
+    lift: 3,
+    jmp: 0.2,
+    over: (w, h) =>
+      `<circle cx="${w / 2 - 4}" cy="${h / 2 - 4}" r="${r / 3}" fill="#fff0b8" opacity=".8"/><path d="M${w / 2 - r / 2} ${h / 2}h${r}" stroke="#8a6a1c" stroke-width="3"/>`,
+  });
+// punaise ronde de couleur
+function burst(x, y, r, o = {}) {
+  return P({
+    layer: o.layer,
+    res: o.res,
+    pts: starPts(x, y, r, r * (o.inner ?? 0.62), o.n ?? 12, o.rot0 ?? 0.2),
+    fill: o.fill || "#ffd84a",
+    stock: "sugar",
+    lift: 8,
+    jmp: o.jmp ?? 0,
+    tin: o.tin,
+    tout: o.tout,
+    from: [0, 0, -40],
+    to: o.to || [0, 0, 30],
+    snd: o.snd ?? false,
+    anim: (t, st) => ({ s: o.tin != null && t < o.tin + 0.5 ? [1.12, 1][st % 2] : 1 }),
+  });
+}
+// petites bulles rondes qui montent en boucle dans une zone (limonade, verre d'eau, aquarium)
+function bubbles(x, y, w, h, n, o = {}) {
+  for (let i = 0; i < n; i++) {
+    const r = (o.r ?? 6) * (0.7 + rnd(i + (o.seed ?? 0)) * 0.8);
+    P({
+      layer: o.layer,
+      into: o.into,
+      pts: oval(0, 0, r, r, 10),
+      smooth: true,
+      fill: o.fill || "#f2fbe8",
+      alpha: o.alpha,
+      lift: 1,
+      jmp: o.jmp ?? 1,
+      flow: true,
+      show: o.show,
+      anim: (t) => {
+        const sp = (o.speed ?? 70) * (0.7 + rnd(i * 3 + 1) * 0.6);
+        const u = (((t * sp + rnd(i * 7 + 2) * h) % h) + h) % h;
+        return {
+          x: x + rnd(i * 5 + 3) * w + Math.sin(t * 2.2 + i) * 5,
+          y: y + h - u,
+          s: 0.6 + 0.4 * Math.min(1, u / 40),
+        };
+      },
+    });
+  }
+}
+
+// --- Maison ---
+// fenêtre à croisillons avec son ciel ; inside(box, x, y, w, h) y pose nuages, éclairs… (P({ into: box }))
+function fenetre(x, y, w, h, o = {}) {
+  const L = o.layer;
+  P({ layer: L, pts: rect(x, y, w, h, 5, 3), fill: "#fbf8f0", lift: 6, jmp: 0.4 });
+  const m = 24;
+  P({
+    layer: L,
+    pts: rect(x + m, y + m, w - 2 * m, h - 2 * m, 6, 2),
+    fill: o.sky || "#a8d5ee",
+    stock: "sugar",
+    lift: 2,
+    jmp: 0.4,
+  });
+  // ce qui est posé dans `box` (nuages, éclairs…) est masqué par le cadre de la fenêtre
+  const box = clipbox(x + m, y + m, w - 2 * m, h - 2 * m, L);
+  if (o.inside) o.inside(box, x + m, y + m, w - 2 * m, h - 2 * m);
+  P({
+    layer: L,
+    pts: rect(x + w / 2 - 8, y + m, 16, h - 2 * m, 7, 1),
+    fill: "#fbf8f0",
+    lift: 4,
+    jmp: 0.5,
+  });
+  P({
+    layer: L,
+    pts: rect(x + m, y + h / 2 - 8, w - 2 * m, 16, 8, 1),
+    fill: "#fbf8f0",
+    lift: 4,
+    jmp: 0.5,
+  });
+  // rebord
+  P({
+    layer: L,
+    pts: rect(x - 18, y + h - 6, w + 36, 26, 9, 2),
+    fill: "#efe6d2",
+    lift: 7,
+    jmp: 0.4,
+  });
+  return box;
+}
+// horloge murale : la trotteuse avance d'un cran par seconde
+function horloge(x, y, r, o = {}) {
+  const L = o.layer,
+    j = o.jmp ?? 0.8;
+  P({
+    layer: L,
+    pts: oval(x, y, r, r, 30),
+    smooth: true,
+    fill: o.fill || "#e4572e",
+    lift: 7,
+    jmp: j,
+  });
+  P({
+    layer: L,
+    pts: oval(x, y, r * 0.81, r * 0.81, 30),
+    smooth: true,
+    fill: "#fbf8f0",
+    lift: 2,
+    jmp: j,
+    over: (w, h) =>
+      Array.from(
+        { length: 12 },
+        (_, i) =>
+          `<rect x="${w / 2 - 3}" y="8" width="6" height="${i % 3 ? 10 : 18}" fill="${INK}" transform="rotate(${i * 30} ${w / 2} ${h / 2})"/>`,
+      ).join(""),
+  });
+  P({
+    layer: L,
+    pts: rect(x - 5.5, y - r * 0.42, 11, r * 0.48),
+    fill: INK,
+    lift: 4,
+    pivot: [x, y],
+    rot: o.hour ?? 60,
+    jmp: j,
+  });
+  P({
+    layer: L,
+    pts: rect(x - 4, y - r * 0.7, 8, r * 0.77),
+    fill: "#d9482f",
+    lift: 5,
+    pivot: [x, y],
+    jmp: j,
+    anim: (t) => ({ r: Math.floor(t) * 6 + 12 * wob(t, Math.floor(t), 7, 14) }),
+  });
+  brass(x, y, L, r * 0.085);
+}
+// verre d'eau avec paille ; `slosh(t, pose)` renvoie 0…4 (forme de rechange de la surface : 2 = à plat)
+function verre(x, y, w, h, slosh, o = {}) {
+  P({ layer: o.layer, pts: rect(x, y, w, h, 3, 2), fill: "#d6ecf7", alpha: 0.5, lift: 7 });
+  const top0 = y + h * 0.35;
+  for (let k = 0; k < 5; k++) {
+    const tilt = (k - 2) * 12,
+      top = [];
+    for (let i = 0; i <= 8; i++)
+      top.push([x + 6 + (i * (w - 12)) / 8, top0 + tilt * (1 - i / 4) + Math.sin(i * 1.3 + k) * 5]);
+    P({
+      layer: o.layer,
+      pts: top.concat([
+        [x + w - 6, y + h - 8],
+        [x + 6, y + h - 8],
+      ]),
+      fill: o.water || "#5fb0e0",
+      alpha: 0.82,
+      lift: 2,
+      show: (t, st) => slosh(t, st) === k,
+    });
+  }
+  bubbles(x + 20, top0 + 20, w - 40, h * 0.6, 4, {
+    layer: o.layer,
+    r: 6,
+    speed: 55,
+    fill: "#e8f6ff",
+  });
+  P({
+    layer: o.layer,
+    pts: rect(x + 20, y + 20, 22, h - 60, 5, 1),
+    fill: "#ffffff",
+    alpha: 0.55,
+    lift: 1,
+  });
+}
+
+// onomatopée en lettres découpées sur un éclat (« HIC ! », « BOUM ! »), posée par-dessus l'image à taille fixe
+function onomato(text, t0, x, y, o = {}) {
+  const size = o.size ?? 150,
+    dur = o.dur ?? 1.0,
+    k = o.k ?? 0;
+  burst(x + lettersW(text, size) / 2, y + size * 0.6, size * (o.halo ?? 1.9), {
+    layer: "fixed",
+    res: 1,
+    tin: t0 + 0.02,
+    tout: t0 + dur,
+    fill: o.fill || (k % 2 ? "#f2b134" : "#ffd84a"),
+    n: o.n ?? 14,
+    inner: o.inner,
+  });
+  return letters(text, x, y, {
+    layer: "fixed",
+    size,
+    tin: t0 + 0.05,
+    tout: t0 + dur,
+    to: o.to || [0, -90, 14],
+    dt: 0.034,
+    shift: k * 2,
+    seed: k * 40,
+    jmp: 0,
+    snd: false,
+    from: o.from || [0, -120, 30],
+  });
+}
 function generique(id, t0, t1) {
   const S = set(id, [
     ["board", 1],
@@ -1065,6 +1273,91 @@ function arbre(x, y, o = {}) {
   return g;
 }
 // éclair en zigzag de (x0, y0) à (x1, y1) : renvoie le contour d'un papier pointu vers le bas
+function voiture(x, y, o = {}) {
+  const s = o.s ?? 1,
+    L = o.layer,
+    j = o.jmp ?? 0.5;
+  const q = (pts) => pts.map(([px, py]) => [x + px * s, y + py * s]);
+  const base = { layer: L, jmp: j };
+  if (o.night)
+    P({
+      ...base,
+      pts: q([
+        [200, -96],
+        [520, -150],
+        [520, -10],
+        [200, -66],
+      ]),
+      fill: "#ffe9a0",
+      alpha: 0.4,
+      lift: 0,
+    });
+  P({
+    ...base,
+    pts: q([
+      [-130, -110],
+      [-90, -196],
+      [70, -196],
+      [130, -110],
+    ]),
+    smooth: false,
+    fill: o.fill || "#e4572e",
+    stock: "sugar",
+    lift: 5,
+  });
+  P({
+    ...base,
+    pts: q(rrect(-210, -122, 420, 96, 30)),
+    fill: o.fill || "#e4572e",
+    stock: "sugar",
+    lift: 7,
+  });
+  for (const wx of [-78, 12])
+    P({
+      ...base,
+      pts: q(rect(wx, -182, 78, 62, 2, 2)),
+      fill: o.night ? "#ffe9a0" : "#a8d5ee",
+      lift: 1,
+    });
+  P({ ...base, pts: q(oval(196, -84, 14, 18, 10)), smooth: true, fill: "#ffd84a", lift: 1 });
+  P({ ...base, pts: q(rect(-214, -52, 428, 14, 1, 1)), fill: "#2b2b2b", lift: 1 });
+  for (const wx of [-120, 120]) {
+    P({ ...base, pts: q(oval(wx, -30, 46, 46, 20)), smooth: true, fill: "#2b2b2b", lift: 4 });
+    P({ ...base, pts: q(oval(wx, -30, 18, 18, 12)), smooth: true, fill: "#c9cfe0", lift: 1 });
+  }
+}
+
+// --- Cuisine ---
+// contour d'un grain de maïs à pop-corn (pointe en bas), centré sur (x, y), à l'échelle s
+const maisPts = (x, y, s = 1) =>
+  [
+    [-40, -46],
+    [0, -58],
+    [40, -46],
+    [56, -10],
+    [42, 34],
+    [16, 60],
+    [0, 64],
+    [-16, 60],
+    [-42, 34],
+    [-56, -10],
+  ].map(([px, py]) => [x + px * s, y + py * s]);
+// un grain de maïs à pop-corn ; o : s, fill, layer, anim, show… (pivot au centre)
+function mais(x, y, o = {}) {
+  const s = o.s ?? 1;
+  return P({
+    pivot: [x, y],
+    ...o,
+    pts: maisPts(x, y, s),
+    smooth: true,
+    fill: o.fill || "#f2b134",
+    stock: "sugar",
+    lift: o.lift ?? 5,
+    over: (w, h) =>
+      `<ellipse cx="${w * 0.36}" cy="${h * 0.3}" rx="${w * 0.14}" ry="${h * 0.1}" fill="#ffe9a0" opacity=".9" transform="rotate(-24 ${w * 0.36} ${h * 0.3})"/><path d="M${w * 0.36} ${h * 0.84}Q${w / 2} ${h * 1.02} ${w * 0.64} ${h * 0.84}Q${w / 2} ${h * 0.74} ${w * 0.36} ${h * 0.84}Z" fill="#fdf3d0"/>`,
+  });
+}
+// un pop-corn éclaté : une mousse blanche à plusieurs bosses, avec un reste de coque ; o : s, seed, layer, anim…
 function astronaute(x, y, o = {}) {
   const s = o.s ?? 1,
     pose = o.pose || (() => null),
@@ -1431,6 +1724,366 @@ function force(x, y, len, deg, fill, o = {}) {
 
 // éclaboussures : n gouttes qui giclent de (x, y) à l'instant t0, puis retombent
 // o : seed, spread (ouverture de la gerbe, en radians), v (vitesse), r (taille), fill, layer, into
+function eclabousse(t0, x, y, n, o = {}) {
+  for (let i = 0; i < n; i++) {
+    const a = -Math.PI / 2 + (rnd(i * 3 + (o.seed ?? 0)) - 0.5) * (o.spread ?? 1.8),
+      v = (o.v ?? 520) * (0.6 + 0.5 * rnd(i * 7 + 1 + (o.seed ?? 0))),
+      r = (o.r ?? 9) * (0.6 + 0.7 * rnd(i * 5 + 2));
+    P({
+      layer: o.layer,
+      into: o.into,
+      pts: oval(0, 0, r, r * 1.25, 10),
+      smooth: true,
+      fill: o.fill || "#8fd0f5",
+      lift: 3,
+      jmp: 0,
+      flow: true,
+      show: (t) => t >= t0 && t < t0 + 0.75,
+      anim: (t) => {
+        const u = t - t0;
+        return {
+          x: x + Math.cos(a) * v * u,
+          y: y + Math.sin(a) * v * u + 900 * u * u,
+          s: 1 - 0.5 * lin(u, 0.4, 0.75),
+        };
+      },
+    });
+  }
+}
+
+// molécule d'eau « en tête de souris » : un gros atome d'oxygène (rouge) et deux petits hydrogènes (blancs),
+// en un seul papier posé en (0, 0) : c'est `anim` qui la place. o : R (rayon), half (demi-angle entre les deux
+// hydrogènes), fill, ear, plus les options de P (anim, show, layer, into, res…)
+const tourne = (pts, cx, cy, deg) => {
+  const a = (deg * Math.PI) / 180,
+    c = Math.cos(a),
+    s = Math.sin(a);
+  return pts.map(([px, py]) => [
+    cx + (px - cx) * c - (py - cy) * s,
+    cy + (px - cx) * s + (py - cy) * c,
+  ]);
+};
+const hexa = (x, y, r, rot = 0) =>
+  Array.from({ length: 6 }, (_, k) => [
+    x + r * Math.cos(((k * 60 + rot) * Math.PI) / 180),
+    y + r * Math.sin(((k * 60 + rot) * Math.PI) / 180),
+  ]);
+// un grand flocon à six branches, en papier ; (x, y) = son centre.
+// o : s, style (0 étoile, 1 plaquettes au bout, 2 fougère, 3 petite plaque), brins: [[place sur la branche 0..1, longueur], …],
+//     n (nombre de branches : 6, bien sûr… sauf pour montrer un faux flocon), pousse(t) → 0..1 (les branches grandissent),
+//     anim, show, fill, coeur, layer, into, more(base, s)
+function flocon(x, y, o = {}) {
+  const s = o.s ?? 1,
+    st = o.style ?? 0,
+    g = (t) => (o.pousse ? o.pousse(t) : 1),
+    base = { layer: o.layer, into: o.into, jmp: 0, lift: 0, fill: o.fill || "#fbfdff" },
+    R = (st === 3 ? 70 : 110) * s,
+    N = o.n ?? 6,
+    brins =
+      o.brins ||
+      [
+        [
+          [0.45, 40],
+          [0.72, 28],
+        ],
+        [[0.55, 30]],
+        [
+          [0.3, 30],
+          [0.52, 36],
+          [0.74, 26],
+        ],
+        [[0.6, 20]],
+      ][st];
+  return group({ pivot: [x, y], anim: o.anim, show: o.show, flow: true }, () => {
+    for (let k = 0; k < N; k++) {
+      const deg = (k * 360) / N;
+      // la branche
+      P({
+        ...base,
+        pts: tourne(
+          [
+            [x - 8 * s, y],
+            [x + 8 * s, y],
+            [x + 4 * s, y - R],
+            [x - 4 * s, y - R],
+          ],
+          x,
+          y,
+          deg,
+        ),
+        pivot: [x, y],
+        flow: true,
+        anim: (t) => ({ s: 0.22 + 0.78 * g(t) }),
+      });
+      // ses petits brins, deux par deux
+      brins.forEach(([u, len], j) =>
+        [-1, 1].forEach((d) => {
+          const b = tourne([[x, y - R * u]], x, y, deg)[0],
+            t0 = 0.3 + (j / brins.length) * 0.5;
+          P({
+            ...base,
+            pts: tourne(
+              tourne(
+                [
+                  [x - 5 * s, y - R * u],
+                  [x + 5 * s, y - R * u],
+                  [x + 2 * s, y - R * u - len * s],
+                  [x - 2 * s, y - R * u - len * s],
+                ],
+                x,
+                y - R * u,
+                d * 58,
+              ),
+              x,
+              y,
+              deg,
+            ),
+            pivot: b,
+            flow: true,
+            anim: (t) => {
+              const gg = g(t),
+                c = [x, y];
+              // le brin suit sa branche qui grandit, et pousse à son tour
+              return {
+                x: (b[0] - c[0]) * (0.22 + 0.78 * gg - 1),
+                y: (b[1] - c[1]) * (0.22 + 0.78 * gg - 1),
+                s: clamp((gg - t0) * 5, 0, 1),
+              };
+            },
+          });
+        }),
+      );
+      // le bout : une petite plaquette (style 1)
+      if (st === 1) {
+        const b = tourne([[x, y - R]], x, y, deg)[0];
+        P({
+          ...base,
+          pts: hexa(b[0], b[1], 18 * s, deg),
+          pivot: b,
+          flow: true,
+          anim: (t) => ({
+            x: (b[0] - x) * (0.22 + 0.78 * g(t) - 1),
+            y: (b[1] - y) * (0.22 + 0.78 * g(t) - 1),
+            s: clamp((g(t) - 0.8) * 5, 0, 1),
+          }),
+        });
+      }
+    }
+    P({ ...base, pts: hexa(x, y, (st === 3 ? 44 : 24) * s, 30), fill: o.fill || "#fbfdff" });
+    P({ ...base, pts: hexa(x, y, (st === 3 ? 24 : 11) * s, 30), fill: o.coeur || "#cfe6fb" });
+    if (o.more) o.more(base, s);
+  });
+}
+// la neige qui tombe : n petits flocons (un seul papier chacun) dans la zone x0..x1, en boucle
+const frimousse = (w, h, k = 1, o = {}) =>
+  `<circle cx="${w * 0.36}" cy="${h * 0.42}" r="${6 * k}" fill="${INK}"/><circle cx="${w * 0.64}" cy="${h * 0.42}" r="${6 * k}" fill="${INK}"/>` +
+  (o.bouche === "o"
+    ? `<circle cx="${w * 0.5}" cy="${h * 0.66}" r="${5 * k}" fill="${INK}"/>`
+    : `<path d="M${w * 0.4} ${h * 0.62}q${w * 0.1} ${h * 0.1} ${w * 0.2} 0" stroke="${INK}" stroke-width="${4 * k}" fill="none" stroke-linecap="round"/>`);
+// un thermomètre ; (x, y) = le milieu du tube. niveau(t) → 0 (tout en bas) .. 1 (tout en haut) ; zero = place du zéro (0..1)
+const anneau = (x, y, r, w) =>
+  strip(
+    Array.from({ length: 33 }, (_, i) => [
+      x + r * Math.cos((i / 32) * TAU),
+      y + r * Math.sin((i / 32) * TAU),
+    ]),
+    w,
+  );
+// --- Pièces de l'épisode 51 (la fusée) ---
+// un grand lanceur à étages (genre Ariane 5) ; (x, y) = le bas de la tuyère, posé sur le sol.
+// o : s, anim, show, layer, feu(t) → 0..1 (moteur du bas et propulseurs), feu2(t) → 0..1 (moteur du haut),
+//     coupe(t) → 0..1 (vue en coupe : les réservoirs apparaissent), boosters(t) → 0..1 (les deux propulseurs se détachent),
+//     etage(t) → 0..1 (le premier étage se détache), coiffe(t) → 0..1 (la coiffe s'ouvre et s'en va)
+function lanceur(x, y, o = {}) {
+  const s = o.s ?? 1,
+    L = o.layer,
+    q = (dx, dy) => [x + dx * s, y + dy * s],
+    R = (dx, dy, w, h, r) =>
+      r
+        ? rrect(x + dx * s, y + dy * s, w * s, h * s, r * s)
+        : rect(x + dx * s, y + dy * s, w * s, h * s),
+    base = { layer: L, into: o.into, jmp: 0 },
+    f = (fn) => (t) => (fn ? fn(t) : 0),
+    feu = f(o.feu),
+    feu2 = f(o.feu2),
+    coupe = f(o.coupe),
+    bo = f(o.boosters),
+    et = f(o.etage),
+    co = f(o.coiffe);
+  // une flamme qui pointe vers le bas ; (dx, dy) = le haut de la flamme
+  const flamme = (dx, dy, w, h, force) =>
+    [
+      ["#f2812e", 1],
+      ["#ffd84a", 0.6],
+      ["#fffbe0", 0.3],
+    ].forEach(([c, k], j) =>
+      P({
+        ...base,
+        pts: [
+          q(dx - (w / 2) * k, dy),
+          q(dx - (w / 3) * k, dy + h * 0.5 * k),
+          q(dx, dy + h * k),
+          q(dx + (w / 3) * k, dy + h * 0.5 * k),
+          q(dx + (w / 2) * k, dy),
+        ],
+        smooth: true,
+        fill: c,
+        lift: 0,
+        pivot: q(dx, dy),
+        flow: true,
+        show: (t) => force(t) > 0.02,
+        anim: (t) => ({
+          sy: force(t) * (0.82 + 0.26 * Math.sin(t * 31 + j * 2 + dx)),
+          sx: 0.9 + 0.16 * Math.sin(t * 27 + j + dx),
+        }),
+      }),
+    );
+  const reservoir = (dx, dy, w, h, fill, extraShow) =>
+    P({
+      ...base,
+      pts: R(dx, dy, w, h, Math.min(w, h) * 0.3),
+      fill,
+      stock: "sugar",
+      lift: 1,
+      flow: true,
+      show: (t) => coupe(t) > 0.02 && (!extraShow || extraShow(t)),
+      anim: (t) => ({ a: coupe(t) }),
+    });
+  return group({ pivot: [x, y], anim: o.anim, show: o.show, flow: true }, () => {
+    // les deux propulseurs
+    [-1, 1].forEach((d) =>
+      group(
+        {
+          pivot: q(d * 90, -220),
+          flow: true,
+          show: (t) => bo(t) < 1,
+          anim: (t) => ({ x: d * 420 * s * bo(t), y: 500 * s * bo(t) * bo(t), r: d * 70 * bo(t) }),
+        },
+        () => {
+          flamme(d * 90, 0, 44, 250, (t) => feu(t) * (bo(t) > 0 ? 0 : 1));
+          P({
+            ...base,
+            pts: [q(d * 90 - 16, -22), q(d * 90 + 16, -22), q(d * 90 + 24, 2), q(d * 90 - 24, 2)],
+            fill: "#3a3a3a",
+            lift: 1,
+          });
+          P({
+            ...base,
+            pts: [q(d * 90 - 25, -420), q(d * 90, -480), q(d * 90 + 25, -420)],
+            smooth: true,
+            fill: "#d9d4c8",
+            stock: "sugar",
+            lift: 2,
+          });
+          P({
+            ...base,
+            pts: R(d * 90 - 25, -424, 50, 404),
+            fill: "#f1ece0",
+            stock: "sugar",
+            lift: 3,
+            extra: (w, h) =>
+              `<rect x="0" y="${h * 0.3}" width="${w}" height="${6 * s}" fill="#b9b3a4"/><rect x="0" y="${h * 0.62}" width="${w}" height="${6 * s}" fill="#b9b3a4"/>`,
+          });
+        },
+      ),
+    );
+    // le premier étage : le gros réservoir et son moteur
+    group(
+      {
+        pivot: q(0, -220),
+        flow: true,
+        show: (t) => et(t) < 1,
+        anim: (t) => ({ y: 620 * s * et(t) * et(t), r: -40 * et(t), x: -120 * s * et(t) }),
+      },
+      () => {
+        flamme(0, 0, 70, 330, (t) => feu(t) * (et(t) > 0 ? 0 : 1));
+        P({
+          ...base,
+          pts: [q(-24, -44), q(24, -44), q(40, 2), q(-40, 2)],
+          fill: "#3a3a3a",
+          stock: "sugar",
+          lift: 2,
+        });
+        P({
+          ...base,
+          pts: R(-60, -420, 120, 380),
+          fill: "#fbf8f0",
+          stock: "sugar",
+          lift: 4,
+          extra: (w, h) =>
+            `<rect x="0" y="${h * 0.04}" width="${w}" height="${12 * s}" fill="#e4572e"/><rect x="${w * 0.36}" y="${h * 0.16}" width="${w * 0.28}" height="${h * 0.1}" fill="#2f6f8f"/>`,
+        });
+        reservoir(-46, -408, 92, 120, "#7fb6ee"); // l'oxygène
+        reservoir(-46, -276, 92, 216, "#f2a05a"); // le carburant
+      },
+    );
+    // le deuxième étage, la coiffe et le satellite
+    flamme(0, -420, 36, 150, (t) => feu2(t));
+    P({
+      ...base,
+      pts: [q(-14, -440), q(14, -440), q(22, -416), q(-22, -416)],
+      fill: "#3a3a3a",
+      lift: 1,
+      show: (t) => et(t) > 0,
+    });
+    P({
+      ...base,
+      pts: R(-60, -560, 120, 140),
+      fill: "#f1ece0",
+      stock: "sugar",
+      lift: 4,
+      extra: (w, h) =>
+        `<rect x="0" y="${h - 14 * s}" width="${w}" height="${14 * s}" fill="#3a3a3a"/>`,
+    });
+    reservoir(-44, -550, 88, 46, "#7fb6ee");
+    reservoir(-44, -498, 88, 58, "#f2a05a");
+    // le satellite, bien à l'abri sous la coiffe
+    P({
+      ...base,
+      pts: R(-22, -640, 44, 60, 8),
+      fill: "#ffd84a",
+      stock: "sugar",
+      lift: 1,
+      show: (t) => coupe(t) > 0.02 || co(t) > 0,
+      flow: true,
+      anim: (t) => ({ a: Math.max(coupe(t), co(t) > 0 ? 1 : 0) }),
+    });
+    [-1, 1].forEach((d) =>
+      P({
+        ...base,
+        pts: R(d > 0 ? 24 : -52, -626, 28, 30),
+        fill: "#2f6f8f",
+        lift: 1,
+        show: (t) => coupe(t) > 0.02 || co(t) > 0,
+        flow: true,
+        anim: (t) => ({ a: Math.max(coupe(t), co(t) > 0 ? 1 : 0) }),
+      }),
+    );
+    [-1, 1].forEach((d) =>
+      P({
+        ...base,
+        pts:
+          d < 0
+            ? [q(0, -730), q(-34, -690), q(-60, -620), q(-60, -560), q(0, -560)]
+            : [q(0, -730), q(34, -690), q(60, -620), q(60, -560), q(0, -560)],
+        smooth: false,
+        fill: "#fbf8f0",
+        stock: "sugar",
+        lift: 5,
+        pivot: q(d * 60, -560),
+        flow: true,
+        show: (t) => co(t) < 1,
+        anim: (t) => ({
+          r: d * 70 * co(t),
+          x: d * 300 * s * co(t),
+          y: 300 * s * co(t) * co(t),
+          a: 1 - 0.75 * coupe(t),
+        }),
+      }),
+    );
+  });
+}
+// un éléphant vu de profil, tourné vers la droite ; (x, y) = milieu du bas des pattes. o : s, fill, anim, show, layer, into
 function lueur(x, y, rx, ry, color, o = {}) {
   const a = o.a ?? 0.8,
     id = "lg" + hashStr(color + a + (o.mid ?? ""));
@@ -1485,6 +2138,284 @@ const paquet = (o = {}) =>
     fill: o.fill || "#d13ad6",
   });
 // va-et-vient entre a et b (une balle qui rebondit entre deux murs) : renvoie [position, sens]
+function vapeur(x, y, n, o = {}) {
+  const h = o.h ?? 190,
+    per = o.per ?? 1.7;
+  for (let i = 0; i < n; i++) {
+    const dx = (i - (n - 1) / 2) * (o.gap ?? 70),
+      cl = [];
+    for (let k = 0; k <= 14; k++)
+      cl.push([x + dx + 15 * Math.sin((k / 14) * TAU * 1.2 + i), y - (k / 14) * h * 0.55]);
+    P({
+      layer: o.layer,
+      pts: strip(cl, 5, 20),
+      smooth: true,
+      fill: o.fill || "#fffaf0",
+      alpha: 0.75,
+      lift: 0,
+      rim: false,
+      shade: 0,
+      jmp: 0,
+      flow: true,
+      show: (t) => (o.on ? o.on(t) : true),
+      anim: (t) => {
+        const u = (((t / per + i * 0.37) % 1) + 1) % 1;
+        return {
+          y: -u * h * 0.6,
+          x: 8 * Math.sin(u * 5 + i),
+          sx: 0.8 + 0.5 * u,
+          a: Math.sin(Math.PI * u) * (o.a ?? 0.9),
+        };
+      },
+    });
+  }
+}
+// panneau « interdit » : anneau rouge barré, à poser par-dessus un objet. o : tin, tout, layer, anim…
+function interdit(x, y, r, o = {}) {
+  const g = { from: [0, -90, -25], jmp: 0, ...o };
+  const d = r * 0.7071;
+  P({
+    ...g,
+    pts: anneau(x, y, r, r * 0.2),
+    fill: "#d9342b",
+    stock: "sugar",
+    lift: 12,
+    snd: o.snd ?? "pop",
+  });
+  P({
+    ...g,
+    snd: false,
+    pts: strip(
+      [
+        [x - d, y - d],
+        [x + d, y + d],
+      ],
+      r * 0.2,
+    ),
+    fill: "#d9342b",
+    stock: "sugar",
+    lift: 12,
+  });
+}
+// une dent de lait avec sa frimousse ; (x, y) = le bas des racines, s = échelle.
+// o : anim (toute la dent, pivot en bas), yeux(t) → 0 ouverts | 1 fermés | 2 écarquillés, racine: false (dent tombée, sans racine), layer, tin…
+function nounours(x, y, o = {}) {
+  const s = o.s ?? 1,
+    b = { layer: o.layer, jmp: 0, res: o.res },
+    brun = o.fill || "#b9814a",
+    q = (dx, dy) => [x + dx * s, y + dy * s],
+    O = (dx, dy, rx, ry, n = 16) => oval(x + dx * s, y + dy * s, rx * s, ry * s, n);
+  return group({ pivot: [x, y], anim: o.anim, show: o.show, flow: true }, () => {
+    const pieds = () => {
+      for (const d of [-1, 1])
+        P({
+          ...b,
+          pts: O(d * 46, -14, 34, 26),
+          smooth: true,
+          fill: o.chaussons || "#a8743f",
+          stock: o.chaussons ? "coton" : "kraft",
+          lift: 3,
+          pivot: q(d * 46, -14),
+          flow: true,
+          anim: o.pied ? (t) => o.pied(t, d) : undefined,
+          over: o.chaussons
+            ? (w, h) =>
+                `<ellipse cx="${w / 2}" cy="${h * 0.84}" rx="${w * 0.4}" ry="${h * 0.12}" fill="#000" opacity=".16"/><circle cx="${w / 2}" cy="${h * 0.26}" r="${12 * s}" fill="#fff"/><circle cx="${w / 2 - 3 * s}" cy="${h * 0.22}" r="${4 * s}" fill="#fff" stroke="#e6dce6" stroke-width="${1.5 * s}"/>`
+            : undefined,
+        });
+    };
+    if (!o.piedsDevant) pieds();
+    P({
+      ...b,
+      pts: O(0, -76, 70, 78, 20),
+      smooth: true,
+      fill: brun,
+      stock: "kraft",
+      lift: 5,
+      over: (w, h) =>
+        o.dos
+          ? `<ellipse cx="${w / 2}" cy="${h * 0.86}" rx="${17 * s}" ry="${15 * s}" fill="#d9a86c"/>`
+          : `<ellipse cx="${w / 2}" cy="${h * 0.56}" rx="${36 * s}" ry="${40 * s}" fill="#e9c99a"/>`,
+    });
+    if (o.piedsDevant) pieds();
+    for (const d of [-1, 1])
+      group(
+        { pivot: q(d * 56, -118), anim: (t) => ({ r: -d * (o.bras ? o.bras(t, d) : 10) }) },
+        () => {
+          P({
+            ...b,
+            pts: O(d * 62, -78, 22, 50),
+            smooth: true,
+            fill: "#a8743f",
+            stock: "kraft",
+            lift: 6,
+          });
+        },
+      );
+    for (const d of [-1, 1])
+      P({
+        ...b,
+        pts: O(d * 52, -216, 26, 26, 14),
+        smooth: true,
+        fill: "#a8743f",
+        stock: "kraft",
+        lift: 4,
+        over: (w, h) => `<circle cx="${w / 2}" cy="${h / 2}" r="${12 * s}" fill="#d9a86c"/>`,
+      });
+    if (o.dos)
+      P({ ...b, pts: O(0, -170, 66, 60, 20), smooth: true, fill: brun, stock: "kraft", lift: 7 });
+    for (let k = 0; k < (o.dos ? 0 : o.visage ? 5 : 2); k++)
+      P({
+        ...b,
+        pts: O(0, -170, 66, 60, 20),
+        smooth: true,
+        fill: brun,
+        stock: "kraft",
+        lift: 7,
+        show: (t) => (o.visage ? o.visage(t) : o.peur && o.peur(t) ? 1 : 0) === k,
+        over: (w, h) =>
+          `<ellipse cx="${w / 2}" cy="${h * 0.66}" rx="${25 * s}" ry="${19 * s}" fill="#e9c99a"/><ellipse cx="${w / 2}" cy="${h * 0.58}" rx="${8 * s}" ry="${6 * s}" fill="${INK}"/>` +
+          (k === 2
+            ? // 2 : il a mal (yeux plissés, bouche en zigzag)
+              `<path d="M${w / 2 - 32 * s} ${h * 0.33}l${16 * s} ${8 * s}l${-16 * s} ${8 * s}M${w / 2 + 32 * s} ${h * 0.33}l${-16 * s} ${8 * s}l${16 * s} ${8 * s}" stroke="${INK}" stroke-width="${4.5 * s}" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M${w / 2 - 15 * s} ${h * 0.76}l${6 * s} ${-6 * s}l${6 * s} ${6 * s}l${6 * s} ${-6 * s}l${6 * s} ${6 * s}" stroke="${INK}" stroke-width="${3.5 * s}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`
+            : k === 3
+              ? // 3 : il dort (yeux fermés)
+                `<path d="M${w / 2 - 30 * s} ${h * 0.4}q${8 * s} ${7 * s} ${16 * s} 0M${w / 2 + 14 * s} ${h * 0.4}q${8 * s} ${7 * s} ${16 * s} 0" stroke="${INK}" stroke-width="${3.5 * s}" fill="none" stroke-linecap="round"/><ellipse cx="${w / 2}" cy="${h * 0.76}" rx="${5 * s}" ry="${4 * s}" fill="#7a1f2a"/>`
+              : k === 4
+                ? // 4 : il réfléchit (yeux levés, bouche de côté)
+                  `<circle cx="${w / 2 - 22 * s}" cy="${h * 0.4}" r="${10 * s}" fill="#fff"/><circle cx="${w / 2 + 22 * s}" cy="${h * 0.4}" r="${10 * s}" fill="#fff"/><circle cx="${w / 2 - 19 * s}" cy="${h * 0.36}" r="${5 * s}" fill="${INK}"/><circle cx="${w / 2 + 25 * s}" cy="${h * 0.36}" r="${5 * s}" fill="${INK}"/><path d="M${w / 2 - 4 * s} ${h * 0.75}q${10 * s} ${-3 * s} ${16 * s} ${-9 * s}" stroke="${INK}" stroke-width="${3.5 * s}" fill="none" stroke-linecap="round"/>`
+                : k
+                  ? `<circle cx="${w / 2 - 22 * s}" cy="${h * 0.4}" r="${11 * s}" fill="#fff"/><circle cx="${w / 2 + 22 * s}" cy="${h * 0.4}" r="${11 * s}" fill="#fff"/><circle cx="${w / 2 - 22 * s}" cy="${h * 0.42}" r="${5 * s}" fill="${INK}"/><circle cx="${w / 2 + 22 * s}" cy="${h * 0.42}" r="${5 * s}" fill="${INK}"/><ellipse cx="${w / 2}" cy="${h * 0.78}" rx="${7 * s}" ry="${8 * s}" fill="#7a1f2a"/>`
+                  : `<circle cx="${w / 2 - 22 * s}" cy="${h * 0.4}" r="${6 * s}" fill="${INK}"/><circle cx="${w / 2 + 22 * s}" cy="${h * 0.4}" r="${6 * s}" fill="${INK}"/><path d="M${w / 2 - 12 * s} ${h * 0.72}q${12 * s} ${10 * s} ${24 * s} 0" stroke="${INK}" stroke-width="${3.5 * s}" fill="none" stroke-linecap="round"/>`),
+      });
+  });
+}
+// le vélo vu de dos ; (x, y) = le point où la roue touche le sol, s = échelle.
+// o : anim (tout le vélo, pivot au sol : { r } pour le faire pencher), guidon(t) → angle du guidon (la roue avant dépasse du côté où il tourne),
+//     more() → ce qui est posé sur la selle (dessiné devant le guidon), layer, show
+function souris(x, y, o = {}) {
+  const s = o.s ?? 1,
+    b = { layer: o.layer, jmp: 0, res: o.res, into: o.into },
+    q = (dx, dy) => [x + dx * s, y + dy * s],
+    O = (dx, dy, rx, ry, n = 16) => oval(x + dx * s, y + dy * s, rx * s, ry * s, n);
+  return group({ pivot: [x, y], anim: o.anim, show: o.show, flow: true }, () => {
+    // la queue
+    P({
+      ...b,
+      pts: strip(
+        Array.from({ length: 10 }, (_, k) => q(40 + k * 12, -20 - 26 * Math.sin(k * 0.5))),
+        9 * s,
+        3 * s,
+      ),
+      smooth: true,
+      fill: "#f0b4c0",
+      stock: "none",
+      lift: 2,
+      pivot: q(40, -20),
+      flow: true,
+      anim: (t) => ({ r: 8 * Math.sin(t * 3 + x) }),
+    });
+    for (const d of [-1, 1])
+      P({ ...b, pts: O(d * 26, -8, 20, 12), smooth: true, fill: "#f0b4c0", lift: 3 });
+    P({
+      ...b,
+      pts: O(0, -74, 54, 70, 18),
+      smooth: true,
+      fill: "#b4b4c0",
+      stock: "coton",
+      lift: 4,
+      over: (w, h) =>
+        `<ellipse cx="${w / 2}" cy="${h * 0.62}" rx="${30 * s}" ry="${36 * s}" fill="#e6e6ee"/>`,
+    });
+    for (const d of [-1, 1])
+      P({
+        ...b,
+        pts: O(d * 50, -84, 13, 34, 12),
+        smooth: true,
+        fill: "#9a9aa6",
+        stock: "coton",
+        lift: 5,
+        pivot: q(d * 46, -112),
+        flow: true,
+        anim: (t) => ({ r: -d * (o.bras ? o.bras(t, d) : 14) }),
+      });
+    for (const d of [-1, 1])
+      P({
+        ...b,
+        pts: O(d * 46, -206, 32, 34, 14),
+        smooth: true,
+        fill: "#9a9aa6",
+        stock: "coton",
+        lift: 3,
+        over: (w, h) => `<circle cx="${w / 2}" cy="${h / 2}" r="${18 * s}" fill="#f0b4c0"/>`,
+      });
+    for (const k of [0, 1])
+      P({
+        ...b,
+        pts: O(0, -160, 58, 52, 18),
+        smooth: true,
+        fill: "#b4b4c0",
+        stock: "coton",
+        lift: 6,
+        show: (t) => (o.peur && o.peur(t) ? 1 : 0) === k,
+        over: (w, h) =>
+          (k
+            ? `<circle cx="${w * 0.34}" cy="${h * 0.4}" r="${11 * s}" fill="#fff"/><circle cx="${w * 0.66}" cy="${h * 0.4}" r="${11 * s}" fill="#fff"/><circle cx="${w * 0.34}" cy="${h * 0.42}" r="${5 * s}" fill="${INK}"/><circle cx="${w * 0.66}" cy="${h * 0.42}" r="${5 * s}" fill="${INK}"/><ellipse cx="${w * 0.5}" cy="${h * 0.84}" rx="${6 * s}" ry="${7 * s}" fill="#7a1f2a"/>`
+            : `<circle cx="${w * 0.34}" cy="${h * 0.42}" r="${6.5 * s}" fill="${INK}"/><circle cx="${w * 0.66}" cy="${h * 0.42}" r="${6.5 * s}" fill="${INK}"/><path d="M${w * 0.5 - 9 * s} ${h * 0.8}q${9 * s} ${8 * s} ${18 * s} 0" stroke="${INK}" stroke-width="${3 * s}" fill="none" stroke-linecap="round"/>`) +
+          `<ellipse cx="${w * 0.5}" cy="${h * 0.66}" rx="${9 * s}" ry="${7 * s}" fill="#e2687a"/><path d="M${w * 0.3} ${h * 0.7}h${-28 * s}M${w * 0.3} ${h * 0.76}l${-26 * s} ${9 * s}M${w * 0.7} ${h * 0.7}h${28 * s}M${w * 0.7} ${h * 0.76}l${26 * s} ${9 * s}" stroke="${INK}" stroke-width="${2.5 * s}" stroke-linecap="round"/>`,
+      });
+    if (o.more) o.more(q, b);
+  });
+}
+
+// --- Pièces de l'épisode 72 (les neurones) ---
+// l'instant où commence une réplique
+const lineStart = (id) => SCHED.lines[id].start;
+// l'étincelle : le signal qui court. pos(t) → [x, y, échelle] ou null (cachée). o : r, layer, yeux, col, into
+function etincelle(pos, o = {}) {
+  const r = o.r ?? 34,
+    b = { layer: o.layer, jmp: 0, snd: false, into: o.into };
+  return group(
+    {
+      pivot: [0, 0],
+      flow: true,
+      anim: (t) => {
+        const p = pos(t);
+        return p ? { x: p[0], y: p[1], s: p[2] ?? 1 } : { o: 0 };
+      },
+    },
+    () => {
+      lueur(0, 0, r * 3.4, r * 3.4, o.halo || "#fff09a", { ...b, a: 0.85 });
+      P({
+        ...b,
+        pts: starPts(0, 0, r * 1.5, r * 0.62, 8),
+        fill: o.col || "#ffe14d",
+        stock: "none",
+        lift: 0,
+        rim: false,
+        shade: 0,
+        pivot: [0, 0],
+        flow: true,
+        anim: (t) => ({ r: t * 140, s: 1 + 0.12 * Math.sin(t * 23) }),
+      });
+      P({
+        ...b,
+        pts: oval(0, 0, r * 0.72, r * 0.72, 16),
+        smooth: true,
+        fill: o.coeur || "#fffbe0",
+        stock: "none",
+        lift: 0,
+        rim: false,
+        shade: 0,
+        over: o.yeux
+          ? (w, h) =>
+              `<circle cx="${w / 2 - r * 0.24}" cy="${h / 2 - r * 0.06}" r="${r * 0.11}" fill="${INK}"/><circle cx="${w / 2 + r * 0.24}" cy="${h / 2 - r * 0.06}" r="${r * 0.11}" fill="${INK}"/><path d="M${w / 2 - r * 0.2} ${h / 2 + r * 0.2}q${r * 0.2} ${r * 0.18} ${r * 0.4} 0" stroke="${INK}" stroke-width="${r * 0.07}" fill="none" stroke-linecap="round"/>`
+          : undefined,
+      });
+    },
+  );
+}
+// un fil (nerf, axone) : bande de largeur w le long de quelques points de passage
 const fil = (pts, w, fill, o = {}) =>
   P({
     jmp: 0,
@@ -1590,16 +2521,2380 @@ function brique(x, y, w, col, o = {}) {
   });
 }
 // de petites étoiles de douleur qui jaillissent d'un point à l'instant t0
+function aie(x, y, t0, o = {}) {
+  const n = o.n ?? 6,
+    R = o.R ?? 150;
+  for (let k = 0; k < n; k++) {
+    const a = -Math.PI / 2 + (k - (n - 1) / 2) * (o.ecart ?? 0.5),
+      d = R * (0.7 + 0.5 * rnd(k + x));
+    P({
+      layer: o.layer,
+      pts: starPts(x, y, o.r ?? 26, (o.r ?? 26) * 0.42, 4, k),
+      fill: k % 2 ? "#ffd84a" : "#e0473a",
+      stock: "sugar",
+      lift: 7,
+      jmp: 0,
+      flow: true,
+      show: (t) => t > t0 && t < t0 + (o.dur ?? 0.9),
+      anim: (t) => {
+        const u = lin(t, t0, t0 + (o.dur ?? 0.9)),
+          e = EASES.out(u);
+        return {
+          x: Math.cos(a) * d * e,
+          y: Math.sin(a) * d * e + 70 * u * u,
+          r: 200 * u,
+          s: 1 - 0.5 * u * u,
+        };
+      },
+    });
+  }
+}
+// le cadre de nuages (une idée de Zoé, une comparaison) : il borde l'image, fixe à l'écran
+function cadreNuages(layer = "hud", fill = "#fffdf6") {
+  for (let i = 0; i < 26; i++) {
+    const per = (i / 26) * 4,
+      x = per < 1 ? per * 1920 : per < 2 ? 1920 : per < 3 ? (3 - per) * 1920 : 0,
+      y = per < 1 ? 0 : per < 2 ? (per - 1) * 1080 : per < 3 ? 1080 : (4 - per) * 1080;
+    P({
+      layer,
+      pts: blob(x, y, 150 + 40 * rnd(i), 120 + 30 * rnd(i * 3), 12, i + 1, 0.12),
+      smooth: true,
+      fill,
+      stock: "coton",
+      lift: 5,
+      jmp: 0,
+      res: 1,
+      flow: true,
+      anim: (t) => ({ s: 1 + 0.05 * Math.sin(t * 2 + i) }),
+    });
+  }
+}
+// Une coupe franche (dans un même décor ou entre deux plans) doit tomber juste avant une image PAIRE : les papiers sans
+// `flow` ne sont replacés qu'une image sur deux, et sinon ceux du plan d'avant restent visibles une image après la coupe.
+const coupeNette = (t) => (2 * Math.round(t * 15) - 0.5) / 30;
+// un croissant de lune : le disque (cx, cy, r) moins un disque décalé de (dx, dy), de rayon r2
+function bille(x, y, r, col, o = {}) {
+  const b = { layer: o.layer, into: o.into, jmp: 0 },
+    yeux = (w, h) =>
+      (o.masque
+        ? `<rect x="${w / 2 - r * 0.62}" y="${h / 2 - r * 0.34}" width="${r * 1.24}" height="${r * 0.44}" rx="${r * 0.2}" fill="#3a3044"/>`
+        : "") +
+      `<circle cx="${w / 2 - r * 0.3}" cy="${h / 2 - r * 0.12}" r="${r * 0.17}" fill="#fff"/><circle cx="${w / 2 + r * 0.3}" cy="${h / 2 - r * 0.12}" r="${r * 0.17}" fill="#fff"/><circle cx="${w / 2 - r * 0.27}" cy="${h / 2 - r * 0.1}" r="${r * 0.085}" fill="${INK}"/><circle cx="${w / 2 + r * 0.33}" cy="${h / 2 - r * 0.1}" r="${r * 0.085}" fill="${INK}"/>`,
+    BOUCHES = [
+      (w, h) =>
+        `<path d="M${w / 2 - r * 0.22} ${h / 2 + r * 0.3}q${r * 0.22} ${r * 0.18} ${r * 0.44} 0" stroke="${INK}" stroke-width="${r * 0.08}" fill="none" stroke-linecap="round"/>`,
+      (w, h) =>
+        `<ellipse cx="${w / 2}" cy="${h / 2 + r * 0.36}" rx="${r * 0.13}" ry="${r * 0.16}" fill="#7a1f2a"/>`,
+      (w, h) =>
+        `<path d="M${w / 2 - r * 0.22} ${h / 2 + r * 0.42}q${r * 0.22} ${-r * 0.18} ${r * 0.44} 0" stroke="${INK}" stroke-width="${r * 0.08}" fill="none" stroke-linecap="round"/>`,
+      (w, h) =>
+        `<path d="M${w / 2 - r * 0.16} ${h / 2 + r * 0.36}h${r * 0.32}" stroke="${INK}" stroke-width="${r * 0.08}" stroke-linecap="round"/>`,
+    ],
+    dort = (w, h) =>
+      `<path d="M${w / 2 - r * 0.44} ${h / 2 - r * 0.1}q${r * 0.14} ${r * 0.1} ${r * 0.28} 0M${w / 2 + r * 0.16} ${h / 2 - r * 0.1}q${r * 0.14} ${r * 0.1} ${r * 0.28} 0" stroke="${INK}" stroke-width="${r * 0.07}" fill="none" stroke-linecap="round"/>`;
+  return group({ pivot: [x, y], anim: o.anim, show: o.show, flow: true }, () => {
+    const faces = o.visage ? [0, 1, 2, 3] : [0];
+    for (const k of faces)
+      P({
+        ...b,
+        pts: oval(x, y, r, r, 16),
+        smooth: true,
+        fill: col,
+        stock: "sugar",
+        lift: o.lift ?? 3,
+        show: o.visage ? (t) => o.visage(t) === k : undefined,
+        over: (w, h) => (k === 3 ? dort(w, h) : yeux(w, h)) + BOUCHES[k](w, h),
+      });
+  });
+}
 
       // ===== commun.js =====
 /* eslint-disable no-unused-vars -- fragment assemblé par papier/scripts/build.mjs */
 // Épisode 75 : pourquoi on éternue ?
-const COUPE = {};
+// Les instants de coupe (communs à tous les décors) et les pièces propres à l'épisode.
+const AT1 = lineEnd("a-1") + 0.75; // le premier éternuement (le « tchoum »)
+const COUPE = {
+  MENAGE: T("b"), // « ton nez a fait le ménage »
+  NEZ: lineStart("b-3") - 0.1, // quand tu respires : dans le nez
+  POILS: cue("b-3", "Les") - 0.3, // les poils de l'entrée arrêtent les plus gros
+  PAROI: lineStart("b-5") - 0.1, // ils tombent sur la paroi
+  SONNENT: cue("b-5", "Un") - 0.3, // un grain les chatouille, ils sonnent
+  OU: lineStart("b-6") - 0.1, // ils sonnent où ?
+  POSTE: cue("b-7", "dans") - 0.3, // le poste de commande
+  BRIQUE: lineStart("b-8") - 0.1, // comme pour la brique
+  REFLEXE: lineStart("b-9") - 0.1, // c'est un réflexe
+  QUOI: T("c"), // et le poste de commande, il fait quoi ?
+  TROIS: cue("c-2", "Trois") - 0.3, // trois : tu inspires
+  TETE: lineStart("c-3") - 0.1, // la drôle de tête
+  DEUX: lineStart("c-4") - 0.1, // deux : tout se ferme
+  GORGE: cue("c-4", "Ta") - 0.3, // la gorge, comme une porte
+  PAUPIERES: cue("c-4", "Tes") - 0.3, // les yeux aussi
+  MUSCLES: cue("c-4", "Et") - 0.3, // les muscles serrent les poumons
+  PRESSION: cue("c-4", "L'air") - 0.3, // la pression monte
+  SODA: lineStart("c-5") - 0.1, // comme une bouteille de soda
+  UN: cue("c-6", "Et") - 0.3, // un : la porte s'ouvre
+  JAILLIT: cue("c-6", "L'air") - 0.3, // l'air jaillit et emporte le grain
+  DEHORS: cue("c-6", "emporte") - 0.3, // vu de dehors
+  OUVERTS: lineStart("c-7") - 0.1, // et si je garde les yeux ouverts ?
+  LEGENDE: lineStart("c-8") - 0.1, // non, c'est une légende
+  FILS: cue("c-8", "Tes") - 0.3, // leurs fils sont branchés sur le même poste
+  COURSE: T("d"), // plus vite qu'une voiture de course ?
+  CHERCHEURS: cue("d-2", "Puis") - 0.3, // des chercheurs ont filmé
+  RESULTAT: cue("d-2", "Résultat") - 0.3, // entre 15 et 50 km/h
+  VELO: lineStart("d-3") - 0.1, // la vitesse d'un vélo
+  NUAGE: cue("d-4", "Un") - 0.3, // un nuage de milliers de gouttelettes
+  CLASSE: cue("d-4", "Et", 2) - 0.3, // il flotte jusqu'à sept ou huit mètres
+  COUDE: lineStart("d-5") - 0.1, // dans son coude
+  MAIN: cue("d-6", "mais") - 0.3, // ta main touche tout
+  SOLEIL: T("e"), // quand je sors au soleil
+  QUATRE: lineStart("e-2") - 0.1, // une personne sur quatre
+  DEUXFILS: cue("e-2", "On", 1) - 0.3, // le fil des yeux et le fil du nez
+  NUIT: lineStart("e-3") - 0.1, // et la nuit ?
+  REPOS: lineStart("e-4") - 0.1, // le réflexe est au repos
+  REVEIL: cue("e-4", "Si", 1) - 0.3, // tu te réveilles d'abord
+  ANIMAUX: lineStart("e-5") - 0.1, // et les animaux ?
+  LYCAONS: cue("e-6", "En") - 0.3, // les lycaons
+  RASSEMBLE: cue("e-6", "Avant") - 0.3, // avant la chasse, ils se rassemblent
+  VOTE: cue("e-6", "Plus") - 0.3, // plus il y a d'éternuements…
+  FIN: T("z"), // je propose un vote
+  TRICHE: lineStart("z-2") - 0.1, // c'est de la triche
+  POIVRE: lineStart("z-3") - 0.1, // c'est le poivre
+};
+// chaque coupe tombe juste avant une image paire (voir coupeNette)
+for (const k in COUPE) COUPE[k] = coupeNette(COUPE[k]);
+// ===== la palette =====
+const PEAU = "#f4b6a6", // l'intérieur du nez
+  PEAU2 = "#e58f86",
+  DEDANS = "#3a2f4a", // l'intérieur du corps
+  POIVRE = "#3b2a22",
+  POLLEN = "#f2c230",
+  AIR = "#bfe6ff",
+  NERF = "#ffd84a",
+  ROUGE = "#e0473a",
+  BRUN = "#b9814a",
+  SOUPE = "#f08a3c";
+// ===== pièces de l'épisode =====
+// un grain de poivre : une bille sombre et cabossée, avec un visage. o : visage(t), anim, show, lift, layer
+const grainPoivre = (x, y, r, o = {}) => bille(x, y, r, POIVRE, o);
+// un grain de pollen : une boule jaune à piquants, avec deux yeux. o : anim, show, lift, layer
+function pollen(x, y, r, o = {}) {
+  return P({
+    layer: o.layer,
+    pts: starPts(x, y, r, r * 0.78, 12, 0.1),
+    smooth: false,
+    fill: POLLEN,
+    stock: "sugar",
+    lift: o.lift ?? 3,
+    jmp: 0,
+    pivot: [x, y],
+    flow: true,
+    show: o.show,
+    anim: o.anim,
+    over: (w, h) =>
+      `<circle cx="${w / 2 - r * 0.24}" cy="${h / 2 - r * 0.06}" r="${r * 0.15}" fill="#fff"/><circle cx="${w / 2 + r * 0.24}" cy="${h / 2 - r * 0.06}" r="${r * 0.15}" fill="#fff"/><circle cx="${w / 2 - r * 0.21}" cy="${h / 2 - r * 0.04}" r="${r * 0.075}" fill="${INK}"/><circle cx="${w / 2 + r * 0.27}" cy="${h / 2 - r * 0.04}" r="${r * 0.075}" fill="${INK}"/>`,
+  });
+}
+// une poussière : un petit flocon gris. o : anim, show, lift, layer
+function poussiere(x, y, r, o = {}) {
+  return P({
+    layer: o.layer,
+    pts: blob(x, y, r, r * 0.8, 9, o.seed ?? 3, 0.22),
+    smooth: true,
+    fill: o.fill || "#a59c94",
+    stock: "coton",
+    lift: o.lift ?? 2,
+    jmp: 0,
+    pivot: [x, y],
+    flow: true,
+    show: o.show,
+    anim: o.anim,
+  });
+}
+// le souffle d'un éternuement : des bouffées blanches et des gouttelettes qui partent de (x, y) à l'instant t0.
+// dir = angle du jet en degrés (0 = vers la droite, 180 = vers la gauche). o : n, portee, dur, layer, gouttes, s
+function souffle(t0, x, y, dir, o = {}) {
+  const n = o.n ?? 6,
+    D = o.portee ?? 520,
+    dur = o.dur ?? 0.8,
+    k0 = o.s ?? 1,
+    a0 = (dir * Math.PI) / 180;
+  for (let k = 0; k < n; k++) {
+    const a = a0 + (rnd(k * 3 + 1) - 0.5) * 0.7,
+      d = D * (0.5 + 0.6 * rnd(k * 5 + 2)),
+      r = (34 + 30 * rnd(k * 7)) * k0;
+    P({
+      layer: o.layer,
+      pts: blob(x, y, r, r * 0.8, 10, k + 2, 0.14),
+      smooth: true,
+      fill: k % 2 ? "#ffffff" : "#e4f1fb",
+      stock: "coton",
+      lift: 2,
+      jmp: 0,
+      pivot: [x, y],
+      flow: true,
+      show: (t) => t > t0 + k * 0.015 && t < t0 + dur,
+      anim: (t) => {
+        const u = EASES.out(lin(t, t0, t0 + dur));
+        return { x: d * Math.cos(a) * u, y: d * Math.sin(a) * u - 30 * u, s: 0.3 + 1.3 * u, a: 1 - u * u };
+      },
+    });
+  }
+  for (let k = 0; k < (o.gouttes ?? 10); k++) {
+    const a = a0 + (rnd(k * 11 + 4) - 0.5) * 0.9,
+      d = D * (0.9 + 0.8 * rnd(k * 13 + 5));
+    P({
+      layer: o.layer,
+      pts: oval(x, y, 7 * k0, 5 * k0, 8),
+      smooth: true,
+      fill: "#d7ecfa",
+      stock: "none",
+      lift: 1,
+      jmp: 0,
+      rim: false,
+      shade: 0,
+      pivot: [x, y],
+      flow: true,
+      show: (t) => t > t0 && t < t0 + dur * 0.9,
+      anim: (t) => {
+        const u = EASES.out(lin(t, t0, t0 + dur * 0.9));
+        return { x: d * Math.cos(a) * u, y: d * Math.sin(a) * u + 90 * u * u, a: 1 - u * u * u };
+      },
+    });
+  }
+}
+// un grand chiffre du compte à rebours, fixe à l'écran. o : tin, tout, fill
+function chiffre(n, o = {}) {
+  return P({
+    layer: "hud",
+    pts: oval(1700, 190, 130, 130, 26),
+    smooth: true,
+    fill: o.fill || ROUGE,
+    stock: "sugar",
+    lift: 8,
+    jmp: 0,
+    res: 1,
+    tin: o.tin,
+    tout: o.tout,
+    from: [0, -140, 20],
+    snd: "pop-gros",
+    over: (w, h) =>
+      `<text x="${w / 2}" y="${h * 0.7}" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="170" fill="#fff6e0">${n}</text>`,
+  });
+}
+// les bâtons d'un vote, fixes à l'écran : un bâton par instant de `temps`. o : x, y, tout
+function batons(temps, o = {}) {
+  const x = o.x ?? 150,
+    y = o.y ?? 110;
+  P({
+    layer: "hud",
+    pts: rrect(x - 40, y - 30, 120 + temps.length * 46, 170, 22, 3),
+    fill: "#fffdf6",
+    stock: "sugar",
+    lift: 8,
+    jmp: 0,
+    res: 1,
+    tin: temps[0] - 0.3,
+    tout: o.tout,
+    from: [-90, 0, -5],
+    extra: dots("p-grid", 0.4),
+  });
+  temps.forEach((t0, k) =>
+    P({
+      layer: "hud",
+      pts: rrect(x + 20 + k * 46, y, 20, 110, 9, 2),
+      fill: k % 2 ? "#2f6f8f" : "#d9486e",
+      stock: "sugar",
+      lift: 3,
+      jmp: 0,
+      res: 1,
+      rot: (k % 2 ? 4 : -5) + (k === 4 ? 60 : 0),
+      tin: t0,
+      tout: o.tout,
+      from: [0, -60, 20],
+      snd: "pop",
+    }),
+  );
+}
+// le message qui court le long d'un trajet (une ligne brisée), de t0 à t1 : l'étincelle de l'épisode 72. o : r
+function signal(trajet, t0, t1, o = {}) {
+  return etincelle((t) => {
+    if (t < t0 || t > t1) return null;
+    const p = along(trajet, lin(t, t0, t1));
+    return [p[0], p[1], 1];
+  }, o);
+}
+
+      // ===== cuisine.js =====
+/* eslint-disable no-unused-vars -- fragment assemblé par papier/scripts/build.mjs */
+// ===== Décor A : la cuisine. Le nounours poivre sa soupe et éternue ; la souris, sur la table, reçoit tout.
+//       L'accroche, « il a fait le ménage », la drôle de tête, l'éternuement vu de dehors, le coude, et la fin (le vote).
+//       À part (plus à droite) : le gros plan de la patte qui touche la poignée de porte. =====
+{
+  const S = set(
+    "A",
+    [
+      ["sky", 0.1],
+      ["world", 1],
+      ["hud", 0],
+    ],
+    { res: 1.5 },
+  );
+  const TY = 760, // le bord de la table
+    BX = 1080, // le nounours
+    BY = TY + 120,
+    BS = 1.7,
+    MX = 620, // la souris, debout sur la table
+    MY = TY + 44,
+    MS = 1.15,
+    BOLX = 1312,
+    tPoivre = cue("a-1", "poivre"),
+    tSoupe = cue("a-1", "soupe"),
+    G = T("g"),
+    tSouhaits = cue("a-2", "souhaits"),
+    tMerci = cue("a-3", "Merci"),
+    tExploser = cue("a-3", "exploser"),
+    B0 = COUPE.MENAGE,
+    tMenage = cue("b-1", "ménage"),
+    tBruit = cue("b-2", "bruit"),
+    NZ = COUPE.NEZ,
+    TE = COUPE.TETE,
+    tDrole = cue("c-3", "drôle"),
+    DX = COUPE.DEUX,
+    DH = COUPE.DEHORS,
+    AT2 = DH + 0.5, // le deuxième éternuement, vu de dehors
+    OV = COUPE.OUVERTS,
+    LE = COUPE.LEGENDE,
+    tLegende = cue("c-8", "légende"),
+    FI = COUPE.FILS,
+    CD = COUPE.COUDE,
+    tCoude = cue("d-5", "coude"),
+    AT3 = cue("d-6", "arrête") - 0.15, // dans le coude
+    MA = COUPE.MAIN,
+    tTouche = cue("d-6", "touche"),
+    SO = COUPE.SOLEIL,
+    FN = COUPE.FIN,
+    tVote = cue("z-1", "vote"),
+    V = [0.35, 0.95, 1.55].map((d) => lineEnd("z-1") + d), // trois éternuements : trois voix
+    TR = COUPE.TRICHE,
+    PO = COUPE.POIVRE,
+    tReflexe = cue("z-3", "réflexe"),
+    AT4 = lineEnd("z-3") + 0.5, // la souris éternue à son tour
+    tAdopte = cue("z-4", "Adopté"),
+    GOUTER = lineEnd("z-4") + 0.25,
+    TOT = SCHED.total,
+    // les éternuements du nounours : [instant, élan avant]
+    ETS = [[AT1, 0.6], [AT2, 0.4], [AT3, 0.4], ...V.map((v) => [v, 0.22])],
+    elan = (t) => ETS.reduce((m, [e, p]) => Math.max(m, t > e - p && t < e ? E(t, e - p, e - 0.05) : 0), 0),
+    coup = (t) => ETS.reduce((m, [e]) => Math.max(m, Math.max(0, wob(t, e, 3, 6))), 0),
+    juste = (t) => ETS.some(([e]) => t >= e && t < e + 0.4),
+    // la patte qui tient le moulin (bras à l'angle a)
+    patte = (a) => {
+      const r = (a * Math.PI) / 180;
+      return [BX + BS * (56 + 6 * Math.cos(r) + 90 * Math.sin(r)), BY + BS * (-118 - 6 * Math.sin(r) + 90 * Math.cos(r))];
+    },
+    // il tient le moulin au début, puis de nouveau à la fin
+    tient = (t) => t < AT1 || (t > FN + 0.6 && t < V[2] + 0.3),
+    aMoulin = (t) =>
+      t < AT1
+        ? 112 + 5 * Math.sin(t * 16) * (t > 1.1 && t < lineEnd("a-1") + 0.1 ? 1 : 0)
+        : t > FN && t < V[2] + 0.4
+          ? 112 * E(t, FN + 0.5, FN + 0.8) + 8 * Math.sin(t * 22) * (t > tVote + 0.4 && t < V[2] ? 1 : 0)
+          : 10,
+    // l'éclaboussure de soupe : la souris en est couverte jusqu'au générique
+    taches = (t) => t > AT1 + 0.2 && t < NZ,
+    parapluie = (t) => (t > TE + 0.35 && t < DX) || t > FN - 0.5;
+  // ---------- le mur ----------
+  P({ layer: "sky", pts: rect(-1200, -1200, 9000, 3400), fill: "#f3deaa", stock: "coton", lift: 0, pad: 0, jmp: 0, res: 0.3 });
+  // la faïence, au-dessus de la table
+  P({ pts: rect(-1200, TY - 300, 4400, 320, 2, 1), fill: "#e9f1ee", stock: "sugar", lift: 1, jmp: 0, res: 0.6, extra: dots("p-tiles", 0.5) });
+  P({ pts: rect(-1200, TY - 318, 4400, 22, 3, 1), fill: "#5fa39a", stock: "sugar", lift: 2, jmp: 0 });
+  // la fenêtre, l'horloge, l'étagère et ses bocaux
+  fenetre(170, 60, 400, 350, {});
+  horloge(1640, 200, 86, {});
+  P({ pts: rect(1180, 300, 380, 24, 4, 2), fill: "#8a5a34", stock: "kraft", lift: 5, jmp: 0 });
+  [
+    ["#d9486e", 56, 110],
+    ["#f2c230", 66, 140],
+    ["#5fa39a", 50, 90],
+    ["#e9e1cf", 60, 120],
+  ].forEach(([col, w, h], k) => {
+    const x = 1210 + k * 88;
+    P({ pts: rrect(x, 300 - h, w, h, 12, 2), fill: col, stock: "sugar", lift: 3, jmp: 0 });
+    P({ pts: rrect(x - 4, 300 - h - 14, w + 8, 18, 6, 2), fill: "#7a5a3c", stock: "kraft", lift: 2, jmp: 0 });
+  });
+  // une louche et une poêle accrochées
+  P({ pts: strip([[760, 150], [760, 330]], 12), fill: "#9aa3a8", stock: "fine", lift: 3, jmp: 0 });
+  P({ pts: oval(760, 350, 34, 30, 14), smooth: true, fill: "#9aa3a8", stock: "fine", lift: 3, jmp: 0 });
+  P({ pts: strip([[900, 150], [900, 260]], 16), fill: "#3a3a40", stock: "sugar", lift: 3, jmp: 0 });
+  P({ pts: oval(900, 320, 70, 66, 20), smooth: true, fill: "#3a3a40", stock: "sugar", lift: 3, jmp: 0 });
+  // ---------- le nounours (derrière la table) ----------
+  group(
+    {
+      pivot: [BX, BY],
+      flow: true,
+      anim: (t) => ({ r: 7 * elan(t) - 11 * coup(t) + (t > TE && t < DX ? 6 + 1.5 * Math.sin(t * 14) : 0), y: -26 * coup(t), sy: 1 + 0.05 * elan(t) }),
+    },
+    () => {
+      nounours(BX, BY, {
+        s: BS,
+        visage: (t) =>
+          elan(t) > 0.05
+            ? 1
+            : juste(t)
+              ? 2
+              : t < AT1 - 0.6
+                ? 0
+                : t < G
+                  ? 4
+                  : t < NZ
+                    ? t > tBruit - 0.3
+                      ? 1
+                      : 4
+                    : t > TE && t < DX
+                      ? 1
+                      : t > LE && t < FI
+                        ? 0
+                        : t > FN && t < TR
+                          ? 0
+                          : t > PO && t < PO + 3
+                            ? 0
+                            : 0,
+        bras: (t, d) =>
+          d > 0
+            ? aMoulin(t)
+            : 12 +
+              120 * E(t, tExploser - 0.5, tExploser - 0.3) * (1 - E(t, G - 0.3, G)) +
+              130 * E(t, tAdopte - 0.1, tAdopte + 0.1),
+        anim: (t) => ({
+          y: -20 * Math.max(0, wob(t, tMerci, 2.6, 4)) - 34 * Math.max(0, wob(t, tAdopte, 2.6, 4)),
+          r: 2 * Math.sin(t * 1.5),
+        }),
+      });
+      // son nez tout rouge, après l'explosion
+      lueur(BX, BY - 150 * BS, 46, 34, "#ff5a4a", { a: 0.8, show: (t) => t > AT1 + 0.1 && t < NZ });
+      // le moulin à poivre, dans sa patte
+      group(
+        {
+          pivot: [0, 0],
+          flow: true,
+          show: tient,
+          anim: (t) => {
+            const p = patte(aMoulin(t));
+            return { x: p[0], y: p[1], r: 6 * Math.sin(t * 16) * (t > 1.1 && t < AT1 - 0.6 ? 1 : 0) };
+          },
+        },
+        () => moulin(0, 10),
+      );
+    },
+  );
+  // ---------- la table ----------
+  P({ pts: rect(-1200, TY, 4400, 110, 3, 2), fill: "#d9a56c", stock: "kraft", lift: 5, jmp: 0, res: 0.8 });
+  P({ pts: rect(-1200, TY + 104, 4400, 900, 4, 2), fill: "#a8703f", stock: "kraft", lift: 3, jmp: 0, res: 0.6 });
+  // le moulin, quand il est posé sur la table
+  function moulin(x, y) {
+    P({ pts: rrect(x - 26, y - 70, 52, 140, 20, 3), fill: "#7a4a2a", stock: "kraft", lift: 4, jmp: 0 });
+    P({ pts: oval(x, y - 78, 30, 22, 12), smooth: true, fill: "#5a3418", stock: "kraft", lift: 3, jmp: 0 });
+    P({ pts: rrect(x - 30, y - 14, 60, 16, 6, 2), fill: "#c9ccd0", stock: "fine", lift: 2, jmp: 0 });
+    P({ pts: rrect(x - 22, y + 60, 44, 14, 5, 2), fill: "#5a3418", stock: "kraft", lift: 2, jmp: 0 });
+  }
+  group({ pivot: [BOLX + 190, TY + 30], show: (t) => !tient(t) && t < MA + 9 }, () => moulin(BOLX + 190, TY - 20));
+  // le bol de soupe, sa cuillère, sa vapeur
+  {
+    const pts = [];
+    for (let i = 0; i <= 14; i++) {
+      const a = (i / 14) * Math.PI;
+      pts.push([BOLX + 124 * Math.cos(a), TY - 6 + 92 * Math.sin(a)]);
+    }
+    P({ pts, smooth: true, fill: "#fbf6ea", stock: "sugar", lift: 5, jmp: 0, over: (w, h) => `<rect x="0" y="${h * 0.3}" width="${w}" height="10" fill="#5fa39a"/>` });
+    P({
+      pts: oval(BOLX, TY - 6, 112, 20, 18),
+      smooth: true,
+      fill: SOUPE,
+      stock: "none",
+      lift: 0,
+      jmp: 0,
+      pivot: [BOLX, TY - 6],
+      flow: true,
+      anim: (t) => ({ sy: 1 + 0.5 * coup(t), sx: 1 - 0.04 * coup(t) }),
+    });
+    vapeur(BOLX - 62, TY - 26, 2, { on: (t) => t < AT1 - 0.2 || (t > B0 && t < NZ), h: 150, gap: 50 });
+  }
+  // ---------- le poivre qui tombe du moulin ; quelques grains montent vers le nez ----------
+  for (let k = 0; k < 9; k++) {
+    const t0 = 1.25 + k * 0.22;
+    P({
+      pts: oval(0, 0, 5, 5, 6),
+      smooth: true,
+      fill: POIVRE,
+      stock: "none",
+      lift: 0,
+      jmp: 0,
+      rim: false,
+      shade: 0,
+      pivot: [0, 0],
+      flow: true,
+      show: (t) => t > t0 && t < t0 + 0.5 && t < AT1,
+      anim: (t) => {
+        const u = lin(t, t0, t0 + 0.5),
+          p = patte(112);
+        return { x: p[0] + 10 * Math.sin(k * 2.4) + 16 * u * Math.sin(k), y: p[1] + 84 + 110 * u * u };
+      },
+    });
+  }
+  for (let k = 0; k < 3; k++) {
+    const t0 = tSoupe - 0.5 + k * 0.16;
+    grainPoivre(0, 0, 13, {
+      lift: 2,
+      show: (t) => t > t0 && t < AT1,
+      anim: (t) => {
+        const u = E(t, t0, AT1 - 0.25),
+          p = patte(112),
+          x0 = p[0],
+          y0 = p[1] + 90,
+          x1 = BX + 14 * (k - 1),
+          y1 = BY - 150 * BS + 8;
+        return { x: lerp(x0, x1, u) + 40 * Math.sin(u * 5 + k), y: lerp(y0, y1, u) - 90 * Math.sin(Math.PI * u), r: 200 * u };
+      },
+    });
+  }
+  // ---------- la souris, son chapeau, son parapluie ----------
+  souris(MX, MY, {
+    s: MS,
+    peur: (t) => (t > AT1 - 0.1 && t < AT1 + 1.2) || (t > TE + 0.2 && t < DX) || (t > V[0] - 0.2 && t < TR),
+    bras: (t, d) =>
+      d < 0
+        ? parapluie(t)
+          ? 150
+          : 14 + 110 * E(t, tSouhaits - 0.15, tSouhaits) * (1 - E(t, tMerci - 0.2, tMerci))
+        : 14 + 120 * E(t, tMenage - 0.2, tMenage) * (1 - E(t, tBruit - 0.4, tBruit - 0.2)) + 120 * E(t, tLegende - 0.2, tLegende) * (1 - E(t, FI - 0.3, FI)),
+    anim: (t) => ({
+      r: -9 * Math.max(0, wob(t, AT1 + 0.04, 2.4, 3.5)) + 3 * Math.sin(t * 2.2) - 14 * Math.max(0, wob(t, AT4, 3, 5)),
+      x: -34 * Math.max(0, wob(t, AT1 + 0.04, 2, 3)),
+      y: -22 * Math.max(0, wob(t, tSouhaits, 2.6, 4)) - 30 * Math.max(0, wob(t, AT4, 2.6, 5)),
+    }),
+  });
+  // les taches de soupe sur la souris
+  [
+    [-30, -150, 18],
+    [24, -96, 22],
+    [-8, -200, 14],
+    [40, -170, 12],
+  ].forEach(([dx, dy, r], k) =>
+    P({
+      pts: blob(MX + dx * MS, MY + dy * MS, r, r * 0.8, 8, k + 3, 0.2),
+      smooth: true,
+      fill: SOUPE,
+      stock: "none",
+      lift: 1,
+      jmp: 0,
+      show: taches,
+      pivot: [MX, MY],
+      flow: true,
+      anim: (t) => ({ r: 3 * Math.sin(t * 2.2), y: -22 * Math.max(0, wob(t, tSouhaits, 2.6, 4)) }),
+    }),
+  );
+  // son petit chapeau pointu : il s'envole au premier éternuement
+  P({
+    pts: [
+      [MX - 34, MY - 224 * MS],
+      [MX + 34, MY - 224 * MS],
+      [MX, MY - 224 * MS - 96],
+    ],
+    fill: "#d9486e",
+    stock: "sugar",
+    lift: 4,
+    jmp: 0,
+    pivot: [MX, MY - 224 * MS],
+    flow: true,
+    show: (t) => t < AT1 + 1.2,
+    anim: (t) => {
+      const u = lin(t, AT1 + 0.03, AT1 + 1.1);
+      return t < AT1 ? { r: 3 * Math.sin(t * 2.2) } : { x: -900 * u, y: -260 * Math.sin(Math.PI * u * 0.8) + 200 * u * u, r: -500 * u };
+    },
+    over: (w, h) => `<circle cx="${w / 2}" cy="8" r="9" fill="#ffd84a"/><path d="M${w * 0.2} ${h * 0.72}h${w * 0.6}" stroke="#ffd84a" stroke-width="7"/>`,
+  });
+  // le parapluie (prudente, elle l'ouvre dès que le nounours fait sa drôle de tête)
+  group(
+    {
+      pivot: [MX - 70, MY - 120 * MS],
+      flow: true,
+      show: parapluie,
+      anim: (t) => ({
+        s: 0.2 + 0.8 * (t < DX ? E(t, TE + 0.35, TE + 0.55) : E(t, FN - 0.5, FN - 0.3)),
+        r: 12 + 3 * Math.sin(t * 2.2) - 10 * Math.max(0, wob(t, V[0], 3, 5)) - 10 * Math.max(0, wob(t, V[1], 3, 5)) - 10 * Math.max(0, wob(t, V[2], 3, 5)),
+      }),
+    },
+    () => {
+      P({ pts: strip([[MX - 70, MY - 110 * MS], [MX - 10, MY - 330 * MS]], 9), fill: "#5a4a3a", stock: "kraft", lift: 2, jmp: 0 });
+      const pts = [];
+      for (let i = 0; i <= 12; i++) {
+        const a = Math.PI + (i / 12) * Math.PI;
+        pts.push([MX - 10 + 190 * Math.cos(a), MY - 330 * MS + 110 * Math.sin(a)]);
+      }
+      P({
+        pts,
+        smooth: true,
+        fill: "#2f6f8f",
+        stock: "sugar",
+        lift: 5,
+        jmp: 0,
+        rot: 14,
+        pivot: [MX - 10, MY - 330 * MS],
+        over: (w, h) => [0.2, 0.4, 0.6, 0.8].map((u) => `<path d="M${w / 2} 0Q${w * u} ${h * 0.5} ${w * u} ${h}" stroke="#fff6e0" stroke-width="5" fill="none" opacity=".7"/>`).join(""),
+      });
+    },
+  );
+  // ---------- les éternuements ----------
+  const NEZX = BX - 6,
+    NEZY = BY - 146 * BS;
+  // 1. l'accroche : tout part vers la souris
+  souffle(AT1, NEZX - 30, NEZY + 10, 172, { n: 8, portee: 640, dur: 0.9, gouttes: 14 });
+  eclabousse(AT1 + 0.03, BOLX - 40, TY - 20, 16, { fill: SOUPE, spread: 2.2, v: 760, r: 12, seed: 4 });
+  onomato("ATCHOUM !", AT1, 150, 40, { size: 150, k: 1, dur: 1.0, halo: 1.3 });
+  sfx(AT1 - 0.9, "atchoum", 0.4);
+  sfx(1.25, "moulin", 0.4);
+  sfx(AT1 + 0.05, "plouf", 0.24);
+  // des traits de vent
+  const vent = (t0, n, y0, dy) => {
+    for (let k = 0; k < n; k++) {
+      const y = y0 + dy * k,
+        len = 260 + 240 * rnd(k);
+      P({
+        pts: [
+          [0, y - 6],
+          [-len, y],
+          [0, y + 6],
+        ],
+        fill: "#ffffff",
+        stock: "none",
+        lift: 0,
+        jmp: 0,
+        rim: false,
+        shade: 0,
+        alpha: 0.8,
+        flow: true,
+        show: (t) => t > t0 && t < t0 + 0.55,
+        anim: (t) => {
+          const u = lin(t, t0 + k * 0.02, t0 + 0.5);
+          return { x: NEZX - 80 - 900 * u, a: Math.sin(Math.PI * clamp(u)) };
+        },
+      });
+    }
+  };
+  vent(AT1, 7, NEZY - 60, 34);
+  // 2. vu de dehors (« il emporte le grain de poivre ») : le grain file avec le souffle
+  souffle(AT2, NEZX - 30, NEZY + 10, 176, { n: 7, portee: 600, dur: 0.9 });
+  vent(AT2, 6, NEZY - 50, 34);
+  grainPoivre(0, 0, 24, {
+    lift: 6,
+    visage: () => 1,
+    show: (t) => t > AT2 - 0.02 && t < AT2 + 1.3,
+    anim: (t) => {
+      const u = lin(t, AT2, AT2 + 1.2);
+      return { x: NEZX - 40 - 1500 * EASES.out(u), y: NEZY + 10 - 120 * Math.sin(Math.PI * u) + 260 * u * u, r: -900 * u };
+    },
+  });
+  onomato("TCHOUM !", AT2, 200, 40, { size: 140, k: 2, dur: 0.9, halo: 1.3 });
+  sfx(AT2 - 0.02, "tchoum", 0.4);
+  // 3. dans le coude : le bras plié monte devant son museau, le nuage s'y arrête
+  {
+    const bras = curve(
+      [
+        [BX + 330, BY + 40],
+        [BX + 210, BY - 120 * BS + 30],
+        [BX - 50, BY - 150 * BS + 10],
+      ],
+      8,
+    );
+    group(
+      {
+        pivot: [BX + 200, BY],
+        flow: true,
+        show: (t) => t > CD + 0.3 && t < MA,
+        anim: (t) => ({
+          y: 500 * (1 - E(t, tCoude - 0.5, tCoude - 0.1)) - 10 * Math.max(0, wob(t, AT3, 3, 6)),
+          r: 3 * Math.max(0, wob(t, AT3, 3, 6)),
+        }),
+      },
+      () => {
+        P({ pts: strip(bras, 104, 92), fill: BRUN, stock: "kraft", lift: 8, jmp: 0, smooth: true });
+        P({ pts: oval(BX - 60, BY - 150 * BS + 10, 60, 52, 16), smooth: true, fill: "#a8743f", stock: "kraft", lift: 4, jmp: 0 });
+      },
+    );
+    // le nuage arrêté net : quelques bouffées courtes qui retombent
+    souffle(AT3, NEZX + 20, NEZY + 20, 150, { n: 4, portee: 90, dur: 0.6, gouttes: 0, s: 0.7 });
+    sfx(AT3 - 0.02, "tchoum", 0.26);
+    P({
+      layer: "hud",
+      pts: oval(1640, 220, 110, 110, 22),
+      smooth: true,
+      fill: "#3a9d6e",
+      stock: "sugar",
+      lift: 8,
+      jmp: 0,
+      res: 1,
+      tin: AT3 + 0.35,
+      tout: MA,
+      from: [0, -120, 20],
+      over: (w, h) => `<path d="M${w * 0.28} ${h * 0.52}l${w * 0.16} ${h * 0.17}l${w * 0.3} ${-h * 0.36}" stroke="#fff6e0" stroke-width="22" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,
+    });
+  }
+  // 4. le vote : trois éternuements, trois bâtons ; puis la souris, et un quatrième
+  V.forEach((v, k) => {
+    souffle(v, NEZX - 30, NEZY + 10, 174, { n: 5, portee: 520, dur: 0.7, gouttes: 8 });
+    sfx(v - 0.02, "tchoum", 0.36);
+  });
+  vent(V[0], 5, NEZY - 40, 34);
+  vent(V[2], 5, NEZY - 40, 34);
+  // le petit nuage de poivre qu'il secoue au-dessus de la table
+  for (let k = 0; k < 10; k++)
+    P({
+      pts: oval(0, 0, 5, 5, 6),
+      smooth: true,
+      fill: POIVRE,
+      stock: "none",
+      lift: 0,
+      jmp: 0,
+      rim: false,
+      shade: 0,
+      pivot: [0, 0],
+      flow: true,
+      show: (t) => t > tVote + 0.3 && t < AT4 + 0.3,
+      anim: (t) => {
+        const p = patte(112),
+          u = E(t, tVote + 0.3 + k * 0.05, PO),
+          x1 = MX + 60 + 30 * Math.sin(k * 2),
+          y1 = MY - 190 * MS + 20 * Math.cos(k * 3);
+        return { x: lerp(p[0] - 20 + 40 * rnd(k), x1, u) + 30 * Math.sin(t * 2 + k), y: lerp(p[1] + 90, y1, u) + 24 * Math.sin(t * 1.6 + k * 2) - 60 * Math.sin(Math.PI * u) };
+      },
+    });
+  souffle(AT4, MX + 30, MY - 170 * MS, 10, { n: 4, portee: 220, dur: 0.6, gouttes: 5, s: 0.6 });
+  sfx(AT4 - 0.05, "atchi", 0.4);
+  onomato("tchi !", AT4, 500, 260, { size: 90, k: 3, dur: 0.8 });
+  batons([...V, AT4 + 0.1], { x: 1480, y: 100 });
+  // le goûter : une assiette de gâteau qui tombe du ciel
+  group(
+    {
+      pivot: [860, TY + 40],
+      flow: true,
+      show: (t) => t > GOUTER,
+      anim: (t) => ({
+        y: kf(t, [
+          [GOUTER, -900],
+          [GOUTER + 0.35, 0, "in"],
+        ]),
+        sy: 1 - 0.14 * Math.max(0, wob(t, GOUTER + 0.35, 3, 6)),
+      }),
+    },
+    () => {
+      P({ pts: oval(860, TY + 40, 130, 26, 18), smooth: true, fill: "#fbf6ea", stock: "sugar", lift: 4, jmp: 0 });
+      P({ pts: rrect(790, TY - 60, 140, 96, 14, 3), fill: "#8a5a34", stock: "sugar", lift: 4, jmp: 0, over: (w, h) => `<rect x="0" y="${h * 0.42}" width="${w}" height="12" fill="#fbf6ea"/>` });
+      P({ pts: blob(860, TY - 62, 80, 24, 10, 2, 0.12), smooth: true, fill: "#fbf6ea", stock: "coton", lift: 2, jmp: 0 });
+      P({ pts: oval(860, TY - 92, 16, 16, 10), smooth: true, fill: ROUGE, stock: "sugar", lift: 3, jmp: 0 });
+    },
+  );
+  sfx(GOUTER + 0.35, "pop-gros", 0.34);
+  sfx(GOUTER + 0.5, "chime", 0.3);
+  // ================= à part : la patte et la poignée de porte =================
+  const PX = 5000,
+    PY = 560;
+  P({ pts: rect(PX - 1400, -400, 2800, 2000, 2, 1), fill: "#e7d3b0", stock: "coton", lift: 0, jmp: 0, res: 0.4 });
+  // la porte et sa poignée
+  P({ pts: rect(PX + 60, -400, 900, 2000, 3, 2), fill: "#6fa3b8", stock: "sugar", lift: 4, jmp: 0, res: 0.6 });
+  P({ pts: rrect(PX + 150, 120, 700, 360, 20, 3), fill: "#5f93a8", stock: "sugar", lift: 1, jmp: 0 });
+  P({ pts: rrect(PX + 150, 620, 700, 500, 20, 3), fill: "#5f93a8", stock: "sugar", lift: 1, jmp: 0 });
+  P({ pts: oval(PX + 190, PY, 44, 44, 16), smooth: true, fill: "#d8c070", stock: "fine", lift: 4, jmp: 0 });
+  P({
+    pts: rrect(PX + 170, PY - 22, 250, 44, 20, 3),
+    fill: "#e6cf80",
+    stock: "fine",
+    lift: 6,
+    jmp: 0,
+    pivot: [PX + 190, PY],
+    flow: true,
+    anim: (t) => ({ r: 16 * Math.max(0, wob(t, tTouche + 0.1, 2.5, 4)) }),
+  });
+  // la patte, pleine de microbes, arrive par la gauche et attrape la poignée
+  const pat = (t) =>
+    kf(t, [
+      [MA - 0.2, -900],
+      [MA + 0.5, -420, "out"],
+      [tTouche - 0.35, -400],
+      [tTouche + 0.05, 0, "io"],
+    ]);
+  group({ pivot: [PX, PY], flow: true, anim: (t) => ({ x: pat(t), y: 6 * Math.sin(t * 3) }) }, () => {
+    P({ pts: rrect(PX - 900, PY - 90, 960, 180, 80, 4), fill: BRUN, stock: "kraft", lift: 8, jmp: 0 });
+    P({ pts: oval(PX + 60, PY, 120, 104, 20), smooth: true, fill: BRUN, stock: "kraft", lift: 8, jmp: 0 });
+    P({ pts: oval(PX + 70, PY + 10, 60, 52, 16), smooth: true, fill: "#e9c9a0", stock: "kraft", lift: 2, jmp: 0 });
+    for (let k = 0; k < 3; k++) P({ pts: oval(PX + 110 + 26 * Math.cos(k * 0.9 - 0.9), PY - 66 + k * 54, 22, 18, 10), smooth: true, fill: "#e9c9a0", stock: "kraft", lift: 2, jmp: 0 });
+  });
+  // les microbes : sur la patte, puis ils sautent sur la poignée
+  for (let k = 0; k < 7; k++) {
+    const sur = [PX - 40 + 34 * (k % 4), PY - 50 + 46 * (k % 3)],
+      vers = [PX + 250 + 24 * k, PY - 30 + 30 * (k % 2)],
+      saute = k < 4 ? tTouche + 0.15 + k * 0.12 : 1e9;
+    bille(0, 0, 17, k % 2 ? "#8fd14a" : "#6fb83a", {
+      lift: 5,
+      visage: (t) => (t > saute ? 0 : 0),
+      anim: (t) => {
+        const u = E(t, saute, saute + 0.35),
+          x0 = sur[0] + pat(t),
+          y0 = sur[1];
+        return { x: lerp(x0, vers[0], u), y: lerp(y0, vers[1], u) - 90 * Math.sin(Math.PI * u) + 4 * Math.sin(t * 5 + k), r: 10 * Math.sin(t * 3 + k) };
+      },
+    });
+    if (k < 4) sfx(saute + 0.3, "pop", 0.18);
+  }
+  // ---------- la caméra ----------
+  const cam = camKeys([
+      // l'accroche
+      [0, { x: 1000, y: 560, z: 1.0 }],
+      [tPoivre, { x: 1180, y: 640, z: 1.4 }, "io"],
+      [AT1 - 0.62, { x: 1190, y: 640, z: 1.46 }, "lin"],
+      [AT1 - 0.6, { x: BX + 10, y: BY - 160 * BS, z: 2.2 }, "hold"],
+      [AT1 - 0.04, { x: BX + 10, y: BY - 166 * BS, z: 2.4 }, "lin"],
+      [AT1 - 0.02, { x: 940, y: 560, z: 1.0 }, "hold"],
+      [tSouhaits - 0.4, { x: 930, y: 560, z: 1.04 }, "lin"],
+      [tSouhaits - 0.1, { x: MX - 140, y: MY - 150, z: 2.0 }, "io"],
+      [tMerci - 0.25, { x: MX - 136, y: MY - 150, z: 2.06 }, "lin"],
+      [tMerci + 0.2, { x: BX - 40, y: BY - 190, z: 1.6 }, "io"],
+      [G + 0.3, { x: BX - 30, y: BY - 200, z: 1.7 }, "lin"],
+      // il a fait le ménage
+      [B0 - 0.3, { x: 880, y: 600, z: 1.3 }, "hold"],
+      [tBruit - 0.4, { x: 900, y: 600, z: 1.36 }, "lin"],
+      [NZ + 0.3, { x: BX, y: BY - 150 * BS, z: 3.4 }, "in"],
+      // la drôle de tête
+      [TE - 0.3, { x: BX - 150, y: BY - 190, z: 1.5 }, "hold"],
+      [DX + 0.3, { x: BX - 170, y: BY - 190, z: 1.62 }, "lin"],
+      // vu de dehors
+      [DH - 0.3, { x: 900, y: 580, z: 1.16 }, "hold"],
+      [OV + 0.3, { x: 860, y: 580, z: 1.22 }, "lin"],
+      // une légende
+      [LE - 0.3, { x: 850, y: 610, z: 1.34 }, "hold"],
+      [FI + 0.3, { x: 880, y: 610, z: 1.42 }, "lin"],
+      // dans son coude
+      [CD - 0.3, { x: BX + 40, y: BY - 170, z: 1.7 }, "hold"],
+      [AT3, { x: BX + 30, y: BY - 190, z: 1.9 }, "lin"],
+      [MA - 0.02, { x: BX + 30, y: BY - 190, z: 1.94 }, "lin"],
+      // la main touche tout
+      [MA, { x: PX - 60, y: PY, z: 0.94 }, "hold"],
+      [SO + 0.3, { x: PX + 60, y: PY, z: 1.08 }, "lin"],
+      // la fin : le vote
+      [FN - 0.3, { x: 900, y: 590, z: 1.2 }, "hold"],
+      [V[0] - 0.3, { x: 940, y: 590, z: 1.26 }, "lin"],
+      [V[0] - 0.28, { x: 900, y: 560, z: 1.0 }, "hold"],
+      [TR - 0.02, { x: 890, y: 560, z: 1.04 }, "lin"],
+      [TR, { x: MX - 140, y: MY - 190, z: 1.9 }, "hold"],
+      [PO - 0.02, { x: MX - 136, y: MY - 190, z: 1.96 }, "lin"],
+      [PO, { x: BX - 20, y: BY - 190, z: 1.6 }, "hold"],
+      [AT4 - 0.3, { x: BX - 30, y: BY - 190, z: 1.66 }, "lin"],
+      [AT4 - 0.28, { x: 880, y: 590, z: 1.16 }, "hold"],
+      [GOUTER, { x: 870, y: 590, z: 1.2 }, "lin"],
+      [TOT, { x: 870, y: 600, z: 1.3 }, "lin"],
+    ]);
+  S.cam = cam;
+  S.jump = jumpAt([AT1, [AT2, 0.7], [AT3, 0.3], [V[0], 0.5], [V[1], 0.5], [V[2], 0.5], [AT4, 0.25], [GOUTER + 0.35, 0.3]]);
+  S.ones = (t) => ETS.some(([e, p]) => t > e - 0.1 && t < e + 0.6) || (t > 1.1 && t < AT1);
+}
+
+      // ===== nez.js =====
+/* eslint-disable no-unused-vars -- fragment assemblé par papier/scripts/build.mjs */
+// ===== Décor B : dans le nez. 1. Une tête de profil, en coupe : l'air entre avec ses grains ; le nerf file vers le cerveau.
+//       2. L'entrée du nez, de près : les poils arrêtent les gros grains, les petits passent.
+//       3. La paroi, de près : des capteurs comme des sonnettes ; un grain les chatouille ; plus tard, le grand souffle. =====
+{
+  const S = set(
+    "B",
+    [
+      ["sky", 0.1],
+      ["world", 1],
+      ["hud", 0],
+    ],
+    { res: 1.5 },
+  );
+  const NZ = COUPE.NEZ,
+    tAir = cue("b-3", "l'air"),
+    tPoussiere = cue("b-3", "poussière"),
+    tPollen = cue("b-3", "pollen"),
+    tPoivre = cue("b-3", "poivre"),
+    PL = COUPE.POILS,
+    tGros = cue("b-3", "gros"),
+    tPetits = cue("b-3", "petits"),
+    PA = COUPE.PAROI,
+    tTombent = cue("b-5", "tombent"),
+    tCapteurs = cue("b-5", "capteurs"),
+    SN = COUPE.SONNENT,
+    tChatouille = cue("b-5", "chatouille"),
+    OU = COUPE.OU,
+    tBas = cue("b-7", "bas"),
+    PT = COUPE.POSTE,
+    JA = COUPE.JAILLIT,
+    DH = COUPE.DEHORS,
+    CHAIR = "#8a3f58", // l'intérieur du nez, dans l'ombre
+    CHAIR2 = "#b65a72",
+    TETE = "#f1d9bd";
+  // ---------- le fond ----------
+  P({ layer: "sky", pts: rect(-2000, -1400, 13000, 3800), fill: "#cfe3ee", stock: "coton", lift: 0, pad: 0, jmp: 0, res: 0.3 });
+  // =====================================================================================
+  // 1. LA TÊTE DE PROFIL, EN COUPE (elle regarde vers la gauche)
+  // =====================================================================================
+  P({
+    pts: [
+      [1100, -260],
+      [700, -120],
+      [520, 120],
+      [470, 330],
+      [420, 440],
+      [250, 610],
+      [300, 690],
+      [372, 700],
+      [356, 780],
+      [330, 840],
+      [372, 900],
+      [400, 1010],
+      [560, 1090],
+      [700, 1140],
+      [720, 1700],
+      [1900, 1700],
+      [1960, 600],
+      [1800, 0],
+      [1500, -240],
+    ],
+    smooth: true,
+    fill: TETE,
+    stock: "sugar",
+    lift: 5,
+    jmp: 0,
+    res: 0.7,
+  });
+  // l'œil fermé, la bouche
+  P({ pts: rect(520, 330, 120, 60), fill: "none", stock: "none", lift: 0, jmp: 0, rim: false, shade: 0, free: `<path d="M530 372q46 26 92 -4" stroke="${INK}" stroke-width="9" fill="none" stroke-linecap="round"/>` });
+  P({ pts: rect(340, 800, 120, 70), fill: "none", stock: "none", lift: 0, jmp: 0, rim: false, shade: 0, free: `<path d="M340 842q50 22 96 -10" stroke="#b9606a" stroke-width="9" fill="none" stroke-linecap="round"/>` });
+  // le cerveau, et tout en bas le poste de commande
+  P({
+    pts: blob(1330, 200, 400, 290, 16, 4, 0.08),
+    smooth: true,
+    fill: "#f2a6b8",
+    stock: "sugar",
+    lift: 3,
+    jmp: 0,
+    over: (w, h) =>
+      `<path d="M${w * 0.12} ${h * 0.34}q${w * 0.09} ${h * 0.12} ${w * 0.18} 0t${w * 0.18} 0t${w * 0.18} 0t${w * 0.18} 0M${w * 0.1} ${h * 0.68}q${w * 0.1} ${-h * 0.12} ${w * 0.2} 0t${w * 0.2} 0t${w * 0.2} 0t${w * 0.2} 0" stroke="#d87a94" stroke-width="12" fill="none" stroke-linecap="round"/>`,
+  });
+  P({ pts: strip([[1240, 440], [1220, 640], [1250, 900]], 110, 90), smooth: true, fill: "#e58aa2", stock: "sugar", lift: 2, jmp: 0 });
+  // le creux du nez et la gorge
+  const CREUX = [
+    [318, 668],
+    [420, 560],
+    [560, 470],
+    [760, 420],
+    [960, 470],
+    [1040, 620],
+    [1050, 1000],
+    [950, 1000],
+    [930, 700],
+    [760, 650],
+    [540, 690],
+    [380, 716],
+  ];
+  P({ pts: CREUX, smooth: true, fill: CHAIR, stock: "sugar", lift: 0, jmp: 0, res: 0.8 });
+  // le nerf : du haut du nez jusqu'au poste de commande
+  const NERF1 = curve(
+    [
+      [760, 436],
+      [900, 380],
+      [1080, 470],
+      [1226, 640],
+    ],
+    10,
+  );
+  P({ pts: strip(NERF1, 14), fill: NERF, stock: "none", lift: 1, jmp: 0 });
+  // le poste de commande : une petite boîte qui clignote
+  P({ pts: rrect(1180, 600, 96, 80, 16, 3), fill: "#3d4a6a", stock: "sugar", lift: 4, jmp: 0 });
+  P({
+    pts: oval(1228, 640, 20, 20, 12),
+    smooth: true,
+    fill: ROUGE,
+    stock: "none",
+    lift: 1,
+    jmp: 0,
+    pivot: [1228, 640],
+    flow: true,
+    anim: (t) => ({ s: t > tBas - 0.2 && t < PT + 0.5 ? 1 + 0.5 * Math.abs(Math.sin(t * 12)) : 1 }),
+  });
+  lueur(1228, 640, 150, 150, "#ffd84a", { a: 0.9, flow: true, show: (t) => t > tBas - 0.2 && t < PT + 0.5, anim: (t) => ({ s: 0.7 + 0.4 * Math.abs(Math.sin(t * 12)) }) });
+  // l'étincelle du message
+  signal(NERF1, OU + 0.5, tBas - 0.1, { r: 26 });
+  // l'air qui entre : de petites flèches bleues le long du passage
+  const VOIE = curve(
+    [
+      [-260, 780],
+      [120, 730],
+      [340, 680],
+      [560, 580],
+      [800, 540],
+      [980, 620],
+      [1000, 980],
+    ],
+    10,
+  );
+  for (let k = 0; k < 12; k++)
+    P({
+      pts: [
+        [-26, -9],
+        [10, -9],
+        [26, 0],
+        [10, 9],
+        [-26, 9],
+      ],
+      fill: AIR,
+      stock: "none",
+      lift: 0,
+      jmp: 0,
+      rim: false,
+      shade: 0,
+      pivot: [0, 0],
+      flow: true,
+      show: (t) => t > NZ - 0.5 && t < PT + 0.5,
+      anim: (t) => {
+        const u = (((t * 0.45 + k / 12) % 1) + 1) % 1,
+          p = along(VOIE, u);
+        return { x: p[0], y: p[1] + 16 * Math.sin(k * 2.1), r: p[2], a: Math.sin(Math.PI * u) * 0.9 };
+      },
+    });
+  // les grains qui entrent avec l'air : une poussière, un grain de pollen, un grain de poivre
+  const entre = (t0, fin, dy) => (t) => {
+    const u = E(t, t0, t0 + 2.2) * fin,
+      p = along(VOIE, u);
+    return { x: p[0], y: p[1] + dy + 8 * Math.sin(t * 3 + dy), r: 200 * u };
+  };
+  poussiere(0, 0, 46, { lift: 4, show: (t) => t > tPoussiere - 0.5 && t < PA, anim: entre(tPoussiere - 0.5, 0.5, -6) });
+  pollen(0, 0, 40, { lift: 4, show: (t) => t > tPollen - 0.5 && t < PA, anim: entre(tPollen - 0.5, 0.57, 14) });
+  grainPoivre(0, 0, 30, { lift: 5, show: (t) => t > tPoivre - 0.5 && t < PA, anim: entre(tPoivre - 0.5, 0.68, 0) });
+  for (const [t0, k] of [
+    [tPoussiere - 0.5, 0],
+    [tPollen - 0.5, 1],
+    [tPoivre - 0.5, 2],
+  ])
+    sfx(t0 + 0.2, "pop", 0.2);
+  // =====================================================================================
+  // 2. L'ENTRÉE DU NEZ, DE PRÈS : les poils
+  // =====================================================================================
+  const X2 = 4000;
+  P({ pts: rect(X2 - 1500, -400, 3000, 2000, 2, 1), fill: CHAIR, stock: "coton", lift: 0, jmp: 0, res: 0.4 });
+  // dehors, à gauche : la lumière du jour
+  lueur(X2 - 1100, 540, 900, 1100, "#dff1fb", { a: 0.9 });
+  // le plafond et le sol du passage
+  P({ pts: blob(X2, -40, 1700, 330, 20, 3, 0.05), smooth: true, fill: CHAIR2, stock: "sugar", lift: 4, jmp: 0, res: 0.7 });
+  P({ pts: blob(X2, 1130, 1700, 340, 20, 6, 0.05), smooth: true, fill: CHAIR2, stock: "sugar", lift: 4, jmp: 0, res: 0.7 });
+  // les grains : deux gros (ils restent accrochés aux poils), trois petits (ils passent)
+  const arret = (t0, xa, y, k) => (t) => {
+    const u = E(t, t0, t0 + 1.1);
+    return { x: lerp(X2 - 1200, xa, u), y: y + 20 * Math.sin(t * 2 + k) * (1 - u), r: 300 * u + 8 * Math.sin(t * 3 + k), sx: 1 - 0.1 * Math.max(0, wob(t, t0 + 1.1, 3, 6)) };
+  };
+  poussiere(0, 0, 100, { lift: 5, seed: 5, show: (t) => t > PL - 0.5 && t < PA, anim: arret(PL - 0.2, X2 - 190, 400, 1) });
+  pollen(0, 0, 86, { lift: 5, show: (t) => t > PL - 0.5 && t < PA, anim: arret(PL + 0.3, X2 - 150, 690, 2) });
+  for (let k = 0; k < 3; k++) {
+    const t0 = tPetits - 0.7 + k * 0.3,
+      y0 = 470 + k * 70;
+    grainPoivre(0, 0, 26, {
+      lift: 5,
+      visage: () => 0,
+      show: (t) => t > t0 && t < PA,
+      anim: (t) => {
+        const u = lin(t, t0, t0 + 1.9);
+        // il se faufile entre les poils
+        return { x: lerp(X2 - 1200, X2 + 1100, u), y: y0 + 60 * Math.sin(u * 9 + k) , r: 500 * u };
+      },
+    });
+  }
+  // les poils de l'entrée : ils se croisent, du plafond et du sol
+  for (let k = 0; k < 11; k++) {
+    const haut = k % 2 === 0,
+      x = X2 - 300 + k * 62,
+      y0 = haut ? 250 : 830,
+      y1 = haut ? 250 + 250 + 40 * (k % 3) : 830 - 250 - 40 * (k % 3),
+      cl = curve(
+        [
+          [x, y0],
+          [x + (haut ? 40 : -30), (y0 + y1) / 2],
+          [x + (haut ? 10 : 20), y1],
+        ],
+        6,
+      );
+    P({
+      pts: strip(cl, 20, 6),
+      fill: "#4a2c28",
+      stock: "none",
+      lift: 3,
+      jmp: 0,
+      pivot: [x, y0],
+      flow: true,
+      anim: (t) => ({ r: (haut ? 1 : -1) * (3 * Math.sin(t * 2.4 + k) + 7 * Math.max(0, wob(t, PL + 0.9 + (k % 3) * 0.2, 3, 5))) }),
+    });
+  }
+  signe(X2 - 170, 190, "!", { tin: tGros - 0.2, tout: tPetits - 0.3, r: 50 });
+  sfx(PL + 0.9, "poc", 0.3);
+  sfx(PL + 1.4, "poc", 0.26);
+  // =====================================================================================
+  // 3. LA PAROI, DE PRÈS : des capteurs comme des sonnettes
+  // =====================================================================================
+  const X3 = 8000,
+    SOL = 800,
+    NB = 9,
+    bx = (k) => X3 - 800 + k * 200,
+    // le grain qui les chatouille : il roule de gauche à droite
+    gx = (t) => lerp(X3 - 900, X3 + 760, lin(t, SN + 0.1, OU - 0.4)),
+    sonne = (k) => SN + 0.1 + ((bx(k) - (X3 - 900)) / 1660) * (OU - 0.4 - SN - 0.1),
+    // le grand souffle (plus tard) : de droite à gauche
+    tSouffle = JA + 0.35,
+    rafale = (t) => (t > tSouffle && t < DH + 0.5 ? E(t, tSouffle, tSouffle + 0.25) : 0);
+  P({ pts: rect(X3 - 1700, -400, 3400, 2000, 2, 1), fill: CHAIR, stock: "coton", lift: 0, jmp: 0, res: 0.4 });
+  lueur(X3, 300, 1200, 600, "#b65a72", { a: 0.5 });
+  // les grains qui tombent sur la paroi
+  [
+    [X3 - 500, 0, 40],
+    [X3 - 100, 1, 46],
+    [X3 + 300, 2, 38],
+  ].forEach(([x, k, r]) => {
+    const t0 = tTombent - 0.4 + k * 0.3;
+    grainPoivre(x, 0, r, {
+      lift: 4,
+      visage: (t) => (rafale(t) ? 1 : 0),
+      show: (t) => t > PA - 0.3 && t < DH + 0.5,
+      anim: (t) => {
+        const y = kf(t, [
+            [t0, -200],
+            [t0 + 0.6, SOL - 40 - r, "in"],
+          ]),
+          v = rafale(t) ? lin(t, tSouffle + k * 0.08, tSouffle + 0.9 + k * 0.08) : 0;
+        return { y: y - 260 * Math.sin(Math.PI * Math.min(1, v)) * (v > 0 ? 1 : 0), x: -2600 * v * v, r: -700 * v, sy: 1 - 0.2 * Math.max(0, wob(t, t0 + 0.6, 3, 7)) };
+      },
+    });
+    sfx(t0 + 0.6, "poc", 0.18);
+  });
+  // celui qui roule et chatouille les sonnettes
+  grainPoivre(0, 0, 34, {
+    lift: 6,
+    show: (t) => t > SN - 0.2 && t < PT,
+    anim: (t) => ({ x: gx(t), y: SOL - 250 - 34 - 14 * Math.abs(Math.sin(gx(t) * 0.0157)), r: gx(t) * 0.9 }),
+  });
+  // les sonnettes : une tige, une clochette ; elles se balancent quand on les frôle, et se couchent dans le souffle
+  for (let k = 0; k < NB; k++) {
+    const x = bx(k),
+      ts = sonne(k);
+    group(
+      {
+        pivot: [x, SOL - 30],
+        flow: true,
+        anim: (t) => ({
+          r: 26 * wob(t, ts, 5, 2.4) * (t < PT ? 1 : 0) - 52 * rafale(t) + 3 * Math.sin(t * 1.6 + k),
+        }),
+      },
+      () => {
+        P({ pts: strip([[x, SOL - 20], [x, SOL - 150]], 12), fill: "#f7d7c8", stock: "none", lift: 2, jmp: 0 });
+        // le battant, puis la cloche (évasée vers le bas), son anneau
+        P({ pts: oval(x, SOL - 138, 13, 13, 8), smooth: true, fill: "#b9861a", stock: "none", lift: 1, jmp: 0 });
+        P({
+          pts: [
+            [x - 16, SOL - 236],
+            [x + 16, SOL - 236],
+            [x + 30, SOL - 214],
+            [x + 36, SOL - 176],
+            [x + 58, SOL - 146],
+            [x - 58, SOL - 146],
+            [x - 36, SOL - 176],
+            [x - 30, SOL - 214],
+          ],
+          fill: "#f2c230",
+          stock: "sugar",
+          lift: 3,
+          jmp: 0,
+          over: (w, h) => `<rect x="0" y="${h - 16}" width="${w}" height="16" fill="#d9a520"/><path d="M${w * 0.3} ${h * 0.2}q${-w * 0.06} ${h * 0.3} ${-w * 0.02} ${h * 0.5}" stroke="#fff3a0" stroke-width="7" fill="none" stroke-linecap="round" opacity=".8"/>`,
+        });
+        P({ pts: oval(x, SOL - 244, 10, 10, 8), smooth: true, fill: "#d9a520", stock: "none", lift: 1, jmp: 0 });
+      },
+    );
+    // les petits traits du « ding »
+    P({
+      pts: rect(x - 120, SOL - 260, 240, 120),
+      fill: "none",
+      stock: "none",
+      lift: 0,
+      jmp: 0,
+      rim: false,
+      shade: 0,
+      show: (t) => t > ts && t < ts + 0.45 && t < PT,
+      free: `<path d="M${x - 70} ${SOL - 216}l-26 -20M${x + 70} ${SOL - 216}l26 -20M${x - 80} ${SOL - 170}h-30M${x + 80} ${SOL - 170}h30" stroke="#fff3a0" stroke-width="8" stroke-linecap="round"/>`,
+    });
+    if (k % 2 === 0) sfx(ts, "chime", 0.16);
+    else sfx(ts, "tic", 0.2);
+  }
+  // la paroi (devant le pied des tiges), sa couche brillante, et le nerf qui court dessous
+  P({ pts: rect(X3 - 1700, SOL - 40, 3400, 900, 3, 2), fill: PEAU, stock: "sugar", lift: 4, jmp: 0, res: 0.7 });
+  P({ pts: rect(X3 - 1700, SOL - 40, 3400, 22, 3, 1), fill: "#ffe3da", stock: "none", lift: 0, jmp: 0, rim: false, shade: 0, alpha: 0.8 });
+  const NERF3 = [
+    [X3 - 900, SOL + 110],
+    [X3 + 1700, SOL + 110],
+  ];
+  P({ pts: strip(NERF3, 16), fill: NERF, stock: "none", lift: 1, jmp: 0 });
+  for (let k = 0; k < NB; k++) P({ pts: strip([[bx(k), SOL - 24], [bx(k), SOL + 110]], 8), fill: NERF, stock: "none", lift: 0, jmp: 0, rim: false, shade: 0 });
+  // le message part : une étincelle par sonnette, qui file vers la droite
+  for (let k = 0; k < NB; k += 2) signal([[bx(k), SOL + 110], [X3 + 1700, SOL + 110]], sonne(k) + 0.1, sonne(k) + 0.9, { r: 22 });
+  // le grand souffle : des traits qui filent vers la sortie (à gauche)
+  for (let k = 0; k < 14; k++) {
+    const y = 120 + 44 * k,
+      len = 320 + 300 * rnd(k);
+    P({
+      pts: [
+        [0, y - 7],
+        [-len, y],
+        [0, y + 7],
+      ],
+      fill: "#ffffff",
+      stock: "none",
+      lift: 0,
+      jmp: 0,
+      rim: false,
+      shade: 0,
+      alpha: 0.75,
+      flow: true,
+      show: (t) => rafale(t) > 0.02,
+      anim: (t) => {
+        const u = ((((t - tSouffle) * (1.8 + rnd(k * 3)) + rnd(k * 7)) % 1) + 1) % 1;
+        return { x: X3 + 1500 - 3200 * u, a: rafale(t) };
+      },
+    });
+  }
+  sfx(tSouffle - 0.05, "souffle", 0.5);
+  sfx(tSouffle, "whoosh", 0.4);
+  // ---------- la caméra ----------
+  const cam1 = camKeys([
+      // l'air entre par le nez
+      [NZ - 0.3, { x: 760, y: 560, z: 0.92 }],
+      [tPoussiere, { x: 640, y: 600, z: 1.2 }, "io"],
+      [PL - 0.02, { x: 600, y: 610, z: 1.34 }, "lin"],
+      // les poils de l'entrée
+      [PL, { x: X2 - 240, y: 540, z: 0.96 }, "hold"],
+      [tPetits, { x: X2 - 60, y: 540, z: 1.06 }, "lin"],
+      [PA - 0.02, { x: X2 + 160, y: 540, z: 1.1 }, "lin"],
+      // la paroi et ses capteurs
+      [PA, { x: X3 - 140, y: 590, z: 1.2 }, "hold"],
+      [SN - 0.02, { x: X3 - 60, y: 600, z: 1.3 }, "lin"],
+      // un grain les chatouille
+      [SN, { x: X3 - 700, y: SOL - 190, z: 1.9 }, "hold"],
+      [OU - 0.4, { x: X3 + 560, y: SOL - 190, z: 1.9 }, "lin"],
+      [OU - 0.02, { x: X3 + 600, y: SOL - 170, z: 1.86 }, "lin"],
+      // ils sonnent où ? le message file vers le cerveau
+      [OU, { x: 820, y: 500, z: 1.2 }, "hold"],
+      [tBas, { x: 1100, y: 560, z: 1.5 }, "io"],
+      [PT + 0.3, { x: 1200, y: 620, z: 1.9 }, "in"],
+    ]),
+    cam2 = camKeys([
+      // le grand souffle emporte tout
+      [JA, { x: X3 + 60, y: 580, z: 1.16 }],
+      [tSouffle, { x: X3, y: 580, z: 1.2 }, "lin"],
+      [DH + 0.3, { x: X3 - 500, y: 560, z: 1.24 }, "io"],
+    ]);
+  S.cam = (t) => (t >= JA - 0.5 ? cam2(t) : cam1(t));
+  S.ones = (t) => rafale(t) > 0 || (t > SN && t < OU);
+}
+
+      // ===== poste.js =====
+/* eslint-disable no-unused-vars -- fragment assemblé par papier/scripts/build.mjs */
+// ===== Décor C : le poste de commande, tout en bas du cerveau (le centre de l'éternuement).
+//       À gauche, le tableau des sonnettes (le fil du nez) et l'écran de l'œil (le fil des yeux).
+//       Au milieu, le pupitre : un écran, un gros bouton rouge, un opérateur.
+//       À droite, les trois sorties branchées sur le même bouton : les paupières, la gorge, les poumons. =====
+{
+  const S = set(
+    "C",
+    [
+      ["sky", 0.1],
+      ["world", 1],
+      ["hud", 0],
+    ],
+    { res: 1.5 },
+  );
+  const PT = COUPE.POSTE,
+    tCentre = cue("b-7", "centre"),
+    tMessage = cue("b-7", "message"),
+    BR = COUPE.BRIQUE,
+    RF = COUPE.REFLEXE,
+    tReflexe = cue("b-9", "réflexe"),
+    PR1 = cue("b-9", "agit"), // il appuie sans demander
+    QU = COUPE.QUOI,
+    tLance = cue("c-2", "lance"),
+    TS = COUPE.TROIS,
+    FI = COUPE.FILS,
+    PR2 = cue("c-8", "branchés") + 0.1, // la démonstration : un bouton, trois effets
+    tRisquent = cue("c-8", "risquent"),
+    CO = COUPE.COURSE,
+    DF = COUPE.DEUXFILS,
+    tYeux = cue("e-2", "yeux"),
+    tNez = cue("e-2", "nez"),
+    tPres = cue("e-2", "près", 1),
+    tLumiere = cue("e-2", "lumière"),
+    tTrompe = cue("e-2", "trompe"),
+    NU = COUPE.NUIT,
+    RP = COUPE.REPOS,
+    RV = COUPE.REVEIL,
+    // les sonneries du tableau
+    R1 = PT + 1.0,
+    R3 = tTrompe - 0.35,
+    PR3 = R3 + 0.4,
+    R4 = RP + 1.4, // la nuit : ça sonne, personne ne répond
+    SONNE = [R1, R1 + 3.6, R3],
+    PRESSE = [PR1, PR2, PR3],
+    nuit = (t) => t >= RP && t < RV,
+    presse = (t) => PRESSE.reduce((m, p) => Math.max(m, t > p - 0.18 && t < p + 0.5 ? (t < p ? E(t, p - 0.18, p) : 1 - E(t, p + 0.25, p + 0.5)) : 0), 0),
+    alerte = (t) => SONNE.some((r) => t > r && t < r + 1.6) || PRESSE.some((p) => t > p && t < p + 1.2),
+    MUR = "#46557a",
+    BX = 960, // le bouton
+    BY = 650,
+    OPX = 1285, // l'opérateur (debout derrière le pupitre)
+    OPY = 566;
+  // ---------- la salle ----------
+  P({ layer: "sky", pts: rect(-2400, -1200, 6400, 3400), fill: MUR, stock: "coton", lift: 0, pad: 0, jmp: 0, res: 0.3 });
+  for (let k = 0; k < 9; k++) P({ pts: rect(-1000 + k * 420, -400, 14, 1300, 2, 1), fill: "#3c4a6c", stock: "none", lift: 0, jmp: 0, rim: false, shade: 0 });
+  P({ pts: rect(-2400, 880, 6400, 900, 3, 2), fill: "#313d5a", stock: "sugar", lift: 2, jmp: 0, res: 0.5 });
+  // un hublot (on y voit la nuit ou le jour)
+  P({ pts: oval(1500, 90, 110, 110, 22), smooth: true, fill: "#c9ccd0", stock: "fine", lift: 4, jmp: 0 });
+  for (const n of [0, 1])
+    P({ pts: oval(1500, 90, 88, 88, 22), smooth: true, fill: n ? "#1f2a50" : "#bfe6ff", stock: "none", lift: 0, jmp: 0, show: (t) => nuit(t) === !!n });
+  // ---------- à gauche : les deux fils qui arrivent ----------
+  const FILNEZ = [
+      [-1300, 325],
+      [110, 325],
+    ],
+    FILYEUX = curve(
+      [
+        [-1300, 560],
+        [-420, 560],
+        [-260, 420],
+        [-60, 420],
+        [40, 535],
+        [110, 535],
+      ],
+      8,
+    );
+  P({ pts: strip(FILNEZ, 16), fill: NERF, stock: "none", lift: 2, jmp: 0 });
+  P({ pts: strip(FILYEUX, 16), fill: "#8fd3ff", stock: "none", lift: 2, jmp: 0 });
+  // le tableau des sonnettes (le nez)
+  P({ pts: rrect(110, 220, 470, 210, 18, 3), fill: "#f1e6c8", stock: "sugar", lift: 5, jmp: 0 });
+  P({ pts: rect(140, 250, 410, 14, 2, 1), fill: "#8a5a34", stock: "kraft", lift: 2, jmp: 0 });
+  for (let k = 0; k < 5; k++) {
+    const x = 190 + k * 78,
+      y = 262;
+    group(
+      {
+        pivot: [x, y],
+        flow: true,
+        anim: (t) => ({
+          r: SONNE.reduce((s, r) => s + 30 * wob(t, r + k * 0.05, 5, 1.6), 0) + 9 * wob(t, R4 + k * 0.05, 4, 1.4),
+        }),
+      },
+      () => {
+        P({
+          pts: [
+            [x - 9, y],
+            [x + 9, y],
+            [x + 18, y + 22],
+            [x + 22, y + 54],
+            [x + 34, y + 76],
+            [x - 34, y + 76],
+            [x - 22, y + 54],
+            [x - 18, y + 22],
+          ],
+          fill: "#f2c230",
+          stock: "sugar",
+          lift: 3,
+          jmp: 0,
+        });
+        P({ pts: oval(x, y + 84, 9, 9, 8), smooth: true, fill: "#b9861a", stock: "none", lift: 1, jmp: 0 });
+      },
+    );
+  }
+  // l'écran de l'œil (la ligne des yeux)
+  P({ pts: rrect(110, 460, 260, 170, 18, 3), fill: "#1f2a44", stock: "sugar", lift: 5, jmp: 0 });
+  P({
+    pts: oval(240, 545, 86, 50, 18),
+    smooth: true,
+    fill: "#fff",
+    stock: "none",
+    lift: 0,
+    jmp: 0,
+    pivot: [240, 545],
+    flow: true,
+    anim: (t) => ({ sy: t > tLumiere + 0.9 && t < tLumiere + 2.4 ? 0.2 : 1 }),
+  });
+  P({ pts: oval(240, 545, 26, 26, 12), smooth: true, fill: "#2f6f8f", stock: "none", lift: 0, jmp: 0, show: (t) => !(t > tLumiere + 0.9 && t < tLumiere + 2.4) });
+  // ---------- au milieu : l'écran, le pupitre, le bouton ----------
+  P({ pts: rrect(740, 230, 440, 270, 22, 3), fill: "#232d48", stock: "sugar", lift: 6, jmp: 0 });
+  const ecran = (svg, show) => P({ pts: rect(760, 250, 400, 230), fill: "#17203a", stock: "none", lift: 0, jmp: 0, rim: false, shade: 0, show, free: svg });
+  // par défaut : un nez et une ligne calme
+  const calme = (t) => !(t >= RF && t < TS) && !nuit(t);
+  ecran(
+    `<path d="M800 420h60l20 -60l30 110l26 -80l18 30h170" stroke="#6fe0a0" stroke-width="8" fill="none" stroke-linejoin="round"/><circle cx="840" cy="310" r="10" fill="#6fe0a0"/><circle cx="880" cy="310" r="10" fill="#f2c230"/><circle cx="920" cy="310" r="10" fill="#e0473a"/>`,
+    calme,
+  );
+  // « sans te demander ton avis » : le nounours, à l'écran, lève la patte… trop tard
+  ecran(
+    `<circle cx="960" cy="380" r="70" fill="${BRUN}"/><circle cx="906" cy="322" r="24" fill="${BRUN}"/><circle cx="1014" cy="322" r="24" fill="${BRUN}"/><ellipse cx="960" cy="400" rx="30" ry="24" fill="#e9c9a0"/><circle cx="938" cy="366" r="8" fill="${INK}"/><circle cx="982" cy="366" r="8" fill="${INK}"/><ellipse cx="960" cy="408" rx="9" ry="11" fill="#7a1f2a"/><text x="1080" y="350" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="100" fill="#ffd84a">?</text>`,
+    (t) => t >= RF && t < QU,
+  );
+  // le compte à rebours
+  [3, 2, 1].forEach((n, k) =>
+    ecran(
+      `<text x="960" y="430" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="170" fill="${["#6fe0a0", "#f2c230", "#e0473a"][k]}">${n}</text>`,
+      (t) => t >= QU && t < TS && t > tLance + 0.15 + k * 0.3 && (k === 2 || t <= tLance + 0.15 + (k + 1) * 0.3),
+    ),
+  );
+  ecran(`<text x="960" y="420" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="170" fill="#ffd84a">?</text>`, (t) => t >= QU && t < tLance + 0.15);
+  // la nuit : l'écran est en veille
+  ecran(`<path d="M930 340a50 50 0 1 0 50 70a40 40 0 0 1 -50 -70z" fill="#fbf3cf"/>`, nuit);
+  // le gyrophare
+  P({ pts: rrect(920, 196, 80, 40, 10, 2), fill: "#c9ccd0", stock: "fine", lift: 3, jmp: 0 });
+  P({ pts: oval(960, 190, 34, 34, 14), smooth: true, fill: ROUGE, stock: "sugar", lift: 3, jmp: 0 });
+  lueur(960, 180, 260, 260, "#ff5a4a", { a: 0.9, flow: true, show: alerte, anim: (t) => ({ s: 0.6 + 0.6 * Math.abs(Math.sin(t * 10)) }) });
+  // l'opérateur (derrière le pupitre) : une petite cellule rose, casque sur la tête
+  group(
+    {
+      pivot: [OPX, OPY + 70],
+      flow: true,
+      anim: (t) => ({
+        y: SONNE.reduce((s, r) => s - 46 * Math.max(0, wob(t, r + 0.1, 2.6, 4)), 0) - 30 * Math.max(0, wob(t, tLance, 2.6, 4)),
+        r: nuit(t) ? 14 : 3 * Math.sin(t * 1.8) - 8 * presse(t),
+        sy: nuit(t) ? 1 + 0.04 * Math.sin(t * 2.4) : 1,
+      }),
+    },
+    () => {
+      bille(OPX, OPY, 80, "#f2a6b8", {
+        lift: 5,
+        visage: (t) => (nuit(t) ? 3 : alerte(t) ? 1 : 0),
+      });
+      // son casque
+      P({ pts: rect(OPX - 100, OPY - 110, 200, 130), fill: "none", stock: "none", lift: 0, jmp: 0, rim: false, shade: 0, show: (t) => !nuit(t), free: `<path d="M${OPX - 78} ${OPY - 10}a78 80 0 0 1 156 0" stroke="#2b2b2b" stroke-width="12" fill="none"/><rect x="${OPX - 96}" y="${OPY - 26}" width="26" height="46" rx="10" fill="#2b2b2b"/><rect x="${OPX + 70}" y="${OPY - 26}" width="26" height="46" rx="10" fill="#2b2b2b"/><path d="M${OPX - 84} ${OPY + 16}q-10 44 40 44" stroke="#2b2b2b" stroke-width="7" fill="none"/>` });
+      // la nuit : son bonnet
+      P({
+        pts: [
+          [OPX - 70, OPY - 46],
+          [OPX + 70, OPY - 46],
+          [OPX + 110, OPY - 150],
+        ],
+        smooth: true,
+        fill: "#5fa39a",
+        stock: "coton",
+        lift: 3,
+        jmp: 0,
+        show: nuit,
+      });
+      P({ pts: oval(OPX + 112, OPY - 150, 18, 18, 10), smooth: true, fill: "#fffdf6", stock: "coton", lift: 2, jmp: 0, show: nuit });
+    },
+  );
+  // ses « z » de la nuit
+  for (let k = 0; k < 3; k++)
+    P({
+      pts: rect(OPX + 60, OPY - 220, 60, 60),
+      fill: "none",
+      stock: "none",
+      lift: 0,
+      jmp: 0,
+      rim: false,
+      shade: 0,
+      pivot: [OPX + 90, OPY - 190],
+      flow: true,
+      show: nuit,
+      free: `<text x="${OPX + 90}" y="${OPY - 176}" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="52" fill="#fff6e0">z</text>`,
+      anim: (t) => {
+        const u = (((t * 0.45 + k / 3) % 1) + 1) % 1;
+        return { x: 70 * u, y: -190 * u, a: Math.sin(Math.PI * u), s: 0.5 + 0.9 * u };
+      },
+    });
+  // le pupitre
+  P({
+    pts: [
+      [700, 650],
+      [1320, 650],
+      [1380, 900],
+      [640, 900],
+    ],
+    fill: "#5a6b92",
+    stock: "sugar",
+    lift: 6,
+    jmp: 0,
+  });
+  P({ pts: rrect(690, 630, 640, 44, 14, 3), fill: "#7486ae", stock: "sugar", lift: 3, jmp: 0 });
+  for (let k = 0; k < 6; k++)
+    P({
+      pts: oval(1090 + k * 38, 760, 11, 11, 8),
+      smooth: true,
+      fill: ["#6fe0a0", "#f2c230", "#e0473a"][k % 3],
+      stock: "none",
+      lift: 1,
+      jmp: 0,
+      pivot: [1090 + k * 38, 760],
+      flow: true,
+      anim: (t) => ({ a: nuit(t) ? 0.3 : 0.5 + 0.5 * Math.abs(Math.sin(t * 3 + k * 1.3)) }),
+    });
+  // le levier (il lance le compte à rebours)
+  P({ pts: rrect(730, 640, 90, 30, 10, 2), fill: "#3c4a6c", stock: "sugar", lift: 2, jmp: 0 });
+  group({ pivot: [775, 650], flow: true, anim: (t) => ({ r: -30 + 60 * E(t, tLance - 0.1, tLance + 0.15) * (t < TS + 2 ? 1 : 0) }) }, () => {
+    P({ pts: strip([[775, 650], [775, 540]], 14), fill: "#c9ccd0", stock: "fine", lift: 3, jmp: 0 });
+    P({ pts: oval(775, 530, 24, 24, 12), smooth: true, fill: "#2b2b2b", stock: "sugar", lift: 3, jmp: 0 });
+  });
+  sfx(tLance, "tic", 0.4);
+  // le gros bouton rouge, sur son socle rayé
+  P({
+    pts: rrect(BX - 110, BY - 24, 220, 50, 16, 3),
+    fill: "#f2c230",
+    stock: "sugar",
+    lift: 3,
+    jmp: 0,
+    over: (w, h) => Array.from({ length: 7 }, (_, i) => `<path d="M${i * 36 - 10} ${h}l30 -${h}h18l-30 ${h}z" fill="#2b2b2b"/>`).join(""),
+  });
+  P({
+    pts: (() => {
+      const pts = [];
+      for (let i = 0; i <= 14; i++) {
+        const a = Math.PI + (i / 14) * Math.PI;
+        pts.push([BX + 84 * Math.cos(a), BY - 24 + 76 * Math.sin(a)]);
+      }
+      return pts;
+    })(),
+    smooth: true,
+    fill: ROUGE,
+    stock: "sugar",
+    lift: 4,
+    jmp: 0,
+    pivot: [BX, BY - 24],
+    flow: true,
+    anim: (t) => ({ sy: 1 - 0.55 * presse(t) }),
+    over: (w, h) => `<ellipse cx="${w * 0.36}" cy="${h * 0.36}" rx="${w * 0.14}" ry="${h * 0.12}" fill="#fff" opacity=".4"/>`,
+  });
+  // le bras de l'opérateur : il s'abat sur le bouton
+  group(
+    {
+      pivot: [OPX - 70, OPY + 30],
+      flow: true,
+      show: (t) => !nuit(t),
+      anim: (t) => ({ r: 46 * (1 - presse(t)) + 4 * Math.sin(t * 2) }),
+    },
+    () => {
+      P({ pts: strip([[OPX - 70, OPY + 30], [BX + 20, BY - 96]], 26), fill: "#f2a6b8", stock: "sugar", lift: 5, jmp: 0 });
+      P({ pts: oval(BX + 14, BY - 100, 30, 26, 12), smooth: true, fill: "#f7c0cc", stock: "sugar", lift: 3, jmp: 0 });
+    },
+  );
+  PRESSE.forEach((p) => {
+    sfx(p, "pop-gros", 0.34);
+    sfx(p + 0.05, "sonnette", 0.2);
+  });
+  SONNE.forEach((r) => sfx(r, "sonnette", 0.26));
+  sfx(R4, "sonnette", 0.1);
+  // ---------- à droite : les trois sorties, branchées sur le même bouton ----------
+  const SORT = [
+      [1640, 300],
+      [1640, 520],
+      [1640, 740],
+    ],
+    agit = (t) => (t > PR2 + 0.55 && t < tRisquent - 0.2 ? 1 : 0);
+  SORT.forEach(([x, y], k) => {
+    const cable = curve(
+      [
+        [1330, 700],
+        [1420, 700 - (1 - k) * 60],
+        [1470, y],
+        [x - 130, y],
+      ],
+      8,
+    );
+    P({ pts: strip(cable, 14), fill: "#8fd3ff", stock: "none", lift: 2, jmp: 0 });
+    signal(cable, PR2 + 0.05, PR2 + 0.55, { r: 22 });
+    P({ pts: rrect(x - 130, y - 90, 260, 180, 18, 3), fill: "#f1e6c8", stock: "sugar", lift: 5, jmp: 0 });
+  });
+  // 1. les paupières : deux yeux, deux volets qui tombent
+  for (const d of [-1, 1]) {
+    const [x, y] = [SORT[0][0] + d * 56, SORT[0][1]];
+    P({ pts: oval(x, y, 44, 44, 16), smooth: true, fill: "#fff", stock: "none", lift: 0, jmp: 0 });
+    P({ pts: oval(x + 6, y + 4, 18, 18, 10), smooth: true, fill: INK, stock: "none", lift: 0, jmp: 0, rim: false, shade: 0 });
+    P({
+      pts: (() => {
+        const pts = [];
+        for (let i = 0; i <= 12; i++) {
+          const a = Math.PI + (i / 12) * Math.PI;
+          pts.push([x + 48 * Math.cos(a), y + 48 * Math.sin(a)]);
+        }
+        return pts;
+      })(),
+      smooth: true,
+      fill: BRUN,
+      stock: "kraft",
+      lift: 2,
+      jmp: 0,
+      pivot: [x, y - 48],
+      flow: true,
+      anim: (t) => ({ sy: 0.3 + 1.74 * agit(t) }),
+    });
+  }
+  // 2. la gorge : une porte qui se ferme
+  {
+    const [x, y] = SORT[1];
+    P({ pts: rrect(x - 60, y - 70, 120, 140, 10, 2), fill: "#8a3f58", stock: "none", lift: 0, jmp: 0 });
+    P({
+      pts: rrect(x - 60, y - 70, 120, 140, 10, 2),
+      fill: "#c0694a",
+      stock: "kraft",
+      lift: 3,
+      jmp: 0,
+      pivot: [x - 60, y],
+      flow: true,
+      anim: (t) => ({ sx: 0.16 + 0.84 * agit(t) }),
+      over: (w, h) => `<circle cx="${w * 0.8}" cy="${h * 0.5}" r="8" fill="#f2c230"/>`,
+    });
+  }
+  // 3. les poumons : deux ballons roses qu'on serre
+  for (const d of [-1, 1]) {
+    const [x, y] = [SORT[2][0] + d * 48, SORT[2][1]];
+    P({
+      pts: blob(x, y + 6, 42, 62, 12, d + 3, 0.08),
+      smooth: true,
+      fill: "#f2a6a8",
+      stock: "sugar",
+      lift: 2,
+      jmp: 0,
+      pivot: [x, y + 6],
+      flow: true,
+      anim: (t) => ({ sx: 1 - 0.3 * agit(t), sy: 1 + 0.04 * Math.sin(t * 2.6) }),
+    });
+  }
+  sfx(PR2 + 0.55, "porte", 0.3);
+  sfx(tRisquent - 0.2, "pop", 0.26);
+  // ---------- les messages qui arrivent par les fils ----------
+  signal(FILNEZ, PT + 0.25, R1, { r: 26 });
+  signal(FILNEZ, tMessage - 0.2, tMessage + 1.0, { r: 26 });
+  signal(FILNEZ, tMessage + 1.1, tMessage + 2.3, { r: 26 });
+  // « le fil des yeux », « le fil du nez » : chacun s'allume à son tour
+  signal(FILYEUX.slice(0, 22), tYeux - 0.5, tYeux + 0.7, { r: 22, col: "#bfe6ff", halo: "#d7efff" });
+  signal(FILNEZ, tNez - 0.5, tNez + 0.7, { r: 22 });
+  // une lumière très vive : un gros signal sur le fil des yeux… qui déborde sur le fil du nez
+  const tSaut = tLumiere + 1.25;
+  signal(FILYEUX, tLumiere + 0.3, tLumiere + 2.0, { r: 46, col: "#ffffff", halo: "#ffffff" });
+  // l'éclair entre les deux fils, là où ils sont tout près
+  P({
+    pts: rect(-260, 320, 220, 110),
+    fill: "none",
+    stock: "none",
+    lift: 0,
+    jmp: 0,
+    rim: false,
+    shade: 0,
+    show: (t, st) => t > tSaut && t < tSaut + 0.45 && st % 2 === 0,
+    free: `<path d="M-170 418l22 -34l-26 -6l30 -50" stroke="#fff6a0" stroke-width="10" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M-110 418l-14 -30l24 -4l-16 -56" stroke="#ffffff" stroke-width="8" fill="none" stroke-linejoin="round" stroke-linecap="round"/>`,
+  });
+  lueur(-150, 370, 220, 160, "#fff6a0", { a: 0.9, show: (t) => t > tSaut && t < tSaut + 0.5 });
+  sfx(tSaut, "zap", 0.3);
+  signal(
+    [
+      [-150, 325],
+      [110, 325],
+    ],
+    tSaut + 0.1,
+    R3,
+    { r: 30 },
+  );
+  // le soleil, à l'écran (d'où vient cette lumière)
+  P({ layer: "hud", pts: starPts(250, 210, 120, 84, 12, 0), fill: "#ffd84a", stock: "sugar", lift: 8, jmp: 0, res: 1, tin: tLumiere - 0.1, tout: tTrompe - 0.6, from: [-140, -60, -30], to: [-140, -60, -30] });
+  // les étiquettes
+  carte(960, 960, "le centre de l'éternuement", { layer: "hud", fs: 64, res: 1, tin: tCentre - 0.1, tout: tMessage - 0.3, from: [0, 90, -5] });
+  carte(960, 960, "un réflexe", { layer: "hud", fs: 78, res: 1, tin: tReflexe - 0.1, tout: QU, from: [0, 90, -5] });
+  // la nuit : tout est dans la pénombre
+  lueur(960, 540, 2800, 1700, "#141a40", { layer: "hud", a: 0.55, blend: "multiply", show: nuit });
+  // ---------- la caméra ----------
+  const cam1 = camKeys([
+      // le poste de commande
+      [PT, { x: 900, y: 560, z: 0.96 }],
+      [tCentre, { x: 940, y: 560, z: 1.08 }, "lin"],
+      [tMessage - 0.4, { x: 950, y: 560, z: 1.12 }, "lin"],
+      // le message y file par un nerf
+      [tMessage + 0.3, { x: 200, y: 400, z: 1.5 }, "io"],
+      [BR + 0.3, { x: 240, y: 400, z: 1.6 }, "lin"],
+    ]),
+    cam2 = camKeys([
+      // un réflexe : il appuie sans demander
+      [RF, { x: 1010, y: 560, z: 1.5 }],
+      [PR1, { x: 1000, y: 580, z: 1.66 }, "lin"],
+      [QU - 0.02, { x: 1000, y: 580, z: 1.7 }, "lin"],
+      // il fait quoi ? il lance un compte à rebours
+      [QU, { x: 900, y: 500, z: 1.36 }, "hold"],
+      [tLance, { x: 930, y: 470, z: 1.5 }, "lin"],
+      [TS + 0.3, { x: 950, y: 420, z: 1.8 }, "io"],
+    ]),
+    cam3 = camKeys([
+      // les fils branchés sur le même bouton
+      [FI, { x: 1240, y: 560, z: 1.1 }],
+      [PR2, { x: 1300, y: 560, z: 1.2 }, "lin"],
+      [PR2 + 0.7, { x: 1560, y: 520, z: 1.5 }, "io"],
+      [CO + 0.3, { x: 1580, y: 500, z: 1.6 }, "lin"],
+    ]),
+    cam4 = camKeys([
+      // le fil des yeux et le fil du nez
+      [DF, { x: 40, y: 440, z: 1.34 }],
+      [tPres - 0.4, { x: 0, y: 440, z: 1.4 }, "lin"],
+      [tPres + 0.3, { x: -150, y: 400, z: 2.1 }, "io"],
+      [tSaut + 0.3, { x: -130, y: 390, z: 2.2 }, "lin"],
+      [R3 - 0.1, { x: 330, y: 400, z: 1.5 }, "io"],
+      [PR3 + 0.1, { x: 800, y: 520, z: 1.16 }, "io"],
+      [NU + 0.3, { x: 840, y: 530, z: 1.2 }, "lin"],
+    ]),
+    cam5 = camKeys([
+      // la nuit : au repos
+      [RP, { x: 900, y: 560, z: 1.06 }],
+      [R4, { x: 1000, y: 600, z: 1.3 }, "lin"],
+      [RV + 0.3, { x: 1080, y: 630, z: 1.5 }, "lin"],
+    ]);
+  S.cam = (t) => (t < (BR + RF) / 2 ? cam1(t) : t < (TS + FI) / 2 ? cam2(t) : t < (CO + DF) / 2 ? cam3(t) : t < (NU + RP) / 2 ? cam4(t) : cam5(t));
+  S.ones = (t) => alerte(t);
+}
+
+      // ===== corps.js =====
+/* eslint-disable no-unused-vars -- fragment assemblé par papier/scripts/build.mjs */
+// ===== Décor D : le corps en coupe, vu de face. Le compte à rebours de l'éternuement.
+//       Trois : on inspire (les poumons se remplissent). Deux : tout se ferme (la gorge comme une porte, les yeux),
+//       les muscles serrent les poumons, la pression monte. Un : la porte s'ouvre, l'air jaillit. =====
+{
+  const S = set(
+    "D",
+    [
+      ["sky", 0.1],
+      ["world", 1],
+      ["hud", 0],
+    ],
+    { res: 1.5 },
+  );
+  const TS = COUPE.TROIS,
+    tInspires = cue("c-2", "inspires"),
+    tPoumons = cue("c-2", "poumons"),
+    TE = COUPE.TETE,
+    DX = COUPE.DEUX,
+    tFerme = cue("c-4", "ferme"),
+    GO = COUPE.GORGE,
+    tPorte = cue("c-4", "porte"),
+    tClaque = cue("c-4", "gorge") + 0.45, // la porte claque
+    PP = COUPE.PAUPIERES,
+    tYeux = cue("c-4", "yeux"),
+    MU = COUPE.MUSCLES,
+    tSerrent = cue("c-4", "serrent"),
+    PR = COUPE.PRESSION,
+    tCoince = cue("c-4", "coincé"),
+    tMonte = cue("c-4", "monte"),
+    SD = COUPE.SODA,
+    UN = COUPE.UN,
+    tOuvre = cue("c-6", "s'ouvre"),
+    JA = COUPE.JAILLIT,
+    CX = 960,
+    CORPS = "#f1d9bd",
+    GY = 392, // la porte de la gorge
+    // le volume des poumons : 1 = au repos
+    vol = (t) =>
+      t < DX - 1
+        ? 0.86 + 0.34 * E(t, tInspires - 0.2, tPoumons + 0.9)
+        : t < UN
+          ? 1.2 - 0.14 * E(t, tSerrent - 0.1, tSerrent + 0.5)
+          : 1.06 - 0.3 * E(t, tOuvre + 0.05, tOuvre + 0.5),
+    fermee = (t) => (t < tOuvre ? E(t, tClaque - 0.2, tClaque) * (t > DX - 1 ? 1 : 0) : 1 - E(t, tOuvre, tOuvre + 0.12)),
+    serre = (t) => (t > DX - 1 && t < tOuvre + 0.3 ? E(t, tSerrent - 0.1, tSerrent + 0.4) * (1 - E(t, tOuvre, tOuvre + 0.3)) : 0),
+    pression = (t) => (t > DX - 1 && t < tOuvre ? E(t, tSerrent, tMonte + 0.5) : t >= tOuvre ? 1 - E(t, tOuvre, tOuvre + 0.4) : 0),
+    yeuxFermes = (t) => (t > DX - 1 && t < JA + 1 ? E(t, tYeux - 0.2, tYeux) : 0);
+  // ---------- le fond ----------
+  P({ layer: "sky", pts: rect(-1500, -1500, 5000, 4200), fill: "#cfe3ee", stock: "coton", lift: 0, pad: 0, jmp: 0, res: 0.3 });
+  // ---------- la silhouette : la tête, le cou, le buste ----------
+  P({ pts: rrect(CX - 430, 470, 860, 1300, 200, 10), fill: CORPS, stock: "sugar", lift: 4, jmp: 0, res: 0.7 });
+  P({ pts: rect(CX - 100, 300, 200, 220, 2, 1), fill: CORPS, stock: "sugar", lift: 0, jmp: 0, rim: false });
+  P({ pts: oval(CX, 130, 230, 220, 28), smooth: true, fill: CORPS, stock: "sugar", lift: 4, jmp: 0, res: 0.8 });
+  // le visage : les yeux (et leurs paupières), le nez, la bouche
+  for (const d of [-1, 1]) {
+    P({ pts: oval(CX + d * 86, 96, 40, 40, 16), smooth: true, fill: "#fff", stock: "none", lift: 0, jmp: 0 });
+    P({ pts: oval(CX + d * 86, 100, 17, 17, 10), smooth: true, fill: INK, stock: "none", lift: 0, jmp: 0, rim: false, shade: 0, flow: true, anim: (t) => ({ y: t < TE ? -8 : 6 }) });
+    // la paupière : elle tombe à « tes yeux aussi »
+    P({
+      pts: (() => {
+        const pts = [];
+        for (let i = 0; i <= 12; i++) {
+          const a = Math.PI + (i / 12) * Math.PI;
+          pts.push([CX + d * 86 + 44 * Math.cos(a), 96 + 44 * Math.sin(a)]);
+        }
+        return pts;
+      })(),
+      smooth: true,
+      fill: "#e6c8a6",
+      stock: "sugar",
+      lift: 2,
+      jmp: 0,
+      pivot: [CX + d * 86, 52],
+      flow: true,
+      anim: (t) => ({ sy: 0.25 + 1.8 * yeuxFermes(t) }),
+    });
+  }
+  P({ pts: oval(CX, 170, 22, 16, 10), smooth: true, fill: "#e6b9a0", stock: "none", lift: 1, jmp: 0 });
+  // la bouche : grande ouverte quand on inspire, serrée ensuite, ouverte au « tchoum »
+  const bouche = (svg, show) => P({ pts: rect(CX - 70, 200, 140, 90), fill: "none", stock: "none", lift: 0, jmp: 0, rim: false, shade: 0, show, free: svg });
+  bouche(`<ellipse cx="${CX}" cy="244" rx="34" ry="30" fill="#7a1f2a"/>`, (t) => t < TE || t > tOuvre);
+  bouche(`<path d="M${CX - 34} 244h68" stroke="#7a1f2a" stroke-width="10" stroke-linecap="round"/>`, (t) => t >= TE && t <= tOuvre);
+  // ---------- la trachée, la gorge ----------
+  P({
+    pts: strip(
+      [
+        [CX, 300],
+        [CX, 640],
+      ],
+      92,
+    ),
+    fill: "#f7b9b2",
+    stock: "sugar",
+    lift: 2,
+    jmp: 0,
+    over: (w, h) => Array.from({ length: 9 }, (_, i) => `<rect x="0" y="${f1(110 + i * 26)}" width="${w}" height="9" fill="#e58f86" opacity=".7"/>`).join(""),
+  });
+  for (const d of [-1, 1])
+    P({
+      pts: strip(
+        [
+          [CX, 620],
+          [CX + d * 120, 700],
+        ],
+        60,
+        46,
+      ),
+      fill: "#f7b9b2",
+      stock: "sugar",
+      lift: 1,
+      jmp: 0,
+    });
+  // ---------- les poumons ----------
+  for (const d of [-1, 1])
+    P({
+      pts: blob(CX + d * 185, 800, 150, 230, 16, d + 3, 0.06),
+      smooth: true,
+      fill: "#f2a6a8",
+      stock: "sugar",
+      lift: 3,
+      jmp: 0,
+      pivot: [CX + d * 110, 690],
+      flow: true,
+      anim: (t) => ({ sx: vol(t) * (1 - 0.06 * serre(t)), sy: vol(t), x: 3 * pression(t) * Math.sin(t * 50 + d) }),
+    });
+  // le diaphragme : un muscle en dôme sous les poumons ; il descend quand on inspire, il pousse quand on serre
+  {
+    const pts = [];
+    for (let i = 0; i <= 16; i++) {
+      const u = i / 16;
+      pts.push([CX - 400 + 800 * u, 1090 - 70 * Math.sin(Math.PI * u)]);
+    }
+    for (let i = 16; i >= 0; i--) {
+      const u = i / 16;
+      pts.push([CX - 400 + 800 * u, 1140 - 70 * Math.sin(Math.PI * u)]);
+    }
+    P({
+      pts,
+      smooth: true,
+      fill: "#c2493f",
+      stock: "sugar",
+      lift: 3,
+      jmp: 0,
+      flow: true,
+      anim: (t) => ({ y: 60 * (vol(t) - 0.86) - 80 * serre(t) }),
+    });
+  }
+  // les muscles des côtés : deux bandes rouges qui serrent
+  for (const d of [-1, 1]) {
+    const pts = [];
+    for (let i = 0; i <= 12; i++) {
+      const u = i / 12;
+      pts.push([CX + d * (372 + 26 * Math.sin(Math.PI * u)), 600 + 440 * u]);
+    }
+    for (let i = 12; i >= 0; i--) {
+      const u = i / 12;
+      pts.push([CX + d * (410 + 10 * Math.sin(Math.PI * u)), 600 + 440 * u]);
+    }
+    P({
+      pts,
+      smooth: true,
+      fill: "#c2493f",
+      stock: "sugar",
+      lift: 3,
+      jmp: 0,
+      flow: true,
+      anim: (t) => ({ x: -d * (62 * serre(t) - 30 * (vol(t) - 0.86)) }),
+    });
+  }
+  // ---------- l'air : de petites billes bleues ----------
+  const NB = 16,
+    place = (k) => {
+      const d = k % 2 ? 1 : -1,
+        j = Math.floor(k / 2);
+      return [CX + d * (130 + 46 * (j % 3)), 700 + 52 * Math.floor(j / 3) * 1.6 + 30 * (j % 2)];
+    };
+  for (let k = 0; k < NB; k++) {
+    const [px, py] = place(k),
+      t0 = tInspires - 0.5 + k * 0.09,
+      t1 = tOuvre + 0.02 + k * 0.035;
+    bille(0, 0, 21, "#8fd3ff", {
+      lift: 5,
+      visage: (t) => (pression(t) > 0.4 ? 1 : 0),
+      show: (t) => t > t0 && t < t1 + 0.7,
+      anim: (t) => {
+        // elle entre par le haut, descend la trachée, se range dans un poumon
+        const u = E(t, t0, t0 + 0.9),
+          v = E(t, t1, t1 + 0.5),
+          enX = u < 0.6 ? CX + 20 * Math.sin(k) : lerp(CX, px, (u - 0.6) / 0.4),
+          enY = u < 0.6 ? lerp(-140, 640, u / 0.6) : lerp(640, py, (u - 0.6) / 0.4),
+          k2 = pression(t),
+          // à la fin, elle remonte et sort d'un coup
+          x = v > 0 ? lerp(px, CX + 18 * Math.sin(k * 2), Math.min(1, v * 2.2)) : enX,
+          y = v > 0 ? lerp(py, -400, v * v) : enY;
+        return {
+          x: x + (v > 0 ? 0 : (6 + 10 * k2) * Math.sin(t * (4 + 26 * k2) + k * 1.7) * (u >= 1 ? 1 : 0)),
+          y: y + (v > 0 ? 0 : (5 + 8 * k2) * Math.cos(t * (3 + 22 * k2) + k) * (u >= 1 ? 1 : 0)) - 30 * serre(t) * (u >= 1 && v <= 0 ? 0.4 : 0),
+          s: 1 - 0.14 * k2,
+        };
+      },
+    });
+  }
+  // ---------- la porte de la gorge (elle claque, puis s'ouvre d'un coup) ----------
+  P({ pts: rrect(CX - 62, GY - 14, 16, 28, 6, 2), fill: "#8a5a34", stock: "kraft", lift: 2, jmp: 0 });
+  P({
+    pts: rrect(CX - 50, GY - 12, 104, 24, 8, 3),
+    fill: "#c0694a",
+    stock: "kraft",
+    lift: 5,
+    jmp: 0,
+    pivot: [CX - 50, GY],
+    flow: true,
+    anim: (t) => ({
+      r: -84 * (1 - fermee(t)) - 6 * Math.max(0, wob(t, tClaque, 4, 6)) + 2.5 * pression(t) * Math.sin(t * 46) - 16 * Math.max(0, wob(t, tOuvre + 0.12, 3, 4)),
+    }),
+    over: (w, h) => `<circle cx="${w * 0.84}" cy="${h * 0.5}" r="6" fill="#f2c230"/>`,
+  });
+  sfx(tClaque, "porte", 0.4);
+  sfx(tOuvre, "pop-gros", 0.4);
+  sfx(tOuvre + 0.05, "whoosh", 0.4);
+  sfx(tInspires - 0.4, "souffle", 0.3);
+  // le souffle qui sort par le haut
+  souffle(tOuvre + 0.2, CX, 40, -90, { n: 6, portee: 420, dur: 0.8, gouttes: 6 });
+  // ---------- le compte à rebours ----------
+  chiffre(3, { tin: TS + 0.15, tout: TE, fill: "#3a9d6e" });
+  chiffre(2, { tin: DX + 0.1, tout: SD, fill: "#f2b134" });
+  chiffre(1, { tin: UN + 0.1, tout: JA, fill: ROUGE });
+  // ---------- la pression : un cadran dont l'aiguille monte dans le rouge ----------
+  group({ layer: "hud", pivot: [260, 250], show: (t) => t > PR - 0.1 && t < SD }, () => {
+    P({ layer: "hud", pts: oval(260, 250, 170, 170, 28), smooth: true, fill: "#fffdf6", stock: "sugar", lift: 8, jmp: 0, res: 1, tin: PR - 0.05, tout: SD, from: [-120, 0, -20] });
+    P({
+      layer: "hud",
+      pts: rect(100, 90, 320, 320),
+      fill: "none",
+      stock: "none",
+      lift: 0,
+      jmp: 0,
+      rim: false,
+      shade: 0,
+      res: 1,
+      show: (t) => t > PR + 0.1 && t < SD,
+      free: `<path d="M150 314a126 126 0 0 1 60 -172" stroke="#3a9d6e" stroke-width="26" fill="none"/><path d="M210 142a126 126 0 0 1 106 2" stroke="#f2b134" stroke-width="26" fill="none"/><path d="M316 144a126 126 0 0 1 54 170" stroke="#e0473a" stroke-width="26" fill="none"/>`,
+    });
+    P({
+      layer: "hud",
+      pts: [
+        [252, 262],
+        [260, 130],
+        [268, 262],
+      ],
+      fill: INK,
+      stock: "none",
+      lift: 1,
+      jmp: 0,
+      res: 1,
+      pivot: [260, 256],
+      flow: true,
+      show: (t) => t > PR + 0.1 && t < SD,
+      anim: (t) => ({ r: -110 + 215 * E(t, PR + 0.2, tMonte + 0.6) + 5 * Math.sin(t * 40) * E(t, tMonte, tMonte + 0.5) }),
+    });
+    P({ layer: "hud", pts: oval(260, 256, 20, 20, 12), smooth: true, fill: INK, stock: "none", lift: 1, jmp: 0, res: 1, show: (t) => t > PR + 0.1 && t < SD });
+  });
+  sfx(PR + 0.2, "gonfle", 0.3);
+  // ---------- la caméra ----------
+  const cam1 = camKeys([
+      // trois : tu inspires
+      [TS, { x: CX, y: 560, z: 0.86 }],
+      [tPoumons, { x: CX, y: 700, z: 1.04 }, "io"],
+      [TE + 0.3, { x: CX, y: 760, z: 1.16 }, "lin"],
+    ]),
+    cam2 = camKeys([
+      // deux : tout se ferme
+      [DX, { x: CX, y: 600, z: 0.9 }],
+      [GO - 0.02, { x: CX, y: 590, z: 0.96 }, "lin"],
+      // la gorge, comme une porte
+      [GO, { x: CX + 10, y: GY + 10, z: 2.7 }, "hold"],
+      [PP - 0.02, { x: CX + 10, y: GY, z: 2.9 }, "lin"],
+      // les yeux aussi
+      [PP, { x: CX, y: 130, z: 2.1 }, "hold"],
+      [MU - 0.02, { x: CX, y: 136, z: 2.24 }, "lin"],
+      // les muscles serrent les poumons
+      [MU, { x: CX, y: 820, z: 1.14 }, "hold"],
+      [PR - 0.02, { x: CX, y: 830, z: 1.22 }, "lin"],
+      // la pression monte
+      [PR, { x: CX + 60, y: 700, z: 1.0 }, "hold"],
+      [SD + 0.3, { x: CX + 40, y: 680, z: 1.12 }, "lin"],
+    ]),
+    cam3 = camKeys([
+      // un : la porte s'ouvre d'un coup
+      [UN, { x: CX, y: 620, z: 1.1 }],
+      [tOuvre - 0.1, { x: CX, y: 520, z: 1.3 }, "io"],
+      [JA + 0.3, { x: CX, y: 260, z: 1.2 }, "io"],
+    ]);
+  S.cam = (t) => (t < (TE + DX) / 2 ? cam1(t) : t < (SD + UN) / 2 ? cam2(t) : cam3(t));
+  S.jump = jumpAt([[tClaque, 0.4], [tOuvre + 0.05, 0.8]]);
+  S.ones = (t) => pression(t) > 0.3 || (t > tOuvre - 0.1 && t < tOuvre + 0.8);
+}
+
+      // ===== idees.js =====
+/* eslint-disable no-unused-vars -- fragment assemblé par papier/scripts/build.mjs */
+// ===== Décor I : les idées de Zoé, dans un cadre de nuages. Quatre vignettes côte à côte :
+//       1. la brique sous le pied (épisode 72) ; 2. la bouteille de soda qu'on secoue ;
+//       3. les yeux qui s'envolent, montés sur ressorts ; 4. l'éternuement plus rapide qu'une voiture de course. =====
+{
+  const S = set(
+    "I",
+    [
+      ["world", 1],
+      ["hud", 0],
+    ],
+    { res: 1.4 },
+  );
+  cadreNuages("hud");
+  const BR = COUPE.BRIQUE,
+    tMarche = cue("b-8", "marché"),
+    RF = COUPE.REFLEXE,
+    SD = COUPE.SODA,
+    tSecoue = cue("c-5", "secoue"),
+    UN = COUPE.UN,
+    tPop = lineStart("c-6") + 0.1,
+    OV = COUPE.OUVERTS,
+    tEnvolent = cue("c-7", "s'envolent") - 0.15,
+    LE = COUPE.LEGENDE,
+    CO = COUPE.COURSE,
+    tVite = cue("d-1", "vite"),
+    tCourse = cue("d-1", "course"),
+    tRepete = lineStart("d-2") + 0.3,
+    CH = COUPE.CHERCHEURS;
+  // =====================================================================================
+  // 1. LA BRIQUE SOUS LE PIED
+  // =====================================================================================
+  P({ pts: rect(-700, -500, 3000, 2100), fill: "#f6e3c4", stock: "coton", lift: 0, pad: 0, jmp: 0, res: 0.4 });
+  P({ pts: rect(-700, 780, 3000, 900, 3, 2), fill: "#c98f5a", stock: "kraft", lift: 2, jmp: 0, res: 0.5, extra: dots("p-planches", 0.4) });
+  brique(960, 790, 230, ROUGE, { n: 3, lift: 4 });
+  // le pied du nounours, qui descend dessus
+  group(
+    {
+      pivot: [960, 660],
+      flow: true,
+      anim: (t) => ({
+        y: kf(t, [
+          [BR - 0.2, -520],
+          [tMarche - 0.05, -14, "in"],
+          [tMarche + 0.14, -170, "out"],
+          [tMarche + 0.5, -120, "io"],
+        ]),
+        r: 5 * Math.max(0, wob(t, tMarche, 4, 4)),
+      }),
+    },
+    () => {
+      P({ pts: rrect(880, -200, 170, 800, 80, 6), fill: BRUN, stock: "kraft", lift: 5, jmp: 0 });
+      P({ pts: oval(1010, 630, 190, 78, 20), smooth: true, fill: "#a8743f", stock: "kraft", lift: 5, jmp: 0 });
+      // les orteils, le coussinet
+      for (let k = 0; k < 3; k++) P({ pts: oval(1150 + 26 * Math.cos(k * 0.8 - 0.8), 590 + k * 36, 30, 24, 10), smooth: true, fill: "#a8743f", stock: "kraft", lift: 4, jmp: 0 });
+      P({ pts: oval(1000, 660, 110, 30, 14), smooth: true, fill: "#e9c9a0", stock: "kraft", lift: 1, jmp: 0 });
+    },
+  );
+  aie(960, 660, tMarche, { n: 7, R: 220 });
+  onomato("AÏE !", tMarche + 0.02, 1150, 210, { size: 130, k: 1, dur: 0.9, halo: 1.3 });
+  sfx(tMarche, "poc", 0.4);
+  // =====================================================================================
+  // 2. LA BOUTEILLE DE SODA QU'ON SECOUE
+  // =====================================================================================
+  const X2 = 3000,
+    secoue = (t) => (t > SD + 0.2 && t < tPop ? Math.min(1, (t - SD - 0.2) * 3) : 0);
+  P({ pts: rect(X2 - 700, -500, 3000, 2100), fill: "#d9efe6", stock: "coton", lift: 0, pad: 0, jmp: 0, res: 0.4 });
+  P({ pts: rect(X2 - 700, 860, 3000, 900, 3, 2), fill: "#7fb6a6", stock: "sugar", lift: 2, jmp: 0, res: 0.5 });
+  group(
+    {
+      pivot: [X2 + 960, 860],
+      flow: true,
+      anim: (t) => ({
+        x: 46 * secoue(t) * Math.sin(t * 34),
+        y: -60 * secoue(t) + 22 * secoue(t) * Math.sin(t * 29 + 1),
+        r: 14 * secoue(t) * Math.sin(t * 34 + 0.6),
+      }),
+    },
+    () => {
+      const bx = X2 + 960;
+      // le corps, le goulot
+      P({ pts: rrect(bx - 110, 360, 220, 500, 60, 6), fill: "#5a2e1a", stock: "sugar", lift: 5, jmp: 0 });
+      P({ pts: rrect(bx - 46, 220, 92, 190, 30, 4), fill: "#5a2e1a", stock: "sugar", lift: 4, jmp: 0 });
+      // l'étiquette
+      P({ pts: rect(bx - 112, 520, 224, 150, 2, 1), fill: ROUGE, stock: "sugar", lift: 2, jmp: 0, over: (w, h) => `<circle cx="${w / 2}" cy="${h / 2}" r="${h * 0.3}" fill="#fff6e0"/>` });
+      // les bulles
+      for (let k = 0; k < 9; k++)
+        P({
+          pts: oval(bx - 70 + 18 * k, 800, 9 + 5 * (k % 3), 9 + 5 * (k % 3), 8),
+          smooth: true,
+          fill: "#f5d9a8",
+          stock: "none",
+          lift: 0,
+          jmp: 0,
+          rim: false,
+          shade: 0,
+          alpha: 0.8,
+          flow: true,
+          anim: (t) => {
+            const u = (((t * (0.7 + 0.9 * secoue(t)) + k / 9) % 1) + 1) % 1;
+            return { y: -380 * u, x: 10 * Math.sin(u * 9 + k), a: Math.sin(Math.PI * u) };
+          },
+        });
+      // le bouchon : il gonfle, puis il saute
+      P({
+        pts: rrect(bx - 54, 180, 108, 56, 16, 3),
+        fill: "#e9e1cf",
+        stock: "sugar",
+        lift: 3,
+        jmp: 0,
+        pivot: [bx, 236],
+        flow: true,
+        anim: (t) => {
+          const v = lin(t, tPop, tPop + 0.5);
+          return { s: 1 + 0.25 * secoue(t) * Math.abs(Math.sin(t * 17)), y: -1300 * v, x: 260 * v, r: 700 * v };
+        },
+      });
+    },
+  );
+  eclabousse(tPop, X2 + 960, 150, 18, { fill: "#f5d9a8", spread: 1.4, v: 900, r: 14, seed: 2 });
+  sfx(tPop, "pop-gros", 0.4);
+  sfx(SD + 0.3, "bulles", 0.36);
+  for (let k = 0; k < 4; k++) signe(X2 + 620 + (k % 2) * 680, 300 + 130 * k, "!", { tin: tSecoue - 0.5 + k * 0.12, tout: tPop - 0.25, r: 40 });
+  // =====================================================================================
+  // 3. LES YEUX QUI S'ENVOLENT (une légende !)
+  // =====================================================================================
+  const X3 = 6000,
+    sort = (t) => (t > tEnvolent ? Math.min(1, 1 + 0.5 * wob(t, tEnvolent, 2.6, 2.6) - Math.exp(-(t - tEnvolent) * 9)) : 0);
+  P({ pts: rect(X3 - 700, -500, 3000, 2100), fill: "#efe3f3", stock: "coton", lift: 0, pad: 0, jmp: 0, res: 0.4 });
+  // la tête du nounours, en gros
+  {
+    const cx = X3 + 960,
+      cy = 600;
+    for (const d of [-1, 1]) P({ pts: oval(cx + d * 250, cy - 250, 110, 110, 20), smooth: true, fill: BRUN, stock: "kraft", lift: 4, jmp: 0 });
+    P({ pts: oval(cx, cy, 330, 300, 28), smooth: true, fill: BRUN, stock: "kraft", lift: 5, jmp: 0 });
+    P({ pts: oval(cx, cy + 120, 150, 110, 20), smooth: true, fill: "#e9c9a0", stock: "kraft", lift: 2, jmp: 0 });
+    P({ pts: oval(cx, cy + 70, 40, 30, 12), smooth: true, fill: "#3a2a22", stock: "sugar", lift: 2, jmp: 0 });
+    P({ pts: oval(cx, cy + 170, 30, 36, 12), smooth: true, fill: "#7a1f2a", stock: "none", lift: 0, jmp: 0 });
+    for (const d of [-1, 1]) {
+      const ex = cx + d * 120,
+        ey = cy - 70;
+      // l'orbite vide
+      P({ pts: oval(ex, ey, 56, 56, 16), smooth: true, fill: "#6a4526", stock: "none", lift: 0, jmp: 0 });
+      // le ressort, puis l'œil au bout
+      group({ pivot: [ex, ey], flow: true, anim: (t) => ({ r: d * (34 + 6 * Math.sin(t * 5)) * sort(t) }) }, () => {
+        P({
+          pts: rect(ex - 30, ey - 300, 60, 300),
+          fill: "none",
+          stock: "none",
+          lift: 0,
+          jmp: 0,
+          rim: false,
+          shade: 0,
+          pivot: [ex, ey],
+          flow: true,
+          anim: (t) => ({ sy: Math.max(0.02, sort(t)) }),
+          free: `<path d="M${ex} ${ey}${Array.from({ length: 10 }, (_, i) => `L${ex + (i % 2 ? 28 : -28)} ${ey - 15 - i * 30}`).join("")}L${ex} ${ey - 300}" stroke="#9aa3a8" stroke-width="10" fill="none" stroke-linejoin="round"/>`,
+        });
+        group({ pivot: [ex, ey], flow: true, anim: (t) => ({ y: -300 * sort(t) }) }, () => {
+          P({ pts: oval(ex, ey, 60, 60, 18), smooth: true, fill: "#fff", stock: "sugar", lift: 4, jmp: 0 });
+          P({ pts: oval(ex + d * 8, ey + 6, 26, 26, 12), smooth: true, fill: INK, stock: "none", lift: 1, jmp: 0 });
+        });
+      });
+    }
+  }
+  sfx(tEnvolent, "ressort", 0.5);
+  // =====================================================================================
+  // 4. PLUS VITE QU'UNE VOITURE DE COURSE ?
+  // =====================================================================================
+  const X4 = 9000,
+    RY = 800,
+    // la voiture et le nuage : positions à l'écran (le décor défile derrière)
+    autoX = (t) => X4 + 1050 + 60 * Math.sin(t * 1.3),
+    nuageX = (t) => X4 + lerp(-260, 1620, E(t, tVite - 0.9, tCourse + 0.5));
+  P({ pts: rect(X4 - 700, -500, 3400, 2100), fill: "#cfe8f7", stock: "coton", lift: 0, pad: 0, jmp: 0, res: 0.4 });
+  // les tribunes qui défilent, la piste
+  for (let k = 0; k < 8; k++)
+    P({
+      pts: rect(0, 470, 300, 230, k + 2, 2),
+      fill: k % 2 ? "#d9486e" : "#2f6f8f",
+      stock: "sugar",
+      lift: 3,
+      jmp: 0,
+      flow: true,
+      anim: (t) => ({ x: X4 - 700 + ((((k * 440 - t * 900) % 3520) + 3520) % 3520) }),
+      over: (w, h) => Array.from({ length: 12 }, (_, i) => `<circle cx="${20 + (i % 6) * 48}" cy="${50 + Math.floor(i / 6) * 70}" r="15" fill="#f4d9b0"/>`).join(""),
+    });
+  P({ pts: rect(X4 - 700, 690, 3400, 30, 2, 1), fill: "#fffdf6", stock: "sugar", lift: 2, jmp: 0 });
+  P({ pts: rect(X4 - 700, 715, 3400, 900, 3, 2), fill: "#5a5f6a", stock: "sugar", lift: 2, jmp: 0, res: 0.5 });
+  for (let k = 0; k < 9; k++)
+    P({
+      pts: rrect(0, RY + 70, 220, 22, 8, 2),
+      fill: "#fffdf6",
+      stock: "none",
+      lift: 0,
+      jmp: 0,
+      rim: false,
+      shade: 0,
+      flow: true,
+      anim: (t) => ({ x: X4 - 700 + ((((k * 400 - t * 1500) % 3600) + 3600) % 3600) }),
+    });
+  // la voiture de course
+  group({ pivot: [0, 0], flow: true, anim: (t) => ({ x: autoX(t), y: RY + 60 - 4 * Math.abs(Math.sin(t * 30)) }) }, () => {
+    P({
+      pts: [
+        [-250, -40],
+        [-230, -100],
+        [-90, -112],
+        [-30, -160],
+        [70, -160],
+        [130, -110],
+        [250, -90],
+        [270, -40],
+      ],
+      smooth: true,
+      fill: ROUGE,
+      stock: "sugar",
+      lift: 5,
+      jmp: 0,
+      over: (w, h) => `<circle cx="${w * 0.42}" cy="${h * 0.62}" r="30" fill="#fffdf6"/><text x="${w * 0.42}" y="${h * 0.62 + 16}" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="44" fill="${INK}">7</text>`,
+    });
+    // l'aileron, le casque du pilote
+    P({ pts: rect(-270, -150, 70, 16, 2, 1), fill: "#2b2b2b", stock: "sugar", lift: 3, jmp: 0 });
+    P({ pts: rect(-246, -140, 14, 60, 2, 1), fill: "#2b2b2b", stock: "sugar", lift: 2, jmp: 0 });
+    P({ pts: oval(20, -170, 36, 34, 14), smooth: true, fill: "#ffd84a", stock: "sugar", lift: 4, jmp: 0 });
+    for (const dx of [-160, 170])
+      P({
+        pts: oval(dx, -40, 46, 46, 16),
+        smooth: true,
+        fill: "#2b2b2b",
+        stock: "sugar",
+        lift: 5,
+        jmp: 0,
+        pivot: [dx, -40],
+        flow: true,
+        anim: (t) => ({ r: t * 900 }),
+        over: (w, h) => `<circle cx="${w / 2}" cy="${h / 2}" r="18" fill="#c9ccd0"/><rect x="${w / 2 - 3}" y="${h / 2 - 18}" width="6" height="18" fill="#5a5f6a"/>`,
+      });
+  });
+  // l'éternuement : un petit nuage qui fonce, et qui double tout le monde
+  group({ pivot: [0, 0], flow: true, anim: (t) => ({ x: nuageX(t), y: RY - 330 + 14 * Math.sin(t * 9) }) }, () => {
+    for (let k = 0; k < 5; k++)
+      P({
+        pts: blob(-60 * k, 10 * Math.sin(k * 2), 70 - 9 * k, 56 - 7 * k, 10, k + 2, 0.14),
+        smooth: true,
+        fill: k % 2 ? "#e4f1fb" : "#ffffff",
+        stock: "coton",
+        lift: 3,
+        jmp: 0,
+        pivot: [-60 * k, 0],
+        flow: true,
+        anim: (t) => ({ s: 1 + 0.08 * Math.sin(t * 11 + k) }),
+        over:
+          k === 0
+            ? (w, h) =>
+                `<circle cx="${w * 0.52}" cy="${h * 0.42}" r="9" fill="${INK}"/><circle cx="${w * 0.78}" cy="${h * 0.42}" r="9" fill="${INK}"/><path d="M${w * 0.5} ${h * 0.64}q${w * 0.15} ${h * 0.16} ${w * 0.3} 0" stroke="${INK}" stroke-width="6" fill="none" stroke-linecap="round"/>`
+            : undefined,
+      });
+  });
+  // les traits de vitesse
+  for (let k = 0; k < 10; k++) {
+    const y = 260 + 44 * k,
+      len = 260 + 260 * rnd(k);
+    P({
+      pts: [
+        [0, y - 5],
+        [len, y],
+        [0, y + 5],
+      ],
+      fill: "#ffffff",
+      stock: "none",
+      lift: 0,
+      jmp: 0,
+      rim: false,
+      shade: 0,
+      alpha: 0.8,
+      flow: true,
+      anim: (t) => {
+        const u = (((t * (1.4 + rnd(k * 3)) + rnd(k * 7)) % 1) + 1) % 1;
+        return { x: X4 + 2300 - 3200 * u, a: Math.sin(Math.PI * u) };
+      },
+    });
+  }
+  sfx(CO + 0.1, "bolide", 0.3);
+  sfx(tVite - 0.5, "whoosh", 0.34);
+  signe(X4 + 1500, 250, "?", { tin: tRepete, tout: CH, r: 60 });
+  // ---------- la caméra ----------
+  const cam1 = camKeys([
+      [BR, { x: 960, y: 560, z: 1.0 }],
+      [RF + 0.3, { x: 960, y: 590, z: 1.12 }, "lin"],
+    ]),
+    cam2 = camKeys([
+      [SD, { x: X2 + 960, y: 440, z: 0.9 }],
+      [UN + 0.3, { x: X2 + 960, y: 400, z: 0.98 }, "lin"],
+    ]),
+    cam3 = camKeys([
+      [OV, { x: X3 + 960, y: 560, z: 1.0 }],
+      [tEnvolent - 0.1, { x: X3 + 960, y: 540, z: 1.1 }, "lin"],
+      [tEnvolent + 0.2, { x: X3 + 960, y: 480, z: 0.94 }, "out"],
+      [LE + 0.3, { x: X3 + 960, y: 470, z: 0.98 }, "lin"],
+    ]),
+    cam4 = camKeys([
+      [CO, { x: X4 + 900, y: 540, z: 1.0 }],
+      [tCourse, { x: X4 + 1060, y: 540, z: 1.1 }, "lin"],
+      [CH + 0.3, { x: X4 + 1160, y: 520, z: 1.16 }, "lin"],
+    ]);
+  S.cam = (t) => (t < (RF + SD) / 2 ? cam1(t) : t < (UN + OV) / 2 ? cam2(t) : t < (LE + CO) / 2 ? cam3(t) : cam4(t));
+  S.jump = jumpAt([[tMarche, 0.6], [tPop, 0.5]]);
+  S.ones = (t) => secoue(t) > 0 || (t > tEnvolent && t < tEnvolent + 0.8);
+}
 
       // ===== film.js =====
 /* eslint-disable no-unused-vars -- fragment assemblé par papier/scripts/build.mjs */
 generique("G", T("g"), T("b"));
-const SHOTS = [{ set: "G", at: 0 }];
+pastille(T("b") + 0.5);
+const SHOTS = [
+  { set: "A", at: 0 },
+  { set: "G", at: T("g"), tr: "whip" },
+  { set: "A", at: COUPE.MENAGE, tr: "whip" },
+  { set: "B", at: COUPE.NEZ, tr: "cut" },
+  { set: "C", at: COUPE.POSTE, tr: "cut" },
+  { set: "I", at: COUPE.BRIQUE, tr: "up" },
+  { set: "C", at: COUPE.REFLEXE, tr: "down" },
+  { set: "D", at: COUPE.TROIS, tr: "whip" },
+  { set: "A", at: COUPE.TETE, tr: "cut" },
+  { set: "D", at: COUPE.DEUX, tr: "cut" },
+  { set: "I", at: COUPE.SODA, tr: "up" },
+  { set: "D", at: COUPE.UN, tr: "down" },
+  { set: "B", at: COUPE.JAILLIT, tr: "cut" },
+  { set: "A", at: COUPE.DEHORS, tr: "cut" },
+  { set: "I", at: COUPE.OUVERTS, tr: "up" },
+  { set: "A", at: COUPE.LEGENDE, tr: "down" },
+  { set: "C", at: COUPE.FILS, tr: "whip" },
+  { set: "I", at: COUPE.COURSE, tr: "up" },
+];
+// un souffle à chaque passage filé
+for (const s of SHOTS)
+  if (s.tr && s.tr !== "cut" && s.set !== "G") sfx(s.at - 0.22, "whoosh", 0.26);
 
       // ===== @run.js =====
 // Dessin image par image : on place chaque papier et son ombre selon le temps du film.
