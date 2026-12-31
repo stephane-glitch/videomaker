@@ -41,6 +41,36 @@ Il vient de l'essai `ep31-hoquet/essai`, corrigé le 10/12/2026 : **l'image ne t
   (« Et » trouve « assiette », « En » trouve « commencé », « Un » trouve « un »). Choisir un fragment sans
   ambiguïté ou donner le rang : `cue("e-1", "Un", 1)`.
 
+## Améliorations du 31/12/2026 (épisode 72, les neurones)
+
+- **`index.html` plus léger** : `build.mjs` n'embarque plus toute la bibliothèque `pieces.js`. Il ne garde que les
+  déclarations de premier niveau utilisées (directement ou non) par les décors de l'épisode. Épisode 72 : 374 Ko au
+  lieu de 516 Ko, images identiques (`bake.cjs` : 0 fabriquée). La bibliothèque peut donc grossir sans faire passer
+  `index.html` au-dessus de 500 Ko.
+- **Repères de voix** : `cue(id, "ans")` prend le premier mot qui CONTIENT le fragment (« sans » avant « ans »).
+  `python3 -I ../../papier/scripts/checkcues.py` (depuis `video/`, après `build.mjs`) liste les repères ambigus ;
+  on corrige avec le troisième argument (`cue(id, "ans", 1)`).
+- **Début d'une réplique à couper** (souffle, faux départ) : `python3 -I ../../papier/scripts/debutvo.py id secondes`
+  coupe le son et décale les repères des mots.
+- **Coupes entre deux images** : dans `commun.js`, après la table `COUPE`, la ligne
+  `for (const k in COUPE) COUPE[k] = (Math.round(COUPE[k] * 30) - 0.5) / 30;` place chaque coupe entre deux images.
+  Sans cela, un papier qui apparaît « à la coupe » et la caméra peuvent se décider sur deux images différentes.
+- **Une coupe franche dans un même décor** : deux clés de caméra à 0,02 s d'écart, la seconde en `"hold"`.
+- **Du texte lisible en plan large** : `carte(x, y, texte, { layer: "hud", res: 1 })` pose la carte sur le calque
+  fixe, à la taille de l'écran. Toujours vérifier qu'elle ne recouvre ni un visage ni le dessin qu'elle nomme.
+- **`nounours()`** : `pied(t, côté) → { x, y, r }` (un pied qui se lève), `piedsDevant` (les pieds passent devant le
+  ventre, avec leurs coussinets), `chaussons` (couleur), `visage(t)` → 0 sourire, 1 peur, 2 douleur, 3 sommeil,
+  4 réflexion.
+- **Pièces passées dans la bibliothèque** : `lineStart(id)`, `etincelle(pos, o)` (le signal qui court),
+  `fil(points, largeur, couleur)`, `chemin(points)` (position le long d'un trajet), `signe(x, y, "?")`,
+  `carte(x, y, texte, o)`, `brique(x, y, largeur, couleur, o)`, `aie(x, y, t0)` (étoiles de douleur),
+  `cadreNuages()` (le cadre d'une idée ou d'une comparaison).
+- **Un tube en un seul papier** : deux papiers bout à bout laissent voir leur jointure (ombre et grain). Faire le
+  tube d'une seule pièce, avec `res: 1` s'il est très long.
+- **Contrôle des coupes sur la vidéo finie** : extraire avec ffmpeg les images n−1, n, n+1, n+2 et n+4 de chaque
+  coupe (`select='eq(n\,…)+…',scale=480:270,tile=5x8`) et les regarder en planche. C'est là que se voit un
+  rectangle parasite.
+
 ## Améliorations du 28/12/2026 (refonte de l'épisode 70, les zèbres)
 
 - **`egalvo.py`** (nouveau, dans `papier/scripts/`) : égalise le volume des répliques en une commande (écrit le

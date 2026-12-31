@@ -2553,64 +2553,9 @@ function souris(x, y, o = {}) {
   });
 }
 
-      // ===== commun.js =====
-/* eslint-disable no-unused-vars -- fragment assemblé par papier/scripts/build.mjs */
-// Épisode 72 : comment marchent nos neurones ?
-// Les instants de coupe (communs à tous les décors) et les pièces propres à l'épisode.
+// --- Pièces de l'épisode 72 (les neurones) ---
+// l'instant où commence une réplique
 const lineStart = (id) => SCHED.lines[id].start;
-const COUPE = {
-  BRIQUE: cue("a-1", "marché") - 0.35, // gros plan sur la brique
-  QUESTION: cue("a-1", "Max") - 0.25, // retour au nounours : la question
-  PLANCHE: T("b"), // la planche du corps : le neurone, de l'orteil au dos
-  CABLE: cue("b-2", "Comme") - 0.25, // l'idée de Zoé : un câble électrique
-  COURANT: cue("b-3", "message") - 0.45, // le neurone de près : un petit courant électrique
-  PASCABLE: cue("b-3", "Mais") - 0.3, // … mais pas comme dans un câble
-  DOMINOS: cue("b-3", "avance") - 0.45, // la rangée de dominos
-  RELEVE: cue("b-5", "neurone") - 0.55, // dans le fil : les dominos se relèvent seuls
-  VITE: T("c"), // « ça va vite ? »
-  COURSE: cue("c-2", "dépend") - 0.45, // la course : le promeneur et la formule 1
-  LENT: lineStart("c-3") - 0.1, // le lent, de près
-  MYELINE: cue("c-4", "rapides") - 0.45, // la gaine de myéline
-  CHOC: cue("c-6", "ailleurs") - 0.35, // la planche : le choc d'abord, la douleur après
-  RALENTI: lineStart("c-7") - 0.12, // la chambre, au ralenti
-  BOUT: T("d"), // le bout du fil : deux neurones
-  VIDE: cue("d-2", "Entre") - 0.3, // le vide entre les deux
-  CLES: cue("d-4", "traversent") - 0.3, // les messagers : des clés dans des serrures
-  REPART: cue("d-4", "courant") - 0.5, // et le courant repart
-  VOYAGE: lineStart("d-5") - 0.12, // un train, un bateau, un train
-  RACCOURCI: T("e"), // la chambre : le pied levé
-  MOELLE: cue("e-3", "message") - 0.45, // la planche : le réflexe
-  DOS: lineStart("e-4") - 0.1, // le cerveau vexé
-  AUTRE: cue("e-5", "pense") - 0.5, // l'autre jambe
-  CERVEAU: T("r"), // le cerveau : « et quand c'est moi qui décide ? »
-  REGLE: cue("r-2", "teste") - 0.55, // le bureau : la règle
-  DOIGTS: cue("r-3", "glissé") - 0.5, // les doigts sur la règle, de près
-  TRAJET: cue("r-4", "temps") - 0.3, // la planche : des yeux au cerveau, du cerveau aux doigts
-  DORT: lineStart("r-5") - 0.1, // « il dort, mon cerveau ! »
-  FORET: cue("f-1", "haut") - 0.4, // la forêt de neurones
-  COMPTE: cue("f-3", "comptais") - 0.6, // compter un neurone par seconde
-  RELIE: cue("f-3", "chacun") - 0.45, // chacun est relié à des milliers d'autres
-  PRE: cue("h-2", "comme") - 0.45, // le sentier dans l'herbe
-  POESIE: lineStart("h-3") - 0.1,
-  REPOUSSE: cue("h-4", "passes") - 0.5,
-  TABLES: lineStart("h-5") - 0.1,
-  FIN: T("z"), // retour dans la chambre
-};
-// ===== la palette de l'épisode =====
-const NUIT = "#33254a", // l'intérieur du corps : un violet sombre
-  NUIT2 = "#48335f",
-  NUIT3 = "#5f4478",
-  NEUR = "#f3c3a2", // le neurone : pêche
-  NEUR2 = "#e79d86",
-  NEUR3 = "#c96f6a",
-  RECV = "#a9d8c9", // le neurone d'en face : vert d'eau
-  RECV2 = "#7fbfae",
-  JAUNE = "#ffe14d", // le signal : jaune (l'électricité, dans toute la série)
-  JAUNE2 = "#fff6b8",
-  MYEL = "#fbefc9", // la gaine de myéline : couleur beurre
-  ROUGE = "#e0473a";
-
-// ===== pièces de l'épisode =====
 // l'étincelle : le signal qui court. pos(t) → [x, y, échelle] ou null (cachée). o : r, layer, yeux, col, into
 function etincelle(pos, o = {}) {
   const r = o.r ?? 34,
@@ -2629,7 +2574,7 @@ function etincelle(pos, o = {}) {
       P({
         ...b,
         pts: starPts(0, 0, r * 1.5, r * 0.62, 8),
-        fill: o.col || JAUNE,
+        fill: o.col || "#ffe14d",
         stock: "none",
         lift: 0,
         rim: false,
@@ -2692,7 +2637,7 @@ function signe(x, y, ch, o = {}) {
     anim:
       o.anim || ((t) => ({ r: 7 * Math.sin(t * 3 + x), y: -6 * Math.abs(Math.sin(t * 2.2 + x)) })),
     over: (w, h) =>
-      `<text x="${w / 2}" y="${h / 2 + r * 0.42}" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="${r * 1.25}" fill="${o.ink || ROUGE}">${ch}</text>`,
+      `<text x="${w / 2}" y="${h / 2 + r * 0.42}" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="${r * 1.25}" fill="${o.ink || "#e0473a"}">${ch}</text>`,
   });
 }
 // une carte de texte (papier quadrillé), en coordonnées du décor ; pas une étiquette : elle fait partie de l'image
@@ -2723,11 +2668,12 @@ function carte(x, y, text, o = {}) {
       `<text x="${W / 2}" y="${H / 2 + fs * 0.35}" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="${fs}" fill="${o.ink || INK}">${text}</text>`,
   });
 }
-// une brique de jeu de construction vue de côté ; (x, y) = milieu de sa base, w = largeur, n = nombre de plots
+// une brique de jeu de construction vue de côté ; (x, y) = milieu de sa base, w = largeur, n = nombre de plots.
+// o : h, n, rot, lift, layer, into, show, anim, over(W, H) → dessin en plus (un visage…)
 function brique(x, y, w, col, o = {}) {
   const h = o.h ?? w * 0.42,
     n = o.n ?? 3,
-    b = { layer: o.layer, jmp: o.jmp ?? 0, rot: o.rot, pivot: [x, y], show: o.show, anim: o.anim };
+    b = { layer: o.layer, into: o.into, jmp: o.jmp ?? 0, rot: o.rot, pivot: [x, y], show: o.show, anim: o.anim };
   const pw = (w / n) * 0.52,
     ph = h * 0.26;
   for (let k = 0; k < n; k++)
@@ -2761,7 +2707,7 @@ function aie(x, y, t0, o = {}) {
     P({
       layer: o.layer,
       pts: starPts(x, y, o.r ?? 26, (o.r ?? 26) * 0.42, 4, k),
-      fill: k % 2 ? "#ffd84a" : ROUGE,
+      fill: k % 2 ? "#ffd84a" : "#e0473a",
       stock: "sugar",
       lift: 7,
       jmp: 0,
@@ -2800,6 +2746,64 @@ function cadreNuages(layer = "hud", fill = "#fffdf6") {
     });
   }
 }
+
+      // ===== commun.js =====
+/* eslint-disable no-unused-vars -- fragment assemblé par papier/scripts/build.mjs */
+// Épisode 72 : comment marchent nos neurones ?
+// Les instants de coupe (communs à tous les décors) et les pièces propres à l'épisode.
+const COUPE = {
+  BRIQUE: cue("a-1", "marché") - 0.35, // gros plan sur la brique
+  QUESTION: cue("a-1", "Max") - 0.25, // retour au nounours : la question
+  PLANCHE: T("b"), // la planche du corps : le neurone, de l'orteil au dos
+  CABLE: cue("b-2", "Comme") - 0.25, // l'idée de Zoé : un câble électrique
+  COURANT: cue("b-3", "message") - 0.45, // le neurone de près : un petit courant électrique
+  PASCABLE: cue("b-3", "Mais") - 0.3, // … mais pas comme dans un câble
+  DOMINOS: cue("b-3", "avance") - 0.45, // la rangée de dominos
+  RELEVE: cue("b-5", "neurone") - 0.55, // dans le fil : les dominos se relèvent seuls
+  VITE: T("c"), // « ça va vite ? »
+  COURSE: cue("c-2", "dépend") - 0.45, // la course : le promeneur et la formule 1
+  LENT: lineStart("c-3") - 0.1, // le lent, de près
+  MYELINE: cue("c-4", "rapides") - 0.45, // la gaine de myéline
+  CHOC: cue("c-6", "ailleurs") - 0.35, // la planche : le choc d'abord, la douleur après
+  RALENTI: lineStart("c-7") - 0.12, // la chambre, au ralenti
+  BOUT: T("d"), // le bout du fil : deux neurones
+  VIDE: cue("d-2", "Entre") - 0.3, // le vide entre les deux
+  CLES: cue("d-4", "traversent") - 0.3, // les messagers : des clés dans des serrures
+  REPART: cue("d-4", "courant") - 0.5, // et le courant repart
+  VOYAGE: lineStart("d-5") - 0.12, // un train, un bateau, un train
+  RACCOURCI: T("e"), // la chambre : le pied levé
+  MOELLE: cue("e-3", "message") - 0.45, // la planche : le réflexe
+  DOS: lineStart("e-4") - 0.1, // le cerveau vexé
+  AUTRE: cue("e-5", "pense") - 0.5, // l'autre jambe
+  CERVEAU: T("r"), // le cerveau : « et quand c'est moi qui décide ? »
+  REGLE: cue("r-2", "teste") - 0.55, // le bureau : la règle
+  DOIGTS: cue("r-3", "glissé") - 0.5, // les doigts sur la règle, de près
+  TRAJET: cue("r-4", "temps") - 0.3, // la planche : des yeux au cerveau, du cerveau aux doigts
+  DORT: lineStart("r-5") - 0.1, // « il dort, mon cerveau ! »
+  FORET: cue("f-1", "haut") - 0.4, // la forêt de neurones
+  COMPTE: cue("f-3", "comptais") - 0.6, // compter un neurone par seconde
+  RELIE: cue("f-3", "chacun") - 0.45, // chacun est relié à des milliers d'autres
+  PRE: cue("h-2", "comme") - 0.45, // le sentier dans l'herbe
+  POESIE: lineStart("h-3") - 0.1,
+  REPOUSSE: cue("h-4", "passes") - 0.5,
+  TABLES: lineStart("h-5") - 0.1,
+  FIN: T("z"), // retour dans la chambre
+};
+// ===== la palette de l'épisode =====
+const NUIT = "#33254a", // l'intérieur du corps : un violet sombre
+  NUIT2 = "#48335f",
+  NUIT3 = "#5f4478",
+  NEUR = "#f3c3a2", // le neurone : pêche
+  NEUR2 = "#e79d86",
+  NEUR3 = "#c96f6a",
+  RECV = "#a9d8c9", // le neurone d'en face : vert d'eau
+  RECV2 = "#7fbfae",
+  JAUNE = "#ffe14d", // le signal : jaune (l'électricité, dans toute la série)
+  JAUNE2 = "#fff6b8",
+  MYEL = "#fbefc9", // la gaine de myéline : couleur beurre
+  ROUGE = "#e0473a";
+
+// ===== pièces de l'épisode ===== (l'étincelle, le fil, le signe, la carte, la brique… sont passés dans la bibliothèque)
 // l'intérieur du corps : un fond violet sombre, des cellules floues au loin, des poussières qui dérivent.
 // Calques attendus : "sky" (parallaxe faible), "far" (flou), "front" (flou, devant). x0 → x1 : l'étendue du décor.
 function fondCorps(x0, x1, o = {}) {
@@ -9446,9 +9450,7 @@ function neurone(x, y, o = {}) {
   });
   signe(VX + 190, HOR + 110, "?", { tin: tDisparu, tout: H1 + 0.4 });
   // premier plan flou : des herbes hautes
-  for (const [x, c] of [
-    [-300, "#3f8a44"],
-  ])
+  for (const [x, c] of [[-300, "#3f8a44"]])
     P({
       layer: "front",
       pts: [

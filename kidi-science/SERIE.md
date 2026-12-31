@@ -985,10 +985,60 @@ ci-dessous). Sujets proposés et encore à valider : « Pourquoi les étoiles fi
 
 ## Sujets ajoutés par l'utilisateur (28/12/2026)
 
-- « Comment marchent nos neurones ? » (pas encore traité dans la série).
+- « Comment marchent nos neurones ? » : **fait le 31/12/2026, épisode 72** (4 min 03).
 - « Que fait la cigarette à notre corps ? » (goudron dans les poumons, cils des bronches, monoxyde de carbone, nicotine).
 - « Que fait l'alcool à notre corps ? » (messages entre neurones perturbés, foie, neurones et connexions abîmés).
 - « Comment marche une brosse à dents électrique ? » (ajouté le 29/12/2026 : moteur, recharge sans fil, vibrations, plaque dentaire, minuteur de 2 minutes).
 
 Cigarette et alcool : ton factuel, jamais moralisateur, et au moins quatre épisodes entre les deux. L'ordre complet est dans
 `production-jeudi.md` (point 5).
+
+## Production du jeudi 31/12/2026 (production automatique)
+
+Les onze refontes de la priorité 4 étaient terminées depuis le 28/12. La soirée a donc servi aux nouveaux sujets,
+dans l'ordre fixé par l'utilisateur : les neurones d'abord, puis les étoiles filantes.
+
+### Épisode 72 : « Comment marchent nos neurones ? » (4 min 03)
+
+- **Histoire** : 40 répliques, 616 mots. Le nounours marche sur une brique dans le noir : « Aïe ! ». Zoé demande
+  comment son pied a prévenu sa tête aussi vite. Étapes : le neurone est un fil vivant qui va de l'orteil au dos ;
+  fausse piste de Zoé (« comme un câble électrique ? ») corrigée par la rangée de dominos qui se relèvent seuls ;
+  les fils lents et les fils rapides (la myéline, le signal à saute-mouton) ; pourquoi on sent le choc avant la
+  douleur (revu au ralenti dans la chambre) ; la synapse (les neurones ne se touchent pas, des clés dans des
+  serrures, puis l'image du train, du bateau et du train) ; le réflexe (le dos décide avant le cerveau, qui est
+  vexé) ; l'expérience de la règle à faire chez soi ; les 86 milliards de neurones (2 700 ans pour les compter) ;
+  apprendre, c'est tracer un sentier dans l'herbe (et l'herbe repousse sur « 7 × 8 » pendant les vacances).
+  La fin boucle sur le début : le nounours met des chaussons.
+- **Faits vérifiés le 31/12/2026** : 86 milliards de neurones dans le cerveau humain (Azevedo et collègues, 2009) ;
+  vitesses de conduction, de 0,5 à 2 m/s pour les fibres C et de 80 à 120 m/s pour les fibres A-alpha (tableaux
+  de physiologie repris par l'université de Washington, « Neuroscience for Kids », Eric Chudler) ; le toucher
+  (fibres A-bêta, 35 à 75 m/s) arrive avant la douleur (fibres A-delta et C), exemple de l'orteil cogné donné par
+  la même source ; la myéline et la conduction « saltatoire » ; la fente de la synapse mesure environ
+  20 nanomètres, un cheveu environ 70 micromètres, donc « des milliers de fois plus fin qu'un cheveu » ; le
+  réflexe de retrait passe par la moelle épinière, et l'autre jambe se raidit (réflexe d'extension croisée) ;
+  une règle lâchée tombe de 20 cm en 0,2 s (chute libre) ; 86 milliards de secondes font environ 2 725 ans.
+  Tenus pour sûrs sans nouvelle recherche : des milliers de synapses par neurone, les liens qui se renforcent
+  quand on apprend, quelques millièmes de seconde pour que le neurone soit prêt à repartir.
+- **Simplifications assumées** : « les neurones ne se touchent pas » laisse de côté les synapses électriques ;
+  le neurone « de l'orteil au dos » est le neurone sensitif, dont le corps se trouve près de la moelle épinière.
+- **Image** : 13 décors (la chambre la nuit, la planche du corps, le câble, l'intérieur du neurone, les dominos,
+  la course du promeneur et de la formule 1, la myéline et ses moutons, la synapse, le voyage en train et en
+  bateau, le bureau et la règle, le compteur d'années, la forêt de neurones, le pré), 23 plans, 4 440 papiers.
+  Le cerveau est un personnage (six visages) : il est vexé d'être prévenu en dernier.
+- **Nouveautés du moteur** : `nounours()` sait lever un pied, porter des chaussons et changer de visage
+  (sourire, peur, douleur, sommeil, réflexion) ; `build.mjs` n'embarque plus que les pièces de la bibliothèque
+  utilisées par l'épisode (`index.html` : 374 Ko au lieu de 516 Ko) ; `checkcues.py` signale les repères de voix
+  ambigus (« ans » trouvé dans « sans ») ; `debutvo.py` coupe le début d'une réplique ; les pièces `etincelle`,
+  `fil`, `chemin`, `signe`, `carte`, `brique`, `aie`, `cadreNuages` et `lineStart` sont dans la bibliothèque.
+- **Défauts corrigés avant le rendu** : la jambe du réflexe se levait en un dixième de seconde (anticipation
+  ajoutée) ; des cartes de texte recouvraient un dessin ou la tête d'un personnage (déplacées) ; les pastilles
+  numérotées du voyage passaient sous le cadre de nuages ; une herbe floue de premier plan cachait le nounours ;
+  trois repères de voix tombaient sur le mauvais mot ; la jointure du tube du neurone se voyait.
+- **Contrôles** (sur la vidéo finie) : `hyperframes check` sans erreur ; 243,8 s, 7 314 images ; −14,1 LUFS, pic
+  −1,7 dB ; texte entendu conforme à 0,973 (nombres écrits en chiffres, accords) ; aucun silence de plus de 0,7 s ;
+  aucune image figée plus d'une demi-seconde ; les 37 coupes regardées image par image (aucun rectangle
+  parasite) ; six bandes à 10 images/s autour des temps forts.
+- **Ce qui reste perfectible** : au passage de la forêt de neurones au compteur d'années (3 min 06), la plaque
+  sombre du grand compteur reste deux images après ses chiffres, dans le flou du raccord ; la transcription
+  automatique entend « Raccourci ? » sans « Un » et « gentil » pour « gentille », à écouter ; le fichier est lourd
+  (163 Mo) à cause du grain du papier ; tout a été fait en une séance, un regard neuf reste utile avant publication.
