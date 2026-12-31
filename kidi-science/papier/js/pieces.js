@@ -5801,3 +5801,27 @@ function cadreNuages(layer = "hud", fill = "#fffdf6") {
 // Une coupe franche (dans un même décor ou entre deux plans) doit tomber juste avant une image PAIRE : les papiers sans
 // `flow` ne sont replacés qu'une image sur deux, et sinon ceux du plan d'avant restent visibles une image après la coupe.
 const coupeNette = (t) => (2 * Math.round(t * 15) - 0.5) / 30;
+// un croissant de lune : le disque (cx, cy, r) moins un disque décalé de (dx, dy), de rayon r2
+function lunePts(cx, cy, r, dx, dy, r2) {
+  const out = [],
+    inn = [],
+    N = 72;
+  for (let i = 0; i < N; i++) {
+    const a = (i / N) * TAU,
+      x = cx + r * Math.cos(a),
+      y = cy + r * Math.sin(a);
+    if (Math.hypot(x - cx - dx, y - cy - dy) > r2) out.push([a, x, y]);
+  }
+  for (let i = 0; i < N; i++) {
+    const a = (i / N) * TAU,
+      x = cx + dx + r2 * Math.cos(a),
+      y = cy + dy + r2 * Math.sin(a);
+    if (Math.hypot(x - cx, y - cy) < r) inn.push([a, x, y]);
+  }
+  // l'arc extérieur, dans l'ordre, en partant de la fin du trou
+  const cut = out.findIndex((p, i) => i > 0 && p[0] - out[i - 1][0] > (TAU / N) * 1.5),
+    arc = cut > 0 ? [...out.slice(cut), ...out.slice(0, cut)] : out,
+    cutI = inn.findIndex((p, i) => i > 0 && p[0] - inn[i - 1][0] > (TAU / N) * 1.5),
+    arcI = cutI > 0 ? [...inn.slice(cutI), ...inn.slice(0, cutI)] : inn;
+  return [...arc.map((p) => [p[1], p[2]]), ...arcI.reverse().map((p) => [p[1], p[2]])];
+}

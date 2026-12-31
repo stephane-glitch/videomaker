@@ -2613,11 +2613,11 @@ function savant(x, y, o = {}) {
       ...base,
       pts: [q(-104, -486), q(104, -486), q(124, -420), q(132, -170), q(-132, -170), q(-124, -420)],
       smooth: false,
-      fill: "#f7f3e8",
+      fill: o.blouse || "#f7f3e8",
       stock: "fine",
       lift: 6,
       over: (w, h) =>
-        `<path d="M${w / 2} ${h * 0.2}V${h}" stroke="#cfc8b4" stroke-width="${4 * s}"/><path d="M${w / 2 - 44 * s} 0L${w / 2} ${h * 0.24}L${w / 2 + 44 * s} 0" fill="#e9e3d2" stroke="#cfc8b4" stroke-width="${4 * s}"/>` +
+        `<path d="M${w / 2} ${h * 0.2}V${h}" stroke="${o.blouse ? "#00000044" : "#cfc8b4"}" stroke-width="${4 * s}"/><path d="M${w / 2 - 44 * s} 0L${w / 2} ${h * 0.24}L${w / 2 + 44 * s} 0" fill="${o.blouse ? "#00000022" : "#e9e3d2"}" stroke="${o.blouse ? "#00000044" : "#cfc8b4"}" stroke-width="${4 * s}"/>` +
         [0.42, 0.6, 0.78]
           .map((k) => `<circle cx="${w / 2 + 14 * s}" cy="${h * k}" r="${6 * s}" fill="#b9b19a"/>`)
           .join(""),
@@ -2649,7 +2649,7 @@ function savant(x, y, o = {}) {
           P({
             ...base,
             pts: R(d * 110 - 30, -486, 60, 250, 28),
-            fill: "#f7f3e8",
+            fill: o.blouse || "#f7f3e8",
             stock: "fine",
             lift: 8,
           });
@@ -3345,6 +3345,30 @@ function cadreNuages(layer = "hud", fill = "#fffdf6") {
 // Une coupe franche (dans un même décor ou entre deux plans) doit tomber juste avant une image PAIRE : les papiers sans
 // `flow` ne sont replacés qu'une image sur deux, et sinon ceux du plan d'avant restent visibles une image après la coupe.
 const coupeNette = (t) => (2 * Math.round(t * 15) - 0.5) / 30;
+// un croissant de lune : le disque (cx, cy, r) moins un disque décalé de (dx, dy), de rayon r2
+function lunePts(cx, cy, r, dx, dy, r2) {
+  const out = [],
+    inn = [],
+    N = 72;
+  for (let i = 0; i < N; i++) {
+    const a = (i / N) * TAU,
+      x = cx + r * Math.cos(a),
+      y = cy + r * Math.sin(a);
+    if (Math.hypot(x - cx - dx, y - cy - dy) > r2) out.push([a, x, y]);
+  }
+  for (let i = 0; i < N; i++) {
+    const a = (i / N) * TAU,
+      x = cx + dx + r2 * Math.cos(a),
+      y = cy + dy + r2 * Math.sin(a);
+    if (Math.hypot(x - cx, y - cy) < r) inn.push([a, x, y]);
+  }
+  // l'arc extérieur, dans l'ordre, en partant de la fin du trou
+  const cut = out.findIndex((p, i) => i > 0 && p[0] - out[i - 1][0] > (TAU / N) * 1.5),
+    arc = cut > 0 ? [...out.slice(cut), ...out.slice(0, cut)] : out,
+    cutI = inn.findIndex((p, i) => i > 0 && p[0] - inn[i - 1][0] > (TAU / N) * 1.5),
+    arcI = cutI > 0 ? [...inn.slice(cutI), ...inn.slice(0, cutI)] : inn;
+  return [...arc.map((p) => [p[1], p[2]]), ...arcI.reverse().map((p) => [p[1], p[2]])];
+}
 
       // ===== commun.js =====
 /* eslint-disable no-unused-vars -- fragment assemblé par papier/scripts/build.mjs */
@@ -3648,30 +3672,6 @@ function traitsVitesse(x0, y0, x1, y1, n, v, o = {}) {
       anim: (t) => ({ x: W - ((((t * vk + ph) % (W + len)) + (W + len)) % (W + len)) }),
     });
   }
-}
-// un croissant de lune : le disque (cx, cy, r) moins un disque décalé de (dx, dy), de rayon r2
-function lunePts(cx, cy, r, dx, dy, r2) {
-  const out = [],
-    inn = [],
-    N = 72;
-  for (let i = 0; i < N; i++) {
-    const a = (i / N) * TAU,
-      x = cx + r * Math.cos(a),
-      y = cy + r * Math.sin(a);
-    if (Math.hypot(x - cx - dx, y - cy - dy) > r2) out.push([a, x, y]);
-  }
-  for (let i = 0; i < N; i++) {
-    const a = (i / N) * TAU,
-      x = cx + dx + r2 * Math.cos(a),
-      y = cy + dy + r2 * Math.sin(a);
-    if (Math.hypot(x - cx, y - cy) < r) inn.push([a, x, y]);
-  }
-  // l'arc extérieur, dans l'ordre, en partant de la fin du trou
-  const cut = out.findIndex((p, i) => i > 0 && p[0] - out[i - 1][0] > (TAU / N) * 1.5),
-    arc = cut > 0 ? [...out.slice(cut), ...out.slice(0, cut)] : out,
-    cutI = inn.findIndex((p, i) => i > 0 && p[0] - inn[i - 1][0] > (TAU / N) * 1.5),
-    arcI = cutI > 0 ? [...inn.slice(cutI), ...inn.slice(0, cutI)] : inn;
-  return [...arc.map((p) => [p[1], p[2]]), ...arcI.reverse().map((p) => [p[1], p[2]])];
 }
 // le Soleil : un disque jaune, deux couronnes de flammes qui tournent, un grand visage tranquille. o : layer, anim, show, yeux (faux : sans visage)
 function soleil(x, y, r, o = {}) {

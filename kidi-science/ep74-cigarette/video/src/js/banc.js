@@ -59,6 +59,7 @@
     tBattre = cue("z-3", "battre"),
     tBats = cue("z-4", "bats"),
     H0 = COUPE.CHICHE,
+    tChiche = cue("z-5", "Chiche"),
     DRAGON = coupeNette(lineEnd("z-5") + 1.0), // le dernier gag
     TOT = SCHED.total,
     // le monsieur est là jusqu'au dernier gag
@@ -462,20 +463,26 @@
           136 * E(t, tRegarde - 0.1, tRegarde + 0.15) * (1 - E(t, tDragon + 0.6, tDragon + 0.9)) +
           120 * E(t, tPourquoi - 0.1, tPourquoi + 0.15) * (1 - E(t, N0 - 0.4, N0 - 0.1)) +
           136 * E(t, tBalais - 0.1, tBalais + 0.15) * (1 - E(t, tOui, tOui + 0.3)) +
-          120 * E(t, tBattre - 0.1, tBattre + 0.15) * (1 - E(t, tBats, tBats + 0.3))
-        : 14 + 136 * E(t, tBalais - 0.1, tBalais + 0.15) * (1 - E(t, tOui, tOui + 0.3)),
+          120 * E(t, tBattre - 0.1, tBattre + 0.15) * (1 - E(t, tBats, tBats + 0.3)) +
+          136 * E(t, tChiche - 0.1, tChiche + 0.12) * (1 - E(t, DRAGON - 0.3, DRAGON))
+        : 14 +
+          136 * E(t, tBalais - 0.1, tBalais + 0.15) * (1 - E(t, tOui, tOui + 0.3)) +
+          136 * E(t, tChiche - 0.1, tChiche + 0.12) * (1 - E(t, DRAGON - 0.3, DRAGON)),
     anim: (t) => ({
       y:
         -34 * Math.max(0, wob(t, tRegarde - 0.05, 2.6, 4)) -
         30 * Math.max(0, wob(t, tDragon, 2.6, 4)) -
         34 * Math.max(0, wob(t, tBalais, 2.6, 4)) -
-        30 * Math.max(0, wob(t, tGarde, 2.6, 4)),
+        30 * Math.max(0, wob(t, tGarde, 2.6, 4)) -
+        26 * Math.max(0, wob(t, H0 + 0.35, 2.6, 4)) -
+        44 * Math.max(0, wob(t, tChiche, 2.6, 4)),
       r: 2.5 * Math.sin(t * 1.7),
     }),
   });
   // la fenêtre sur ses poumons : ses petits balais au travail (« j'ai des millions de petits balais ? »)
-  const VX = NX,
-    VY = HAIE - 10;
+  // (une bulle à côté de lui, reliée à sa poitrine : posée sur lui, elle cachait son visage)
+  const VX = NX - 232,
+    VY = HAIE - 222;
   group(
     {
       pivot: [VX, VY],
@@ -484,12 +491,30 @@
       anim: (t) => ({
         s: kf(t, [
           [tBalais - 0.2, 0.1],
-          [tBalais + 0.1, 1.1, "out"],
-          [tBalais + 0.3, 1, "io"],
+          [tBalais + 0.1, 1.42, "out"],
+          [tBalais + 0.3, 1.3, "io"],
         ]),
+        y: 5 * Math.sin(t * 2),
       }),
     },
     () => {
+      // deux petites bulles qui la relient à lui
+      P({
+        pts: oval(VX + 100, VY + 78, 17, 17, 12),
+        smooth: true,
+        fill: "#fffdf6",
+        stock: "sugar",
+        lift: 4,
+        jmp: 0,
+      });
+      P({
+        pts: oval(VX + 128, VY + 104, 10, 10, 10),
+        smooth: true,
+        fill: "#fffdf6",
+        stock: "sugar",
+        lift: 4,
+        jmp: 0,
+      });
       P({
         pts: oval(VX, VY, 96, 96, 26),
         smooth: true,
@@ -516,10 +541,14 @@
           jmp: 0,
           pivot: [VX - 64 + k * 16, VY + 46],
           flow: true,
-          anim: (t) => ({ r: 30 * Math.sin(t * 9 - k * 0.7) }),
+          anim: (t) => ({ r: 16 * Math.sin(t * 9 - k * 0.7) }),
         });
       P({
-        pts: rect(VX - 80, VY + 40, 160, 44),
+        // le bas du rond (la paroi d'où sortent les cils)
+        pts: Array.from({ length: 15 }, (_, i) => {
+          const a = ((29.2 + (121.6 * i) / 14) * Math.PI) / 180;
+          return [VX + 82 * Math.cos(a), VY + 82 * Math.sin(a)];
+        }),
         fill: ROSE2,
         stock: "none",
         lift: 0,
@@ -566,7 +595,8 @@
       d > 0
         ? 14 +
           130 * E(t, tNon - 0.1, tNon + 0.15) * (1 - E(t, tFume + 0.5, tFume + 0.8)) +
-          130 * E(t, tVoila - 0.1, tVoila + 0.15) * (1 - E(t, tDifficile, tDifficile + 0.4))
+          130 * E(t, tVoila - 0.1, tVoila + 0.15) * (1 - E(t, tDifficile, tDifficile + 0.4)) +
+          130 * E(t, tChiche + 0.5, tChiche + 0.62) * (1 - E(t, DRAGON - 0.25, DRAGON))
         : 14 +
           130 * E(t, tOui - 0.1, tOui + 0.1) * (1 - E(t, K0, K0 + 0.3)) +
           136 * E(t, DRAGON + 0.1, DRAGON + 0.3),
@@ -574,6 +604,7 @@
       y:
         -26 * Math.max(0, wob(t, tNon, 2.6, 4)) -
         26 * Math.max(0, wob(t, tOui, 2.6, 4)) -
+        34 * Math.max(0, wob(t, tChiche + 0.5, 2.6, 4)) -
         40 * Math.max(0, wob(t, DRAGON + 0.1, 2.6, 4)),
       r: 3 * Math.sin(t * 2.2),
     }),
@@ -836,7 +867,7 @@
         return { x: 260 * EASES.out(u), y: -40 * u, s: 0.5 + u, a: 1 - u };
       },
     });
-    sfx(q, "souffle", 0.3);
+    sfx(q - 0.05, k ? "toux1" : "toux", 0.34);
   });
   P({
     pts: rect(FX - 350, FY - 6, 700, 40, 9, 2),
@@ -913,13 +944,14 @@
     [tArrete + 1.1, { x: MX + 240, y: SOL - 280, z: 1.5 }, "lin"],
     [J0 + 0.3, { x: MX + 60, y: SOL - 340, z: 1.7 }, "io"],
     // la fin : mes petits balais
-    [Z0 - 0.3, { x: NX + 130, y: HAIE - 150, z: 1.5 }, "hold"],
-    [tBalais, { x: NX + 100, y: HAIE - 130, z: 1.7 }, "io"],
-    [tGratuit + 0.4, { x: NX + 90, y: HAIE - 120, z: 1.84 }, "lin"],
-    [tOui + 0.1, { x: SX - 40, y: HAIE - 150, z: 1.9 }, "io"],
-    [K0 - 0.02, { x: SX - 40, y: HAIE - 150, z: 1.94 }, "lin"],
-    [K0, { x: NX + 130, y: HAIE - 170, z: 1.36 }, "hold"],
-    [H0 + 0.3, { x: NX + 140, y: HAIE - 170, z: 1.46 }, "lin"],
+    // (le cadre s'arrête avant le banc : la main du monsieur n'y dépasse pas)
+    [Z0 - 0.3, { x: NX - 140, y: HAIE - 150, z: 1.7 }, "hold"],
+    [tBalais, { x: NX - 100, y: HAIE - 150, z: 1.84 }, "io"],
+    [tGratuit + 0.4, { x: NX - 98, y: HAIE - 150, z: 1.9 }, "lin"],
+    [tOui + 0.1, { x: NX + 10, y: HAIE - 150, z: 2.3 }, "io"],
+    [K0 - 0.02, { x: NX + 10, y: HAIE - 150, z: 2.34 }, "lin"],
+    [K0, { x: NX - 130, y: HAIE - 160, z: 1.72 }, "hold"],
+    [H0 + 0.3, { x: NX - 110, y: HAIE - 160, z: 1.8 }, "lin"],
     // le dernier gag
     [DRAGON - 0.02, { x: 1000, y: 520, z: 1.0 }, "hold"],
     [DRAGON + 0.8, { x: MX - 60, y: SOL - 330, z: 1.3 }, "out"],

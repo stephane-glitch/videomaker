@@ -300,30 +300,6 @@ function traitsVitesse(x0, y0, x1, y1, n, v, o = {}) {
     });
   }
 }
-// un croissant de lune : le disque (cx, cy, r) moins un disque décalé de (dx, dy), de rayon r2
-function lunePts(cx, cy, r, dx, dy, r2) {
-  const out = [],
-    inn = [],
-    N = 72;
-  for (let i = 0; i < N; i++) {
-    const a = (i / N) * TAU,
-      x = cx + r * Math.cos(a),
-      y = cy + r * Math.sin(a);
-    if (Math.hypot(x - cx - dx, y - cy - dy) > r2) out.push([a, x, y]);
-  }
-  for (let i = 0; i < N; i++) {
-    const a = (i / N) * TAU,
-      x = cx + dx + r2 * Math.cos(a),
-      y = cy + dy + r2 * Math.sin(a);
-    if (Math.hypot(x - cx, y - cy) < r) inn.push([a, x, y]);
-  }
-  // l'arc extérieur, dans l'ordre, en partant de la fin du trou
-  const cut = out.findIndex((p, i) => i > 0 && p[0] - out[i - 1][0] > (TAU / N) * 1.5),
-    arc = cut > 0 ? [...out.slice(cut), ...out.slice(0, cut)] : out,
-    cutI = inn.findIndex((p, i) => i > 0 && p[0] - inn[i - 1][0] > (TAU / N) * 1.5),
-    arcI = cutI > 0 ? [...inn.slice(cutI), ...inn.slice(0, cutI)] : inn;
-  return [...arc.map((p) => [p[1], p[2]]), ...arcI.reverse().map((p) => [p[1], p[2]])];
-}
 // le Soleil : un disque jaune, deux couronnes de flammes qui tournent, un grand visage tranquille. o : layer, anim, show, yeux (faux : sans visage)
 function soleil(x, y, r, o = {}) {
   const k0 = r / 400,
