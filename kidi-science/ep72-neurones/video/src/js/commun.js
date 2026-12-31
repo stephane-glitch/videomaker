@@ -390,7 +390,7 @@ function fondCorps(x0, x1, o = {}) {
 }
 // un neurone : le corps rond (avec son visage), le noyau, les branches (dendrites). L'axone est posé par le décor.
 // o : r (rayon), fill, fill2, noyau, branches: [[angle en degrés, longueur], …], visage(t) → 0 sourire | 1 surpris | 2 il dort | 3 ravi,
-//     regard(t) → [dx, dy], anim, show, layer, seed, yeux (faux : sans visage)
+//     regard(t) → [dx, dy], anim, show, layer, seed, yeux (faux : sans visage), fourches (faux : branches simples)
 function neurone(x, y, o = {}) {
   const r = o.r ?? 150,
     c1 = o.fill || NEUR,
@@ -428,7 +428,7 @@ function neurone(x, y, o = {}) {
             lift: 3,
           });
           // les fourches
-          for (const d of [-1, 1]) {
+          for (const d of o.fourches === false ? [] : [-1, 1]) {
             const u = 0.45 + 0.2 * rnd(seed + i * 3 + d),
               p0 = q(len * u, bend * (u > 0.6 ? 0.9 : 0.6)),
               fl = len * (0.3 + 0.2 * rnd(seed + i + d * 5)),

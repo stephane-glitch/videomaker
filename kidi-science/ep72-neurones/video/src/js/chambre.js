@@ -720,7 +720,7 @@
   sfx(tRacc - 0.25, "pop", 0.3);
   signe(NX + 120, SOL - 470, "?", { tin: tRacc2 + 0.1, tout: E1 + 0.4 });
   // la fin. z-1 : le nounours, assis, regarde la brique
-  nounours(NX + 300, SOL + 14, {
+  nounours(NX + 560, SOL + 14, {
     s: NS,
     piedsDevant: true,
     show: (t) => t > Z0 - 0.5 && t < tChaussons - 0.12,
@@ -740,8 +740,8 @@
       (t > tChaussons && t < tEsperais + 0.2) || (t > tOh + 0.3 && t < tOh + 1.4) ? 1 : 0,
     xz = (t) =>
       NX +
-      300 -
-      300 * E(t, tChaussons - 0.1, tChaussons + 0.7) +
+      560 -
+      560 * E(t, tChaussons - 0.1, tChaussons + 0.7) +
       200 * E(t, tChaussons + 1.0, tEsperais + 0.2) +
       240 * E(t, tOh + 0.3, tOh + 1.4),
     versFenetre = (t) => t > tOh + 0.35;
@@ -923,8 +923,8 @@
     // la fin : la brique, le nounours en chaussons, toute la chambre, la fenêtre
     [Z0 - 0.3, { x: XB + 40, y: SOL - 80, z: 2.9 }, "hold"],
     [tAppris - 0.4, { x: XB + 60, y: SOL - 90, z: 3.1 }, "lin"],
-    [tAppris + 0.3, { x: NX + 200, y: 640, z: 1.6 }, "io"],
-    [tChaussons - 0.1, { x: NX + 210, y: 640, z: 1.66 }, "lin"],
+    [tAppris + 0.3, { x: NX + 420, y: 640, z: 1.5 }, "io"],
+    [tChaussons - 0.1, { x: NX + 430, y: 640, z: 1.56 }, "lin"],
     [tChaussons + 0.5, { x: NX + 60, y: 680, z: 1.9 }, "io"],
     [tEsperais - 0.1, { x: NX + 120, y: 690, z: 2.0 }, "lin"],
     [tEsperais + 0.9, { x: 1330, y: 560, z: 0.82 }, "io"],

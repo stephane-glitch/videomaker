@@ -3754,7 +3754,7 @@ function nounours(x, y, o = {}) {
           anim: o.pied ? (t) => o.pied(t, d) : undefined,
           over: o.chaussons
             ? (w, h) =>
-                `<circle cx="${w / 2}" cy="${h * 0.3}" r="${9 * s}" fill="#fff" opacity=".9"/>`
+                `<ellipse cx="${w / 2}" cy="${h * 0.84}" rx="${w * 0.4}" ry="${h * 0.12}" fill="#000" opacity=".16"/><circle cx="${w / 2}" cy="${h * 0.26}" r="${12 * s}" fill="#fff"/><circle cx="${w / 2 - 3 * s}" cy="${h * 0.22}" r="${4 * s}" fill="#fff" stroke="#e6dce6" stroke-width="${1.5 * s}"/>`
             : undefined,
         });
     };
