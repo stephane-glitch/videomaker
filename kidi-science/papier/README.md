@@ -41,6 +41,37 @@ Il vient de l'essai `ep31-hoquet/essai`, corrigé le 10/12/2026 : **l'image ne t
   (« Et » trouve « assiette », « En » trouve « commencé », « Un » trouve « un »). Choisir un fragment sans
   ambiguïté ou donner le rang : `cue("e-1", "Un", 1)`.
 
+## Améliorations du 31/12/2026 (épisode 75, l'éternuement)
+
+- **Les bandes à 10 images/s servent aussi à trouver les plans figés** : la planche à une image toutes les
+  3 secondes ne les montre pas. Sur cet épisode, sept passages restaient immobiles de 0,7 à 1,5 s (des grains
+  posés devant les sonnettes, une porte fermée, un visage avant que les paupières tombent, des poumons avant
+  que les muscles serrent, une patte devant une poignée, une tête avant le gag, deux personnages pendant une
+  réplique). Remède à chaque fois : une petite action qui prépare la suivante (les grains sautillent, l'air
+  cogne sous la porte, les pupilles regardent de côté, les muscles se bandent et prennent de l'élan, la tête
+  part en arrière en deux temps avant d'éternuer, le personnage compte les bâtons du vote).
+- **Un objet tenu ne change pas de place en une image** : quand un personnage lâche ce qu'il tient (ici le
+  moulin, à chaque éternuement), l'objet posé prend le relais depuis la position de la patte et retombe en arc
+  (`LACHE` dans `cuisine.js` : `x`, `y`, `r` interpolés sur 0,45 s, puis un petit écrasement).
+- **Un objet qui disparaît en plein plan** : chercher une borne oubliée dans son `show` (ici `t < MA + 9`).
+- **L'air sort par la bouche** : dans une vue de face, des billes qui remontent tout droit traversent le front.
+  Les faire monter jusqu'à la bouche, puis jaillir en étoile en grossissant (elles viennent vers nous).
+- **Un bras plié** (éternuer dans son coude) : le vrai bras est rentré derrière le corps et un bras dessiné
+  exprès part de l'épaule (les personnages n'ont pas de coude).
+- **Un carton d'onomatopée (`onomato`) est sur la couche fixe** : il reste à l'écran pendant un fondu filé.
+  Sa durée doit finir avant la transition qui suit (`dur: 0.6` pour un éternuement à 0,9 s d'un filé).
+- **`etincelle(pos, o)`** prend une fonction `pos(t) → [x, y, a] | null`. Pour un message qui suit un trajet de
+  `t0` à `t1`, utiliser `signal(trajet, t0, t1, o)`.
+- **lefthook reformate les fichiers à chaque commit** : un script qui retouche un fichier par recherche de texte
+  doit repartir du fichier relu après le commit (les retours à la ligne ont pu changer).
+- **Nouvelles pièces dans la bibliothèque** : `souffle(t0, x, y, dir, o)` (les bouffées et les gouttelettes
+  d'un éternuement, d'une toux, d'un coup de vent), `signal(trajet, t0, t1, o)`, `chiffre(n, o)` (le grand
+  chiffre d'un compte à rebours, fixe à l'écran), `batons(temps, o)` (les bâtons d'un vote ou d'un score ;
+  `o.compte` les fait sauter l'un après l'autre quand on les recompte).
+  Propres à l'épisode (dans `ep75-eternuer/video/src/js/`) : `grainPoivre`, `pollen`, `poussiere`
+  (`commun.js`), `lycaon` (`savane.js`), les sonnettes de la paroi du nez (`nez.js`), le poste de commande et
+  son opérateur (`poste.js`).
+
 ## Améliorations du 31/12/2026 (épisode 74, la cigarette)
 
 - **`tout` n'efface pas tout de suite un papier qui a un `to`** : sa sortie dure encore 0,2 s. `signe()` a un `to`

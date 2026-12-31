@@ -389,7 +389,7 @@
   chiffre(2, { tin: DX + 0.1, tout: SD, fill: "#f2b134" });
   chiffre(1, { tin: UN + 0.1, tout: JA, fill: ROUGE });
   // ---------- la pression : un cadran dont l'aiguille monte dans le rouge ----------
-  group({ layer: "hud", pivot: [260, 250], show: (t) => t > PR - 0.1 && t < SD }, () => {
+  group({ layer: "hud", pivot: [260, 250], show: (t) => t > PR && t < SD }, () => {
     P({
       layer: "hud",
       pts: oval(260, 250, 170, 170, 28),
@@ -399,7 +399,7 @@
       lift: 8,
       jmp: 0,
       res: 1,
-      tin: PR - 0.05,
+      tin: PR + 0.02,
       tout: SD,
       from: [-120, 0, -20],
     });
@@ -466,8 +466,8 @@
       [GO, { x: CX + 10, y: GY + 10, z: 2.7 }, "hold"],
       [PP - 0.02, { x: CX + 10, y: GY, z: 2.9 }, "lin"],
       // les yeux aussi
-      [PP, { x: CX, y: 130, z: 2.1 }, "hold"],
-      [MU - 0.02, { x: CX, y: 136, z: 2.24 }, "lin"],
+      [PP, { x: CX, y: 112, z: 2.1 }, "hold"],
+      [MU - 0.02, { x: CX, y: 118, z: 2.24 }, "lin"],
       // les muscles serrent les poumons
       [MU, { x: CX, y: 820, z: 1.14 }, "hold"],
       [PR - 0.02, { x: CX, y: 830, z: 1.22 }, "lin"],

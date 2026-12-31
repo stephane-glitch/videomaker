@@ -3,6 +3,7 @@
 //   node ../../papier/scripts/vues.cjs at 1.5,8,14            → une image pleine taille par instant (.hyperframes/vues/at-*.jpg)
 //   node ../../papier/scripts/vues.cjs mur 1.5,8,14,20           → grandes vignettes (960 × 540), deux par rangée, six par fichier
 //   node ../../papier/scripts/vues.cjs planche 6 [début fin]   → planche-contact, une image toutes les 6 s
+//   node ../../papier/scripts/vues.cjs liste 12.03,12.07,30.5  → petites vignettes (5 par rangée) à des instants quelconques
 //   node ../../papier/scripts/vues.cjs bande 12.4 14.4 [10]    → bande d'images à 10/s entre deux instants (contrôle du mouvement)
 // Les planches sont découpées en fichiers de 20 vignettes (5 × 4) horodatées.
 const { chromium } = require("playwright");
@@ -26,6 +27,10 @@ const { pathToFileURL } = require("node:url");
     times = a[0].split(",").map(Number);
     cols = 2;
     name = `mur-${times[0]}`;
+  } else if (mode === "liste") {
+    // des instants quelconques, en petites vignettes (5 par rangée) : pour passer en revue toutes les coupes
+    times = a[0].split(",").map(Number);
+    name = `liste-${times[0]}`;
   } else if (mode === "planche") {
     const step = Number(a[0] ?? 6),
       t0 = Number(a[1] ?? 0.5),
@@ -38,7 +43,7 @@ const { pathToFileURL } = require("node:url");
       fps = Number(a[2] ?? 10);
     for (let t = t0; t <= t1 + 1e-6; t += 1 / fps) times.push(Math.round(t * 1000) / 1000);
     name = `bande-${a[0]}`;
-  } else throw new Error("mode inconnu : at | planche | bande");
+  } else throw new Error("mode inconnu : at | mur | liste | planche | bande");
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 1920, height: 1080 } });
   const errs = [];

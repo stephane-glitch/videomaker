@@ -78,17 +78,24 @@
       ];
     },
     // il tient le moulin au début, puis de nouveau à la fin
-    tient = (t) => t < AT1 || (t > FN - 0.5 && t < V[2] + 0.3),
+    tient = (t) => t < AT1 || (t > FN - 0.5 && t < V[2]),
     // quand il éternue, le moulin lui saute de la patte et retombe sur la table
-    LACHE = [AT1, V[2] + 0.3],
+    LACHE = [AT1, V[2]],
     aMoulin = (t) =>
       t < AT1
         ? 112 + 5 * Math.sin(t * 16) * (t > 1.1 && t < lineEnd("a-1") + 0.1 ? 1 : 0)
         : t > FN && t < V[2] + 0.4
-          ? 112 + 8 * Math.sin(t * 22) * (t > tVote + 0.4 && t < V[2] ? 1 : 0)
+          ? 112 -
+            102 * E(t, V[2] + 0.08, V[2] + 0.36) +
+            8 * Math.sin(t * 22) * (t > tVote + 0.4 && t < V[2] ? 1 : 0)
           : t > tCoude - 0.6 && t < MA
             ? -50
-            : 10 + 92 * montre(t) + 6 * Math.sin(t * 20) * montre(t) + 58 * hausse(t),
+            : 10 +
+              92 * montre(t) +
+              6 * Math.sin(t * 20) * montre(t) +
+              58 * hausse(t) +
+              // après le premier éternuement, le bras retombe en un quart de seconde
+              (t < AT1 + 0.3 ? 102 * (1 - E(t, AT1 + 0.04, AT1 + 0.28)) : 0),
     // l'éclaboussure de soupe : la souris en est couverte jusqu'au générique
     taches = (t) => t > AT1 + 0.2 && t < NZ,
     parapluie = (t) => (t > TE + 0.35 && t < DX) || t > FN - 0.5;
@@ -323,13 +330,13 @@
       anim: (t) => {
         const l = LACHE.find((e) => t >= e && t < e + 0.9);
         if (l === undefined) return {};
-        const u = lin(t, l, l + 0.45),
+        const u = lin(t, l, l + 0.38),
           p = patte(112);
         return {
           x: (p[0] - (BOLX + 190)) * (1 - u),
           y: (p[1] + 10 - (TY - 20)) * (1 - u) - 150 * Math.sin(Math.PI * u),
           r: -360 * u,
-          sy: 1 - 0.16 * Math.max(0, wob(t, l + 0.45, 3, 7)),
+          sy: 1 - 0.16 * Math.max(0, wob(t, l + 0.38, 3, 7)),
         };
       },
     },
@@ -899,8 +906,8 @@
     [TR - 0.02, { x: 890, y: 560, z: 1.04 }, "lin"],
     [TR, { x: 826, y: MY - 200, z: 1.5 }, "hold"],
     [PO - 0.02, { x: 836, y: MY - 200, z: 1.56 }, "lin"],
-    [PO, { x: BX + 200, y: BY - 200, z: 2.0 }, "hold"],
-    [AT4 - 0.3, { x: BX + 204, y: BY - 200, z: 2.08 }, "lin"],
+    [PO, { x: BX + 240, y: BY - 200, z: 2.0 }, "hold"],
+    [AT4 - 0.3, { x: BX + 244, y: BY - 200, z: 2.08 }, "lin"],
     [AT4 - 0.28, { x: 880, y: 590, z: 1.16 }, "hold"],
     [GOUTER, { x: 870, y: 590, z: 1.2 }, "lin"],
     [TOT, { x: 870, y: 600, z: 1.3 }, "lin"],

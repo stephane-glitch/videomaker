@@ -458,7 +458,7 @@
       [NU, { x: X3 + 960, y: 540, z: 1.0 }],
       [CL + 0.3, { x: X3 + 1000, y: 540, z: 1.5 }, "lin"],
     ]);
-  S.cam = (t) => (t < (RS + VE) / 2 + 2 && t < VE ? cam1(t) : t < NU ? cam2(t) : cam3(t));
+  S.cam = (t) => (t < VE ? cam1(t) : t < NU ? cam2(t) : cam3(t));
   S.jump = jumpAt([[AT, 0.6]]);
   S.ones = (t) => t > AT - 0.1 && t < AT + 1.2;
 }
