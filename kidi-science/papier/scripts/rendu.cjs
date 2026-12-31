@@ -56,10 +56,14 @@ const path = require("node:path");
     for (;;) {
       const f = next++;
       if (f >= f1) break;
+      // On laisse passer deux images du navigateur avant la photo : un papier qui entre dans le cadre pour la
+      // première fois depuis longtemps (après une coupe) n'est pas toujours peint à la première image
+      // (épisode 75 : la tête du chat manquait deux images). `clignote.py` vérifie ensuite la vidéo finie.
       await page.evaluate(
         (t) => {
           window.__timelines.main.seek(t);
           window.__draw(t);
+          return new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
         },
         f / 30 + 1e-4,
       );

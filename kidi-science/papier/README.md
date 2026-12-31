@@ -60,6 +60,15 @@ Il vient de l'essai `ep31-hoquet/essai`, corrigé le 10/12/2026 : **l'image ne t
   exprès part de l'épaule (les personnages n'ont pas de coude).
 - **Un carton d'onomatopée (`onomato`) est sur la couche fixe** : il reste à l'écran pendant un fondu filé.
   Sa durée doit finir avant la transition qui suit (`dur: 0.6` pour un éternuement à 0,9 s d'un filé).
+- **Un papier absent une ou deux images sur la vidéo finie** (la tête du chat, juste après une coupe) : les
+  quatre navigateurs du rendu photographient chacun une image sur quatre ; un papier qui entre dans le cadre
+  pour la première fois depuis longtemps n'est pas toujours peint à la première photo. `rendu.cjs` laisse
+  maintenant passer deux images du navigateur avant chaque photo, et `scripts/clignote.py video.mp4` cherche
+  dans la vidéo finie les zones qui changent sur une seule image puis reviennent (il signale aussi les
+  vibrations voulues : regarder chaque image signalée). À lancer après chaque rendu.
+- **`vues.cjs liste t1,t2,…`** : des vignettes à des instants quelconques. Avant le rendu, passer toutes les
+  coupes en revue (une image avant, trois après) : on y a trouvé un carton resté cinq images sur le plan
+  suivant, parce que la caméra changeait de coin avant la coupe (`t < (A + B) / 2 + 2` au lieu de `t < B`).
 - **`etincelle(pos, o)`** prend une fonction `pos(t) → [x, y, a] | null`. Pour un message qui suit un trajet de
   `t0` à `t1`, utiliser `signal(trajet, t0, t1, o)`.
 - **lefthook reformate les fichiers à chaque commit** : un script qui retouche un fichier par recherche de texte
