@@ -1157,3 +1157,29 @@ dans l'ordre fixé par l'utilisateur : les neurones d'abord, puis les étoiles f
   articulées) ; la couche collante posée sur les cils est une bande beige assez plate ; après la toux, le plan
   du tuyau reste presque vide pendant 0,7 s ; dans le dernier plan, le nounours sort du cadre quand la caméra
   s'approche du dragon ; la miniature montre les poumons et la fumée, sans personnage.
+
+### Résumé de la soirée du jeudi 31/12/2026
+
+<!-- RESUME-3112 -->
+
+- **Épisodes faits ce soir** (durées mesurées sur les fichiers, toutes au-dessus de 2 min 30) :
+  épisode 72 « Comment marchent nos neurones ? » (4 min 03), épisode 73 « Pourquoi les étoiles filantes
+  filent ? » (2 min 47), épisode 74 « Que fait la cigarette à notre corps ? » (3 min 19). Les trois vidéos ont
+  été envoyées. Rien n'est publié sur YouTube ; les fiches (titre, description, chapitres, sous-titres,
+  miniature) sont prêtes dans `chaine/publication/ep72`, `ep73` et `ep74`.
+- **Ce qui a été amélioré** : la cause du « rectangle parasite » après une coupe est trouvée et corrigée dans le
+  moteur (`coupeNette`) ; `index.html` ne contient plus que les pièces utilisées (il reste sous 500 Ko) ;
+  `checkcues.py` signale les repères de voix ambigus ; chaque coupe de chaque épisode est regardée image par
+  image sur la vidéo finie ; les épisodes 73 et 74 ont été rendus deux fois, parce qu'un défaut n'était visible
+  que sur la vidéo ; la bibliothèque a gagné une quinzaine de pièces (étincelle, fil, chemin, carte, brique,
+  cadre de nuages, croissant de lune, veste du savant…) ; les règles tirées de ces trois épisodes sont dans
+  `papier/README.md`.
+- **Ce qui reste perfectible** : les personnages n'ont ni coudes ni genoux (un bras tendu, une montée d'escalier
+  à pieds joints) ; l'épisode 73 est le plus court (2 min 47) ; dans l'épisode 72, une plaque de compteur reste
+  deux images dans un passage filé à 3 min 06 ; dans l'épisode 74, une réplique est dite de façon plus
+  familière que le texte ; les miniatures sont tirées d'une image de l'épisode, sans dessin fait exprès.
+- **Épisode en cours** : aucun. Les trois épisodes commencés sont finis.
+- **Sujets prévus pour jeudi prochain**, dans l'ordre fixé : « Pourquoi on éternue ? », « Comment le hérisson
+  se met en boule ? », « Pourquoi les chiens remuent la queue ? », « Pourquoi les arcs-en-ciel sont ronds ? »,
+  puis « Que fait l'alcool à notre corps ? » (quatre épisodes le séparent de la cigarette), puis « Comment
+  marche une brosse à dents électrique ? ».
