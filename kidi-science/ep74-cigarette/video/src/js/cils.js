@@ -60,7 +60,8 @@
             ? 0.4 * E(t, tReveilles - 0.6, tReveilles + 0.2)
             : 0.5 + 0.5 * E(t, tMois, tBalayer),
     // les deux quintes de toux : un grand coup de vent vers la sortie (à gauche)
-    quintes = [TX + 0.12, tChasser + 0.05],
+    // (la seconde finit, « KOF ! » compris, avant le passage filé vers le plan suivant)
+    quintes = [TX + 0.12, tChasser - 0.35],
     vent = (t) =>
       quintes.reduce(
         (m, q) =>
@@ -330,7 +331,7 @@
   }
   quintes.forEach((q, k) => {
     // (la première toux s'entend ici ; son « KOF ! » s'affiche au plan suivant, à la fenêtre du monsieur)
-    if (k) onomato("KOF !", q + 0.1, 520, 300, { size: 150, k });
+    if (k) onomato("KOF !", q + 0.1, 520, 300, { size: 150, k, dur: 0.75 });
     sfx(q, "toux", 0.4);
     sfx(q + 0.05, "whoosh", 0.36);
   });
