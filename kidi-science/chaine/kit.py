@@ -223,7 +223,7 @@ EPS = [
      ["étoile filante", "météore", "météorite", "comète", "Perséides", "poussière", "espace", "astronomie", "atmosphère", "ciel d'été"], ("a", 0.3)),
     ("ep74-cigarette", "Que fait la cigarette à notre corps ?", "Que fait la cigarette à notre corps ?",
      "Sur un banc, un monsieur souffle de la fumée par le nez. « C'est un dragon ? » Non : il fume une cigarette. Où va la fumée ? Dans ses poumons, un arbre à l'envers qui se termine par des centaines de millions de petits sacs. La fumée contient plus de sept mille produits. L'un d'eux, le goudron, est noir et collant : il s'en dépose un peu à chaque bouffée, et des poumons roses deviennent gris. Pour faire le ménage, nos tuyaux sont tapissés de cils : de minuscules poils qui battent plusieurs fois par seconde et remontent les saletés, comme un tapis roulant. La fumée les endort, et il ne reste que la toux pour tout chasser. Et aussi : le monoxyde de carbone, un gaz invisible qui vole la place de l'oxygène dans les globules rouges (il s'y accroche deux cents fois plus fort), la nicotine, une fausse clé qui monte au cerveau en dix secondes et le rend dépendant, et ce que le corps répare quand on arrête : le gaz part en quelques jours, les cils se remettent à balayer en quelques mois.",
-     ["cigarette", "tabac", "fumée", "poumons", "goudron", "cils", "monoxyde de carbone", "nicotine", "dépendance", "corps humain"], ("c", 0.414)),
+     ["cigarette", "tabac", "fumée", "poumons", "goudron", "cils", "monoxyde de carbone", "nicotine", "dépendance", "corps humain"], ("b", 0.2296)),
 ]
 COMMON_TAGS = ["Kidi-science", "sciences pour enfants", "comment ça marche", "vulgarisation scientifique", "dessin animé éducatif", "école primaire"]
 ts = lambda s: f"{int(s // 60)}:{int(s % 60):02d}"

@@ -987,7 +987,7 @@ ci-dessous). Sujets proposés et encore à valider : « Pourquoi les étoiles fi
 
 - « Comment marchent nos neurones ? » : **fait le 31/12/2026, épisode 72** (4 min 03).
 - « Pourquoi les étoiles filantes filent ? » (sujet proposé le 28/12) : **fait le 31/12/2026, épisode 73** (2 min 47).
-- « Que fait la cigarette à notre corps ? » (goudron dans les poumons, cils des bronches, monoxyde de carbone, nicotine).
+- « Que fait la cigarette à notre corps ? » (goudron dans les poumons, cils des bronches, monoxyde de carbone, nicotine) : **fait le 31/12/2026, épisode 74** (3 min 19).
 - « Que fait l'alcool à notre corps ? » (messages entre neurones perturbés, foie, neurones et connexions abîmés).
 - « Comment marche une brosse à dents électrique ? » (ajouté le 29/12/2026 : moteur, recharge sans fil, vibrations, plaque dentaire, minuteur de 2 minutes).
 
@@ -997,7 +997,7 @@ Cigarette et alcool : ton factuel, jamais moralisateur, et au moins quatre épis
 ## Production du jeudi 31/12/2026 (production automatique)
 
 Les onze refontes de la priorité 4 étaient terminées depuis le 28/12. La soirée a donc servi aux nouveaux sujets,
-dans l'ordre fixé par l'utilisateur : les neurones d'abord, puis les étoiles filantes.
+dans l'ordre fixé par l'utilisateur : les neurones d'abord, puis les étoiles filantes, puis la cigarette.
 
 ### Épisode 72 : « Comment marchent nos neurones ? » (4 min 03)
 
@@ -1143,3 +1143,17 @@ dans l'ordre fixé par l'utilisateur : les neurones d'abord, puis les étoiles f
   commençait une demi-seconde avant la coupe, chrono compris ; les fausses clés arrivaient une seconde après le
   début de leur plan ; un « ? » restait deux images après deux coupes ; trois billes étaient encore en l'air à
   la coupe sur « il s'accroche » ; la silhouette du corps avait des angles.
+- **Défaut trouvé sur la première vidéo** : le « KOF ! » de la dernière toux restait dix images sur le plan
+  suivant (la fumée et le goudron). La toux a été avancée de 0,4 s et son carton raccourci ; l'épisode a été
+  rendu une seconde fois et le passage revu image par image.
+- **Contrôles** (sur la seconde vidéo) : `hyperframes check` sans erreur (un avertissement connu sur la taille
+  du fichier) ; 199,2 s, 5 976 images, 1080p à 30 images/s ; −14,1 LUFS, pic −1,8 dB ; texte entendu conforme à
+  0,989 ; aucun silence de plus de 0,7 s ; aucune image figée plus d'une demi-seconde ; les 47 coupes regardées
+  image par image (sur la première vidéo, puis le passage corrigé sur la seconde) ; planche d'une image toutes
+  les 3 secondes ; neuf bandes à 10 images/s autour des temps forts.
+- **Ce qui reste perfectible** : dans la réplique e-5, la voix dit « c'est pas qu'il veut pas arrêter » au lieu
+  de « ce n'est pas qu'il ne veut pas arrêter » (le sens est le même, la phrase est plus familière que le
+  texte) ; le monsieur monte l'escalier à pieds joints, marche par marche (les personnages n'ont pas de jambes
+  articulées) ; la couche collante posée sur les cils est une bande beige assez plate ; après la toux, le plan
+  du tuyau reste presque vide pendant 0,7 s ; dans le dernier plan, le nounours sort du cadre quand la caméra
+  s'approche du dragon ; la miniature montre les poumons et la fumée, sans personnage.
