@@ -1,0 +1,254 @@
+[
+  {
+    "id": "a-1",
+    "scene": "a",
+    "who": "zoe",
+    "text": "Juste un tout petit peu de poivre dans ma soupe…",
+    "volume": 0.75
+  },
+  {
+    "id": "a-2",
+    "scene": "a",
+    "who": "max",
+    "text": "À tes souhaits !",
+    "volume": 0.76
+  },
+  {
+    "id": "a-3",
+    "scene": "a",
+    "who": "zoe",
+    "text": "Merci. Mon souhait : savoir pourquoi mon nez vient d'exploser.",
+    "volume": 0.95
+  },
+  {
+    "id": "b-1",
+    "scene": "b",
+    "who": "max",
+    "text": "Ton nez n'a pas explosé. Il a fait le ménage.",
+    "volume": 0.93
+  },
+  {
+    "id": "b-2",
+    "scene": "b",
+    "who": "zoe",
+    "text": "Le ménage ? Avec un bruit pareil ?",
+    "volume": 0.79
+  },
+  {
+    "id": "b-3",
+    "scene": "b",
+    "who": "max",
+    "text": "Quand tu respires, l'air entre par ton nez. Et avec lui, de la poussière, du pollen… ou du poivre. Les poils de l'entrée arrêtent les plus gros grains. Mais les petits passent.",
+    "volume": 1
+  },
+  {
+    "id": "b-4",
+    "scene": "b",
+    "who": "zoe",
+    "text": "Et après ?",
+    "volume": 0.99
+  },
+  {
+    "id": "b-5",
+    "scene": "b",
+    "who": "max",
+    "text": "Après, ils tombent sur la paroi du nez. Elle est couverte de petits capteurs, comme des sonnettes. Un grain les chatouille, et ils sonnent.",
+    "volume": 0.85
+  },
+  {
+    "id": "b-6",
+    "scene": "b",
+    "who": "zoe",
+    "text": "Ils sonnent où ?",
+    "volume": 0.63
+  },
+  {
+    "id": "b-7",
+    "scene": "b",
+    "who": "max",
+    "text": "Tout en bas du cerveau, dans un poste de commande : le centre de l'éternuement. Le message y file par un nerf, un long fil.",
+    "volume": 0.87
+  },
+  {
+    "id": "b-8",
+    "scene": "b",
+    "who": "zoe",
+    "text": "Comme le jour où j'ai marché sur une brique !",
+    "volume": 0.79
+  },
+  {
+    "id": "b-9",
+    "scene": "b",
+    "who": "max",
+    "text": "Exactement. C'est un réflexe : ton corps agit sans te demander ton avis.",
+    "volume": 0.97
+  },
+  {
+    "id": "c-1",
+    "scene": "c",
+    "who": "zoe",
+    "text": "Et le poste de commande, il fait quoi ?",
+    "volume": 0.9
+  },
+  {
+    "id": "c-2",
+    "scene": "c",
+    "who": "max",
+    "text": "Il lance un compte à rebours. Trois : tu inspires très fort. Tes poumons se remplissent à fond.",
+    "volume": 0.89
+  },
+  {
+    "id": "c-3",
+    "scene": "c",
+    "who": "zoe",
+    "text": "Ça, c'est le moment où je fais une drôle de tête.",
+    "volume": 0.88
+  },
+  {
+    "id": "c-4",
+    "scene": "c",
+    "who": "max",
+    "text": "Deux : tout se ferme. Ta gorge, comme une porte. Tes yeux aussi. Et tes muscles serrent tes poumons. L'air est coincé, la pression monte.",
+    "volume": 1
+  },
+  {
+    "id": "c-5",
+    "scene": "c",
+    "who": "zoe",
+    "text": "Comme une bouteille de soda qu'on secoue ?",
+    "volume": 0.88
+  },
+  {
+    "id": "c-6",
+    "scene": "c",
+    "who": "max",
+    "text": "Pareil. Et un : la porte s'ouvre d'un coup ! L'air jaillit par le nez et par la bouche, et il emporte le grain de poivre.",
+    "volume": 0.79
+  },
+  {
+    "id": "c-7",
+    "scene": "c",
+    "who": "zoe",
+    "text": "Et si je garde les yeux ouverts, ils s'envolent ?",
+    "volume": 1
+  },
+  {
+    "id": "c-8",
+    "scene": "c",
+    "who": "max",
+    "text": "Non, c'est une légende. Tes paupières se ferment parce que leurs fils sont branchés sur le même poste de commande. Tes yeux ne risquent rien.",
+    "volume": 0.88
+  },
+  {
+    "id": "d-1",
+    "scene": "d",
+    "who": "zoe",
+    "text": "Il paraît qu'un éternuement va plus vite qu'une voiture de course !",
+    "volume": 0.76
+  },
+  {
+    "id": "d-2",
+    "scene": "d",
+    "who": "max",
+    "text": "On l'a répété longtemps. Puis des chercheurs ont filmé de vrais éternuements. Résultat : entre quinze et cinquante kilomètres à l'heure.",
+    "volume": 0.85
+  },
+  {
+    "id": "d-3",
+    "scene": "d",
+    "who": "zoe",
+    "text": "La vitesse d'un vélo ? Je suis déçue.",
+    "volume": 0.88
+  },
+  {
+    "id": "d-4",
+    "scene": "d",
+    "who": "max",
+    "text": "Attends. Un éternuement, c'est aussi un nuage de milliers de gouttelettes. Et ce nuage peut flotter jusqu'à sept ou huit mètres : d'un bout à l'autre de ta classe.",
+    "volume": 0.92
+  },
+  {
+    "id": "d-5",
+    "scene": "d",
+    "who": "zoe",
+    "text": "Beurk. C'est pour ça qu'on éternue dans son coude ?",
+    "volume": 0.64
+  },
+  {
+    "id": "d-6",
+    "scene": "d",
+    "who": "max",
+    "text": "Oui. Ton coude arrête le nuage. Ta main aussi… mais ensuite, ta main touche tout.",
+    "volume": 0.98
+  },
+  {
+    "id": "e-1",
+    "scene": "e",
+    "who": "zoe",
+    "text": "Et pourquoi j'éternue quand je sors au soleil ? Il n'y a pas de poivre dans le soleil.",
+    "volume": 0.85
+  },
+  {
+    "id": "e-2",
+    "scene": "e",
+    "who": "max",
+    "text": "Ça arrive à une personne sur quatre, à peu près. On pense que le fil des yeux et le fil du nez passent tout près l'un de l'autre. Une lumière très vive, et le poste de commande se trompe de sonnette.",
+    "volume": 0.91
+  },
+  {
+    "id": "e-3",
+    "scene": "e",
+    "who": "zoe",
+    "text": "Et la nuit ? Je n'éternue jamais en dormant.",
+    "volume": 0.93
+  },
+  {
+    "id": "e-4",
+    "scene": "e",
+    "who": "max",
+    "text": "Quand tu dors profondément, ce réflexe est au repos, lui aussi. Si ça chatouille vraiment trop, tu te réveilles d'abord. Et tu éternues ensuite.",
+    "volume": 1
+  },
+  {
+    "id": "e-5",
+    "scene": "e",
+    "who": "zoe",
+    "text": "Et les animaux, ils éternuent ?",
+    "volume": 0.91
+  },
+  {
+    "id": "e-6",
+    "scene": "e",
+    "who": "max",
+    "text": "Oh oui. En Afrique, les lycaons, des chiens sauvages, éternuent même pour décider. Avant la chasse, ils se rassemblent. Plus il y a d'éternuements, plus la meute a de chances de partir. Comme un vote !",
+    "volume": 0.89
+  },
+  {
+    "id": "z-1",
+    "scene": "z",
+    "who": "zoe",
+    "text": "Alors je propose un vote. Qui veut un goûter ?",
+    "volume": 0.75
+  },
+  {
+    "id": "z-2",
+    "scene": "z",
+    "who": "max",
+    "text": "Trois voix pour toi toute seule ? C'est de la triche.",
+    "volume": 1
+  },
+  {
+    "id": "z-3",
+    "scene": "z",
+    "who": "zoe",
+    "text": "Ce n'est pas moi, c'est le poivre. C'est un réflexe !",
+    "volume": 0.7
+  },
+  {
+    "id": "z-4",
+    "scene": "z",
+    "who": "zoe",
+    "text": "Quatre voix. Adopté !",
+    "volume": 0.85
+  }
+]
