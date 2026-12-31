@@ -54,5 +54,16 @@
   ],
   "pre": {},
   "gap": 0.28,
-  "js": ["@paper", "@pieces", "commun", "chambre", "film", "@run"]
+  "js": [
+    "@paper",
+    "@pieces",
+    "commun",
+    "chambre",
+    "planche",
+    "cable",
+    "neurone",
+    "dominos",
+    "film",
+    "@run"
+  ]
 }
