@@ -3730,7 +3730,9 @@ function velo(x, y, o = {}) {
 // --- Pièces de l'épisode 56 (le vélo) ---
 // un nounours assis, vu de face ; (x, y) = là où il est assis, s = échelle.
 // o : anim (tout le nounours), bras(t, côté) → angle des bras (0 = le long du corps, 150 = en l'air), peur(t) → vrai : yeux écarquillés,
-//     dos (vrai : vu de dos, sans visage), layer, show
+//     dos (vrai : vu de dos, sans visage), layer, show,
+//     pied(t, côté) → { x, y, r } (un pied qui se lève), piedsDevant (vrai : les pieds passent devant le ventre), chaussons (couleur : il porte des chaussons),
+//     visage(t) → 0 sourire | 1 peur | 2 il a mal | 3 il dort | 4 il réfléchit (remplace `peur`)
 function nounours(x, y, o = {}) {
   const s = o.s ?? 1,
     b = { layer: o.layer, jmp: 0, res: o.res },
@@ -3738,15 +3740,25 @@ function nounours(x, y, o = {}) {
     q = (dx, dy) => [x + dx * s, y + dy * s],
     O = (dx, dy, rx, ry, n = 16) => oval(x + dx * s, y + dy * s, rx * s, ry * s, n);
   return group({ pivot: [x, y], anim: o.anim, show: o.show, flow: true }, () => {
-    for (const d of [-1, 1])
-      P({
-        ...b,
-        pts: O(d * 46, -14, 34, 26),
-        smooth: true,
-        fill: "#a8743f",
-        stock: "kraft",
-        lift: 3,
-      });
+    const pieds = () => {
+      for (const d of [-1, 1])
+        P({
+          ...b,
+          pts: O(d * 46, -14, 34, 26),
+          smooth: true,
+          fill: o.chaussons || "#a8743f",
+          stock: o.chaussons ? "coton" : "kraft",
+          lift: 3,
+          pivot: q(d * 46, -14),
+          flow: true,
+          anim: o.pied ? (t) => o.pied(t, d) : undefined,
+          over: o.chaussons
+            ? (w, h) =>
+                `<circle cx="${w / 2}" cy="${h * 0.3}" r="${9 * s}" fill="#fff" opacity=".9"/>`
+            : undefined,
+        });
+    };
+    if (!o.piedsDevant) pieds();
     P({
       ...b,
       pts: O(0, -76, 70, 78, 20),
@@ -3759,6 +3771,7 @@ function nounours(x, y, o = {}) {
           ? `<ellipse cx="${w / 2}" cy="${h * 0.86}" rx="${17 * s}" ry="${15 * s}" fill="#d9a86c"/>`
           : `<ellipse cx="${w / 2}" cy="${h * 0.56}" rx="${36 * s}" ry="${40 * s}" fill="#e9c99a"/>`,
     });
+    if (o.piedsDevant) pieds();
     for (const d of [-1, 1])
       group(
         { pivot: q(d * 56, -118), anim: (t) => ({ r: -d * (o.bras ? o.bras(t, d) : 10) }) },
@@ -3785,7 +3798,7 @@ function nounours(x, y, o = {}) {
       });
     if (o.dos)
       P({ ...b, pts: O(0, -170, 66, 60, 20), smooth: true, fill: brun, stock: "kraft", lift: 7 });
-    for (let k = 0; k < (o.dos ? 0 : 2); k++)
+    for (let k = 0; k < (o.dos ? 0 : o.visage ? 5 : 2); k++)
       P({
         ...b,
         pts: O(0, -170, 66, 60, 20),
@@ -3793,12 +3806,21 @@ function nounours(x, y, o = {}) {
         fill: brun,
         stock: "kraft",
         lift: 7,
-        show: (t) => (o.peur && o.peur(t) ? 1 : 0) === k,
+        show: (t) => (o.visage ? o.visage(t) : o.peur && o.peur(t) ? 1 : 0) === k,
         over: (w, h) =>
           `<ellipse cx="${w / 2}" cy="${h * 0.66}" rx="${25 * s}" ry="${19 * s}" fill="#e9c99a"/><ellipse cx="${w / 2}" cy="${h * 0.58}" rx="${8 * s}" ry="${6 * s}" fill="${INK}"/>` +
-          (k
-            ? `<circle cx="${w / 2 - 22 * s}" cy="${h * 0.4}" r="${11 * s}" fill="#fff"/><circle cx="${w / 2 + 22 * s}" cy="${h * 0.4}" r="${11 * s}" fill="#fff"/><circle cx="${w / 2 - 22 * s}" cy="${h * 0.42}" r="${5 * s}" fill="${INK}"/><circle cx="${w / 2 + 22 * s}" cy="${h * 0.42}" r="${5 * s}" fill="${INK}"/><ellipse cx="${w / 2}" cy="${h * 0.78}" rx="${7 * s}" ry="${8 * s}" fill="#7a1f2a"/>`
-            : `<circle cx="${w / 2 - 22 * s}" cy="${h * 0.4}" r="${6 * s}" fill="${INK}"/><circle cx="${w / 2 + 22 * s}" cy="${h * 0.4}" r="${6 * s}" fill="${INK}"/><path d="M${w / 2 - 12 * s} ${h * 0.72}q${12 * s} ${10 * s} ${24 * s} 0" stroke="${INK}" stroke-width="${3.5 * s}" fill="none" stroke-linecap="round"/>`),
+          (k === 2
+            ? // 2 : il a mal (yeux plissés, bouche en zigzag)
+              `<path d="M${w / 2 - 32 * s} ${h * 0.33}l${16 * s} ${8 * s}l${-16 * s} ${8 * s}M${w / 2 + 32 * s} ${h * 0.33}l${-16 * s} ${8 * s}l${16 * s} ${8 * s}" stroke="${INK}" stroke-width="${4.5 * s}" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M${w / 2 - 15 * s} ${h * 0.76}l${6 * s} ${-6 * s}l${6 * s} ${6 * s}l${6 * s} ${-6 * s}l${6 * s} ${6 * s}" stroke="${INK}" stroke-width="${3.5 * s}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`
+            : k === 3
+              ? // 3 : il dort (yeux fermés)
+                `<path d="M${w / 2 - 30 * s} ${h * 0.4}q${8 * s} ${7 * s} ${16 * s} 0M${w / 2 + 14 * s} ${h * 0.4}q${8 * s} ${7 * s} ${16 * s} 0" stroke="${INK}" stroke-width="${3.5 * s}" fill="none" stroke-linecap="round"/><ellipse cx="${w / 2}" cy="${h * 0.76}" rx="${5 * s}" ry="${4 * s}" fill="#7a1f2a"/>`
+              : k === 4
+                ? // 4 : il réfléchit (yeux levés, bouche de côté)
+                  `<circle cx="${w / 2 - 22 * s}" cy="${h * 0.4}" r="${10 * s}" fill="#fff"/><circle cx="${w / 2 + 22 * s}" cy="${h * 0.4}" r="${10 * s}" fill="#fff"/><circle cx="${w / 2 - 19 * s}" cy="${h * 0.36}" r="${5 * s}" fill="${INK}"/><circle cx="${w / 2 + 25 * s}" cy="${h * 0.36}" r="${5 * s}" fill="${INK}"/><path d="M${w / 2 - 4 * s} ${h * 0.75}q${10 * s} ${-3 * s} ${16 * s} ${-9 * s}" stroke="${INK}" stroke-width="${3.5 * s}" fill="none" stroke-linecap="round"/>`
+                : k
+                  ? `<circle cx="${w / 2 - 22 * s}" cy="${h * 0.4}" r="${11 * s}" fill="#fff"/><circle cx="${w / 2 + 22 * s}" cy="${h * 0.4}" r="${11 * s}" fill="#fff"/><circle cx="${w / 2 - 22 * s}" cy="${h * 0.42}" r="${5 * s}" fill="${INK}"/><circle cx="${w / 2 + 22 * s}" cy="${h * 0.42}" r="${5 * s}" fill="${INK}"/><ellipse cx="${w / 2}" cy="${h * 0.78}" rx="${7 * s}" ry="${8 * s}" fill="#7a1f2a"/>`
+                  : `<circle cx="${w / 2 - 22 * s}" cy="${h * 0.4}" r="${6 * s}" fill="${INK}"/><circle cx="${w / 2 + 22 * s}" cy="${h * 0.4}" r="${6 * s}" fill="${INK}"/><path d="M${w / 2 - 12 * s} ${h * 0.72}q${12 * s} ${10 * s} ${24 * s} 0" stroke="${INK}" stroke-width="${3.5 * s}" fill="none" stroke-linecap="round"/>`),
       });
   });
 }

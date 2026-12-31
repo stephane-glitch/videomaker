@@ -1,0 +1,58 @@
+{
+  "title": "Comment marchent nos neurones ?",
+  "scenes": [
+    {
+      "id": "a",
+      "lead": 1.5,
+      "tail": 0.3
+    },
+    {
+      "id": "g",
+      "lead": 2.6,
+      "tail": 0
+    },
+    {
+      "id": "b",
+      "lead": 0.25,
+      "tail": 0.35
+    },
+    {
+      "id": "c",
+      "lead": 0.3,
+      "tail": 0.35
+    },
+    {
+      "id": "d",
+      "lead": 0.3,
+      "tail": 0.4
+    },
+    {
+      "id": "e",
+      "lead": 0.35,
+      "tail": 0.4
+    },
+    {
+      "id": "r",
+      "lead": 0.35,
+      "tail": 0.4
+    },
+    {
+      "id": "f",
+      "lead": 0.35,
+      "tail": 0.4
+    },
+    {
+      "id": "h",
+      "lead": 0.35,
+      "tail": 0.4
+    },
+    {
+      "id": "z",
+      "lead": 0.45,
+      "tail": 3.6
+    }
+  ],
+  "pre": {},
+  "gap": 0.28,
+  "js": ["@paper", "@pieces", "commun", "chambre", "film", "@run"]
+}

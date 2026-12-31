@@ -1,0 +1,282 @@
+[
+  {
+    "id": "a-1",
+    "scene": "a",
+    "who": "zoe",
+    "text": "Aïe ! J'ai marché sur une brique ! Max… comment mon pied a prévenu ma tête aussi vite ?",
+    "volume": 0.79
+  },
+  {
+    "id": "b-1",
+    "scene": "b",
+    "who": "max",
+    "text": "Grâce à un neurone. C'est une cellule toute en longueur, comme un fil. Celle-là part de ton orteil et monte jusque dans ton dos. Chez un adulte, elle dépasse un mètre !",
+    "volume": 0.9
+  },
+  {
+    "id": "b-2",
+    "scene": "b",
+    "who": "zoe",
+    "text": "Un fil d'un mètre dans ma jambe ? Comme un câble électrique ?",
+    "volume": 0.7
+  },
+  {
+    "id": "b-3",
+    "scene": "b",
+    "who": "max",
+    "text": "Presque. Le message est bien un petit courant électrique. Mais il ne coule pas comme dans un câble. Il avance comme une rangée de dominos : chaque bout du fil réveille le suivant.",
+    "volume": 0.85
+  },
+  {
+    "id": "b-4",
+    "scene": "b",
+    "who": "zoe",
+    "text": "Et après, qui relève les dominos ?",
+    "volume": 1
+  },
+  {
+    "id": "b-5",
+    "scene": "b",
+    "who": "max",
+    "text": "Le neurone, tout seul, en quelques millièmes de seconde. Il est déjà prêt pour le message suivant.",
+    "volume": 0.85
+  },
+  {
+    "id": "c-1",
+    "scene": "c",
+    "who": "zoe",
+    "text": "Et ça va vite, ces dominos ?",
+    "volume": 0.77
+  },
+  {
+    "id": "c-2",
+    "scene": "c",
+    "who": "max",
+    "text": "Ça dépend du fil. Les plus lents font un mètre par seconde : la vitesse d'un promeneur. Les plus rapides, cent vingt mètres par seconde. Plus vite qu'une formule un !",
+    "volume": 0.9
+  },
+  {
+    "id": "c-3",
+    "scene": "c",
+    "who": "zoe",
+    "text": "Pourquoi ils ne sont pas tous rapides ?",
+    "volume": 0.68
+  },
+  {
+    "id": "c-4",
+    "scene": "c",
+    "who": "max",
+    "text": "Les rapides sont emballés dans une gaine de graisse, la myéline, avec un petit trou de temps en temps. Le signal saute d'un trou à l'autre, comme à saute-mouton.",
+    "volume": 0.9
+  },
+  {
+    "id": "c-5",
+    "scene": "c",
+    "who": "zoe",
+    "text": "Mes neurones jouent à saute-mouton ?",
+    "volume": 0.7
+  },
+  {
+    "id": "c-6",
+    "scene": "c",
+    "who": "max",
+    "text": "Les rapides, oui. D'ailleurs, tu l'as senti : d'abord le choc, par un fil rapide. Et la douleur juste après, par un fil lent.",
+    "volume": 0.9
+  },
+  {
+    "id": "c-7",
+    "scene": "c",
+    "who": "zoe",
+    "text": "C'est vrai ! J'ai eu le temps de me dire : ça va faire mal.",
+    "volume": 0.79
+  },
+  {
+    "id": "d-1",
+    "scene": "d",
+    "who": "zoe",
+    "text": "Et au bout du fil, il se branche sur le neurone suivant ?",
+    "volume": 0.7
+  },
+  {
+    "id": "d-2",
+    "scene": "d",
+    "who": "max",
+    "text": "Surprise : non. Les neurones ne se touchent pas. Entre les deux, il y a un vide minuscule, des milliers de fois plus fin qu'un cheveu.",
+    "volume": 0.9
+  },
+  {
+    "id": "d-3",
+    "scene": "d",
+    "who": "zoe",
+    "text": "Alors le courant saute par-dessus ?",
+    "volume": 0.6
+  },
+  {
+    "id": "d-4",
+    "scene": "d",
+    "who": "max",
+    "text": "Il ne peut pas. Alors le premier neurone lâche de minuscules messagers chimiques. Ils traversent le vide et s'emboîtent dans le neurone d'en face, comme des clés dans des serrures. Et le courant repart. Ce relais s'appelle une synapse.",
+    "volume": 0.9
+  },
+  {
+    "id": "d-5",
+    "scene": "d",
+    "who": "zoe",
+    "text": "Un train, un bateau, puis un autre train… Tout ça pour dire aïe !",
+    "volume": 0.99
+  },
+  {
+    "id": "e-1",
+    "scene": "e",
+    "who": "max",
+    "text": "Et encore : pour lever ton pied, ton corps a pris un raccourci.",
+    "volume": 0.99
+  },
+  {
+    "id": "e-2",
+    "scene": "e",
+    "who": "zoe",
+    "text": "Un raccourci ?",
+    "volume": 1
+  },
+  {
+    "id": "e-3",
+    "scene": "e",
+    "who": "max",
+    "text": "Le message n'est pas monté jusqu'au cerveau. Dans ton dos, la moelle épinière a renvoyé l'ordre tout de suite : lève le pied ! C'est un réflexe. Ton cerveau n'a été prévenu qu'après.",
+    "volume": 0.89
+  },
+  {
+    "id": "e-4",
+    "scene": "e",
+    "who": "zoe",
+    "text": "Mon dos décide sans me demander ?",
+    "volume": 0.97
+  },
+  {
+    "id": "e-5",
+    "scene": "e",
+    "who": "max",
+    "text": "Seulement pour les urgences. Et il pense à tout : il a raidi ton autre jambe pour que tu ne tombes pas.",
+    "volume": 0.93
+  },
+  {
+    "id": "r-1",
+    "scene": "r",
+    "who": "zoe",
+    "text": "Et quand c'est mon cerveau qui décide, c'est aussi rapide ?",
+    "volume": 0.92
+  },
+  {
+    "id": "r-2",
+    "scene": "r",
+    "who": "max",
+    "text": "On teste. Je tiens une règle au-dessus de tes doigts. Je la lâche sans prévenir, et tu l'attrapes.",
+    "volume": 0.86
+  },
+  {
+    "id": "r-3",
+    "scene": "r",
+    "who": "zoe",
+    "text": "Facile… Hé ! Elle a glissé de vingt centimètres !",
+    "volume": 0.8
+  },
+  {
+    "id": "r-4",
+    "scene": "r",
+    "who": "max",
+    "text": "Vingt centimètres de chute, c'est deux dixièmes de seconde. Le temps que l'image aille de tes yeux à ton cerveau, qu'il décide, et que l'ordre descende jusqu'à tes doigts.",
+    "volume": 0.85
+  },
+  {
+    "id": "r-5",
+    "scene": "r",
+    "who": "zoe",
+    "text": "Deux dixièmes de seconde pour décider ? Il dort, mon cerveau !",
+    "volume": 0.86
+  },
+  {
+    "id": "f-1",
+    "scene": "f",
+    "who": "max",
+    "text": "Sois gentille avec lui. Là-haut, il y a quatre-vingt-six milliards de neurones.",
+    "volume": 0.97
+  },
+  {
+    "id": "f-2",
+    "scene": "f",
+    "who": "zoe",
+    "text": "Quatre-vingt-six milliards !",
+    "volume": 0.72
+  },
+  {
+    "id": "f-3",
+    "scene": "f",
+    "who": "max",
+    "text": "Si tu en comptais un par seconde, sans jamais dormir, il te faudrait plus de deux mille sept cents ans. Et chacun est relié à des milliers d'autres.",
+    "volume": 0.95
+  },
+  {
+    "id": "h-1",
+    "scene": "h",
+    "who": "zoe",
+    "text": "Et quand j'apprends quelque chose, il se passe quoi, là-dedans ?",
+    "volume": 0.62
+  },
+  {
+    "id": "h-2",
+    "scene": "h",
+    "who": "max",
+    "text": "Les neurones qui travaillent ensemble renforcent leurs liens. C'est comme un sentier dans l'herbe. La première fois, on passe à peine. À force de repasser, ça devient un vrai chemin.",
+    "volume": 0.93
+  },
+  {
+    "id": "h-3",
+    "scene": "h",
+    "who": "zoe",
+    "text": "Donc quand je répète ma poésie, je trace un chemin dans ma tête ?",
+    "volume": 0.81
+  },
+  {
+    "id": "h-4",
+    "scene": "h",
+    "who": "max",
+    "text": "Voilà. Et si tu n'y passes plus, l'herbe repousse.",
+    "volume": 1
+  },
+  {
+    "id": "h-5",
+    "scene": "h",
+    "who": "zoe",
+    "text": "Ah ! C'est pour ça que mes tables de multiplication ont disparu pendant les vacances.",
+    "volume": 0.76
+  },
+  {
+    "id": "z-1",
+    "scene": "z",
+    "who": "max",
+    "text": "Alors, cette brique : qu'est-ce que tes neurones ont appris, ce soir ?",
+    "volume": 0.99
+  },
+  {
+    "id": "z-2",
+    "scene": "z",
+    "who": "zoe",
+    "text": "À mettre des chaussons !",
+    "volume": 0.86
+  },
+  {
+    "id": "z-3",
+    "scene": "z",
+    "who": "max",
+    "text": "J'espérais plutôt : à ranger ta chambre.",
+    "volume": 0.81
+  },
+  {
+    "id": "z-4",
+    "scene": "z",
+    "who": "zoe",
+    "text": "Ce chemin-là, l'herbe a déjà repoussé dessus. Oh ! Une étoile filante !",
+    "volume": 0.88
+  }
+]
