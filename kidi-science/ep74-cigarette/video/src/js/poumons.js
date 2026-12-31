@@ -517,7 +517,7 @@
     alpha: 0.95,
     anim: (t) => ({ s: 1 + 0.03 * Math.sin(t * 1.4), a: 1 - 0.75 * E(t, PR - 0.1, PR + 0.4) }),
   });
-  signe(FX + 430, FY - 260, "?", { tin: tGris0 - 0.3, tout: PR });
+  signe(FX + 430, FY - 260, "?", { tin: tGris0 - 0.3, tout: PR - 0.3 });
   // la loupe arrive : dedans, une foule de petits produits tous différents
   const LR = 380;
   group(

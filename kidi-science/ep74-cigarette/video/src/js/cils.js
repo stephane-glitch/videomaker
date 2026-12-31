@@ -349,7 +349,7 @@
     flow: true,
     anim: (t) => ({ x: -16 * Math.abs(Math.sin(t * 5)) }),
   });
-  signe(TASX + 20, BASE - 330, "?", { tin: tSortent - 0.3, tout: TX });
+  signe(TASX + 20, BASE - 330, "?", { tin: tSortent - 0.3, tout: TX - 0.3 });
   // « jour et nuit » : un soleil, puis une lune
   P({
     layer: "hud",

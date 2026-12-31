@@ -1092,3 +1092,54 @@ dans l'ordre fixé par l'utilisateur : les neurones d'abord, puis les étoiles f
 - **Ce qui reste perfectible** : le nounours garde longtemps le même visage étonné pendant le trait de lumière
   (66 s à 74 s) ; dans le coussin d'air, les visages des molécules du bord sont penchés ; la tour Eiffel est une
   silhouette simple ; la poussière qui se pose sur le toit reste discrète ; tout a été fait en une séance.
+
+### Épisode 74 : « Que fait la cigarette à notre corps ? » (3 min 19)
+
+- **Ton** : factuel, sans sermon ni peur, comme demandé. On montre ce qui se passe dans le corps ; aucun mot sur
+  la maladie ou la mort, aucune consigne. C'est Zoé qui tire la conclusion (« j'ai des millions de petits balais
+  qui travaillent gratuitement ? Alors je les garde »). Le fumeur est un monsieur sympathique : il n'est ni
+  moqué ni grondé, et Zoé comprend elle-même que « ce n'est pas qu'il ne veut pas arrêter, c'est son cerveau
+  qui en redemande ».
+- **Histoire** : 35 répliques, 537 mots. Dans un parc, le nounours et la souris voient un monsieur souffler de
+  la fumée par le nez : « c'est un dragon ? ». Étapes : où va la fumée (les poumons, un arbre à l'envers, des
+  centaines de millions de petits sacs) ; fausse idée de Zoé (« c'est juste de l'air gris ») corrigée : plus de
+  sept mille produits, dont le goudron, « comme sur la route ? », qui se dépose à chaque bouffée (des poumons
+  roses deviennent gris, avec des taches noires) ; qui fait le ménage : les cils, un tapis roulant de poils
+  minuscules (« j'ai des balais dans les poumons ? Trop bien ! »), que la fumée endort, d'où la toux du matin ;
+  le monoxyde de carbone, un gaz invisible qui vole les sièges de l'oxygène dans les globules rouges (de petits
+  camions) et s'y accroche deux cents fois plus fort, d'où l'essoufflement dans les escaliers ; la nicotine, qui
+  monte au cerveau en dix secondes : une fausse clé (rappel des clés et des serrures de l'épisode 72), le
+  cerveau fabrique des serrures en plus et réclame : la dépendance ; et s'il arrête : le gaz est parti en
+  quelques jours, les cils balaient à nouveau en quelques mois, les poumons ne redeviennent pas tout à fait
+  roses, mais le souffle revient. La fin boucle : Zoé garde ses balais « pour te battre à la course », « dans
+  les escaliers, chiche ? », et, dernier gag, un vrai petit dragon lit le journal sur le banc.
+- **Faits vérifiés le 31/12/2026** : le monoxyde de carbone se fixe sur l'hémoglobine 200 à 250 fois plus fort
+  que l'oxygène (revue StatPearls ; UCLA Health donne 200 à 300) ; les cils battent 7 à 8 fois par seconde en
+  laboratoire (article PMC2721908), la fumée ralentit leur battement et peut l'arrêter (fiche de kinésithérapie
+  du King's College de Londres), ils reprennent un peu pendant la nuit, d'où la toux du matin (Kenyon College) ;
+  plus de 7 000 produits chimiques dans la fumée, et la nicotine atteint le cerveau en 10 secondes (NIDA,
+  smokefree.gov) ; après l'arrêt, le monoxyde de carbone du sang redevient normal en quelques jours (American
+  Cancer Society ; les CDC écrivent « plusieurs jours »), les cils retrouvent leur fonction en 1 à 12 mois et le
+  risque d'infarctus baisse en 1 à 2 ans (American Cancer Society) ; les fumeurs ont plus de récepteurs à la
+  nicotine (études d'imagerie de Yale, NIDA) ; 300 à 500 millions d'alvéoles (étude de 2004 : 480 millions en
+  moyenne) ; le goudron de tabac est noir et collant, proche de celui des routes (MD Anderson).
+- **Simplifications assumées** : un camion à quatre sièges pour un globule rouge (une molécule d'hémoglobine a
+  bien quatre places, mais un globule en contient des centaines de millions : chiffre courant, non revérifié ce
+  soir) ; les cils sont dessinés sur une seule rangée, et la couche de mucus qu'ils portent n'est pas nommée ;
+  les dix secondes de la nicotine sont jouées en deux secondes, avec un chrono ; « une petite sensation
+  agréable » résume l'effet de la nicotine sur le cerveau ; les poumons gris et leurs taches noires sont un
+  dessin, pas une radio.
+- **Image** : 7 décors (le parc et le banc, avec à part la fenêtre du matin ; les poumons, les petits sacs et la
+  fumée sous la loupe ; le rouleau à goudron dans un cadre de nuages ; le tuyau tapissé de cils ; le sang, son
+  quai et son muscle ; le trajet de la nicotine et l'espace entre deux neurones ; l'escalier de l'immeuble),
+  19 plans de décor et une trentaine de cadrages, 1 689 papiers. Bruitages faits pour l'épisode : parc, toux,
+  souffle court, cœur, frottement des petits balais, petit moteur, choc sourd.
+- **Défauts trouvés sur les images clés et corrigés avant le rendu** : la bulle des « petits balais » était posée
+  sur le nounours et cachait son visage (mise à côté) ; la main du monsieur dépassait dans le cadre des plans de
+  fin (caméra décalée) ; les cils se croisaient en paquets (vague plus douce) ; la première toux arrivait une
+  demi-seconde avant la coupe (avancée) ; le muscle ressemblait à un foie (vrai fuseau avec fibres et tendons) ;
+  le quai avait une « porte » qui ressemblait à une baignoire (retirée) ; la bille d'oxygène « tirait » le voleur
+  sans qu'on le comprenne (elle prend son élan et lui rentre dedans, il ne bouge pas) ; le plan des neurones
+  commençait une demi-seconde avant la coupe, chrono compris ; les fausses clés arrivaient une seconde après le
+  début de leur plan ; un « ? » restait deux images après deux coupes ; trois billes étaient encore en l'air à
+  la coupe sur « il s'accroche » ; la silhouette du corps avait des angles.

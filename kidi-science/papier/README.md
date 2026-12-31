@@ -41,6 +41,31 @@ Il vient de l'essai `ep31-hoquet/essai`, corrigé le 10/12/2026 : **l'image ne t
   (« Et » trouve « assiette », « En » trouve « commencé », « Un » trouve « un »). Choisir un fragment sans
   ambiguïté ou donner le rang : `cue("e-1", "Un", 1)`.
 
+## Améliorations du 31/12/2026 (épisode 74, la cigarette)
+
+- **`tout` n'efface pas tout de suite un papier qui a un `to`** : sa sortie dure encore 0,2 s. `signe()` a un `to`
+  par défaut : un « ? » dont le `tout` tombe sur une coupe franche du même décor reste deux images dans le plan
+  suivant. Règle : `tout: COUPE - 0.3` pour un signe. Une `carte()`, une `pageCal()` ou une plaque sans `to`
+  disparaissent net à `tout`.
+- **Changer de coin de décor** (deux caméras dans un même décor) : basculer à la coupe exacte
+  (`S.cam = (t) => (t >= CL ? cam2(t) : cam1(t))`, première clé de `cam2` à `CL`), jamais 0,5 s avant, sinon le
+  plan suivant commence avant la coupe et les papiers du HUD le suivent.
+- **Personne en l'air à une coupe** : une action (un saut, une chute) doit finir avant la coupe franche qui suit.
+  Si elle dépend d'un mot de la voix, la caler au plus tard sur `COUPE - durée` avec un décalage commun, pas un
+  `Math.min` par objet (trois objets ramenés au même instant donnent trois fois le même bruitage au même moment,
+  ce que `hyperframes check` signale par `duplicate_media_discovery_risk`).
+- **Une vague dans une rangée de poils ou de cils** : pour que deux voisins ne se croisent pas, garder
+  `hauteur × amplitude (en radians) × pas de phase × 1,5` inférieur à l'écart entre deux pieds.
+- **Une bulle posée sur un personnage cache son visage** : la mettre à côté, reliée par deux petits ronds.
+- **Le cadre ne coupe pas un personnage** : quand un plan serré laisse dépasser la main ou l'épaule d'un voisin,
+  décaler la caméra jusqu'à ce qu'il soit dehors en entier.
+- **`sfx(t, nom, volume)`** n'a pas de durée : pour un son plus court, fabriquer un fichier coupé
+  (`ffmpeg -t 0.62 -af afade=t=out:st=0.5:d=0.12`).
+- **Nouvelles pièces** : `lunePts(cx, cy, r, dx, dy, r2)` (un croissant) est passé dans la bibliothèque.
+  Propres à l'épisode (dans `ep74-cigarette/video/src/js/`) : `bouffee`, `bille` (une molécule à visage, avec ou
+  sans masque de voleur), `monsieur`, `pageCal`, `dragon` (`commun.js`), `camion` (`sang.js`), `serrure` et `cle`
+  (`cerveau.js`), `grimpe` (monter un escalier marche par marche, `escalier.js`).
+
 ## Améliorations du 31/12/2026 (épisode 73, les étoiles filantes)
 
 - **Le rectangle parasite après une coupe : cause et remède.** `run.js` ne replace les papiers sans `flow` qu'une

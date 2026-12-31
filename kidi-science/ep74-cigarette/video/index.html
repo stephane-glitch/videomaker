@@ -375,9 +375,9 @@
       <audio id="fx-75-poc" src="assets/sfx/poc.mp3" data-start="109.7" data-duration="0.82" data-track-index="12" data-volume="0.24"></audio>
       <audio id="fx-76-poc" src="assets/sfx/poc.mp3" data-start="109.79" data-duration="0.82" data-track-index="13" data-volume="0.24"></audio>
       <audio id="fx-77-poc" src="assets/sfx/poc.mp3" data-start="109.88" data-duration="0.82" data-track-index="14" data-volume="0.24"></audio>
-      <audio id="fx-78-poc" src="assets/sfx/poc.mp3" data-start="110.35" data-duration="0.82" data-track-index="15" data-volume="0.2"></audio>
-      <audio id="fx-79-poc" src="assets/sfx/poc.mp3" data-start="110.45" data-duration="0.82" data-track-index="16" data-volume="0.2"></audio>
-      <audio id="fx-80-poc" src="assets/sfx/poc.mp3" data-start="110.55" data-duration="0.82" data-track-index="12" data-volume="0.2"></audio>
+      <audio id="fx-78-poc" src="assets/sfx/poc.mp3" data-start="109.97" data-duration="0.82" data-track-index="15" data-volume="0.2"></audio>
+      <audio id="fx-79-poc" src="assets/sfx/poc.mp3" data-start="110.05" data-duration="0.82" data-track-index="16" data-volume="0.2"></audio>
+      <audio id="fx-80-poc" src="assets/sfx/poc.mp3" data-start="110.13" data-duration="0.82" data-track-index="17" data-volume="0.2"></audio>
       <audio id="fx-81-poc" src="assets/sfx/poc.mp3" data-start="111.25" data-duration="0.82" data-track-index="11" data-volume="0.3"></audio>
       <audio id="fx-82-tic" src="assets/commun/sfx/tic.mp3" data-start="111.46" data-duration="0.19" data-track-index="12" data-volume="0.18"></audio>
       <audio id="fx-83-compteur" src="assets/commun/sfx/compteur.mp3" data-start="111.56" data-duration="2.49" data-track-index="13" data-volume="0.2"></audio>
@@ -3671,8 +3671,22 @@ function dragon(x, y, o = {}) {
     },
     () => {
       // deux petites bulles qui la relient à lui
-      P({ pts: oval(VX + 100, VY + 78, 17, 17, 12), smooth: true, fill: "#fffdf6", stock: "sugar", lift: 4, jmp: 0 });
-      P({ pts: oval(VX + 128, VY + 104, 10, 10, 10), smooth: true, fill: "#fffdf6", stock: "sugar", lift: 4, jmp: 0 });
+      P({
+        pts: oval(VX + 100, VY + 78, 17, 17, 12),
+        smooth: true,
+        fill: "#fffdf6",
+        stock: "sugar",
+        lift: 4,
+        jmp: 0,
+      });
+      P({
+        pts: oval(VX + 128, VY + 104, 10, 10, 10),
+        smooth: true,
+        fill: "#fffdf6",
+        stock: "sugar",
+        lift: 4,
+        jmp: 0,
+      });
       P({
         pts: oval(VX, VY, 96, 96, 26),
         smooth: true,
@@ -4650,7 +4664,7 @@ function dragon(x, y, o = {}) {
     alpha: 0.95,
     anim: (t) => ({ s: 1 + 0.03 * Math.sin(t * 1.4), a: 1 - 0.75 * E(t, PR - 0.1, PR + 0.4) }),
   });
-  signe(FX + 430, FY - 260, "?", { tin: tGris0 - 0.3, tout: PR });
+  signe(FX + 430, FY - 260, "?", { tin: tGris0 - 0.3, tout: PR - 0.3 });
   // la loupe arrive : dedans, une foule de petits produits tous différents
   const LR = 380;
   group(
@@ -5076,16 +5090,35 @@ function dragon(x, y, o = {}) {
             : 0.5 + 0.5 * E(t, tMois, tBalayer),
     // les deux quintes de toux : un grand coup de vent vers la sortie (à gauche)
     quintes = [TX + 0.12, tChasser + 0.05],
-    vent = (t) => quintes.reduce((m, q) => Math.max(m, t > q && t < q + 1.1 ? Math.sin(Math.PI * lin(t, q, q + 1.1)) ** 0.7 : 0), 0);
+    vent = (t) =>
+      quintes.reduce(
+        (m, q) =>
+          Math.max(m, t > q && t < q + 1.1 ? Math.sin(Math.PI * lin(t, q, q + 1.1)) ** 0.7 : 0),
+        0,
+      );
   // le chemin parcouru par le tapis roulant (on additionne l'entrain image par image)
   const DIST = [0];
-  for (let i = 1; i <= Math.ceil(SCHED.total * 30) + 2; i++) DIST[i] = DIST[i - 1] + actif(i / 30) / 30;
+  for (let i = 1; i <= Math.ceil(SCHED.total * 30) + 2; i++)
+    DIST[i] = DIST[i - 1] + actif(i / 30) / 30;
   const avance = (t) => DIST[Math.max(0, Math.round(t * 30))] ?? 0;
   // les poussières ne roulent qu'une fois posées sur le tapis
   const roule = (t) => Math.max(0, avance(t) - avance(C0 + 0.5));
   // ---------- le fond : l'intérieur du tuyau ----------
-  P({ layer: "sky", pts: rect(-1500, -1000, 5000, 3200), fill: "#4a2f44", stock: "coton", lift: 0, pad: 0, jmp: 0, res: 0.3 });
-  for (let k = 0; k < 5; k++) lueur(-300 + k * 620, 300 + 200 * rnd(k), 900, 600, k % 2 ? "#b05f7a" : "#8a5fb0", { layer: "sky", a: 0.3 });
+  P({
+    layer: "sky",
+    pts: rect(-1500, -1000, 5000, 3200),
+    fill: "#4a2f44",
+    stock: "coton",
+    lift: 0,
+    pad: 0,
+    jmp: 0,
+    res: 0.3,
+  });
+  for (let k = 0; k < 5; k++)
+    lueur(-300 + k * 620, 300 + 200 * rnd(k), 900, 600, k % 2 ? "#b05f7a" : "#8a5fb0", {
+      layer: "sky",
+      a: 0.3,
+    });
   // la paroi du haut (on en voit le bord) et la paroi du bas, avec ses cellules
   const paroi = (y, h, haut) =>
     P({
@@ -5113,7 +5146,9 @@ function dragon(x, y, o = {}) {
       jmp: 0,
       pivot: [-314 + k * 60, 20],
       flow: true,
-      anim: (t) => ({ r: 22 * actif(t) * Math.sin(t * 8 - k * 0.6) - 50 * vent(t) + 30 * (1 - actif(t)) }),
+      anim: (t) => ({
+        r: 22 * actif(t) * Math.sin(t * 8 - k * 0.6) - 50 * vent(t) + 30 * (1 - actif(t)),
+      }),
     });
   const V_TAPIS = 300; // px par seconde quand les cils balaient
   // ---------- la fumée (elle arrive par la droite et s'installe) ----------
@@ -5125,7 +5160,10 @@ function dragon(x, y, o = {}) {
       alpha: 0.8,
       show: (t) => (t > EN - 0.2 && t < MA) || (t > RE - 0.5 && t < GZ + 0.4),
       anim: (t) => ({
-        x: t < MA ? 2400 * (1 - E(t, EN - 0.2, tEndort + 0.5 + k * 0.1)) - 700 * vent(t) : -900 * vent(t) + 60 * Math.sin(t * 0.7 + k),
+        x:
+          t < MA
+            ? 2400 * (1 - E(t, EN - 0.2, tEndort + 0.5 + k * 0.1)) - 700 * vent(t)
+            : -900 * vent(t) + 60 * Math.sin(t * 0.7 + k),
         y: 20 * Math.sin(t * 1.3 + k),
         a: t < MA ? 1 : 0.7,
       }),
@@ -5148,7 +5186,10 @@ function dragon(x, y, o = {}) {
       jmp: 0,
       alpha: 0.62,
       flow: true,
-      anim: (t) => ({ x: -((V_TAPIS * avance(t)) % 100), y: 5 * Math.sin(t * 3) + 46 * (1 - actif(t)) }),
+      anim: (t) => ({
+        x: -((V_TAPIS * avance(t)) % 100),
+        y: 5 * Math.sin(t * 3) + 46 * (1 - actif(t)),
+      }),
     });
   }
   // ---------- les saletés : des poussières à visage, portées vers la sortie (à gauche) ----------
@@ -5171,7 +5212,13 @@ function dragon(x, y, o = {}) {
         return {
           x: x + 40 * fl * Math.sin(t * 1.1 + k),
           y:
-            BASE - HC - 34 - r * 0.7 + 44 * sommeil - 10 * Math.abs(Math.sin(t * 9 + k)) * actif(t) * (1 - fl) - 120 * vent(t) -
+            BASE -
+            HC -
+            34 -
+            r * 0.7 +
+            44 * sommeil -
+            10 * Math.abs(Math.sin(t * 9 + k)) * actif(t) * (1 - fl) -
+            120 * vent(t) -
             fl * (170 + 150 * rnd(k * 7) + 30 * Math.sin(t * 1.7 + k * 2)),
           r: -320 * roule(t) + 200 * vent(t) + 14 * fl * Math.sin(t * 1.3 + k),
         };
@@ -5191,11 +5238,20 @@ function dragon(x, y, o = {}) {
           // (amplitude × pas de phase assez petits pour que deux voisins ne se croisent jamais)
           const ph = t * 9 - k * 0.3,
             coup = Math.sin(ph) + 0.25 * Math.sin(2 * ph);
-          return { r: -6 + 17 * a * coup + 62 * (1 - a) * (k % 2 ? 1 : 0.86) - 66 * vent(t), sy: 1 - 0.1 * (1 - a) };
+          return {
+            r: -6 + 17 * a * coup + 62 * (1 - a) * (k % 2 ? 1 : 0.86) - 66 * vent(t),
+            sy: 1 - 0.1 * (1 - a),
+          };
         },
       },
       () => {
-        P({ pts: rrect(cx - 6, BASE - HC, 12, HC + 6, 6, 2), fill: k % 2 ? "#ffe9dc" : "#fff3ea", stock: "none", lift: 2, jmp: 0 });
+        P({
+          pts: rrect(cx - 6, BASE - HC, 12, HC + 6, 6, 2),
+          fill: k % 2 ? "#ffe9dc" : "#fff3ea",
+          stock: "none",
+          lift: 2,
+          jmp: 0,
+        });
         // le petit balai
         P({
           pts: [
@@ -5209,7 +5265,8 @@ function dragon(x, y, o = {}) {
           lift: 1,
           jmp: 0,
           show: (t) => t > tBalais - 0.15 + (k % 12) * 0.02 && t < EN,
-          over: (w, h) => `<path d="M${w * 0.3} 0v${h}M${w * 0.5} 0v${h}M${w * 0.7} 0v${h}" stroke="#b9903a" stroke-width="2"/>`,
+          over: (w, h) =>
+            `<path d="M${w * 0.3} 0v${h}M${w * 0.5} 0v${h}M${w * 0.7} 0v${h}" stroke="#b9903a" stroke-width="2"/>`,
         });
       },
     );
@@ -5230,10 +5287,11 @@ function dragon(x, y, o = {}) {
           parti = E(t, q + 0.15 + k * 0.03, q + 0.9 + k * 0.03);
         return {
           x: -2400 * parti,
-          y: kf(t, [
-            [t0, 200],
-            [t0 + 0.5, ty, "in"],
-          ]) -
+          y:
+            kf(t, [
+              [t0, 200],
+              [t0 + 0.5, ty, "in"],
+            ]) -
             (t < t0 + 0.5 ? 0 : 0) -
             500 * Math.sin(Math.PI * Math.min(1, parti * 1.4)) * (parti > 0 ? 0.5 : 0),
           sy: 1 - 0.14 * Math.max(0, wob(t, t0 + 0.5, 3, 6)),
@@ -5265,7 +5323,12 @@ function dragon(x, y, o = {}) {
       free: `<text x="${730 + k * 190}" y="${BASE - 110}" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="${40 + 8 * (k % 2)}" fill="#fff6e0">z</text>`,
       anim: (t) => {
         const u = (((t * 0.5 + k / 5) % 1) + 1) % 1;
-        return { y: -170 * u, x: 30 * Math.sin(u * 6 + k), a: Math.sin(Math.PI * u), s: 0.6 + 0.7 * u };
+        return {
+          y: -170 * u,
+          x: 30 * Math.sin(u * 6 + k),
+          a: Math.sin(Math.PI * u),
+          s: 0.6 + 0.7 * u,
+        };
       },
     });
   // le vent de la toux : de grands traits qui filent vers la sortie
@@ -5315,14 +5378,68 @@ function dragon(x, y, o = {}) {
     flow: true,
     anim: (t) => ({ x: -16 * Math.abs(Math.sin(t * 5)) }),
   });
-  signe(TASX + 20, BASE - 330, "?", { tin: tSortent - 0.3, tout: TX });
+  signe(TASX + 20, BASE - 330, "?", { tin: tSortent - 0.3, tout: TX - 0.3 });
   // « jour et nuit » : un soleil, puis une lune
-  P({ layer: "hud", pts: oval(1700, 180, 86, 86, 26), smooth: true, fill: "#ffd84a", stock: "sugar", lift: 7, jmp: 0, res: 1, tin: tJour - 0.15, tout: tNuit - 0.1, from: [0, -120, 0], to: [0, -120, 0] });
-  P({ layer: "hud", pts: oval(1700, 180, 86, 86, 26), smooth: true, fill: "#2f3a5a", stock: "sugar", lift: 7, jmp: 0, res: 1, tin: tNuit - 0.1, tout: BL, from: [0, -120, 0], snd: false });
-  P({ layer: "hud", pts: lunePts(1700, 180, 60, 26, -14, 54), fill: "#fbf3cf", stock: "sugar", lift: 3, jmp: 0, res: 1, tin: tNuit - 0.1, tout: BL, from: [0, -120, 0], snd: false });
+  P({
+    layer: "hud",
+    pts: oval(1700, 180, 86, 86, 26),
+    smooth: true,
+    fill: "#ffd84a",
+    stock: "sugar",
+    lift: 7,
+    jmp: 0,
+    res: 1,
+    tin: tJour - 0.15,
+    tout: tNuit - 0.1,
+    from: [0, -120, 0],
+    to: [0, -120, 0],
+  });
+  P({
+    layer: "hud",
+    pts: oval(1700, 180, 86, 86, 26),
+    smooth: true,
+    fill: "#2f3a5a",
+    stock: "sugar",
+    lift: 7,
+    jmp: 0,
+    res: 1,
+    tin: tNuit - 0.1,
+    tout: BL,
+    from: [0, -120, 0],
+    snd: false,
+  });
+  P({
+    layer: "hud",
+    pts: lunePts(1700, 180, 60, 26, -14, 54),
+    fill: "#fbf3cf",
+    stock: "sugar",
+    lift: 3,
+    jmp: 0,
+    res: 1,
+    tin: tNuit - 0.1,
+    tout: BL,
+    from: [0, -120, 0],
+    snd: false,
+  });
   // la nuit (« pendant la nuit, les cils se sont un peu réveillés »)
-  lueur(960, 540, 2600, 1600, "#1a2050", { layer: "hud", a: 0.5, blend: "multiply", show: (t) => t > RE - 0.3 && t < tChasser });
-  P({ layer: "hud", pts: lunePts(1700, 180, 70, 30, -16, 62), fill: "#fbf3cf", stock: "sugar", lift: 5, jmp: 0, res: 1, tin: RE + 0.1, tout: tChasser, from: [0, -120, 0] });
+  lueur(960, 540, 2600, 1600, "#1a2050", {
+    layer: "hud",
+    a: 0.5,
+    blend: "multiply",
+    show: (t) => t > RE - 0.3 && t < tChasser,
+  });
+  P({
+    layer: "hud",
+    pts: lunePts(1700, 180, 70, 30, -16, 62),
+    fill: "#fbf3cf",
+    stock: "sugar",
+    lift: 5,
+    jmp: 0,
+    res: 1,
+    tin: RE + 0.1,
+    tout: tChasser,
+    from: [0, -120, 0],
+  });
   // quelques mois après : la page du calendrier, des éclats de propre
   pageCal(330, 200, "quelques mois", { tin: MO + 0.1, tout: RO, fs: 54 });
   for (let k = 0; k < 7; k++)
@@ -5463,27 +5580,47 @@ function dragon(x, y, o = {}) {
       ]),
     x3 = (t) => x2(t) - 820;
   // ---------- le fond ----------
-  P({ layer: "sky", pts: rect(-5000, -1400, 10000, 3800), fill: CORPS, stock: "coton", lift: 0, pad: 0, jmp: 0, res: 0.3 });
-  for (let k = 0; k < 7; k++) lueur(-400 + k * 620, 60 + 900 * (k % 2), 900, 560, k % 2 ? "#8a4a6a" : "#5a4a9a", { layer: "sky", a: 0.3 });
+  P({
+    layer: "sky",
+    pts: rect(-5000, -1400, 10000, 3800),
+    fill: CORPS,
+    stock: "coton",
+    lift: 0,
+    pad: 0,
+    jmp: 0,
+    res: 0.3,
+  });
+  for (let k = 0; k < 7; k++)
+    lueur(-400 + k * 620, 60 + 900 * (k % 2), 900, 560, k % 2 ? "#8a4a6a" : "#5a4a9a", {
+      layer: "sky",
+      a: 0.3,
+    });
   lueur(X0, 540, 1500, 900, "#6a5a9a", { layer: "sky", a: 0.4 });
   // ---------- 1. la fumée de près : le goudron, et un gaz qu'on ne voit pas ----------
   bouffee(X0, 540, 420, { n: 9, np: 18, seed: 3, lift: 2, alpha: 0.9 });
   bouffee(X0 + 520, 300, 240, { n: 5, seed: 5, lift: 1, alpha: 0.7 });
   bouffee(X0 - 430, 300, 220, { n: 5, seed: 8, lift: 1, alpha: 0.7 });
   // la goutte de goudron (on la connaît déjà)
-  group({ pivot: [X0 - 560, 760], flow: true, anim: (t) => ({ sy: 1 + 0.04 * Math.sin(t * 3), r: 3 * Math.sin(t * 1.7) }) }, () => {
-    P({
-      pts: blob(X0 - 560, 690, 96, 84, 14, 5, 0.1),
-      smooth: true,
-      fill: GOUD,
-      stock: "sugar",
-      lift: 4,
-      jmp: 0,
-      over: (w, h) =>
-        `<circle cx="${w / 2 - 28}" cy="${h / 2 - 12}" r="15" fill="#fff"/><circle cx="${w / 2 + 28}" cy="${h / 2 - 12}" r="15" fill="#fff"/><circle cx="${w / 2 - 23}" cy="${h / 2 - 10}" r="7" fill="${INK}"/><circle cx="${w / 2 + 33}" cy="${h / 2 - 10}" r="7" fill="${INK}"/><path d="M${w / 2 - 22} ${h / 2 + 26}q22 16 44 0" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/>`,
-    });
-  });
-  signe(X0 - 60, 250, "?", { tin: tQuoi - 0.2, tout: IN });
+  group(
+    {
+      pivot: [X0 - 560, 760],
+      flow: true,
+      anim: (t) => ({ sy: 1 + 0.04 * Math.sin(t * 3), r: 3 * Math.sin(t * 1.7) }),
+    },
+    () => {
+      P({
+        pts: blob(X0 - 560, 690, 96, 84, 14, 5, 0.1),
+        smooth: true,
+        fill: GOUD,
+        stock: "sugar",
+        lift: 4,
+        jmp: 0,
+        over: (w, h) =>
+          `<circle cx="${w / 2 - 28}" cy="${h / 2 - 12}" r="15" fill="#fff"/><circle cx="${w / 2 + 28}" cy="${h / 2 - 12}" r="15" fill="#fff"/><circle cx="${w / 2 - 23}" cy="${h / 2 - 10}" r="7" fill="${INK}"/><circle cx="${w / 2 + 33}" cy="${h / 2 - 10}" r="7" fill="${INK}"/><path d="M${w / 2 - 22} ${h / 2 + 26}q22 16 44 0" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/>`,
+      });
+    },
+  );
+  signe(X0 - 60, 250, "?", { tin: tQuoi - 0.2, tout: IN - 0.3 });
   // les billes de gaz : d'abord un simple pointillé, puis on les voit (mauves, avec un masque de voleur)
   const GAZ0 = [
     [X0 - 150, 470],
@@ -5506,19 +5643,43 @@ function dragon(x, y, o = {}) {
       flow: true,
       show: (t) => t > tInvisible - 0.5 + k * 0.1 && t < tv,
       free: `<circle cx="${gx}" cy="${gy}" r="54" fill="none" stroke="#fff6e0" stroke-width="6" stroke-dasharray="14 12" stroke-linecap="round"/>`,
-      anim: (t) => ({ r: t * 40, s: 1 + 0.06 * Math.sin(t * 6 + k), x: 12 * Math.sin(t * 1.3 + k), y: 10 * Math.sin(t * 1.7 + k * 2) }),
+      anim: (t) => ({
+        r: t * 40,
+        s: 1 + 0.06 * Math.sin(t * 6 + k),
+        x: 12 * Math.sin(t * 1.3 + k),
+        y: 10 * Math.sin(t * 1.7 + k * 2),
+      }),
     });
     bille(gx, gy, 56, COGAZ, {
       masque: true,
       lift: 5,
       show: (t) => t >= tv && t < CA + 0.2,
-      anim: (t) => ({ s: 1 + 0.5 * Math.max(0, wob(t, tv, 3, 7)), x: 12 * Math.sin(t * 1.3 + k), y: 10 * Math.sin(t * 1.7 + k * 2), r: 6 * Math.sin(t * 2 + k) }),
+      anim: (t) => ({
+        s: 1 + 0.5 * Math.max(0, wob(t, tv, 3, 7)),
+        x: 12 * Math.sin(t * 1.3 + k),
+        y: 10 * Math.sin(t * 1.7 + k * 2),
+        r: 6 * Math.sin(t * 2 + k),
+      }),
     });
     sfx(tv, "pop", 0.22);
   });
-  carte(960, 950, "le monoxyde de carbone", { layer: "hud", fs: 66, res: 1, tin: tMonoxyde - 0.1, tout: CA, from: [0, 90, -5] });
+  carte(960, 950, "le monoxyde de carbone", {
+    layer: "hud",
+    fs: 66,
+    res: 1,
+    tin: tMonoxyde - 0.1,
+    tout: CA,
+    from: [0, 90, -5],
+  });
   // ---------- 2. le vaisseau : une route dans le sang ----------
-  P({ pts: rect(-2000, HAUT - 6, 7000, ROAD - HAUT + 12, 2, 1), fill: "#f3cdb4", stock: "coton", lift: 0, jmp: 0, res: 0.6 });
+  P({
+    pts: rect(-2000, HAUT - 6, 7000, ROAD - HAUT + 12, 2, 1),
+    fill: "#f3cdb4",
+    stock: "coton",
+    lift: 0,
+    jmp: 0,
+    res: 0.6,
+  });
   // de petites choses qui flottent dans le sang
   for (let k = 0; k < 22; k++) {
     const y = HAUT + 40 + 250 * rnd(k * 3);
@@ -5532,13 +5693,39 @@ function dragon(x, y, o = {}) {
       rim: false,
       shade: 0,
       flow: true,
-      anim: (t) => ({ x: -1500 + ((k * 290 + t * (50 + 40 * rnd(k * 7))) % 6000), y: 12 * Math.sin(t * 1.4 + k) }),
+      anim: (t) => ({
+        x: -1500 + ((k * 290 + t * (50 + 40 * rnd(k * 7))) % 6000),
+        y: 12 * Math.sin(t * 1.4 + k),
+      }),
     });
   }
   // le plafond et la route
-  P({ pts: rect(-2000, HAUT - 50, 7000, 52, 3, 2), fill: SANG2, stock: "sugar", lift: 3, jmp: 0, res: 0.8 });
-  P({ pts: rect(-2000, ROAD, 7000, 64, 5, 2), fill: SANG2, stock: "sugar", lift: 3, jmp: 0, res: 0.8 });
-  for (let k = 0; k < 38; k++) P({ pts: rrect(-1800 + k * 170, ROAD + 24, 90, 12, 5, 2), fill: "#f6c9c0", stock: "none", lift: 0, jmp: 0, rim: false, shade: 0 });
+  P({
+    pts: rect(-2000, HAUT - 50, 7000, 52, 3, 2),
+    fill: SANG2,
+    stock: "sugar",
+    lift: 3,
+    jmp: 0,
+    res: 0.8,
+  });
+  P({
+    pts: rect(-2000, ROAD, 7000, 64, 5, 2),
+    fill: SANG2,
+    stock: "sugar",
+    lift: 3,
+    jmp: 0,
+    res: 0.8,
+  });
+  for (let k = 0; k < 38; k++)
+    P({
+      pts: rrect(-1800 + k * 170, ROAD + 24, 90, 12, 5, 2),
+      fill: "#f6c9c0",
+      stock: "none",
+      lift: 0,
+      jmp: 0,
+      rim: false,
+      shade: 0,
+    });
   // sous la route : la chair
   P({
     pts: rect(-2000, ROAD + 60, 7000, 700, 6, 2),
@@ -5548,11 +5735,29 @@ function dragon(x, y, o = {}) {
     jmp: 0,
     res: 0.6,
     over: (w, h) =>
-      Array.from({ length: 60 }, (_, i) => `<rect x="${f1(i * 118 + 8)}" y="16" width="104" height="130" rx="26" fill="${ROSE}" opacity=".6"/>`).join(""),
+      Array.from(
+        { length: 60 },
+        (_, i) =>
+          `<rect x="${f1(i * 118 + 8)}" y="16" width="104" height="130" rx="26" fill="${ROSE}" opacity=".6"/>`,
+      ).join(""),
   });
   // ---------- le quai : un petit sac d'air des poumons, posé sur le vaisseau ----------
-  P({ pts: blob(DOCK, 150, 470, 360, 18, 4, 0.06), smooth: true, fill: ROSE2, stock: "sugar", lift: 3, jmp: 0 });
-  P({ pts: blob(DOCK, 160, 420, 316, 18, 4, 0.06), smooth: true, fill: "#d3ecff", stock: "coton", lift: 0, jmp: 0 });
+  P({
+    pts: blob(DOCK, 150, 470, 360, 18, 4, 0.06),
+    smooth: true,
+    fill: ROSE2,
+    stock: "sugar",
+    lift: 3,
+    jmp: 0,
+  });
+  P({
+    pts: blob(DOCK, 160, 420, 316, 18, 4, 0.06),
+    smooth: true,
+    fill: "#d3ecff",
+    stock: "coton",
+    lift: 0,
+    jmp: 0,
+  });
   // la fumée entre dans le sac
   for (let k = 0; k < 3; k++)
     bouffee(DOCK - 200 + k * 200, 20 + 50 * (k % 2), 150, {
@@ -5561,7 +5766,10 @@ function dragon(x, y, o = {}) {
       lift: 1,
       alpha: 0.8,
       show: (t) => t > VO - 0.3 && t < ES + 0.5,
-      anim: (t) => ({ y: -500 * (1 - E(t, VO + 0.3, tVole - 0.6 + k * 0.1)) + 14 * Math.sin(t * 1.2 + k), x: 20 * Math.sin(t * 0.8 + k * 2) }),
+      anim: (t) => ({
+        y: -500 * (1 - E(t, VO + 0.3, tVole - 0.6 + k * 0.1)) + 14 * Math.sin(t * 1.2 + k),
+        x: 20 * Math.sin(t * 0.8 + k * 2),
+      }),
     });
   // ---------- le muscle (il attend sa livraison) ----------
   const MY = 196, // le milieu du muscle
@@ -5574,13 +5782,24 @@ function dragon(x, y, o = {}) {
       pivot: [MUSC, MY + 190],
       flow: true,
       anim: (t) => ({
-        sy: 1 + 0.06 * Math.max(0, wob(t, t1Livre + 0.3, 4, 5)) + (content(t) ? 0.03 * Math.sin(t * 6) : 0) - (triste(t) ? 0.07 * E(t, tMoins - 0.2, tMoins + 0.6) : 0),
+        sy:
+          1 +
+          0.06 * Math.max(0, wob(t, t1Livre + 0.3, 4, 5)) +
+          (content(t) ? 0.03 * Math.sin(t * 6) : 0) -
+          (triste(t) ? 0.07 * E(t, tMoins - 0.2, tMoins + 0.6) : 0),
         sx: 1 + (content(t) ? 0.03 * Math.sin(t * 6 + 1.5) : 0),
       }),
     },
     () => {
       // les tendons, puis le fuseau et ses fibres
-      for (const d of [-1, 1]) P({ pts: rrect(MUSC + d * 470 - 80, MY - 24, 160, 48, 20, 2), fill: "#f4e6d2", stock: "sugar", lift: 2, jmp: 0 });
+      for (const d of [-1, 1])
+        P({
+          pts: rrect(MUSC + d * 470 - 80, MY - 24, 160, 48, 20, 2),
+          fill: "#f4e6d2",
+          stock: "sugar",
+          lift: 2,
+          jmp: 0,
+        });
       const fus = (x) => 34 + 156 * Math.cos((Math.PI * x) / 900) ** 0.8,
         haut = [],
         bas = [];
@@ -5627,7 +5846,10 @@ function dragon(x, y, o = {}) {
           shade: 0,
           flow: true,
           // il regarde arriver le camion
-          anim: (t) => ({ x: t < VO ? clamp((x1(t) - MUSC) / 60, -12, 8) : clamp((x2(t) - MUSC) / 60, -12, 8), y: 8 }),
+          anim: (t) => ({
+            x: t < VO ? clamp((x1(t) - MUSC) / 60, -12, 8) : clamp((x2(t) - MUSC) / 60, -12, 8),
+            y: 8,
+          }),
         });
       // la bouche : il attend / il est content / il est déçu
       const bouche = (d, show) =>
@@ -5642,59 +5864,91 @@ function dragon(x, y, o = {}) {
           show,
           free: d,
         });
-      bouche(`<path d="M${MUSC - 34} 240h68" stroke="#fff6e0" stroke-width="10" stroke-linecap="round"/>`, (t) => !content(t) && !triste(t));
-      bouche(`<path d="M${MUSC - 50} 222q50 62 100 0z" fill="#7a1f2a" stroke="#fff6e0" stroke-width="8" stroke-linejoin="round"/>`, content);
-      bouche(`<path d="M${MUSC - 44} 258q44 -40 88 0" stroke="#fff6e0" stroke-width="10" fill="none" stroke-linecap="round"/>`, triste);
+      bouche(
+        `<path d="M${MUSC - 34} 240h68" stroke="#fff6e0" stroke-width="10" stroke-linecap="round"/>`,
+        (t) => !content(t) && !triste(t),
+      );
+      bouche(
+        `<path d="M${MUSC - 50} 222q50 62 100 0z" fill="#7a1f2a" stroke="#fff6e0" stroke-width="8" stroke-linejoin="round"/>`,
+        content,
+      );
+      bouche(
+        `<path d="M${MUSC - 44} 258q44 -40 88 0" stroke="#fff6e0" stroke-width="10" fill="none" stroke-linecap="round"/>`,
+        triste,
+      );
     },
   );
   // ---------- les camions ----------
   // xf(t) = où il est ; o.charge(y) = des passagers fixes ; o.show
   function camion(xf, o = {}) {
     const y = ROAD;
-    return group({ pivot: [0, y], flow: true, show: o.show, anim: (t) => ({ x: xf(t), y: cahot(xf(t)) }) }, () => {
-      // les sièges (réservés à l'oxygène : un petit rond bleu sur le dossier)
-      for (const sx of SX) {
+    return group(
+      { pivot: [0, y], flow: true, show: o.show, anim: (t) => ({ x: xf(t), y: cahot(xf(t)) }) },
+      () => {
+        // les sièges (réservés à l'oxygène : un petit rond bleu sur le dossier)
+        for (const sx of SX) {
+          P({
+            pts: rrect(sx - 30, y - 150, 14, 80, 6, 2),
+            fill: "#ffe9e0",
+            stock: "none",
+            lift: 2,
+            jmp: 0,
+            over: (w, h) => `<circle cx="${w / 2}" cy="12" r="5" fill="${OXY}"/>`,
+          });
+          P({
+            pts: rrect(sx - 30, y - 88, 60, 16, 7, 2),
+            fill: "#ffe9e0",
+            stock: "none",
+            lift: 2,
+            jmp: 0,
+          });
+        }
+        // le plateau et la cabine
         P({
-          pts: rrect(sx - 30, y - 150, 14, 80, 6, 2),
-          fill: "#ffe9e0",
-          stock: "none",
-          lift: 2,
+          pts: rrect(-176, y - 76, 304, 38, 14, 2),
+          fill: SANG,
+          stock: "sugar",
+          lift: 3,
           jmp: 0,
-          over: (w, h) => `<circle cx="${w / 2}" cy="12" r="5" fill="${OXY}"/>`,
         });
-        P({ pts: rrect(sx - 30, y - 88, 60, 16, 7, 2), fill: "#ffe9e0", stock: "none", lift: 2, jmp: 0 });
-      }
-      // le plateau et la cabine
-      P({ pts: rrect(-176, y - 76, 304, 38, 14, 2), fill: SANG, stock: "sugar", lift: 3, jmp: 0 });
-      P({
-        pts: rrect(112, y - 184, 124, 146, 38, 3),
-        fill: SANG,
-        stock: "sugar",
-        lift: 4,
-        jmp: 0,
-        over: (w, h) =>
-          `<rect x="${w * 0.3}" y="${h * 0.14}" width="${w * 0.56}" height="${h * 0.4}" rx="16" fill="#ffe9e0"/>` +
-          `<circle cx="${w * 0.5}" cy="${h * 0.34}" r="9" fill="${INK}"/><circle cx="${w * 0.74}" cy="${h * 0.34}" r="9" fill="${INK}"/>` +
-          `<path d="M${w * 0.5} ${h * 0.7}q${w * 0.16} ${h * 0.1} ${w * 0.32} 0" stroke="#7a1f2a" stroke-width="6" fill="none" stroke-linecap="round"/>`,
-      });
-      if (o.charge) o.charge(y);
-      // les roues : des globules (un disque creusé au milieu)
-      for (const dx of [-112, 160])
         P({
-          pts: oval(dx, y - 31, 32, 31, 18),
-          smooth: true,
-          fill: SANG2,
+          pts: rrect(112, y - 184, 124, 146, 38, 3),
+          fill: SANG,
           stock: "sugar",
           lift: 4,
           jmp: 0,
-          pivot: [dx, y - 31],
-          flow: true,
-          anim: (t) => ({ r: xf(t) * 1.8 }),
-          over: (w, h) => `<ellipse cx="${w / 2}" cy="${h / 2}" rx="15" ry="14" fill="#8f2620"/><circle cx="${w / 2 + 9}" cy="${h / 2 - 6}" r="4" fill="#e8776c"/>`,
+          over: (w, h) =>
+            `<rect x="${w * 0.3}" y="${h * 0.14}" width="${w * 0.56}" height="${h * 0.4}" rx="16" fill="#ffe9e0"/>` +
+            `<circle cx="${w * 0.5}" cy="${h * 0.34}" r="9" fill="${INK}"/><circle cx="${w * 0.74}" cy="${h * 0.34}" r="9" fill="${INK}"/>` +
+            `<path d="M${w * 0.5} ${h * 0.7}q${w * 0.16} ${h * 0.1} ${w * 0.32} 0" stroke="#7a1f2a" stroke-width="6" fill="none" stroke-linecap="round"/>`,
         });
-    });
+        if (o.charge) o.charge(y);
+        // les roues : des globules (un disque creusé au milieu)
+        for (const dx of [-112, 160])
+          P({
+            pts: oval(dx, y - 31, 32, 31, 18),
+            smooth: true,
+            fill: SANG2,
+            stock: "sugar",
+            lift: 4,
+            jmp: 0,
+            pivot: [dx, y - 31],
+            flow: true,
+            anim: (t) => ({ r: xf(t) * 1.8 }),
+            over: (w, h) =>
+              `<ellipse cx="${w / 2}" cy="${h / 2}" rx="15" ry="14" fill="#8f2620"/><circle cx="${w / 2 + 9}" cy="${h / 2 - 6}" r="4" fill="#e8776c"/>`,
+          });
+      },
+    );
   }
-  const passagers = (col, masque) => (y) => SX.forEach((sx, k) => bille(sx + 2, y - SEATY, R, col, { masque, lift: 3, anim: (t) => ({ r: 5 * Math.sin(t * 2 + k) }) }));
+  const passagers = (col, masque) => (y) =>
+    SX.forEach((sx, k) =>
+      bille(sx + 2, y - SEATY, R, col, {
+        masque,
+        lift: 3,
+        anim: (t) => ({ r: 5 * Math.sin(t * 2 + k) }),
+      }),
+    );
   camion(x0, { charge: passagers(OXY, false), show: (t) => t < MU });
   camion(x3, { charge: passagers(COGAZ, true), show: (t) => t >= RS && t < JO - 2 });
   camion(x1, { show: (t) => t < VO + 1 });
@@ -5727,7 +5981,12 @@ function dragon(x, y, o = {}) {
                 : t < uk + 0.45
                   ? arc(siege(x1, k, t), chez, lin(t, uk, uk + 0.45), 120)
                   : chez;
-        return { x: p[0], y: p[1], sy: 1 - 0.2 * Math.max(0, wob(t, tk + 0.4, 3, 7)), s: t > uk + 0.45 ? 1 - 0.25 * E(t, uk + 0.45, uk + 0.9) : 1 };
+        return {
+          x: p[0],
+          y: p[1],
+          sy: 1 - 0.2 * Math.max(0, wob(t, tk + 0.4, 3, 7)),
+          s: t > uk + 0.45 ? 1 - 0.25 * E(t, uk + 0.45, uk + 0.9) : 1,
+        };
       },
     });
     sfx(tk + 0.4, "pop", 0.18);
@@ -5740,7 +5999,8 @@ function dragon(x, y, o = {}) {
     // quelques jours après l'arrêt : le gaz lâche les sièges un par un
     lache = (k) => tJours - 0.5 + k * 0.5;
   for (let k = 0; k < 4; k++) {
-    const essai = tVole + 0.5 + k * 0.1;
+    // (tout se joue avant la coupe sur « il s'accroche » : personne n'est en l'air au changement de plan)
+    const essai = tVole + 0.28 + (k === 3 ? 0 : 0.1 + k * 0.08) - Math.max(0, tVole + 0.54 - (FO - 0.75));
     bille(0, 0, R, OXY, {
       lift: 6,
       show: (t) => (t > VO - 0.5 && t < ES + 0.5) || t > JO - 1,
@@ -5750,26 +6010,47 @@ function dragon(x, y, o = {}) {
         if (t > JO - 1) {
           // elle reprend sa place
           const r = lache(k) + 0.9;
-          p = k === 3 ? siege(x2, 3, t) : t < r ? quai(k, t) : t < r + 0.4 ? arc(quai(k, r), siege(x2, k, t), lin(t, r, r + 0.4), 60) : siege(x2, k, t);
+          p =
+            k === 3
+              ? siege(x2, 3, t)
+              : t < r
+                ? quai(k, t)
+                : t < r + 0.4
+                  ? arc(quai(k, r), siege(x2, k, t), lin(t, r, r + 0.4), 60)
+                  : siege(x2, k, t);
           return { x: p[0], y: p[1], sy: k < 3 ? 1 - 0.2 * Math.max(0, wob(t, r + 0.4, 3, 7)) : 1 };
         }
         if (k === 3) {
           // la seule qui trouve un siège ; elle sera la seule livrée
-          p = t < essai ? quai(k, t) : t < essai + 0.4 ? arc(quai(k, essai), siege(x2, 3, t), lin(t, essai, essai + 0.4), 60) : siege(x2, 3, t);
-          if (t > t2Livre) p = t < t2Livre + 0.45 ? arc(siege(x2, 3, t), [MUSC, 326], lin(t, t2Livre, t2Livre + 0.45), 120) : [MUSC, 326];
+          p =
+            t < essai
+              ? quai(k, t)
+              : t < essai + 0.4
+                ? arc(quai(k, essai), siege(x2, 3, t), lin(t, essai, essai + 0.4), 60)
+                : siege(x2, 3, t);
+          if (t > t2Livre)
+            p =
+              t < t2Livre + 0.45
+                ? arc(siege(x2, 3, t), [MUSC, 326], lin(t, t2Livre, t2Livre + 0.45), 120)
+                : [MUSC, 326];
           return { x: p[0], y: p[1], s: t > t2Livre + 0.45 ? 0.8 : 1 };
         }
         // les autres sautent, trouvent la place prise et rebondissent
         const h = quai(k, t),
-          u = lin(t, essai, essai + 0.7),
-          saut = t > essai && t < essai + 0.7 ? Math.sin(Math.PI * u) : 0;
+          u = lin(t, essai, essai + 0.6),
+          saut = t > essai && t < essai + 0.6 ? Math.sin(Math.PI * u) : 0;
         p = [lerp(h[0], DOCK + SX[k] + 2, saut * 0.9), lerp(h[1], ROAD - SEATY - 2 * R, saut)];
         // la première essaie de déloger le voleur : elle prend son élan, elle pousse… rien à faire
-        if (k === 0 && t > FO - 0.02 && t < RS) p = [DOCK + SX[0] + 2 - 2 * R - 64 + 62 * tirage(t), ROAD - SEATY - 6];
-        return { x: p[0], y: p[1], sx: k === 0 && t > FO && t < RS ? 1 - 0.14 * tirage(t) ** 4 : 1 };
+        if (k === 0 && t > FO - 0.02 && t < RS)
+          p = [DOCK + SX[0] + 2 - 2 * R - 64 + 62 * tirage(t), ROAD - SEATY - 6];
+        return {
+          x: p[0],
+          y: p[1],
+          sx: k === 0 && t > FO && t < RS ? 1 - 0.14 * tirage(t) ** 4 : 1,
+        };
       },
     });
-    if (k < 3) sfx(essai + 0.35, "poc", 0.2);
+    if (k < 3) sfx(essai + 0.3, "poc", 0.2);
   }
   // ---------- le monoxyde de carbone : trois voleurs masqués ----------
   for (let k = 0; k < 3; k++) {
@@ -5787,7 +6068,12 @@ function dragon(x, y, o = {}) {
           const l = lache(k),
             u = E(t, l, l + 1.4),
             s = siege(x2, k, t);
-          return { x: s[0] + 60 * u * Math.sin(u * 5 + k) + (DOCK - 60 + k * 60 - s[0]) * u, y: lerp(s[1], -260, u), a: 1 - E(t, l + 0.9, l + 1.4), r: 200 * u };
+          return {
+            x: s[0] + 60 * u * Math.sin(u * 5 + k) + (DOCK - 60 + k * 60 - s[0]) * u,
+            y: lerp(s[1], -260, u),
+            a: 1 - E(t, l + 0.9, l + 1.4),
+            r: 200 * u,
+          };
         }
         const p =
           t < saute
@@ -5797,7 +6083,13 @@ function dragon(x, y, o = {}) {
               : siege(x2, k, t);
         // on a beau le pousser : il s'écrase à peine et ne lâche pas
         const tir = k === 0 ? tirage(t) ** 4 : 0;
-        return { x: p[0] + 3 * tir, y: p[1], sy: 1 + 0.05 * tir - 0.2 * Math.max(0, wob(t, saute + 0.25, 3, 7)), sx: 1 - 0.1 * tir, r: 4 * tir };
+        return {
+          x: p[0] + 3 * tir,
+          y: p[1],
+          sy: 1 + 0.05 * tir - 0.2 * Math.max(0, wob(t, saute + 0.25, 3, 7)),
+          sx: 1 - 0.1 * tir,
+          r: 4 * tir,
+        };
       },
     });
     sfx(saute + 0.25, "poc", 0.24);
@@ -5816,7 +6108,12 @@ function dragon(x, y, o = {}) {
   // les éclats du choc
   for (let k = 0; k < 3; k++) {
     const tc = tTire + (Math.PI / 3.6) * (k + 0.5);
-    burst(DOCK + SX[0] - R - 2, ROAD - SEATY - R - 16, 20, { tin: tc - 0.04, tout: tc + 0.2, fill: "#fff6e0", n: 8 });
+    burst(DOCK + SX[0] - R - 2, ROAD - SEATY - R - 16, 20, {
+      tin: tc - 0.04,
+      tout: tc + 0.2,
+      fill: "#fff6e0",
+      n: 8,
+    });
     sfx(tc - 0.02, "poc", 0.3);
   }
   sfx(tVole - 0.1, "whoosh", 0.24);
@@ -5833,9 +6130,18 @@ function dragon(x, y, o = {}) {
     tin: tCents - 0.45,
     tout: RS,
     from: [90, 0, 5],
-    over: (w, h) => `<text x="${w * 0.14}" y="${h * 0.72}" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="120" fill="#fff6e0">×</text>`,
+    over: (w, h) =>
+      `<text x="${w * 0.14}" y="${h * 0.72}" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="120" fill="#fff6e0">×</text>`,
   });
-  compteur(1290 + 150, 86, 3, n200, { layer: "hud", w: 96, h: 136, fill: "#fff6e0", jmp: 0, pad: false, g: { tin: tCents - 0.4, tout: RS, res: 1 } });
+  compteur(1290 + 150, 86, 3, n200, {
+    layer: "hud",
+    w: 96,
+    h: 136,
+    fill: "#fff6e0",
+    jmp: 0,
+    pad: false,
+    g: { tin: tCents - 0.4, tout: RS, res: 1 },
+  });
   sfx(tCents - 0.35, "compteur", 0.2);
   // ---------- quelques jours après l'arrêt ----------
   pageCal(330, 200, "quelques jours", { tin: JO + 0.1, tout: MO, fs: 54 });
@@ -5917,8 +6223,21 @@ function dragon(x, y, o = {}) {
     BRAIN2 = "#d87a94",
     VERT2 = "#6f9a1e";
   // ---------- le fond ----------
-  P({ layer: "sky", pts: rect(-2000, -1400, 10000, 4400), fill: CORPS, stock: "coton", lift: 0, pad: 0, jmp: 0, res: 0.3 });
-  for (let k = 0; k < 6; k++) lueur(400 + (k % 2) * 1100, -100 + k * 340, 900, 560, k % 2 ? "#8a4a6a" : "#5a4a9a", { layer: "sky", a: 0.3 });
+  P({
+    layer: "sky",
+    pts: rect(-2000, -1400, 10000, 4400),
+    fill: CORPS,
+    stock: "coton",
+    lift: 0,
+    pad: 0,
+    jmp: 0,
+    res: 0.3,
+  });
+  for (let k = 0; k < 6; k++)
+    lueur(400 + (k % 2) * 1100, -100 + k * 340, 900, 560, k % 2 ? "#8a4a6a" : "#5a4a9a", {
+      layer: "sky",
+      a: 0.3,
+    });
   // =====================================================================================
   // 1. LE VOYAGE : des poumons au cerveau
   // =====================================================================================
@@ -5947,8 +6266,22 @@ function dragon(x, y, o = {}) {
       sil.push([CX + 430 * Math.cos(a), 250 + 410 * Math.sin(a)]);
     }
     // le cou, l'épaule droite, le bas, l'épaule gauche
-    sil.push([CX + 190, 760], [CX + 230, 880], [CX + 470, 960], [CX + 650, 1120], [CX + 690, 1500], [CX + 690, 2300]);
-    sil.push([CX - 690, 2300], [CX - 690, 1500], [CX - 650, 1120], [CX - 470, 960], [CX - 230, 880], [CX - 190, 760]);
+    sil.push(
+      [CX + 190, 760],
+      [CX + 230, 880],
+      [CX + 470, 960],
+      [CX + 650, 1120],
+      [CX + 690, 1500],
+      [CX + 690, 2300],
+    );
+    sil.push(
+      [CX - 690, 2300],
+      [CX - 690, 1500],
+      [CX - 650, 1120],
+      [CX - 470, 960],
+      [CX - 230, 880],
+      [CX - 190, 760],
+    );
     P({ pts: sil, smooth: true, fill: "#4c3f66", stock: "sugar", lift: 2, jmp: 0, res: 0.8 });
   }
   // les poumons
@@ -5965,7 +6298,8 @@ function dragon(x, y, o = {}) {
       anim: (t) => ({ s: 1 + 0.025 * Math.sin(t * 1.8) }),
     });
   // la fumée dans les poumons
-  for (const d of [-1, 1]) bouffee(CX + d * 210, 1420, 130, { seed: d + 4, n: 4, lift: 1, alpha: 0.8 });
+  for (const d of [-1, 1])
+    bouffee(CX + d * 210, 1420, 130, { seed: d + 4, n: 4, lift: 1, alpha: 0.8 });
   // le vaisseau
   P({ pts: strip(VOIE, 64, 64), fill: SANG2, stock: "sugar", lift: 3, jmp: 0, join: "round" });
   P({ pts: strip(VOIE, 40, 40), fill: SANG, stock: "none", lift: 0, jmp: 0, rim: false, shade: 0 });
@@ -5974,7 +6308,10 @@ function dragon(x, y, o = {}) {
     {
       pivot: [CX, 300],
       flow: true,
-      anim: (t) => ({ s: 1 + 0.07 * Math.max(0, wob(t, tArrive, 3.5, 5)), r: 1.5 * Math.sin(t * 1.4) }),
+      anim: (t) => ({
+        s: 1 + 0.07 * Math.max(0, wob(t, tArrive, 3.5, 5)),
+        r: 1.5 * Math.sin(t * 1.4),
+      }),
     },
     () => {
       P({
@@ -5989,11 +6326,54 @@ function dragon(x, y, o = {}) {
       });
       // ses yeux (ils s'écarquillent quand la nicotine arrive), sa bouche
       for (const d of [-1, 1]) {
-        P({ pts: oval(CX + d * 70, 240, 34, 34, 14), smooth: true, fill: "#fff", stock: "none", lift: 0, jmp: 0, rim: false, shade: 0, pivot: [CX + d * 70, 240], flow: true, anim: (t) => ({ s: 1 + 0.3 * E(t, tArrive - 0.1, tArrive + 0.15) }) });
-        P({ pts: oval(CX + d * 70, 244, 15, 15, 10), smooth: true, fill: INK, stock: "none", lift: 0, jmp: 0, rim: false, shade: 0, flow: true, anim: (t) => ({ y: t < tArrive ? 10 : -2, x: 3 * Math.sin(t * 1.2) }) });
+        P({
+          pts: oval(CX + d * 70, 240, 34, 34, 14),
+          smooth: true,
+          fill: "#fff",
+          stock: "none",
+          lift: 0,
+          jmp: 0,
+          rim: false,
+          shade: 0,
+          pivot: [CX + d * 70, 240],
+          flow: true,
+          anim: (t) => ({ s: 1 + 0.3 * E(t, tArrive - 0.1, tArrive + 0.15) }),
+        });
+        P({
+          pts: oval(CX + d * 70, 244, 15, 15, 10),
+          smooth: true,
+          fill: INK,
+          stock: "none",
+          lift: 0,
+          jmp: 0,
+          rim: false,
+          shade: 0,
+          flow: true,
+          anim: (t) => ({ y: t < tArrive ? 10 : -2, x: 3 * Math.sin(t * 1.2) }),
+        });
       }
-      P({ pts: rect(CX - 50, 300, 100, 60), fill: "none", stock: "none", lift: 0, jmp: 0, rim: false, shade: 0, show: (t) => t < tArrive, free: `<path d="M${CX - 26} 326q26 18 52 0" stroke="#7a1f2a" stroke-width="9" fill="none" stroke-linecap="round"/>` });
-      P({ pts: rect(CX - 50, 300, 100, 60), fill: "none", stock: "none", lift: 0, jmp: 0, rim: false, shade: 0, show: (t) => t >= tArrive, free: `<ellipse cx="${CX}" cy="330" rx="17" ry="21" fill="#7a1f2a"/>` });
+      P({
+        pts: rect(CX - 50, 300, 100, 60),
+        fill: "none",
+        stock: "none",
+        lift: 0,
+        jmp: 0,
+        rim: false,
+        shade: 0,
+        show: (t) => t < tArrive,
+        free: `<path d="M${CX - 26} 326q26 18 52 0" stroke="#7a1f2a" stroke-width="9" fill="none" stroke-linecap="round"/>`,
+      });
+      P({
+        pts: rect(CX - 50, 300, 100, 60),
+        fill: "none",
+        stock: "none",
+        lift: 0,
+        jmp: 0,
+        rim: false,
+        shade: 0,
+        show: (t) => t >= tArrive,
+        free: `<ellipse cx="${CX}" cy="330" rx="17" ry="21" fill="#7a1f2a"/>`,
+      });
     },
   );
   // la nicotine : cinq billes vertes, cachées dans la fumée, qui filent vers le haut
@@ -6011,14 +6391,26 @@ function dragon(x, y, o = {}) {
           p = along(VOIE, clamp(u / 0.82)),
           x = lerp(lerp(depart[0], VOIE[0][0], a), lerp(p[0], chez[0], v), u > 0 ? 1 : 0),
           y = lerp(lerp(depart[1], VOIE[0][1], a), lerp(p[1], chez[1], v), u > 0 ? 1 : 0);
-        return { x: x + 6 * Math.sin(t * 9 + k), y, s: 1 + 0.5 * Math.max(0, wob(t, tv, 3, 7)), r: 10 * Math.sin(t * 5 + k) };
+        return {
+          x: x + 6 * Math.sin(t * 9 + k),
+          y,
+          s: 1 + 0.5 * Math.max(0, wob(t, tv, 3, 7)),
+          r: 10 * Math.sin(t * 5 + k),
+        };
       },
     });
     sfx(tv, "pop", 0.2);
   }
   sfx(tPart, "whoosh", 0.22);
   sfx(tArrive, "chime", 0.26);
-  carte(960, 950, "la nicotine", { layer: "hud", fs: 78, res: 1, tin: tNicotine - 0.1, tout: tPart - 0.1, from: [0, 90, -5] });
+  carte(960, 950, "la nicotine", {
+    layer: "hud",
+    fs: 78,
+    res: 1,
+    tin: tNicotine - 0.1,
+    tout: tPart - 0.1,
+    from: [0, 90, -5],
+  });
   // le chrono : dix secondes
   const secondes = (t) => Math.round(10 * lin(t, tPart, tArrive));
   P({
@@ -6032,9 +6424,18 @@ function dragon(x, y, o = {}) {
     tin: tPart - 0.1,
     tout: CL,
     from: [90, 0, 5],
-    over: (w, h) => `<text x="${w * 0.8}" y="${h * 0.72}" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="110" fill="#fff6e0">s</text>`,
+    over: (w, h) =>
+      `<text x="${w * 0.8}" y="${h * 0.72}" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="110" fill="#fff6e0">s</text>`,
   });
-  compteur(1400, 90, 2, secondes, { layer: "hud", w: 96, h: 136, fill: "#fff6e0", jmp: 0, pad: false, g: { tin: tPart - 0.05, tout: CL, res: 1 } });
+  compteur(1400, 90, 2, secondes, {
+    layer: "hud",
+    w: 96,
+    h: 136,
+    fill: "#fff6e0",
+    jmp: 0,
+    pad: false,
+    g: { tin: tPart - 0.05, tout: CL, res: 1 },
+  });
   sfx(tPart, "tic", 0.3);
   sfx(tPart + (tArrive - tPart) / 2, "tic", 0.3);
   // =====================================================================================
@@ -6056,7 +6457,14 @@ function dragon(x, y, o = {}) {
     plaisir = (t) => t > gDock(0) + 0.3 && t < gPart(0);
   lueur(X2, 500, 1100, 800, "#6a5aa8", { layer: "sky", a: 0.45 });
   // le neurone qui envoie (à gauche) et ses petits sacs de messagers
-  P({ pts: rrect(X2 - 1900, 90, 1500, 820, 300, 12), fill: "#f3c3a2", stock: "sugar", lift: 4, jmp: 0, res: 0.8 });
+  P({
+    pts: rrect(X2 - 1900, 90, 1500, 820, 300, 12),
+    fill: "#f3c3a2",
+    stock: "sugar",
+    lift: 4,
+    jmp: 0,
+    res: 0.8,
+  });
   [
     [BORD - 150, 330],
     [BORD - 260, 520],
@@ -6072,25 +6480,106 @@ function dragon(x, y, o = {}) {
       pivot: [x, y],
       flow: true,
       anim: (t) => ({ x: 8 * Math.sin(t * 1.3 + k), y: 8 * Math.sin(t * 1.7 + k * 2) }),
-      over: (w, h) => [0, 1, 2, 3].map((i) => `<circle cx="${f1(w / 2 + 22 * Math.cos(i * 1.6))}" cy="${f1(h / 2 + 22 * Math.sin(i * 1.6))}" r="11" fill="#ff8fb0"/>`).join(""),
+      over: (w, h) =>
+        [0, 1, 2, 3]
+          .map(
+            (i) =>
+              `<circle cx="${f1(w / 2 + 22 * Math.cos(i * 1.6))}" cy="${f1(h / 2 + 22 * Math.sin(i * 1.6))}" r="11" fill="#ff8fb0"/>`,
+          )
+          .join(""),
     }),
   );
   // le neurone qui reçoit (à droite), avec un visage
-  group({ pivot: [FACE + 700, 500], flow: true, anim: (t) => ({ x: 5 * reclame(t) * Math.sin(t * 38), s: 1 + 0.02 * Math.sin(t * 5) * (plaisir(t) ? 1 : 0) }) }, () => {
-    P({ pts: rrect(FACE, 70, 1700, 860, 280, 12), fill: BRAIN, stock: "sugar", lift: 4, jmp: 0, res: 0.8 });
-    for (const d of [-1, 1]) {
-      P({ pts: oval(FACE + 330 + d * 64, 440, 36, 36, 14), smooth: true, fill: "#fff", stock: "none", lift: 0, jmp: 0, rim: false, shade: 0 });
-      P({ pts: oval(FACE + 330 + d * 64, 444, 16, 16, 10), smooth: true, fill: INK, stock: "none", lift: 0, jmp: 0, rim: false, shade: 0, flow: true, anim: (t) => ({ x: -10 + 3 * Math.sin(t * 1.1), y: 2 * Math.sin(t * 0.9) }) });
-      // les joues qui rosissent
-      P({ pts: oval(FACE + 330 + d * 130, 520, 34, 22, 12), smooth: true, fill: "#ff8fa6", stock: "none", lift: 0, jmp: 0, rim: false, shade: 0, alpha: 0.7, show: plaisir });
-      // les sourcils froncés quand il réclame
-      P({ pts: rect(FACE + 330 + d * 64 - 40, 380, 80, 30), fill: "none", stock: "none", lift: 0, jmp: 0, rim: false, shade: 0, show: (t) => !!reclame(t), free: `<path d="M${FACE + 330 + d * 100} 384L${FACE + 330 + d * 28} 406" stroke="${INK}" stroke-width="10" stroke-linecap="round"/>` });
-    }
-    const bouche = (d, show) => P({ pts: rect(FACE + 250, 520, 160, 90), fill: "none", stock: "none", lift: 0, jmp: 0, rim: false, shade: 0, show, free: d });
-    bouche(`<path d="M${FACE + 300} 552q30 18 60 0" stroke="#7a1f2a" stroke-width="10" fill="none" stroke-linecap="round"/>`, (t) => !plaisir(t) && !reclame(t));
-    bouche(`<path d="M${FACE + 280} 540q50 66 100 0z" fill="#7a1f2a"/>`, plaisir);
-    bouche(`<ellipse cx="${FACE + 330}" cy="566" rx="34" ry="28" fill="#7a1f2a"/>`, (t) => !!reclame(t));
-  });
+  group(
+    {
+      pivot: [FACE + 700, 500],
+      flow: true,
+      anim: (t) => ({
+        x: 5 * reclame(t) * Math.sin(t * 38),
+        s: 1 + 0.02 * Math.sin(t * 5) * (plaisir(t) ? 1 : 0),
+      }),
+    },
+    () => {
+      P({
+        pts: rrect(FACE, 70, 1700, 860, 280, 12),
+        fill: BRAIN,
+        stock: "sugar",
+        lift: 4,
+        jmp: 0,
+        res: 0.8,
+      });
+      for (const d of [-1, 1]) {
+        P({
+          pts: oval(FACE + 330 + d * 64, 440, 36, 36, 14),
+          smooth: true,
+          fill: "#fff",
+          stock: "none",
+          lift: 0,
+          jmp: 0,
+          rim: false,
+          shade: 0,
+        });
+        P({
+          pts: oval(FACE + 330 + d * 64, 444, 16, 16, 10),
+          smooth: true,
+          fill: INK,
+          stock: "none",
+          lift: 0,
+          jmp: 0,
+          rim: false,
+          shade: 0,
+          flow: true,
+          anim: (t) => ({ x: -10 + 3 * Math.sin(t * 1.1), y: 2 * Math.sin(t * 0.9) }),
+        });
+        // les joues qui rosissent
+        P({
+          pts: oval(FACE + 330 + d * 130, 520, 34, 22, 12),
+          smooth: true,
+          fill: "#ff8fa6",
+          stock: "none",
+          lift: 0,
+          jmp: 0,
+          rim: false,
+          shade: 0,
+          alpha: 0.7,
+          show: plaisir,
+        });
+        // les sourcils froncés quand il réclame
+        P({
+          pts: rect(FACE + 330 + d * 64 - 40, 380, 80, 30),
+          fill: "none",
+          stock: "none",
+          lift: 0,
+          jmp: 0,
+          rim: false,
+          shade: 0,
+          show: (t) => !!reclame(t),
+          free: `<path d="M${FACE + 330 + d * 100} 384L${FACE + 330 + d * 28} 406" stroke="${INK}" stroke-width="10" stroke-linecap="round"/>`,
+        });
+      }
+      const bouche = (d, show) =>
+        P({
+          pts: rect(FACE + 250, 520, 160, 90),
+          fill: "none",
+          stock: "none",
+          lift: 0,
+          jmp: 0,
+          rim: false,
+          shade: 0,
+          show,
+          free: d,
+        });
+      bouche(
+        `<path d="M${FACE + 300} 552q30 18 60 0" stroke="#7a1f2a" stroke-width="10" fill="none" stroke-linecap="round"/>`,
+        (t) => !plaisir(t) && !reclame(t),
+      );
+      bouche(`<path d="M${FACE + 280} 540q50 66 100 0z" fill="#7a1f2a"/>`, plaisir);
+      bouche(
+        `<ellipse cx="${FACE + 330}" cy="566" rx="34" ry="28" fill="#7a1f2a"/>`,
+        (t) => !!reclame(t),
+      );
+    },
+  );
   // une serrure : sombre, ou allumée quand une clé tourne dedans ; quand la nicotine manque, elle tremble
   const serrure = (y, etat, o = {}) =>
     group(
@@ -6099,7 +6588,9 @@ function dragon(x, y, o = {}) {
         flow: true,
         show: o.show,
         anim: (t) => ({
-          s: (o.t0 != null ? 1 + 0.5 * Math.max(0, wob(t, o.t0, 3.5, 6)) : 1) + 0.25 * Math.max(0, wob(t, o.tOn ? o.tOn(t) : -9, 4, 7)),
+          s:
+            (o.t0 != null ? 1 + 0.5 * Math.max(0, wob(t, o.t0, 3.5, 6)) : 1) +
+            0.25 * Math.max(0, wob(t, o.tOn ? o.tOn(t) : -9, 4, 7)),
           x: 6 * reclame(t) * Math.sin(t * 44 + y),
           r: 5 * reclame(t) * Math.sin(t * 31 + y),
         }),
@@ -6113,13 +6604,19 @@ function dragon(x, y, o = {}) {
             lift: 2,
             jmp: 0,
             show: (t) => !!etat(t) === !!on,
-            over: (w, h) => `<circle cx="${w * 0.42}" cy="${h * 0.4}" r="9" fill="${INK}"/><path d="M${w * 0.42} ${h * 0.4}l-7 19h14Z" fill="${INK}"/>`,
+            over: (w, h) =>
+              `<circle cx="${w * 0.42}" cy="${h * 0.4}" r="9" fill="${INK}"/><path d="M${w * 0.42} ${h * 0.4}l-7 19h14Z" fill="${INK}"/>`,
           });
       },
     );
   SY.forEach((y, j) => {
     serrure(y, (t) => allumee(j, t), { tOn: (t) => (t < FA ? pDock(j) + 0.3 : gDock(j) + 0.3) });
-    lueur(FACE + 24, y, 110, 110, "#fff09a", { a: 0.9, flow: true, show: (t) => allumee(j, t), anim: (t) => ({ s: 0.7 + 0.4 * Math.abs(Math.sin(t * 7 + j)) }) });
+    lueur(FACE + 24, y, 110, 110, "#fff09a", {
+      a: 0.9,
+      flow: true,
+      show: (t) => allumee(j, t),
+      anim: (t) => ({ s: 0.7 + 0.4 * Math.abs(Math.sin(t * 7 + j)) }),
+    });
     sfx(pDock(j) + 0.3, "tic", 0.34);
     sfx(gDock(j) + 0.3, "tic", 0.34);
   });
@@ -6157,7 +6654,9 @@ function dragon(x, y, o = {}) {
         return {
           x: lerp(lerp(BORD - 10, mx, a), FACE - 10, b),
           y: lerp(lerp(y0, my, a), y, b) + 12 * Math.sin(t * 2.2 + j * 2) * (1 - b),
-          r: 30 * Math.sin(t * 1.4 + j * 1.3) * (1 - b) + 90 * E(t, pDock(j) + 0.08, pDock(j) + 0.34),
+          r:
+            30 * Math.sin(t * 1.4 + j * 1.3) * (1 - b) +
+            90 * E(t, pDock(j) + 0.08, pDock(j) + 0.34),
         };
       },
     });
@@ -6167,7 +6666,12 @@ function dragon(x, y, o = {}) {
       my = 180 + 660 * rnd(i * 3 + 1);
     cle(false, {
       show: (t) => t >= CL && t < FA,
-      anim: (t) => ({ x: mx + 30 * Math.sin(t * 0.9 + i), y: my + 26 * Math.sin(t * 1.3 + i * 2), r: 40 * Math.sin(t * 0.8 + i * 1.7), a: 0.75 }),
+      anim: (t) => ({
+        x: mx + 30 * Math.sin(t * 0.9 + i),
+        y: my + 26 * Math.sin(t * 1.3 + i * 2),
+        r: 40 * Math.sin(t * 0.8 + i * 1.7),
+        a: 0.75,
+      }),
     });
   }
   // les fausses clés : elles arrivent d'en haut (par le sang) et ouvrent les serrures elles aussi
@@ -6183,7 +6687,10 @@ function dragon(x, y, o = {}) {
         return {
           x: lerp(lerp(mx + 100, mx, a), FACE - 10, b) - 260 * c,
           y: lerp(lerp(-260, my, a), y, b) + 12 * Math.sin(t * 2.2 + j * 2) * (1 - b) - 300 * c,
-          r: 30 * Math.sin(t * 1.4 + j * 1.3) * (1 - b) + 90 * E(t, gDock(j) + 0.08, gDock(j) + 0.34) + 200 * c,
+          r:
+            30 * Math.sin(t * 1.4 + j * 1.3) * (1 - b) +
+            90 * E(t, gDock(j) + 0.08, gDock(j) + 0.34) +
+            200 * c,
           a: 1 - E(t, gPart(j) + 0.4, gPart(j) + 0.9),
         };
       },
@@ -6206,13 +6713,23 @@ function dragon(x, y, o = {}) {
       show: (t) => t > gDock(k % 4) + 0.3 && t < gPart(0),
       anim: (t) => {
         const u = (((t * 0.6 + k / 8) % 1) + 1) % 1;
-        return { y: -420 * u, x: 24 * Math.sin(u * 6 + k), s: 0.4 + 0.9 * Math.sin(Math.PI * u), r: 90 * u };
+        return {
+          y: -420 * u,
+          x: 24 * Math.sin(u * 6 + k),
+          s: 0.4 + 0.9 * Math.sin(Math.PI * u),
+          r: 90 * u,
+        };
       },
     });
   }
   sfx(gDock(0) + 0.35, "chime", 0.24);
   // elles réclament
-  for (let k = 0; k < 3; k++) signe(FACE - 130 - k * 110, 250 + k * 190, "!", { tin: tReclame - 0.35 + k * 0.12, tout: DO, r: 46 });
+  for (let k = 0; k < 3; k++)
+    signe(FACE - 130 - k * 110, 250 + k * 190, "!", {
+      tin: tReclame - 0.35 + k * 0.12,
+      tout: DO,
+      r: 46,
+    });
   sfx(tReclame - 0.4, "vibreur", 0.3);
   // ---------- la caméra ----------
   const cam1 = camKeys([
@@ -6287,7 +6804,13 @@ function dragon(x, y, o = {}) {
           const u = lin(t, t0, t0 + d),
             a = marche(k),
             b = marche(kk);
-          return { x: lerp(a[0], b[0], ease(u)), y: lerp(a[1], b[1], u) - h * Math.sin(Math.PI * u), sq: 0, air: 1, k };
+          return {
+            x: lerp(a[0], b[0], ease(u)),
+            y: lerp(a[1], b[1], u) - h * Math.sin(Math.PI * u),
+            sq: 0,
+            air: 1,
+            k,
+          };
         }
       }
       const p = marche(k);
@@ -6309,7 +6832,17 @@ function dragon(x, y, o = {}) {
     bonds2 = Array.from({ length: 8 }, (_, i) => [SO + 0.45 + i * 0.5, 0.3, 1 + i]),
     SO_ = (t) => (t < (CO + SO) / 2 ? grimpe(t, bonds, 0, 50) : grimpe(t, bonds2, 0, 50));
   // ---------- le mur ----------
-  P({ layer: "sky", pts: rect(-1500, -1400, 5200, 3400), fill: "#e8d9b8", stock: "coton", lift: 0, pad: 0, jmp: 0, res: 0.3, extra: dots("p-raies", 0.16) });
+  P({
+    layer: "sky",
+    pts: rect(-1500, -1400, 5200, 3400),
+    fill: "#e8d9b8",
+    stock: "coton",
+    lift: 0,
+    pad: 0,
+    jmp: 0,
+    res: 0.3,
+    extra: dots("p-raies", 0.16),
+  });
   // une fenêtre sur le palier du haut, des cadres le long de la montée, une lampe
   fenetre(1900, -470, 300, 380, {});
   [
@@ -6317,7 +6850,14 @@ function dragon(x, y, o = {}) {
     [840, 150, "#e0a23a"],
     [1160, -30, "#9bc27a"],
   ].forEach(([x, y, col], k) => {
-    P({ pts: rect(x, y, 170, 130, k + 2, 2), fill: "#7a5a3c", stock: "kraft", lift: 4, jmp: 0, rot: k % 2 ? 3 : -2 });
+    P({
+      pts: rect(x, y, 170, 130, k + 2, 2),
+      fill: "#7a5a3c",
+      stock: "kraft",
+      lift: 4,
+      jmp: 0,
+      rot: k % 2 ? 3 : -2,
+    });
     P({
       pts: rect(x + 16, y + 16, 138, 98, k + 5, 2),
       fill: col,
@@ -6332,8 +6872,20 @@ function dragon(x, y, o = {}) {
     });
   });
   // la plinthe du palier d'en bas, une plante
-  P({ pts: rect(-1500, EY0 - 60, 1900, 60, 2, 1), fill: "#c9b48c", stock: "sugar", lift: 1, jmp: 0 });
-  P({ pts: rrect(-40, EY0 - 150, 130, 150, 18, 3), fill: "#c0694a", stock: "sugar", lift: 4, jmp: 0 });
+  P({
+    pts: rect(-1500, EY0 - 60, 1900, 60, 2, 1),
+    fill: "#c9b48c",
+    stock: "sugar",
+    lift: 1,
+    jmp: 0,
+  });
+  P({
+    pts: rrect(-40, EY0 - 150, 130, 150, 18, 3),
+    fill: "#c0694a",
+    stock: "sugar",
+    lift: 4,
+    jmp: 0,
+  });
   for (let k = 0; k < 5; k++)
     P({
       pts: blob(25 + (k - 2) * 34, EY0 - 250 - 40 * (k % 2), 44, 110, 10, k + 1, 0.1),
@@ -6349,7 +6901,13 @@ function dragon(x, y, o = {}) {
     });
   // ---------- la rampe (côté mur : elle passe derrière les personnages) ----------
   for (let k = 1; k <= NM; k++)
-    P({ pts: rect(EX0 + (k + 0.5) * EW - 7, EY0 - k * EH - 250, 14, 250, 2, 1), fill: "#fbf6e6", stock: "sugar", lift: 2, jmp: 0 });
+    P({
+      pts: rect(EX0 + (k + 0.5) * EW - 7, EY0 - k * EH - 250, 14, 250, 2, 1),
+      fill: "#fbf6e6",
+      stock: "sugar",
+      lift: 2,
+      jmp: 0,
+    });
   P({
     pts: strip(
       [
@@ -6366,13 +6924,26 @@ function dragon(x, y, o = {}) {
   // ---------- l'escalier ----------
   {
     const pts = [[-1500, EY0]];
-    for (let k = 1; k <= NM; k++) pts.push([EX0 + k * EW, EY0 - (k - 1) * EH], [EX0 + k * EW, EY0 - k * EH]);
+    for (let k = 1; k <= NM; k++)
+      pts.push([EX0 + k * EW, EY0 - (k - 1) * EH], [EX0 + k * EW, EY0 - k * EH]);
     pts.push([3600, EY0 - NM * EH], [3600, 2000], [-1500, 2000]);
     P({ pts, fill: "#a8703f", stock: "kraft", lift: 4, jmp: 0, res: 0.8 });
     // le nez de chaque marche, plus clair
     for (let k = 1; k <= NM; k++)
-      P({ pts: rrect(EX0 + k * EW - 12, EY0 - k * EH, EW + 12 + (k === NM ? 1900 : 0), 18, 7, 2), fill: "#d8a66a", stock: "kraft", lift: 2, jmp: 0 });
-    P({ pts: rect(-1500, EY0, 1700 + EW, 18, 3, 1), fill: "#d8a66a", stock: "kraft", lift: 2, jmp: 0 });
+      P({
+        pts: rrect(EX0 + k * EW - 12, EY0 - k * EH, EW + 12 + (k === NM ? 1900 : 0), 18, 7, 2),
+        fill: "#d8a66a",
+        stock: "kraft",
+        lift: 2,
+        jmp: 0,
+      });
+    P({
+      pts: rect(-1500, EY0, 1700 + EW, 18, 3, 1),
+      fill: "#d8a66a",
+      stock: "kraft",
+      lift: 2,
+      jmp: 0,
+    });
   }
   // ---------- la souris ----------
   souris(0, 0, {
@@ -6409,7 +6980,12 @@ function dragon(x, y, o = {}) {
     pose: (t) => (t < (CO + SO) / 2 ? pose1(t) : pose2(t)),
     anim: (t) => {
       const g = M(t);
-      return { x: g.x, y: g.y, sy: 1 - 0.07 * g.sq + 0.022 * essouffle(t) * Math.sin(t * 6), r: essouffle(t) ? 2 : 0 };
+      return {
+        x: g.x,
+        y: g.y,
+        sy: 1 - 0.07 * g.sq + 0.022 * essouffle(t) * Math.sin(t * 6),
+        r: essouffle(t) ? 2 : 0,
+      };
     },
     // son cœur, sur la veste : on le voit battre à la deuxième montée
     more: (q, base) => {
@@ -6433,7 +7009,11 @@ function dragon(x, y, o = {}) {
         pivot: c,
         flow: true,
         show: (t) => t > tCoeur - 0.3,
-        anim: (t) => ({ s: (1 + 0.6 * Math.max(0, wob(t, tCoeur - 0.3, 3, 6))) * (1 + 0.16 * Math.max(0, Math.sin((t - tCoeur) * Math.PI * 2.4)) ** 3) }),
+        anim: (t) => ({
+          s:
+            (1 + 0.6 * Math.max(0, wob(t, tCoeur - 0.3, 3, 6))) *
+            (1 + 0.16 * Math.max(0, Math.sin((t - tCoeur) * Math.PI * 2.4)) ** 3),
+        }),
       });
     },
   });
@@ -6456,7 +7036,12 @@ function dragon(x, y, o = {}) {
       anim: (t) => {
         const g = M(t),
           u = ((((t - STOP) * 1.0 + k / 4) % 1) + 1) % 1;
-        return { x: g.x + 40 * MS + 150 * u, y: g.y - 520 * MS - 40 * u + 10 * Math.sin(u * 6 + k), s: 0.4 + 1.1 * u, a: 1 - u };
+        return {
+          x: g.x + 40 * MS + 150 * u,
+          y: g.y - 520 * MS - 40 * u + 10 * Math.sin(u * 6 + k),
+          s: 0.4 + 1.1 * u,
+          a: 1 - u,
+        };
       },
     });
   for (const d of [-1, 1])
@@ -6478,7 +7063,12 @@ function dragon(x, y, o = {}) {
       anim: (t) => {
         const g = M(t),
           u = ((((t - STOP) * 0.9 + (d > 0 ? 0.5 : 0)) % 1) + 1) % 1;
-        return { x: g.x + d * (70 + 50 * u) * MS, y: g.y - (640 - 130 * u * u) * MS - 30 * Math.sin(Math.PI * u), a: 1 - u * u, r: d * 30 };
+        return {
+          x: g.x + d * (70 + 50 * u) * MS,
+          y: g.y - (640 - 130 * u * u) * MS - 30 * Math.sin(Math.PI * u),
+          a: 1 - u * u,
+          r: d * 30,
+        };
       },
     });
   sfx(STOP + 0.1, "essouffle", 0.4);
@@ -6491,7 +7081,10 @@ function dragon(x, y, o = {}) {
       pivot: [LX, LY],
       flow: true,
       show: (t) => t > tLoupe && t < CO + 0.5,
-      anim: (t) => ({ s: 0.2 + 0.8 * E(t, tLoupe, tLoupe + 0.25) + 0.08 * Math.max(0, wob(t, tLoupe + 0.25, 3, 6)) }),
+      anim: (t) => ({
+        s:
+          0.2 + 0.8 * E(t, tLoupe, tLoupe + 0.25) + 0.08 * Math.max(0, wob(t, tLoupe + 0.25, 3, 6)),
+      }),
     },
     () => {
       // le trait qui la relie à sa cuisse
@@ -6508,8 +7101,22 @@ function dragon(x, y, o = {}) {
         lift: 1,
         jmp: 0,
       });
-      P({ pts: oval(LX, LY, 200, 200, 28), smooth: true, fill: "#fffdf6", stock: "sugar", lift: 6, jmp: 0 });
-      P({ pts: oval(LX, LY, 178, 178, 28), smooth: true, fill: CORPS, stock: "coton", lift: 0, jmp: 0 });
+      P({
+        pts: oval(LX, LY, 200, 200, 28),
+        smooth: true,
+        fill: "#fffdf6",
+        stock: "sugar",
+        lift: 6,
+        jmp: 0,
+      });
+      P({
+        pts: oval(LX, LY, 178, 178, 28),
+        smooth: true,
+        fill: CORPS,
+        stock: "coton",
+        lift: 0,
+        jmp: 0,
+      });
       // le muscle
       const fus = (x) => 16 + 62 * Math.cos((Math.PI * x) / 330) ** 0.8,
         haut = [],
@@ -6519,7 +7126,14 @@ function dragon(x, y, o = {}) {
         haut.push([LX + x, LY - 10 - fus(x)]);
         bas.unshift([LX + x, LY - 10 + fus(x)]);
       }
-      for (const d of [-1, 1]) P({ pts: rrect(LX + d * 150 - 22, LY - 20, 44, 20, 9, 2), fill: "#f4e6d2", stock: "none", lift: 1, jmp: 0 });
+      for (const d of [-1, 1])
+        P({
+          pts: rrect(LX + d * 150 - 22, LY - 20, 44, 20, 9, 2),
+          fill: "#f4e6d2",
+          stock: "none",
+          lift: 1,
+          jmp: 0,
+        });
       P({
         pts: [...haut, ...bas],
         smooth: true,
@@ -6554,7 +7168,15 @@ function dragon(x, y, o = {}) {
   // ---------- « d'année en année » : les pages du calendrier ----------
   ["1 an", "2 ans", "3 ans"].forEach((txt, k) => {
     const t0 = tAnnee - 0.25 + k * 0.5;
-    pageCal(330, 200, txt, { tin: t0, tout: k < 2 ? t0 + 0.5 : FI, fs: 76, w: 300, h: 230, snd: k ? false : "pop", from: [0, -60, 6] });
+    pageCal(330, 200, txt, {
+      tin: t0,
+      tout: k < 2 ? t0 + 0.5 : FI,
+      fs: 76,
+      w: 300,
+      h: 230,
+      snd: k ? false : "pop",
+      from: [0, -60, 6],
+    });
   });
   // ---------- la caméra ----------
   const suit = (t, dx, dy) => {

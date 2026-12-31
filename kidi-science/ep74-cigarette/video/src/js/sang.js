@@ -117,7 +117,7 @@
       });
     },
   );
-  signe(X0 - 60, 250, "?", { tin: tQuoi - 0.2, tout: IN });
+  signe(X0 - 60, 250, "?", { tin: tQuoi - 0.2, tout: IN - 0.3 });
   // les billes de gaz : d'abord un simple pointillé, puis on les voit (mauves, avec un masque de voleur)
   const GAZ0 = [
     [X0 - 150, 470],
@@ -496,7 +496,9 @@
     // quelques jours après l'arrêt : le gaz lâche les sièges un par un
     lache = (k) => tJours - 0.5 + k * 0.5;
   for (let k = 0; k < 4; k++) {
-    const essai = tVole + 0.5 + k * 0.1;
+    // (tout se joue avant la coupe sur « il s'accroche » : personne n'est en l'air au changement de plan)
+    const essai =
+      tVole + 0.28 + (k === 3 ? 0 : 0.1 + k * 0.08) - Math.max(0, tVole + 0.54 - (FO - 0.75));
     bille(0, 0, R, OXY, {
       lift: 6,
       show: (t) => (t > VO - 0.5 && t < ES + 0.5) || t > JO - 1,
@@ -533,8 +535,8 @@
         }
         // les autres sautent, trouvent la place prise et rebondissent
         const h = quai(k, t),
-          u = lin(t, essai, essai + 0.7),
-          saut = t > essai && t < essai + 0.7 ? Math.sin(Math.PI * u) : 0;
+          u = lin(t, essai, essai + 0.6),
+          saut = t > essai && t < essai + 0.6 ? Math.sin(Math.PI * u) : 0;
         p = [lerp(h[0], DOCK + SX[k] + 2, saut * 0.9), lerp(h[1], ROAD - SEATY - 2 * R, saut)];
         // la première essaie de déloger le voleur : elle prend son élan, elle pousse… rien à faire
         if (k === 0 && t > FO - 0.02 && t < RS)
@@ -546,7 +548,7 @@
         };
       },
     });
-    if (k < 3) sfx(essai + 0.35, "poc", 0.2);
+    if (k < 3) sfx(essai + 0.3, "poc", 0.2);
   }
   // ---------- le monoxyde de carbone : trois voleurs masqués ----------
   for (let k = 0; k < 3; k++) {
