@@ -520,49 +520,85 @@
       "id": "o6bMxZ4lBCA",
       "miniature": true,
       "sous_titres": true,
-      "playlist": true
+      "playlist": true,
+      "publique": true
     },
     "ep68": {
       "id": "p0yhg6S0aKA",
       "miniature": true,
       "sous_titres": true,
-      "playlist": true
+      "playlist": true,
+      "publique": true
     },
     "ep69": {
       "id": "o4muWnG4UYk",
       "miniature": true,
       "sous_titres": true,
-      "playlist": true
+      "playlist": true,
+      "publique": true
     },
     "ep63": {
       "id": "XHfFjb989Jk",
       "miniature": true,
       "sous_titres": true,
-      "playlist": true
+      "playlist": true,
+      "publique": true
     },
     "ep65": {
       "id": "blkPDQQcFl8",
       "miniature": true,
       "sous_titres": true,
-      "playlist": true
+      "playlist": true,
+      "publique": true
     },
     "ep66": {
       "id": "_vzMLjGNQJI",
       "miniature": true,
       "sous_titres": true,
-      "playlist": true
+      "playlist": true,
+      "publique": true
     },
     "ep67": {
       "id": "xXKakSFgsrg",
       "miniature": true,
       "sous_titres": true,
-      "playlist": true
+      "playlist": true,
+      "publique": true
     },
     "ep70": {
       "id": "2MWqYYShRWw",
       "miniature": true,
       "sous_titres": true,
-      "playlist": true
+      "playlist": true,
+      "publique": true
+    },
+    "ep60": {
+      "id": "ViQ9oM5BOIg",
+      "miniature": true,
+      "sous_titres": true,
+      "playlist": true,
+      "publique": true
+    },
+    "ep61": {
+      "id": "JQMfYzBobCA",
+      "miniature": true,
+      "sous_titres": true,
+      "playlist": true,
+      "publique": true
+    },
+    "ep62": {
+      "id": "yX0wKkrPiVA",
+      "miniature": true,
+      "sous_titres": true,
+      "playlist": true,
+      "publique": true
+    },
+    "ep64": {
+      "id": "ApO276Swcpk",
+      "miniature": true,
+      "sous_titres": true,
+      "playlist": true,
+      "publique": true
     }
   },
   "playlist": "PLQWJCtYunQgs"
